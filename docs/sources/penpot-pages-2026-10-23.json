@@ -1,0 +1,377 @@
+[
+  {
+    "id": "db879e1e-2a0e-810a-8008-d4337802dd48",
+    "name": "00 — Sandbox",
+    "topLevelBoards": []
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a3e7f3",
+    "name": "01 — Foundations",
+    "topLevelBoards": [
+      {
+        "id": "2e49babe-060e-808a-8008-d4740b3907bd",
+        "name": "Foundation / Editorial Trim 6x9 / Approved"
+      }
+    ]
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a5a19a",
+    "name": "02 — Components",
+    "topLevelBoards": [
+      {
+        "id": "c9b0e934-a17c-80c5-8008-d47f325c52e5",
+        "name": "Approved Components / Editorial Core"
+      },
+      {
+        "id": "c9b0e934-a17c-80c5-8008-d47f6700067d",
+        "name": "Approved Components / Navigation and Manga Frames"
+      }
+    ]
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a69208",
+    "name": "03 — Page Templates",
+    "topLevelBoards": [
+      {
+        "id": "2e49babe-060e-808a-8008-d46cb046b86d",
+        "name": "RQ-015 / Page-Rules-Active / Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d4705a750047",
+        "name": "RQ-016 / Lore Page / Quiet Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d470cea984e3",
+        "name": "RQ-017 / Ability-Power / Active Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d471094786ec",
+        "name": "RQ-018 / Character-Archetype / Active Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d471309706e3",
+        "name": "RQ-019 / Equipment / Active Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d4716eacdcc9",
+        "name": "RQ-020 / Creature-Opponent / Active Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d471a652e8f4",
+        "name": "RQ-021 / Chapter-Opening / Impact Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d471ea8e3e13",
+        "name": "RQ-022 / Section-Opening / Active Prototype 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d4721ad81fc4",
+        "name": "RQ-023 / Table-Reference / Quiet Prototype 01"
+      }
+    ]
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+    "name": "04 — Experiments",
+    "topLevelBoards": [
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45d09c716f3",
+        "name": "RQ-002 / Print Format Discovery"
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45e405142f6",
+        "name": "RQ-003 / Selected 6×9 Trim — Production Specs Open"
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45f77c06d15",
+        "name": "RQ-004 / Editorial Grid Study"
+      },
+      {
+        "id": "d4cb3690-0a66-80f1-8008-d4654556e702",
+        "name": "RQ-005 / Typography Direction"
+      },
+      {
+        "id": "c38929e2-c2f6-80f5-8008-d46798627dc8",
+        "name": "RQ-006 / Typography Roles and Scale"
+      },
+      {
+        "id": "c38929e2-c2f6-80f5-8008-d468411905fc",
+        "name": "RQ-008 / Color Direction Discovery"
+      },
+      {
+        "id": "13c0b46e-5fd4-80e0-8008-d46946542ae1",
+        "name": "RQ-009 / Color and Chapter Accent System"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46a5fcc20e1",
+        "name": "RQ-010 / Screentone Direction Discovery"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46adbfbdbbf",
+        "name": "RQ-007 / Rotation and Vertical Type"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46b7baae8e8",
+        "name": "RQ-013 / Rules and Editorial Callout Components"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46bd7f5a951",
+        "name": "RQ-012 / Page Navigation Components"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46c2080ffde",
+        "name": "RQ-014 / Illustration and Manga Framing Components"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46d54427360",
+        "name": "RQ-011 / Screentone System — Candidate Families"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d46e7531c7c1",
+        "name": "RQ-011 / Scale and Grayscale Check"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d47285e473eb",
+        "name": "RQ-024 / Spread Rhythm / Validation Study 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d472dda7a3c8",
+        "name": "RQ-025 / Template Consistency / Grayscale Audit 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d47317b7b9de",
+        "name": "RQ-026 / Print Binding / Specification Gate 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d4734d7fea62",
+        "name": "RQ-027 / Content Density / Overflow Stress Test 01"
+      },
+      {
+        "id": "2e49babe-060e-808a-8008-d473c1cc0f8a",
+        "name": "RQ-028 / SVG Structure / Export Check 01"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+        "name": "RQ-032 / Sheet / Components and Handoff / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+        "name": "RQ-045 / Sheet / Ficha geral / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+        "name": "RQ-045 / Sheet / Individualidade / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d56a1153f622",
+        "name": "RQ-034 / Sheet / Evolução e equipamento / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d56d29be0382",
+        "name": "RQ-040 / Sheet / Técnicas / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d5700f836b52",
+        "name": "RQ-033 / Modals / Flow and Components / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d57052dbefca",
+        "name": "RQ-033 / Modal / Selecionar talento / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d589aef6ae4d",
+        "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 7–12 / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d589e09d2048",
+        "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 13–17 / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d589dd43b9a8",
+        "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 1–6 / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d589ac0d7bce",
+        "name": "RQ-037 / Modal / Selecionar Variante Pessoal / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d57059230a7f",
+        "name": "RQ-033 / Modal / Selecionar habilidade / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d577fb3d2609",
+        "name": "RQ-034 / Modal / Selecionar habilidade / Mutante / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d577f9e311c1",
+        "name": "RQ-034 / Modal / Selecionar habilidade / Transformação / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d5705fa75e50",
+        "name": "RQ-033 / Modal / Selecionar treinamento / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d57066ac192c",
+        "name": "RQ-033 / Modal / Selecionar equipamento / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d5706f40aab8",
+        "name": "RQ-033 / Modal / Selecionar condição / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570780a5a45",
+        "name": "RQ-033 / Modal / Selection Empty / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570ca34ec3b",
+        "name": "RQ-033 / Modal / Criar talento / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5895b603aba",
+        "name": "RQ-037 / Modal / Criar Personalidade / Habilidade / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5895a5442b1",
+        "name": "RQ-037 / Modal / Criar Personalidade / Passivos e traço / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d589317066a3",
+        "name": "RQ-037 / Modal / Criar Variante Pessoal / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570cf74e4d3",
+        "name": "RQ-033 / Modal / Criar habilidade / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d577fbf3362e",
+        "name": "RQ-034 / Modal / Criar habilidade / Mutante / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d577fa9f8d3d",
+        "name": "RQ-034 / Modal / Criar habilidade / Transformação / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570d54f6db6",
+        "name": "RQ-033 / Modal / Criar treinamento / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570dbe1e41a",
+        "name": "RQ-033 / Modal / Criar equipamento / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570e24eac48",
+        "name": "RQ-033 / Modal / Criar condição / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570e938e639",
+        "name": "RQ-033 / Modal / Criar qualidade / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570efc81672",
+        "name": "RQ-033 / Modal / Criar defeito / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d570f65ab7a1",
+        "name": "RQ-033 / Modal / Creation Required Field / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d57150b2af51",
+        "name": "RQ-039 / Modal / Create Technique Step 1 / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+        "name": "RQ-040 / Modal / Create Technique Step 2 / Review"
+      },
+      {
+        "id": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+        "name": "RQ-039 / Modal / Create Technique Step 3 / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+        "name": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58f5a06bede",
+        "name": "RQ-042 / Modal / Criar Técnica / Capacidade excedida / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58f576fa3f0",
+        "name": "RQ-042 / Modal / Construção / ECO DE PROTEÇÃO / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58f55a733b2",
+        "name": "RQ-042 / Modal / Construção / PULSO SONORO / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+        "name": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d576fac1633a",
+        "name": "RQ-037 / Sheet / Talentos e Especialização / Transformação / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d576fff8ae98",
+        "name": "RQ-037 / Sheet / Talentos e Especialização / Mutante / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5775102eead",
+        "name": "RQ-034 / Modal / Selecionar especialização / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58ef426dcf1",
+        "name": "RQ-038 / Components / Technique creation / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d58f7fb03c54",
+        "name": "RQ-038 / Modal / Selecionar Grau / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b19f9bc15e",
+        "name": "RQ-040 / Modal / Detalhes da Técnica / PULSO SONORO / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b1a4ca7e05",
+        "name": "RQ-040 / Modal / Detalhes da Técnica / ECO DE PROTEÇÃO / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+        "name": "RQ-042 / Modal / Criar Modificação / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b216fac9ee",
+        "name": "RQ-039 / Modal / Classe da Modificação / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b25340d04b",
+        "name": "RQ-039 / Modal / Atributo da Base / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b503556fed",
+        "name": "RQ-040 / Modal / Recarga da Técnica / Review"
+      },
+      {
+        "id": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+        "name": "RQ-042 / Modal / Selecionar Modificação / Review"
+      },
+      {
+        "id": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+        "name": "RQ-044 / Components / Damage defenses / Review"
+      },
+      {
+        "id": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+        "name": "RQ-045 / Components / Resource temporary / Review"
+      }
+    ]
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a950b4",
+    "name": "05 — Approved Pages",
+    "topLevelBoards": []
+  },
+  {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69aa4281",
+    "name": "06 — Assets",
+    "topLevelBoards": []
+  }
+]

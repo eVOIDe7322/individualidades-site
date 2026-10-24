@@ -1,0 +1,2888 @@
+{
+  "fileId": "db879e1e-2a0e-810a-8008-d4337802dd47",
+  "pageId": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+  "threads": [
+    {
+      "seq": 1,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33332,
+        "y": 12
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-01] Guia da implementação\nEsta ficha usa cinco abas com o mesmo personagem: Ficha Geral, Individualidade, Talentos e Habilidades, Técnicas e Evolução/Equipamento. Compartilhe os dados entre elas; as pranchas são estados de referência.\nComentários DEV explicam entradas, cálculos e ações. Os valores de Akira são exemplos. O protótipo navega, mas não implementa busca, cadastro, persistência ou cálculos reais.",
+          "date": "2026-10-23T17:43:41.110Z"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 125
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-02] Nome e campanha\nNome do personagem e campanha são dados de identificação compartilhados entre as abas. São textos editáveis na implementação. A seção Identidade e o campo Objetivo foram removidos; não recriá-los a partir de versões antigas.",
+          "date": "2026-10-23T17:50:33.562Z"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34452,
+        "y": 124
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-03] Nível do personagem\nEntrada numérica do nível atual. Alimenta a tabela de Proficiência, os máximos de recursos e a liberação de habilidades básicas/escolhíveis. Mudar o nível não escolhe o Grau de uma Técnica: esse Grau é informado pelo jogador conforme treinamentos.",
+          "date": "2026-10-23T17:50:34.061Z"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 252
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-04] Navegação compartilhada\nAs cinco abas mudam a área exibida, mantendo o mesmo personagem e os dados já preenchidos. Na implementação, preserve a especialização escolhida; os destinos fixos Emissora do protótipo são exemplos. A aba ativa recebe o destaque escuro.",
+          "date": "2026-10-23T17:50:34.552Z"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-05] PV atuais e máximos\nAtual: saldo editável de PV. Máximo: resultado calculado pela seção 2.3 e ajustes válidos. Base = [(FOR/2 + CON + 1) × 2 + 10] + (nível − 1) × (CON + FOR/2). Some o total manual de PV máximos e os automáticos aplicáveis. Aumentos permanentes são retroativos e elevam atual/máximo pela mesma diferença, preservando o dano sofrido. PV temporários ficam no terceiro campo deste card, como saldo separado, sem somar ao máximo.",
+          "date": "2026-10-23T17:50:35.055Z"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33780,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-06] Estamina: PE atuais e máximos\nAtual: PE disponíveis, editáveis durante o jogo. No nível 1, base máxima = CON/2 + POD + 1; nos seguintes, piso(nível + CON/2 + POD), sem somar os totais anteriores. Some ajustes válidos de PE máximos. Aumento permanente eleva o saldo atual pela diferença do máximo, preservando o gasto já feito. PE temporários são saldo separado no terceiro campo; não somam ao máximo. Fonte: livro 2.3.",
+          "date": "2026-10-23T17:50:35.554Z"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34188,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-07] PI disponível na Ficha Geral\nO máximo mostrado aqui é o disponível: PI máximo bruto, definido manualmente com o Mestre na Individualidade, menos PI reservado. PI atual é o saldo livre para gastar, compartilhado com Técnicas. PI temporários ficam no terceiro campo deste card e não aumentam o máximo bruto nem alteram a reserva. Não calcular o máximo bruto pelas Qualidades/Defeitos nem tratar reserva como gasto duplicado.",
+          "date": "2026-10-23T17:50:36.046Z"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33416,
+        "y": 525
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-08] Sete atributos\nFOR, VEL, INT, CAR, CON, TEC e POD são valores editáveis, agora identificados pelo lápis em cada card. O próprio valor é o bônus usado nas fórmulas. Aumentos manuais devem ser incorporados ao atributo, sem duplicá-los em Outros ou no painel. Recalcule os resultados dependentes, incluindo bases e totais de Ataque/CD, quando um valor mudar.",
+          "date": "2026-10-23T17:50:50.948Z"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33732,
+        "y": 750
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-09] Proficiência\nResultado obtido pela tabela do nível do personagem. O +2 é apenas o exemplo de nível 1. Somar Proficiência a uma perícia somente se ela estiver treinada; conservar as exceções explicitadas por uma habilidade.",
+          "date": "2026-10-23T17:50:51.471Z"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33628,
+        "y": 812
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-10] Atributo de cada perícia\nCada linha aponta para o atributo indicado pelo livro; a sigla é uma referência ao valor atual daquele atributo. Não copiar o número como entrada independente. Resistências e Iniciativa também seguem esse padrão de perícia.",
+          "date": "2026-10-23T17:50:51.987Z"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33732,
+        "y": 812
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-11] Coluna Treino\nControle de treinamento por perícia. Marcar/desmarcar determina se a Proficiência entra no total daquela linha. O símbolo de marcação deve ser um controle real na implementação, com estado independente para cada uma das 23 perícias.",
+          "date": "2026-10-23T17:50:52.499Z"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33824,
+        "y": 812
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-12] Outros: bônus manual por perícia\nEntrada numérica assinada em cada uma das 23 linhas. Reúne o total manual aplicável de Talentos, habilidades escolhíveis, Variante e Personalidade. Somente o total é editável; não há campo de origem. Não repetir bônus já incluídos no atributo ou nos automáticos.",
+          "date": "2026-10-23T17:50:53.037Z"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33926,
+        "y": 812
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-13] Total da perícia\nTotal = atributo atual + Proficiência se treinada + automáticos aplicáveis de básicas/Estilo + Outros digitado. É resultado de leitura. O total não inclui 1d20; o dado é rolado quando a ação pedir um teste. Recalcular sem aplicar automaticamente os efeitos das opções manuais.",
+          "date": "2026-10-23T17:50:53.565Z"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34060,
+        "y": 804
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-14] Defesa passiva\nResultado = 6 + VEL + Proficiência se treinado em Esquiva + automáticos permanentes aplicáveis + bônus manual de Defesa passiva. Não somar indiscriminadamente bônus condicionais da rolagem de Esquiva. O bônus do painel corresponde ao total permanente válido.",
+          "date": "2026-10-23T17:50:54.080Z"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34328,
+        "y": 804
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-15] Deslocamento normal\nBase do livro: 9 m + 1,5 × VEL, tratando VEL negativa como zero, com alterações válidas da modalidade e bônus manual do painel. Movimento extra de uma ativação amplia o turno, sem alterar esse deslocamento base. Não somar o mesmo bônus duas vezes.",
+          "date": "2026-10-23T17:50:54.584Z"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34060,
+        "y": 908
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-16] Esquiva\nMostrar o modificador do teste defensivo a partir da perícia Esquiva, automáticos e ajuste adicional válido do painel. O 1d20 pertence à rolagem. Não repetir aqui o bônus que já entrou em Outros de Esquiva.",
+          "date": "2026-10-23T17:50:55.083Z"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34328,
+        "y": 908
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-17] Bloqueio\nUsa Técnica e treinamento em Luta, com Outros/automáticos aplicáveis e o bônus adicional de Bloqueio. Não duplicar o que já entrou em Luta. Na reação, a RD de Constituição segue a regra do livro; ela é condicional ao Bloqueio e não deve ser convertida em RD permanente na tabela abaixo de Condições.",
+          "date": "2026-10-23T17:50:55.608Z"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34356,
+        "y": 740
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-18] Atalho Ver habilidades\nAbre Talentos e Habilidades do mesmo personagem. É um atalho de consulta durante o jogo. Preservar a especialização atual ao navegar, em vez de forçar o estado Emissora usado na demonstração.",
+          "date": "2026-10-23T17:50:56.100Z"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34060,
+        "y": 1116
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-19] Condições ativas\nLista repetível de condições simultâneas. As duas linhas desenhadas são exemplos e não limitam a quantidade. Cada registro tem identificador próprio, nome, efeito, origem, duração e encerramento. + Condição abre o catálogo e acrescenta um registro, preservando os anteriores. Lápis edita somente o registro; × encerra/remove somente ele. Não interpretar automaticamente toda penalidade nem acumular aplicações da mesma condição sem respeitar sua regra.",
+          "date": "2026-10-23T17:50:56.592Z"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34060,
+        "y": 1252
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | GERAL-20] Efeitos temporários\nOrigem e duração pertencem a cada condição, permitindo revisar ou encerrar registros separadamente. Com lista vazia, mostrar Nenhuma condição ativa e manter + Condição disponível. A lista cresce com o conteúdo; RD permanece abaixo dela. Efeitos não estruturados continuam descritos e aplicados conforme o texto aprovado.",
+          "date": "2026-10-23T17:51:17.170Z"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-01] Defesa passiva\nTotal permanente manual que entra na Defesa passiva. Não usar bônus temporário de uma rolagem de Esquiva.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:17.658Z"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33576,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-02] Deslocamento\nAjuste manual do deslocamento normal em metros. Não usar este campo para metros extras limitados ao turno.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:18.152Z"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33780,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-03] Esquiva\nAdicional manual da defesa por Esquiva. Não repetir bônus já incluídos na perícia.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:18.651Z"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33984,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-04] Bloqueio\nAdicional manual do teste de Bloqueio. Não repetir bônus já incluídos em Luta.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:19.145Z"
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34188,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-05] PV máximos\nTotal manual adicional ao máximo de PV; pode representar valores positivos ou negativos válidos. Não é PV temporário.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:19.677Z"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34392,
+        "y": 1708
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-06] PE máximos\nTotal manual adicional ao máximo de Estamina. Não representa o gasto atual de PE.\nEntrada: somente o total editável. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche este valor automaticamente.",
+          "date": "2026-10-23T17:51:20.203Z"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": true,
+      "position": {
+        "x": 33984,
+        "y": 1772
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-07] RD escolhível — RETIRADO\nCampo removido na RQ-044. RD específica passa à tabela abaixo de Condições, com controles por tipo/contexto. Esta nota é histórica e foi resolvida; não implementar o campo antigo.",
+          "date": "2026-10-23T17:51:20.701Z"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33636,
+        "y": 416
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-08] PV temporários\nSaldo manual no campo PV TEMP. do card superior de Pontos de Vida; substitui o antigo campo inferior. Não soma aos PV atuais/máximos. Se a regra mandar conservar apenas o maior valor, não acumular concessões. Registrar e consumir conforme origem/duração do efeito, sem inferir bônus de textos de Talentos, habilidades, Variante ou Personalidade.",
+          "date": "2026-10-23T17:51:21.207Z"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": true,
+      "position": {
+        "x": 33372,
+        "y": 1868
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-09] Ataques gerais — RETIRADO\nCampo removido na RQ-044. Este ajuste não pertence mais ao painel da Ficha Geral. Esta nota é histórica e foi resolvida; não implementar o campo antigo.",
+          "date": "2026-10-23T17:51:21.700Z"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": true,
+      "position": {
+        "x": 33678,
+        "y": 1868
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-10] Dano geral — RETIRADO\nCampo removido na RQ-044. Este ajuste não pertence mais ao painel da Ficha Geral. Esta nota é histórica e foi resolvida; não implementar o campo antigo.",
+          "date": "2026-10-23T17:51:22.234Z"
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": true,
+      "position": {
+        "x": 33984,
+        "y": 1868
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-11] Margem crítica — RETIRADO\nCampo removido na RQ-044. Este ajuste não pertence mais ao painel da Ficha Geral. Esta nota é histórica e foi resolvida; não implementar o campo antigo.",
+          "date": "2026-10-23T17:51:22.740Z"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": true,
+      "position": {
+        "x": 34290,
+        "y": 1868
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BONUS-12] Multiplicador crítico — RETIRADO\nCampo removido na RQ-044. Este ajuste não pertence mais ao painel da Ficha Geral. Esta nota é histórica e foi resolvida; não implementar o campo antigo.",
+          "date": "2026-10-23T17:51:23.234Z"
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 125
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-01] Montagem da Individualidade\nEsta aba guarda a Base do poder: conceito, limites, Fonte, Recuperação, Conversão, Qualidades e Defeitos. Técnicas são aplicações cadastradas na aba própria. Especialização e Estilo vêm de Talentos e Habilidades; os dados devem ser compartilhados, sem cópias independentes.",
+          "date": "2026-10-23T17:53:26.636Z"
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-02] Especialização vinculada\nLeitura da especialização escolhida em Talentos e Habilidades. Trocar essa escolha deve atualizar as básicas e esta referência. A Base não tem um segundo seletor independente de especialização.",
+          "date": "2026-10-23T17:53:27.129Z"
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35180,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-03] Estilo vinculado\nLeitura do Estilo de Domínio escolhido. Seus efeitos aplicáveis são automáticos entre as opções da ficha. Considerar nível, gatilho e alternativas internas da regra; não aplicar simultaneamente todos os efeitos de todos os Estilos.",
+          "date": "2026-10-23T17:53:27.624Z"
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35588,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-04] PI máximo bruto editável\nEntrada manual definida pelo jogador com o Mestre. É a fonte do máximo bruto exibido em Técnicas. Na Ficha Geral, descontar o PI reservado deste valor. Não substituir a escolha por uma fórmula automática de Potencial, Qualidades ou Defeitos.",
+          "date": "2026-10-23T17:53:28.121Z"
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34796,
+        "y": 592
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-05] Conceito da Base\nTexto livre que descreve o que a Individualidade faz naturalmente. É referência para julgar Técnicas e Modificações compatíveis, não um comando para gerar bônus numéricos automaticamente.",
+          "date": "2026-10-23T17:53:28.623Z"
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34796,
+        "y": 740
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-06] Limites fundamentais\nTexto que registra fronteiras estruturais do poder. São distintos das Limitações específicas usadas no orçamento de uma Técnica. Não concedem Espaços adicionais por si só.",
+          "date": "2026-10-23T17:53:29.107Z"
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35588,
+        "y": 540
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-07] Fonte\nEntrada descritiva da origem/combustível do poder. Compartilhada com os registros de uso. Nomear uma Fonte não recarrega PI automaticamente; usar a regra de Recuperação aprovada.",
+          "date": "2026-10-23T17:53:29.598Z"
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35588,
+        "y": 636
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-08] Recuperação\nRegistra condição, ação, intervalo e quantidade de recuperação de PI acordados. Deve ser consultável durante o jogo. O design não executa recuperação nem assume que qualquer descanso restaura todo o PI.",
+          "date": "2026-10-23T17:53:30.086Z"
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35588,
+        "y": 740
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-09] Conversão corporal\nTaxa registrada de PE pagos para PI recebidos. O exemplo é 1 PE → 1 PI. Converter exige pagamento real de PE e respeita a capacidade livre após a reserva; não cria uma conversão universal de PI para PE.",
+          "date": "2026-10-23T17:53:30.577Z"
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35060,
+        "y": 924
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-10] Ataque base\nReferência antes do bônus da Individualidade: 1d20 + atributo de Ataque escolhido + Proficiência quando aplicável à perícia usada. Exemplo: Poder 4 e Proficiência +2 = 1d20 +6. O campo Bônus de Ataque, nesta mesma seção, alimenta o Ataque final; o antigo ajuste de ataques gerais da Ficha Geral foi retirado. Aplicar cada efeito uma vez.",
+          "date": "2026-10-23T17:53:31.111Z"
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 924
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-11] Atributo do Ataque base\nSeleção independente do atributo usado pela CD. Definido com o Mestre conforme a aplicação, sem trocar a cada uso pelo maior valor. Atualizar a base e o resultado final do Ataque quando o valor do atributo mudar. O popup atual demonstra as sete opções.",
+          "date": "2026-10-23T17:53:31.612Z"
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35060,
+        "y": 1020
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-12] CD base\nResultado antes do bônus da Individualidade: 10 + Proficiência + atributo de CD escolhido. Exemplo: 10 +2 +4 = 16. Somar o campo Bônus de CD desta seção para obter CD final. É dificuldade de resistência do alvo; não uma rolagem de ataque. Exceções de uma aplicação seguem a descrição da Técnica.",
+          "date": "2026-10-23T17:53:32.108Z"
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 1020
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-13] Atributo da CD base\nSeleção do atributo que alimenta a CD, independente do atributo de Ataque. A escolha é estável e coerente com o poder, aprovada pelo Mestre. O seletor é compartilhado visualmente, mas deve alterar somente o campo que o abriu e recalcular sua base e resultado final.",
+          "date": "2026-10-23T17:53:32.597Z"
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 1260
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-14] Qualidades modulares\nCada registro guarda nome, Grau Q1–Q5, vantagem natural e aplicações favorecidas. Só uma Qualidade diretamente relacionada pode reduzir o custo de uma Modificação conforme 4.4. Não preencher PI máximo nem bônus da ficha automaticamente ao cadastrar o texto.",
+          "date": "2026-10-23T17:53:33.114Z"
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35384,
+        "y": 1260
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-15] Defeitos modulares\nCada registro guarda nome, Grau D1–D5, gatilho e consequência. O jogador consulta e aplica o prejuízo quando a condição ocorrer. Defeitos da Base não geram novamente Espaços na Técnica.",
+          "date": "2026-10-23T17:53:33.833Z"
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35172,
+        "y": 1196
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-16] Criar Qualidade\nAbre diretamente a criação de Qualidade. Nome, Grau e vantagem natural são campos obrigatórios; aplicações favorecidas descrevem onde a Qualidade pode ser relevante. Confirmar cria mais um módulo, preservando os existentes.",
+          "date": "2026-10-23T17:53:34.330Z"
+        }
+      ]
+    },
+    {
+      "seq": 49,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35784,
+        "y": 1196
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | BASE-17] Criar Defeito\nAbre diretamente a criação de Defeito, com nome, Grau, gatilho e consequência. Confirmar cria mais um módulo. Os cartões vazios são exemplos de expansão e não um limite de duas Qualidades ou dois Defeitos.",
+          "date": "2026-10-23T17:54:01.436Z"
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 4325
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-01] Escolhas do personagem\nEsta aba concentra especialização, Estilo, Variante, Personalidade, habilidades e Talentos. Básicas e Estilo têm efeitos automáticos aplicáveis. Talentos, escolhíveis, Variante e Personalidade apenas registram as opções: seus ajustes são preenchidos manualmente na Ficha Geral.",
+          "date": "2026-10-23T17:54:01.949Z"
+        }
+      ]
+    },
+    {
+      "seq": 51,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 4548
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-02] Escolher especialização\nAbre Emissora, Transformação e Mutante. Confirmar seleciona a lista correspondente de básicas e vincula a Base. Na implementação, conservar esse estado entre abas. As três pranchas são variantes do mesmo componente de tela, não três personagens diferentes.",
+          "date": "2026-10-23T17:54:02.457Z"
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33780,
+        "y": 4548
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-03] Escolher Estilo de Domínio\nCampo de seleção do Estilo. Sua aplicação automática deve respeitar nível, alternativas internas e condições do livro. O design representa o campo, mas não contém um catálogo completo e funcional de Estilos; essa seleção precisa receber dados reais no desenvolvimento.",
+          "date": "2026-10-23T17:54:02.963Z"
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 34188,
+        "y": 4548
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-04] Contagem das básicas\nIndicador calculado das básicas já liberadas pela especialização e nível. Não conceder todas no nível 1. As seis faixas demonstradas são 1, 3, 5, 7, 9 e 12; mostrar recebida ou futura conforme o nível atual.",
+          "date": "2026-10-23T17:54:03.471Z"
+        }
+      ]
+    },
+    {
+      "seq": 54,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 4788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-05] Variante Pessoal\nCartão da Variante escolhida: nome e benefícios/alterações. Abre seleção das seis opções do livro, com criação personalizada. Selecionar registra os dados; aplicar os ajustes manualmente no atributo, Outros ou painel adequado. Não conceder os mesmos benefícios outra vez ao trocar de aba.",
+          "date": "2026-10-23T17:54:03.983Z"
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33780,
+        "y": 4788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-06] Personalidade: passivos\nMostra nome, traço, bônus e penalidades da Personalidade. A seleção deve atualizar este cartão e a habilidade vinculada juntos. Os efeitos permanecem manuais; quando um efeito substituir uma base, respeitar essa regra ao calcular o ajuste, em vez de somar duas bases.",
+          "date": "2026-10-23T17:54:04.472Z"
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 34188,
+        "y": 4788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-07] Personalidade: habilidade vinculada\nSeparar ativação/gatilho, efeito, custos, usos e recuperação dos passivos. Contador é manual quando houver usos limitados. Para habilidade passiva ou sem limite, mostrar Não se aplica; não inventar cargas, ação ou recarga.",
+          "date": "2026-10-23T17:54:04.957Z"
+        }
+      ]
+    },
+    {
+      "seq": 57,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 5228
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-08] Relação com a Individualidade\nTexto editável que explica como a Personalidade se relaciona com o poder. É registro narrativo exigido pela opção, sem bônus automático adicional.",
+          "date": "2026-10-23T17:54:05.450Z"
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 5444
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-09] Básicas automáticas\nCartões recebidos conforme especialização e nível. Receber automaticamente não elimina escolhas internas exigidas pela regra. Mostrar os efeitos futuros sem ativá-los; aplicar apenas os efeitos válidos da básica já liberada.",
+          "date": "2026-10-23T17:54:05.945Z"
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 34316,
+        "y": 5988
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-10] Habilidades escolhíveis\nAbre o catálogo da especialização atual. Conferir nível e requisitos antes de confirmar. O exemplo de nível 1 permite consulta, mas só libera a escolha a partir do nível 2. Selecionar registra a habilidade; não altera automaticamente resultados da ficha.",
+          "date": "2026-10-23T17:54:06.439Z"
+        }
+      ]
+    },
+    {
+      "seq": 60,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 34196,
+        "y": 6116
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-11] Escolha futura bloqueada\nEstado informativo de uma escolha ainda indisponível pelo nível. Desativar a ação de adquirir, explicar o requisito e preservar a consulta ao catálogo. Criar personalizado não deve contornar o requisito.",
+          "date": "2026-10-23T17:54:06.932Z"
+        }
+      ]
+    },
+    {
+      "seq": 61,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 34316,
+        "y": 6268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-12] Selecionar Talentos\nAbre o seletor com busca, prévia e criação personalizada. O início demonstrado tem duas escolhas, mas a quantidade futura segue a progressão do livro. Registrar a opção e aplicar seus bônus manualmente; descrições condicionais não viram bônus permanentes.",
+          "date": "2026-10-23T17:54:07.421Z"
+        }
+      ]
+    },
+    {
+      "seq": 62,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 6332
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-13] Registro de Talento\nCartão com nome, requisitos, efeito e condições da opção registrada. Um espaço vazio é ação de escolher, não um Talento sem nome. Usar dados compartilhados com o catálogo e preservar texto de custos/limites.",
+          "date": "2026-10-23T17:54:07.900Z"
+        }
+      ]
+    },
+    {
+      "seq": 63,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576fac1633a",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Transformação / Review",
+      "resolved": false,
+      "position": {
+        "x": 34772,
+        "y": 4325
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-14] Variante de tela: Transformação\nMesmo funcionamento da vista Emissora, com básicas e catálogo escolhível de Transformação. As notas TALENTOS explicam os campos comuns. Na implementação é o mesmo personagem/tela com especialização diferente; não duplicar saldos ou bônus ao navegar.",
+          "date": "2026-10-23T17:54:08.387Z"
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "boardId": "478b36c0-ebbf-80ef-8008-d576fff8ae98",
+      "boardName": "RQ-037 / Sheet / Talentos e Especialização / Mutante / Review",
+      "resolved": false,
+      "position": {
+        "x": 36172,
+        "y": 4325
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TALENTOS-15] Variante de tela: Mutante\nMesmo funcionamento da vista Emissora, com básicas e catálogo escolhível de Mutante. As notas TALENTOS explicam os campos comuns. Atualizar as básicas da especialização escolhida, mantendo registros e saldos do personagem.",
+          "date": "2026-10-23T17:54:08.877Z"
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37572,
+        "y": 125
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-01] Evolução e equipamento\nConsulta de progressão, treinamentos, inventário e notas da campanha. Usa o mesmo personagem das demais abas. O histórico de exemplo não é um catálogo de custos aprovados.",
+          "date": "2026-10-23T17:54:09.388Z"
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37572,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-02] Saldo de PT\nRecebidos é entrada manual acumulada. Disponível = PT recebidos − soma dos PT efetivamente gastos no histórico. O exemplo 25 −8 =17 é ilustrativo. Registrar cada compra uma vez e separar compra confirmada de simples consulta ou seleção no catálogo.",
+          "date": "2026-10-23T17:54:09.875Z"
+        }
+      ]
+    },
+    {
+      "seq": 67,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37980,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-03] Experiência\nEntrada manual para recompensas da campanha. A atualização do nível precisa seguir a progressão escolhida; o campo não autoriza inventar conversão automática entre XP, PT e Grau de Técnica.",
+          "date": "2026-10-23T17:54:55.108Z"
+        }
+      ]
+    },
+    {
+      "seq": 68,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38388,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-04] Dinheiro\nSaldo editável de recursos financeiros. Preço de um item e registro no inventário são dados distintos do saldo. O desenho não define um fluxo de compra com débito automático; não deduzir dinheiro ao apenas consultar ou pré-selecionar um item.",
+          "date": "2026-10-23T17:54:55.609Z"
+        }
+      ]
+    },
+    {
+      "seq": 69,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37588,
+        "y": 616
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-05] Histórico de treinamentos\nLinhas com registro, categoria e PT gastos. Devem identificar a compra confirmada e seu custo real. Os 4 PT das amostras de Técnicas não são regra de aprendizado; consultar o catálogo aprovado. Grau da Técnica continua selecionável pelo jogador conforme seus treinamentos.",
+          "date": "2026-10-23T17:54:56.237Z"
+        }
+      ]
+    },
+    {
+      "seq": 70,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38180,
+        "y": 540
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-06] Adicionar treinamento\nAbre seleção de treinamento, com pré-requisitos, custo em PT e criação personalizada. Confirmar uma compra deve gerar um registro único no histórico e atualizar o disponível. A simples criação de uma opção personalizada não representa comprá-la.",
+          "date": "2026-10-23T17:54:56.757Z"
+        }
+      ]
+    },
+    {
+      "seq": 71,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38412,
+        "y": 788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-07] Atalho para escolhas\nNavega para Talentos e Habilidades, onde são geridas as opções. Este painel não mantém uma segunda lista independente de Talentos.",
+          "date": "2026-10-23T17:54:57.384Z"
+        }
+      ]
+    },
+    {
+      "seq": 72,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37588,
+        "y": 1040
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-08] Inventário\nCada linha guarda item, quantidade, peso, estado e observação. Preservar propriedades, munição e condições de uso quando existirem. Peso desconhecido aparece como não informado, sem assumir zero. O design não define automaticamente todo o sistema de carga.",
+          "date": "2026-10-23T17:54:57.916Z"
+        }
+      ]
+    },
+    {
+      "seq": 73,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38556,
+        "y": 964
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-09] Adicionar equipamento\nAbre catálogo e criação personalizada. A seleção adiciona o registro ao inventário na implementação; respeitar quantidade e informações próprias do item. Não pressupor equipar, disparar, consumir ou comprar ao apenas selecionar.",
+          "date": "2026-10-23T17:54:58.427Z"
+        }
+      ]
+    },
+    {
+      "seq": 74,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 37588,
+        "y": 1444
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-10] Anotações da campanha\nÁrea livre para pistas, contatos e lembretes do jogador. Texto persistente sem cálculo ou aplicação automática de regras.",
+          "date": "2026-10-23T17:54:58.974Z"
+        }
+      ]
+    },
+    {
+      "seq": 75,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38388,
+        "y": 1396
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-11] Popularidade\nValor manual da campanha. Não derivar de Carisma, personalidade ou inventário sem uma regra explícita da campanha.",
+          "date": "2026-10-23T17:54:59.469Z"
+        }
+      ]
+    },
+    {
+      "seq": 76,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "boardName": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 38388,
+        "y": 1492
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | EVOLUCAO-12] Pontos de Sucesso\nSaldo manual do recurso social/de campanha. Registrar concessões e gastos conforme a regra usada; não confundir com XP, PT, PE ou PI.",
+          "date": "2026-10-23T17:54:59.953Z"
+        }
+      ]
+    },
+    {
+      "seq": 77,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36172,
+        "y": 125
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-01] Lista de Técnicas\nÁrea de consulta rápida das Técnicas registradas. Os cartões mostram o necessário para usar; clicar abre detalhes. Criação, orçamento de Espaços e seleção de Modificações ficam em modais. Quantidade disponível e Grau são decisões separadas.",
+          "date": "2026-10-23T17:55:00.711Z"
+        }
+      ]
+    },
+    {
+      "seq": 78,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36172,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-02] PI atual compartilhado\nSaldo livre para gastar, igual ao PI atual da Ficha Geral. Atualizar manualmente os gastos/recuperações na implementação prevista. Abrir detalhes ou cadastrar Técnica não gasta PI por si só.",
+          "date": "2026-10-23T17:55:01.258Z"
+        }
+      ]
+    },
+    {
+      "seq": 79,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36580,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-03] PI reservado\nQuantidade comprometida com efeitos mantidos/reservados. Está indisponível para outros gastos enquanto o compromisso existir. O máximo disponível da Ficha Geral é máximo bruto − reservado; não descontar a reserva outra vez do saldo que já representa energia livre.",
+          "date": "2026-10-23T17:55:01.789Z"
+        }
+      ]
+    },
+    {
+      "seq": 80,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36988,
+        "y": 348
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-04] PI máximo bruto\nReflete o valor manual definido na aba Individualidade. Este campo e o da Base devem representar o mesmo dado. Na Ficha Geral o rótulo máximo mostra o valor após descontar a reserva, por decisão do usuário.",
+          "date": "2026-10-23T17:55:02.297Z"
+        }
+      ]
+    },
+    {
+      "seq": 81,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36172,
+        "y": 444
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-05] Quantidade disponível para criar\nMetadado manual sobre quantas Técnicas o personagem ainda pode criar. Não derivar essa quantidade do Grau de uma Técnica. O formulário de criação não deve restaurar os campos removidos de treinamento, PT ou quantidade.",
+          "date": "2026-10-23T17:55:02.789Z"
+        }
+      ]
+    },
+    {
+      "seq": 82,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 37156,
+        "y": 492
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-06] Nova Técnica\nAbre diretamente a criação em quatro etapas: Identificação, Parâmetros, Descrição, Espaços e revisão. Na implementação, manter um rascunho único ao avançar/voltar. Cadastrar uma Técnica não corresponde a executar seu efeito nem pagar seu PI de uso.",
+          "date": "2026-10-23T17:55:03.336Z"
+        }
+      ]
+    },
+    {
+      "seq": 83,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36172,
+        "y": 556
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-07] Cartão resumido\nNome, conceito curto e Grau identificam o registro. Ação = ativação; alcance = distância de aplicação; consumo = custo de uso; duração = permanência; resistência = teste do alvo; Recarga = intervalo de reutilização. Ler esses dados do registro da Técnica.",
+          "date": "2026-10-23T17:55:03.824Z"
+        }
+      ]
+    },
+    {
+      "seq": 84,
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "boardName": "RQ-040 / Sheet / Técnicas / Review",
+      "resolved": false,
+      "position": {
+        "x": 36784,
+        "y": 556
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | TECNICAS-08] Detalhes por registro\nO cartão inteiro e Ver detalhes abrem o modal da Técnica clicada, sem trocar de personagem. Grau e Ver construção têm ações próprias. As duas Técnicas mostradas são exemplos, sem limite de quantidade de cartões.",
+          "date": "2026-10-23T17:55:04.343Z"
+        }
+      ]
+    },
+    {
+      "seq": 85,
+      "boardId": "1078c1b9-eb75-8020-8008-d570e24eac48",
+      "boardName": "RQ-033 / Modal / Criar condição / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 1079
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-01] Criar condição\nCadastro de condição personalizada: nome, tipo, severidade, resistência, duração, efeito/penalidades, gatilho/agravamento/encerramento e referência. Nome/efeito são obrigatórios. Criar e voltar retorna ao seletor; aplicar à ficha é uma escolha posterior. Guardar regras em texto sem presumir automação universal.",
+          "date": "2026-10-23T17:57:03.828Z"
+        }
+      ]
+    },
+    {
+      "seq": 86,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b19f9bc15e",
+      "boardName": "RQ-040 / Modal / Detalhes da Técnica / PULSO SONORO / Review",
+      "resolved": false,
+      "position": {
+        "x": 48364,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-02] Detalhes da Técnica / PULSO SONORO\nConsulta do registro da Técnica clicada. Ação, alcance, consumo, duração, Recarga e resistência são leituras dos parâmetros; descrição e condições preservam o texto aprovado. Ver construção abre o orçamento da mesma Técnica. Fechar/× retornam ao cartão de origem; consultar não paga PI nem altera o registro.",
+          "date": "2026-10-23T17:57:04.310Z"
+        }
+      ]
+    },
+    {
+      "seq": 87,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-03] Selecionar talento\nEscolhe o Talento a ocupar um espaço disponível. Busca e filtros limitam a lista, clicar em uma linha atualiza a prévia, e Selecionar confirma o registro. Criar personalizado abre o formulário e retorna à seleção. Os efeitos são manuais. O catálogo desenhado é uma amostra; não tratá-lo como a lista completa de produção.",
+          "date": "2026-10-23T17:57:04.796Z"
+        }
+      ]
+    },
+    {
+      "seq": 88,
+      "boardId": "478b36c0-ebbf-80ef-8008-d589317066a3",
+      "boardName": "RQ-037 / Modal / Criar Variante Pessoal / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 5655
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-04] Criar Variante Pessoal\nCadastro de Variante Pessoal personalizada. Nome identifica a opção; benefícios/alterações descrevem os efeitos; condições/escolhas/limites delimitam sua aplicação; referência é texto de origem. Validar obrigatórios, cadastrar e voltar ao seletor. Não aplicar os benefícios numéricos automaticamente.",
+          "date": "2026-10-23T17:57:05.306Z"
+        }
+      ]
+    },
+    {
+      "seq": 89,
+      "boardId": "1078c1b9-eb75-8020-8008-d570dbe1e41a",
+      "boardName": "RQ-033 / Modal / Criar equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 1079
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-05] Criar equipamento\nCadastro de item personalizado: nome, categoria, preço, peso, quantidade, função/propriedades, estado/uso/conservação e referência. Validar obrigatórios e quantidades válidas, preservando dado não informado. Criar e voltar retorna ao catálogo; não dispara uma compra ou uso.",
+          "date": "2026-10-23T17:57:05.801Z"
+        }
+      ]
+    },
+    {
+      "seq": 90,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f55a733b2",
+      "boardName": "RQ-042 / Modal / Construção / PULSO SONORO / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 5655
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-06] Construção / PULSO SONORO\nOrçamento de Espaços de uma Técnica já registrada. Grau e custos pertencem a esse registro, sem alterar outras Técnicas. Adicionar Modificação abre o catálogo, com criação personalizada. Salvar construção deve validar capacidade e persistir as alterações antes de voltar aos detalhes; no protótipo apenas fecha o overlay.",
+          "date": "2026-10-23T17:57:06.294Z"
+        }
+      ]
+    },
+    {
+      "seq": 91,
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fb3d2609",
+      "boardName": "RQ-034 / Modal / Selecionar habilidade / Mutante / Review",
+      "resolved": false,
+      "position": {
+        "x": 40116,
+        "y": 4255
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-07] Selecionar habilidade / Mutante\nCatálogo de habilidades escolhíveis da especialização correspondente. Filtrar por nível e pré-requisitos; no nível 1 a confirmação está bloqueada até o nível 2. A prévia mostra efeito, custo e condições. Selecionar registra a opção sem aplicar bônus automaticamente. As opções desenhadas são amostras, não o catálogo integral do livro.",
+          "date": "2026-10-23T17:57:06.786Z"
+        }
+      ]
+    },
+    {
+      "seq": 92,
+      "boardId": "1078c1b9-eb75-8020-8008-d570ca34ec3b",
+      "boardName": "RQ-033 / Modal / Criar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 1079
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-08] Criar talento\nCadastro de Talento personalizado. Nome e efeito são obrigatórios. Ativação, pré-requisitos, custo/recurso, frequência/Recarga, alcance/duração e referência descrevem as condições. Criar e voltar retorna à seleção; o jogador ainda escolhe o registro. Seus bônus não são aplicados automaticamente.",
+          "date": "2026-10-23T17:57:07.300Z"
+        }
+      ]
+    },
+    {
+      "seq": 93,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f576fa3f0",
+      "boardName": "RQ-042 / Modal / Construção / ECO DE PROTEÇÃO / Review",
+      "resolved": false,
+      "position": {
+        "x": 46156,
+        "y": 5655
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-09] Construção / ECO DE PROTEÇÃO\nOrçamento de Espaços de uma Técnica já registrada. Grau e custos pertencem a esse registro, sem alterar outras Técnicas. Adicionar Modificação abre o catálogo, com criação personalizada. Salvar construção deve validar capacidade e persistir as alterações antes de voltar aos detalhes; no protótipo apenas fecha o overlay.",
+          "date": "2026-10-23T17:57:07.791Z"
+        }
+      ]
+    },
+    {
+      "seq": 94,
+      "boardId": "478b36c0-ebbf-80ef-8008-d589dd43b9a8",
+      "boardName": "RQ-037 / Modal / Selecionar Personalidade / Opções 1–6 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 4455
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-10] Selecionar Personalidade / Opções 1–6\nParte do mesmo catálogo de 17 Personalidades; as três pranchas são listas de consulta, não três campos distintos. A prévia separa traço, passivos/penalidades e habilidade. Confirmar atualiza passivos e habilidade juntos, mantendo a relação com a Individualidade. Efeitos e contadores são manuais. Listas adicionais retornam à seleção atual.",
+          "date": "2026-10-23T17:57:08.301Z"
+        }
+      ]
+    },
+    {
+      "seq": 95,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f5a06bede",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Capacidade excedida / Review",
+      "resolved": false,
+      "position": {
+        "x": 46172,
+        "y": 2956
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-11] Criar Técnica / Capacidade excedida\nEstado inválido: ocupados excedem capacidade, e livres fica negativo. Mostrar quanto excede e manter Criar desativado. Voltar permite revisar Modificações e fontes de capacidade sem perder o rascunho. O caso desenhado é 2 ocupados para capacidade 1, não uma exceção que autorize salvar.",
+          "date": "2026-10-23T17:57:08.829Z"
+        }
+      ]
+    },
+    {
+      "seq": 96,
+      "boardId": "1078c1b9-eb75-8020-8008-d5705fa75e50",
+      "boardName": "RQ-033 / Modal / Selecionar treinamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-12] Selecionar treinamento\nConsulta opções de treinamento com categoria, custo em PT e requisitos. Na implementação, separar pré-seleção da compra confirmada, para gerar um único registro e gasto no histórico. Criar personalizado adiciona uma opção ao catálogo; não compra o treinamento ao apenas cadastrá-lo.",
+          "date": "2026-10-23T17:57:09.326Z"
+        }
+      ]
+    },
+    {
+      "seq": 97,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-13] Criar Técnica / Espaços e revisão\nEtapa 04 do rascunho único da Técnica. Confere capacidade, custos finais das Modificações e saldo; cria o registro somente após validação. Não usa PI como orçamento de Espaços. Os comentários FORM explicam entradas e totais; as linhas compactas incluem o efeito ao lado do nome.",
+          "date": "2026-10-23T17:57:09.826Z"
+        }
+      ]
+    },
+    {
+      "seq": 98,
+      "boardId": "1078c1b9-eb75-8020-8008-d570e938e639",
+      "boardName": "RQ-033 / Modal / Criar qualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-14] Criar qualidade\nCriação direta de Qualidade da Base: nome, Q1–Q5, vantagem natural e aplicações favorecidas. Nome/Grau/vantagem são obrigatórios. Confirmar adiciona um módulo na Base. O grau não preenche PI máximo automaticamente; eventual desconto de Modificação exige relação real com a Qualidade.",
+          "date": "2026-10-23T17:57:10.309Z"
+        }
+      ]
+    },
+    {
+      "seq": 99,
+      "boardId": "1078c1b9-eb75-8020-8008-d570cf74e4d3",
+      "boardName": "RQ-033 / Modal / Criar habilidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 40396,
+        "y": 1079
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-15] Criar habilidade\nCadastro de habilidade escolhível da especialização em contexto. Nome, especialização, nível mínimo e efeito são obrigatórios. Ativação, custo/frequência, requisitos, alcance/restrições e referência complementam o registro. Criar e voltar retorna à seleção sem liberar uma aquisição antes do requisito de nível.",
+          "date": "2026-10-23T17:57:10.812Z"
+        }
+      ]
+    },
+    {
+      "seq": 100,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b503556fed",
+      "boardName": "RQ-040 / Modal / Recarga da Técnica / Review",
+      "resolved": false,
+      "position": {
+        "x": 49516,
+        "y": 4255
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-16] Recarga da Técnica\nRegistra Sem recarga, 1, 2 ou 3 turnos, ou Uma vez por Cena. Recarga 2 usada no turno 1 bloqueia os próximos turnos 2 e 3 e retorna no início do 4. Fora de combate, 1/2/3 turnos exigem 12/18/24 segundos; fim do combate não zera a contagem. Escolher atualiza a Técnica de origem. Não conceder Espaços sem avaliação da Limitação real.",
+          "date": "2026-10-23T17:57:11.326Z"
+        }
+      ]
+    },
+    {
+      "seq": 101,
+      "boardId": "1078c1b9-eb75-8020-8008-d570780a5a45",
+      "boardName": "RQ-033 / Modal / Selection Empty / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 3127
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-17] Selection Empty\nEstado de busca/filtro sem resultados. Preservar o termo digitado e os filtros para permitir revisão; Limpar busca restaura a consulta. Não confirmar uma seleção inexistente. Manter acesso à criação personalizada quando adequado. A busca real ainda precisa ser implementada.",
+          "date": "2026-10-23T17:57:11.805Z"
+        }
+      ]
+    },
+    {
+      "seq": 102,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b1a4ca7e05",
+      "boardName": "RQ-040 / Modal / Detalhes da Técnica / ECO DE PROTEÇÃO / Review",
+      "resolved": false,
+      "position": {
+        "x": 49516,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-18] Detalhes da Técnica / ECO DE PROTEÇÃO\nConsulta do registro da Técnica clicada. Ação, alcance, consumo, duração, Recarga e resistência são leituras dos parâmetros; descrição e condições preservam o texto aprovado. Ver construção abre o orçamento da mesma Técnica. Fechar/× retornam ao cartão de origem; consultar não paga PI nem altera o registro.",
+          "date": "2026-10-23T17:57:12.300Z"
+        }
+      ]
+    },
+    {
+      "seq": 103,
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fa9f8d3d",
+      "boardName": "RQ-034 / Modal / Criar habilidade / Transformação / Review",
+      "resolved": false,
+      "position": {
+        "x": 38964,
+        "y": 5175
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-19] Criar habilidade / Transformação\nCadastro de habilidade escolhível da especialização em contexto. Nome, especialização, nível mínimo e efeito são obrigatórios. Ativação, custo/frequência, requisitos, alcance/restrições e referência complementam o registro. Criar e voltar retorna à seleção sem liberar uma aquisição antes do requisito de nível.",
+          "date": "2026-10-23T17:59:41.125Z"
+        }
+      ]
+    },
+    {
+      "seq": 104,
+      "boardId": "1078c1b9-eb75-8020-8008-d570d54f6db6",
+      "boardName": "RQ-033 / Modal / Criar treinamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 1079
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-20] Criar treinamento\nCadastro de opção de treinamento: nome, categoria, custo em PT, pré-requisitos, repetição, benefício e condições de progressão. Os campos marcados são obrigatórios. Referência guarda observações. Criar a opção não confirma uma compra nem gasta PT; voltar ao catálogo para a escolha.",
+          "date": "2026-10-23T17:59:41.611Z"
+        }
+      ]
+    },
+    {
+      "seq": 105,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5775102eead",
+      "boardName": "RQ-034 / Modal / Selecionar especialização / Review",
+      "resolved": false,
+      "position": {
+        "x": 37564,
+        "y": 4255
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-21] Selecionar especialização\nEscolha Emissora, Transformação ou Mutante. A lista de básicas é derivada dessa escolha e do nível, e a Base mostra o valor vinculado. As opções escolhíveis pertencem ao catálogo da especialização. O design não define exclusão automática de registros ao trocar de especialização; revisar incompatibilidades com o Mestre.",
+          "date": "2026-10-23T17:59:42.099Z"
+        }
+      ]
+    },
+    {
+      "seq": 106,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f7fb03c54",
+      "boardName": "RQ-038 / Modal / Selecionar Grau / Review",
+      "resolved": false,
+      "position": {
+        "x": 47308,
+        "y": 5660
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-22] Selecionar Grau\nSeleciona G1–G5 no contexto que abriu o popup: cartão, criação ou construção. O jogador define o Grau conforme seus treinamentos, com o Mestre. Não derivar do nível do personagem. O Grau fornece 1–5 Espaços-base e não aumenta dano, alcance ou duração automaticamente. A seleção deve atualizar o registro de origem.",
+          "date": "2026-10-23T17:59:42.592Z"
+        }
+      ]
+    },
+    {
+      "seq": 107,
+      "boardId": "478b36c0-ebbf-80ef-8008-d589ac0d7bce",
+      "boardName": "RQ-037 / Modal / Selecionar Variante Pessoal / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 4455
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-23] Selecionar Variante Pessoal\nCatálogo das seis Variantes Pessoais do livro, com busca e prévia. Confirmar registra nome e benefícios; o jogador aplica manualmente os ajustes nos campos adequados. Criar personalizada abre o formulário e volta à seleção. O seletor não recalcula atributos ou recursos pelo texto da descrição.",
+          "date": "2026-10-23T17:59:43.067Z"
+        }
+      ]
+    },
+    {
+      "seq": 108,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-24] Create Technique Step 2\nEtapa 02: parâmetros de uso. Guardar duração, pagamento/custo, Recarga, gatilho, momento/frequência e resistência do alvo. Bases, bônus compartilhados e resultados de Ataque/CD ficam na Individualidade. Efeito-base e Modificações não são campos desta etapa; descrição fica na 03 e construção na 04.",
+          "date": "2026-10-23T17:59:43.548Z"
+        }
+      ]
+    },
+    {
+      "seq": 109,
+      "boardId": "1078c1b9-eb75-8020-8008-d57066ac192c",
+      "boardName": "RQ-033 / Modal / Selecionar equipamento / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-25] Selecionar equipamento\nConsulta equipamentos do livro e personalizados, com prévia de propriedades. Confirmar adiciona o item ao inventário com seus dados. Isso não significa usar, consumir ou equipar o objeto, e o desenho não define débito financeiro automático. Cancelar mantém o inventário anterior.",
+          "date": "2026-10-23T17:59:44.033Z"
+        }
+      ]
+    },
+    {
+      "seq": 110,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5895b603aba",
+      "boardName": "RQ-037 / Modal / Criar Personalidade / Habilidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 5655
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-26] Criar Personalidade / Habilidade\nConfiguração da habilidade vinculada à Personalidade em edição. Nome/tipo/efeito identificam a habilidade; ativação, gatilho, usos/recuperação, alcance/alvos, custos/requisitos e teste/CD descrevem o uso. Para passiva ou uso sem limite, não criar contador artificial. Salvar habilidade volta ao rascunho da Personalidade; não salva outra Personalidade independente.",
+          "date": "2026-10-23T17:59:44.543Z"
+        }
+      ]
+    },
+    {
+      "seq": 111,
+      "boardId": "478b36c0-ebbf-80ef-8008-d577f9e311c1",
+      "boardName": "RQ-034 / Modal / Selecionar habilidade / Transformação / Review",
+      "resolved": false,
+      "position": {
+        "x": 38964,
+        "y": 4255
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-27] Selecionar habilidade / Transformação\nCatálogo de habilidades escolhíveis da especialização correspondente. Filtrar por nível e pré-requisitos; no nível 1 a confirmação está bloqueada até o nível 2. A prévia mostra efeito, custo e condições. Selecionar registra a opção sem aplicar bônus automaticamente. As opções desenhadas são amostras, não o catálogo integral do livro.",
+          "date": "2026-10-23T17:59:45.035Z"
+        }
+      ]
+    },
+    {
+      "seq": 112,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-28] Create Technique Step 1\nEtapa 01: identificar a Técnica e registrar como ela se aplica. Nome, Grau, Arquétipo, ativação, alcance/área e alvo compõem o registro; atributo do efeito e outros requisitos complementam a definição. Continuar preserva o rascunho. Os antigos campos de PT, quantidade e treinamento foram retirados por decisão do usuário.",
+          "date": "2026-10-23T17:59:45.586Z"
+        }
+      ]
+    },
+    {
+      "seq": 113,
+      "boardId": "1078c1b9-eb75-8020-8008-d57059230a7f",
+      "boardName": "RQ-033 / Modal / Selecionar habilidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 40396,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-29] Selecionar habilidade\nCatálogo de habilidades escolhíveis da especialização correspondente. Filtrar por nível e pré-requisitos; no nível 1 a confirmação está bloqueada até o nível 2. A prévia mostra efeito, custo e condições. Selecionar registra a opção sem aplicar bônus automaticamente. As opções desenhadas são amostras, não o catálogo integral do livro.",
+          "date": "2026-10-23T17:59:46.065Z"
+        }
+      ]
+    },
+    {
+      "seq": 114,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+      "boardName": "RQ-042 / Modal / Selecionar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 50668,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-30] Selecionar Modificação\nCatálogo integral das 24 referências de 4.9: 9 Menores, 9 Maiores e 6 Excepcionais. Cabeçalho do grupo informa custo original de 1/2/3 Espaços; cada opção mostra nome e resumo. Clicar adiciona a referência à construção de origem na implementação, em uma escolha imediata. Criar personalizada abre o formulário sobre o catálogo. Não aplicar o desconto de Qualidade automaticamente só por existir uma Qualidade.",
+          "date": "2026-10-23T17:59:46.546Z"
+        }
+      ]
+    },
+    {
+      "seq": 115,
+      "boardId": "478b36c0-ebbf-80ef-8008-d589e09d2048",
+      "boardName": "RQ-037 / Modal / Selecionar Personalidade / Opções 13–17 / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 4455
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-31] Selecionar Personalidade / Opções 13–17\nParte do mesmo catálogo de 17 Personalidades; as três pranchas são listas de consulta, não três campos distintos. A prévia separa traço, passivos/penalidades e habilidade. Confirmar atualiza passivos e habilidade juntos, mantendo a relação com a Individualidade. Efeitos e contadores são manuais. Listas adicionais retornam à seleção atual.",
+          "date": "2026-10-23T17:59:47.023Z"
+        }
+      ]
+    },
+    {
+      "seq": 116,
+      "boardId": "1078c1b9-eb75-8020-8008-d5706f40aab8",
+      "boardName": "RQ-033 / Modal / Selecionar condição / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 55
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-32] Selecionar condição\nConsulta condições para acrescentar ao personagem, com efeito e encerramento visíveis na prévia. ADICIONAR cria um registro ativo com origem/duração quando informadas e preserva todas as outras condições. O seletor pode ser reaberto para acrescentar mais registros. Aplicações repetidas seguem a regra da condição, sem soma automática. Criação personalizada continua acessível; cancelar conserva a lista.",
+          "date": "2026-10-23T17:59:47.507Z"
+        }
+      ]
+    },
+    {
+      "seq": 117,
+      "boardId": "478b36c0-ebbf-80ef-8008-d589aef6ae4d",
+      "boardName": "RQ-037 / Modal / Selecionar Personalidade / Opções 7–12 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 4455
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-33] Selecionar Personalidade / Opções 7–12\nParte do mesmo catálogo de 17 Personalidades; as três pranchas são listas de consulta, não três campos distintos. A prévia separa traço, passivos/penalidades e habilidade. Confirmar atualiza passivos e habilidade juntos, mantendo a relação com a Individualidade. Efeitos e contadores são manuais. Listas adicionais retornam à seleção atual.",
+          "date": "2026-10-23T17:59:47.996Z"
+        }
+      ]
+    },
+    {
+      "seq": 118,
+      "boardId": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+      "boardName": "RQ-039 / Modal / Create Technique Step 3 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-34] Create Technique Step 3\nEtapa 03: descrição livre do efeito, manifestação e funcionamento. Incluir condições e consequência Extrema quando houver. A antiga aba Limites foi substituída por Descrição. Avançar conserva o texto e abre a revisão de Espaços; Voltar não apaga o rascunho.",
+          "date": "2026-10-23T17:59:48.482Z"
+        }
+      ]
+    },
+    {
+      "seq": 119,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "boardName": "RQ-042 / Modal / Criar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 48364,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-35] Criar Modificação\nCadastro de uma propriedade personalizada: nome e descrição definem o efeito; classe determina o custo bruto. Qualidade e desconto registram eventual redução compatível; final é resultado calculado. Criar e voltar cadastra a opção e retorna ao catálogo, onde ela pode ser selecionada. Voltar à seleção/× não confirmam o cadastro. O protótipo apenas demonstra esses retornos.",
+          "date": "2026-10-23T17:59:49.021Z"
+        }
+      ]
+    },
+    {
+      "seq": 120,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b25340d04b",
+      "boardName": "RQ-039 / Modal / Atributo da Base / Review",
+      "resolved": false,
+      "position": {
+        "x": 48364,
+        "y": 4255
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-36] Atributo da Base\nSeletor das sete opções de atributo, compartilhado pelos campos Ataque base e CD base. Conservar qual campo abriu o popup e atualizar somente esse campo ao confirmar. Atributos de Ataque e CD podem ser diferentes, coerentes com a aplicação e aprovados com o Mestre; não escolher automaticamente o maior atributo.",
+          "date": "2026-10-23T17:59:49.506Z"
+        }
+      ]
+    },
+    {
+      "seq": 121,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5895a5442b1",
+      "boardName": "RQ-037 / Modal / Criar Personalidade / Passivos e traço / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 5655
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-37] Criar Personalidade / Passivos e traço\nCadastro de Personalidade personalizada. Nome e traço definem a opção; passivos guardam bônus/penalidades; relação com a Individualidade é registro narrativo próprio. Configurar habilidade abre um subformulário do mesmo rascunho. Criar e voltar retorna ao seletor com passivos e habilidade associados. Seus efeitos permanecem manuais.",
+          "date": "2026-10-23T18:00:11.497Z"
+        }
+      ]
+    },
+    {
+      "seq": 122,
+      "boardId": "1078c1b9-eb75-8020-8008-d570f65ab7a1",
+      "boardName": "RQ-033 / Modal / Creation Required Field / Review",
+      "resolved": false,
+      "position": {
+        "x": 40396,
+        "y": 3127
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-38] Creation Required Field\nEstado de validação de campo obrigatório. Nome, Grau e vantagem natural da Qualidade precisam estar preenchidos. Mostrar o erro junto ao campo, manter os outros dados digitados e impedir salvar até corrigir. Não usar somente cor para indicar o problema.",
+          "date": "2026-10-23T18:00:11.997Z"
+        }
+      ]
+    },
+    {
+      "seq": 123,
+      "boardId": "1078c1b9-eb75-8020-8008-d570efc81672",
+      "boardName": "RQ-033 / Modal / Criar defeito / Review",
+      "resolved": false,
+      "position": {
+        "x": 40396,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-39] Criar defeito\nCriação direta de Defeito da Base: nome, D1–D5, gatilho e consequência, todos necessários para descrever o prejuízo real. Confirmar adiciona um módulo. Seu Grau pertence à Base e não concede novamente Espaços na construção de Técnicas.",
+          "date": "2026-10-23T18:00:12.481Z"
+        }
+      ]
+    },
+    {
+      "seq": 124,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b216fac9ee",
+      "boardName": "RQ-039 / Modal / Classe da Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 49516,
+        "y": 2103
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-40] Classe da Modificação\nEscolha Menor, Maior ou Excepcional, com custos brutos de 1, 2 ou 3 Espaços. Alterar somente a classe da Modificação que abriu este popup e recalcular seu custo final. Classe de Modificação é diferente do Grau G1–G5 de uma Técnica. Após escolher, voltar ao formulário anterior.",
+          "date": "2026-10-23T18:00:12.985Z"
+        }
+      ]
+    },
+    {
+      "seq": 125,
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fbf3362e",
+      "boardName": "RQ-034 / Modal / Criar habilidade / Mutante / Review",
+      "resolved": false,
+      "position": {
+        "x": 40116,
+        "y": 5175
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | MODAL-41] Criar habilidade / Mutante\nCadastro de habilidade escolhível da especialização em contexto. Nome, especialização, nível mínimo e efeito são obrigatórios. Ativação, custo/frequência, requisitos, alcance/restrições e referência complementam o registro. Criar e voltar retorna à seleção sem liberar uma aquisição antes do requisito de nível.",
+          "date": "2026-10-23T18:00:13.500Z"
+        }
+      ]
+    },
+    {
+      "seq": 126,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-01] Nome da Técnica\nTexto que identifica o registro e aparece no cartão, no detalhe e nos vínculos de treinamento. Obrigatório. Guardar um identificador estável separado do texto para que renomear não rompa as referências.",
+          "date": "2026-10-23T18:00:13.996Z"
+        }
+      ]
+    },
+    {
+      "seq": 127,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42212,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-02] Grau da Técnica\nSeleção G1–G5 feita pelo jogador conforme treinamento aprovado. Determina Espaços-base, não dano ou nível do personagem. Alterar o Grau recalcula a capacidade de construção; não altera automaticamente os outros parâmetros.",
+          "date": "2026-10-23T18:00:14.486Z"
+        }
+      ]
+    },
+    {
+      "seq": 128,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 2372
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-03] Arquétipo\nModelo da aplicação do poder, como Disparo, Área, Controle, Proteção ou Suporte. A opção orienta os parâmetros conforme 4.8. Não cobrar como Modificação uma propriedade já incluída no Arquétipo.",
+          "date": "2026-10-23T18:00:14.970Z"
+        }
+      ]
+    },
+    {
+      "seq": 129,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41880,
+        "y": 2372
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-04] Atributo do efeito\nAtributo coerente com o funcionamento desta aplicação, usado em fórmulas próprias de alcance/efeito quando a regra pedir. É distinto das seleções de Ataque base e CD base da Individualidade. Registrar a escolha; não alternar para o maior atributo a cada uso.",
+          "date": "2026-10-23T18:00:15.513Z"
+        }
+      ]
+    },
+    {
+      "seq": 130,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42212,
+        "y": 2372
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-05] Ativação\nAção necessária para executar a Técnica: padrão, bônus, reação, passiva ou outra forma aprovada. Respeitar os custos e propriedades do Arquétipo/Modificações. Ser uma reação não concede Reações extras.",
+          "date": "2026-10-23T18:00:15.982Z"
+        }
+      ]
+    },
+    {
+      "seq": 131,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 2476
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-06] Alcance e área\nGuardar alcance até o alvo/centro e dimensão/formato da área separadamente quando existirem. Ampliar alcance não amplia área automaticamente. Pessoal, toque e fórmulas em metros devem preservar seus significados e frações.",
+          "date": "2026-10-23T18:00:16.456Z"
+        }
+      ]
+    },
+    {
+      "seq": 132,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42212,
+        "y": 2476
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-07] Alvo\nDefine quem ou o que pode ser afetado: próprio usuário, criatura, objeto, ponto ou grupo permitido. Não tratar ocupantes de uma área como cobrança automática de um alvo adicional por ocupante.",
+          "date": "2026-10-23T18:00:16.946Z"
+        }
+      ]
+    },
+    {
+      "seq": 133,
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "boardName": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "resolved": false,
+      "position": {
+        "x": 41548,
+        "y": 2580
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-08] Outros requisitos\nTexto das condições acordadas com o Mestre para aprender ou usar esta Técnica. Não recriar aqui os campos removidos de PT, treinamento ou quantidade. Requisitos não viram automaticamente Limitações que concedem Espaços.",
+          "date": "2026-10-23T18:00:17.429Z"
+        }
+      ]
+    },
+    {
+      "seq": 134,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-09] Duração e encerramento\nPrazo e forma de término do efeito. Instantânea resolve uma vez; duração não repete automaticamente dano, cura ou outro resultado. Efeitos mantidos/concentrados guardam também sua forma de pagamento e encerramento.",
+          "date": "2026-10-23T18:00:17.901Z"
+        }
+      ]
+    },
+    {
+      "seq": 135,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43032,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-10] Pagamento e custo\nRegistro do recurso, quantidade e momento de pagamento: uso, manutenção ou reserva conforme a regra. Alimenta o Consumo do cartão. Cadastrar/editar uma Técnica não executa esse pagamento; uma ação de uso deve respeitar o custo registrado.",
+          "date": "2026-10-23T18:00:18.385Z"
+        }
+      ]
+    },
+    {
+      "seq": 136,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43364,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-11] Recarga da Técnica\nAbre o seletor da RQ-040. Armazenar Sem recarga, 1/2/3 turnos ou Uma vez por Cena. A contagem começa após usar e bloqueia os próximos turnos próprios indicados. Recarga não é duração nem custo de PI.",
+          "date": "2026-10-23T18:00:18.856Z"
+        }
+      ]
+    },
+    {
+      "seq": 137,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 2372
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-12] Gatilho\nEvento que permite a ativação, especialmente em reações e efeitos condicionados. Registrar um evento concreto. A própria ativação ou uma cadeia equivalente não deve gerar gatilhos ilimitados por interpretação automática.",
+          "date": "2026-10-23T18:00:19.335Z"
+        }
+      ]
+    },
+    {
+      "seq": 138,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43364,
+        "y": 2372
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-13] Momento e frequência\nRegistra se o uso ocorre antes/depois do evento e seus limites por rodada, turno ou Cena. Mantém-se separado de Recarga: limite de frequência e intervalo de reutilização podem ser regras diferentes do mesmo efeito.",
+          "date": "2026-10-23T18:00:19.810Z"
+        }
+      ]
+    },
+    {
+      "seq": 139,
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "boardName": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "resolved": false,
+      "position": {
+        "x": 42700,
+        "y": 2476
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-14] Resistência do alvo\nTeste que o alvo faz e resultado em sucesso/falha quando a Técnica exigir. Usar a CD final da Individualidade (base + bônus válido), com as exceções específicas aprovadas, sem somar novamente o bônus compartilhado. Não recolocar um campo numérico independente Ataque/CD retirado do formulário. Sem resistência aplicável, registrar essa ausência.",
+          "date": "2026-10-23T18:00:38.747Z"
+        }
+      ]
+    },
+    {
+      "seq": 140,
+      "boardId": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+      "boardName": "RQ-039 / Modal / Create Technique Step 3 / Review",
+      "resolved": false,
+      "position": {
+        "x": 43852,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-15] Descrição da Técnica\nTexto livre do efeito aprovado, sua manifestação, condições e consequência Extrema quando houver. É a fonte do texto mostrado no detalhe da Técnica. Não tentar extrair automaticamente bônus, ações ou descontos de frases livres.",
+          "date": "2026-10-23T18:00:39.241Z"
+        }
+      ]
+    },
+    {
+      "seq": 141,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-16] Grau e Espaços-base\nLer o Grau escolhido no rascunho; o seletor pode revisá-lo aqui. Base de capacidade: G1=1, G2=2, G3=3, G4=4, G5=5. G0 é Manifestação Instintiva e não usa este orçamento. O Grau de um Aprimoramento não substitui o Grau da Técnica.",
+          "date": "2026-10-23T18:00:39.711Z"
+        }
+      ]
+    },
+    {
+      "seq": 142,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45500,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-17] Espaços extras de Limitações\nQuantidade informada após avaliação do impacto real com o Mestre. Leve +1; Relevante +2; Severa +3. Defeitos e Limites Fundamentais da Base e a consequência obrigatória de Extremo não concedem estes extras. Não conceder capacidade automaticamente só pelo nome Recarga.",
+          "date": "2026-10-23T18:00:40.191Z"
+        }
+      ]
+    },
+    {
+      "seq": 143,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45748,
+        "y": 2268
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-18] Espaços extras de Aprimoramentos\nCapacidade permanente adicional concedida por Aprimoramentos específicos já registrados. Não somar novamente Espaços-base por usar o Grau de um Aprimoramento; ele não é uma segunda Técnica.",
+          "date": "2026-10-23T18:00:40.665Z"
+        }
+      ]
+    },
+    {
+      "seq": 144,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45020,
+        "y": 2476
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-19] Linha de Modificação\nNome/classe identificam a propriedade; Efeito mostra o resumo na mesma linha. Bruto, Qualidade, Desconto e Final explicam o custo em Espaços. Cada registro real precisa da descrição aprovada; a linha Adicionar é um acionador vazio e não consome capacidade.",
+          "date": "2026-10-23T18:00:41.138Z"
+        }
+      ]
+    },
+    {
+      "seq": 145,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45724,
+        "y": 2412
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-20] Adicionar Modificação\nAbre o catálogo das 24 referências do livro e a opção de criar personalizada. Depois da escolha, incluir uma linha no rascunho e recalcular ocupados/livres na implementação. Selecionar repetidamente o mesmo benefício numérico não deve contornar as regras de acúmulo.",
+          "date": "2026-10-23T18:00:41.622Z"
+        }
+      ]
+    },
+    {
+      "seq": 146,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 2700
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-21] Capacidade total\nResultado = Espaços-base do Grau + extras aprovados de Limitações reais + extras registrados de Aprimoramentos. É orçamento de construção, sem relação de conversão com PI, PT ou dados.",
+          "date": "2026-10-23T18:00:42.105Z"
+        }
+      ]
+    },
+    {
+      "seq": 147,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45336,
+        "y": 2700
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-22] Espaços ocupados\nResultado = soma dos custos finais das Modificações incluídas. Usar custo após desconto válido de Qualidade, nunca somar custo bruto e final juntos. Linhas vazias de adicionar não são Modificações.",
+          "date": "2026-10-23T18:00:42.614Z"
+        }
+      ]
+    },
+    {
+      "seq": 148,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45668,
+        "y": 2700
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-23] Espaços livres\nResultado = capacidade total − ocupados. Zero é válido; negativo impede concluir. Espaços que sobram não viram PI, PT, dano ou outra recompensa e não são gastos a cada uso da Técnica.",
+          "date": "2026-10-23T18:00:43.084Z"
+        }
+      ]
+    },
+    {
+      "seq": 149,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45004,
+        "y": 2796
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-24] Fontes dos extras\nTexto que identifica as Limitações e os Aprimoramentos responsáveis pelos extras informados. Permite conferir a construção com o Mestre. Não considerar um número sem fonte como uma concessão automática de regra.",
+          "date": "2026-10-23T18:00:43.569Z"
+        }
+      ]
+    },
+    {
+      "seq": 150,
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "boardName": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "resolved": false,
+      "position": {
+        "x": 45724,
+        "y": 3028
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | FORM-25] Concluir a criação\nValidar os campos obrigatórios e a capacidade antes de criar. Persistir um único registro completo, com os dados das quatro etapas; retornar à lista de Técnicas. A regra de quantas Técnicas o personagem pode criar deve respeitar o valor acordado, sem inventar progressão automática pelo Grau.",
+          "date": "2026-10-23T18:00:44.045Z"
+        }
+      ]
+    },
+    {
+      "seq": 151,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "boardName": "RQ-042 / Modal / Criar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 49028,
+        "y": 2196
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | CUSTOS-01] Classe e custo bruto\nMenor custa 1 Espaço; Maior, 2; Excepcional, 3. O seletor muda a classe da Modificação em edição. Custo bruto é derivado da classe, com aparência de resultado, e não é bônus de dano nem Grau da Técnica.",
+          "date": "2026-10-23T18:00:44.536Z"
+        }
+      ]
+    },
+    {
+      "seq": 152,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "boardName": "RQ-042 / Modal / Criar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 48696,
+        "y": 2492
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | CUSTOS-02] Qualidade compatível\nReferência à Qualidade da Base diretamente ligada ao efeito desta Modificação. Compatibilidade exige avaliação, não apenas existência de qualquer Qualidade. Uma Qualidade já foi paga na Base e não é comprada de novo neste formulário.",
+          "date": "2026-10-23T18:00:45.014Z"
+        }
+      ]
+    },
+    {
+      "seq": 153,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "boardName": "RQ-042 / Modal / Criar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 49028,
+        "y": 2492
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | CUSTOS-03] Desconto aplicável\nRedução de custo em Espaços: Q1/Q2 até 1; Q3/Q4 até 2; Q5 até 3, para uma Modificação diretamente relacionada. O valor informado precisa respeitar a origem e a compatibilidade. Sobra não transfere para outra propriedade; Automática e Ação Independente não recebem esse desconto.",
+          "date": "2026-10-23T18:00:45.498Z"
+        }
+      ]
+    },
+    {
+      "seq": 154,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "boardName": "RQ-042 / Modal / Criar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 48364,
+        "y": 2596
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | CUSTOS-04] Custo final\nResultado = máximo(0, custo bruto − desconto compatível). É este valor que entra em Ocupados. Nunca criar custo negativo, crédito de Espaços ou desconto em PI/PT a partir da sobra.",
+          "date": "2026-10-23T18:00:45.981Z"
+        }
+      ]
+    },
+    {
+      "seq": 155,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 148
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-01] Busca no catálogo\nComportamento esperado: filtrar o catálogo em contexto por nome e descrição/efeito, preservando o termo ao abrir uma prévia. O protótipo mostra o campo, mas não executa a busca. Usar o catálogo aprovado, não transformar as amostras de opções em lista exaustiva.",
+          "date": "2026-10-23T18:00:46.462Z"
+        }
+      ]
+    },
+    {
+      "seq": 156,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39908,
+        "y": 148
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-02] Origem e filtros\nOrigem separa opções do livro e personalizadas; botões de filtro restringem a lista conforme a categoria. Filtrar não concede, compra ou aplica uma opção. Registrar a origem no dado para distinguir texto do livro de cadastro do jogador.",
+          "date": "2026-10-23T18:00:46.939Z"
+        }
+      ]
+    },
+    {
+      "seq": 157,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39692,
+        "y": 388
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-03] Prévia da opção\nNos seletores com lista e prévia, clicar numa linha atualiza nome, efeito, requisitos, custos e referência da opção em foco. Isso é pré-seleção; a confirmação é a ação Selecionar. O seletor de Modificações é a exceção de inclusão imediata por cartão.",
+          "date": "2026-10-23T18:01:15.898Z"
+        }
+      ]
+    },
+    {
+      "seq": 158,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 40020,
+        "y": 788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-04] Confirmar seleção\nNa implementação, confirmar vincula a opção ao personagem/registro de origem e fecha o seletor. Validar espaço e requisitos aplicáveis. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não calcula seus bônus na ficha automaticamente.",
+          "date": "2026-10-23T18:01:16.382Z"
+        }
+      ]
+    },
+    {
+      "seq": 159,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39244,
+        "y": 788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-05] Criar opção personalizada\nAbre o formulário sobre o seletor. Criar e voltar cadastra a opção e devolve ao catálogo; a aquisição/uso é uma etapa separada conforme a categoria. Preservar busca e contexto anterior ao voltar.",
+          "date": "2026-10-23T18:01:16.871Z"
+        }
+      ]
+    },
+    {
+      "seq": 160,
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "boardName": "RQ-033 / Modal / Selecionar talento / Review",
+      "resolved": false,
+      "position": {
+        "x": 39860,
+        "y": 788
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-06] Cancelar e fechar\nCancelar/× fecham o popup sem confirmar a escolha e preservam a vista que o abriu. Evitar navegar sempre para uma aba fixa. Clique externo está desativado no padrão atual; restaurar foco no acionador na implementação.",
+          "date": "2026-10-23T18:01:17.357Z"
+        }
+      ]
+    },
+    {
+      "seq": 161,
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+      "boardName": "RQ-042 / Modal / Selecionar Modificação / Review",
+      "resolved": false,
+      "position": {
+        "x": 50668,
+        "y": 148
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | SELETORES-07] Busca de Modificações\nFiltrar as 24 referências por nome ou efeito. Dados completos e resumos estão em RQs/RQ-042-modification-catalog.json. Cada cartão adiciona uma opção imediatamente; não exige o botão Selecionar usado pelos outros catálogos. Guardar descrição integral no registro, mesmo exibindo um resumo.",
+          "date": "2026-10-23T18:01:17.840Z"
+        }
+      ]
+    },
+    {
+      "seq": 162,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+      "boardName": "RQ-032 / Sheet / Components and Handoff / Review",
+      "resolved": false,
+      "position": {
+        "x": 34732,
+        "y": 2172
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | PADROES-01] Legenda dos componentes e dados\nPadrão da ficha: lápis/sublinhado ferrugem = entrada manual; seta = seleção; superfície neutra e = indicam resultado ou leitura vinculada. Reutilizar esses papéis em vez de tornar todos os campos editáveis. Cores, fontes e espaçamentos estão nas RQs da ficha e nos componentes; os números do personagem são amostras.",
+          "date": "2026-10-23T18:01:18.313Z"
+        }
+      ]
+    },
+    {
+      "seq": 163,
+      "boardId": "1078c1b9-eb75-8020-8008-d5700f836b52",
+      "boardName": "RQ-033 / Modals / Flow and Components / Review",
+      "resolved": false,
+      "position": {
+        "x": 41516,
+        "y": 3084
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-043 | PADROES-02] Comportamento comum dos modais\nNa implementação, manter foco dentro do modal, permitir uso por teclado e devolver foco ao acionador ao fechar. Esc deve seguir Cancelar. Não fechar por clique externo no padrão atual. Avançar/Voltar entre etapas preserva o rascunho; confirmar só salva após validação. As camadas do protótipo demonstram navegação, sem dados reais.",
+          "date": "2026-10-23T18:01:18.791Z"
+        }
+      ]
+    },
+    {
+      "seq": 164,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34060,
+        "y": 1412
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-01] RD por tipo e contexto\nTabela repetível abaixo de Condições. Cada linha registra tipo de dano/contexto, RD específica, resistência e imunidade. Três linhas vazias são exemplos, não um limite e não concedem proteção. Respeitar condições e acúmulo da origem; não interpretar automaticamente qualquer descrição. A lista acompanha a altura das condições.",
+          "date": "2026-10-23T18:29:33.714Z"
+        }
+      ]
+    },
+    {
+      "seq": 165,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34296,
+        "y": 1420
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-02] Valor de RD específica\nValor manual não negativo, inicialmente 0, válido somente para o tipo/contexto desta linha. Não presumir redução universal nem somar fontes que não autorizem acúmulo. RD de uma reação de Bloqueio continua condicional à reação; barreiras com PV próprios são registros distintos.",
+          "date": "2026-10-23T18:29:34.202Z"
+        }
+      ]
+    },
+    {
+      "seq": 166,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34384,
+        "y": 1420
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-03] Resistência ao dano\nToggle independente por linha. Desligado por padrão. Ligado registra resistência ao dano correspondente: reduzir esse dano à metade e depois aplicar RD conforme livro 7.12. Não é bônus de um teste de resistência. Respeitar gatilhos e duração da fonte.",
+          "date": "2026-10-23T18:29:34.705Z"
+        }
+      ]
+    },
+    {
+      "seq": 167,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34496,
+        "y": 1420
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-04] Imunidade ao dano\nToggle independente por linha, desligado por padrão. Ligado registra imunidade somente ao tipo/contexto indicado e nas condições da origem. Não conceder imunidade global. Resistência e imunidade não acumulam duas reduções sobre o dano já anulado.",
+          "date": "2026-10-23T18:29:35.197Z"
+        }
+      ]
+    },
+    {
+      "seq": 168,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34384,
+        "y": 1548
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-05] Adicionar tipo de dano\nNa implementação, acrescenta uma linha vazia à tabela preservando as existentes. A quantidade de três linhas no desenho não é limite. Tipo/contexto e RD são editáveis; toggles iniciam desligados. O protótipo estático não acrescenta dados reais.",
+          "date": "2026-10-23T18:29:35.683Z"
+        }
+      ]
+    },
+    {
+      "seq": 169,
+      "boardId": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+      "boardName": "RQ-044 / Components / Damage defenses / Review",
+      "resolved": false,
+      "position": {
+        "x": 51788,
+        "y": 12
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-044 | RD-06] Estados do toggle de defesa\nMesmo componente reutilizado nas duas colunas. Estados desligado e ligado estão ilustrados; cada instância altera somente sua linha/propriedade. Implementar controle de teclado, nome acessível com tipo de dano e resistência/imunidade, além de estado anunciado. Nenhuma proteção está ligada na amostra.",
+          "date": "2026-10-23T18:29:36.169Z"
+        }
+      ]
+    },
+    {
+      "seq": 170,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34044,
+        "y": 416
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-01] PE temporários\nSaldo manual separado dos PE atuais e máximos, inicialmente 0. Não alterar a fórmula do máximo ao preencher. Uso, duração e acúmulo dependem do efeito que o concedeu; não inventar ordem universal de consumo nem extrair quantidades automaticamente do texto de opções.",
+          "date": "2026-10-23T18:29:36.652Z"
+        }
+      ]
+    },
+    {
+      "seq": 171,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34452,
+        "y": 416
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-02] PI temporários\nSaldo manual separado dos PI atuais e máximos, inicialmente 0. Não aumentar PI máximo bruto, descontar novamente a reserva ou reservar este saldo automaticamente ao preencher. Custos permitidos, consumo e expiração seguem a origem; não presumir conversão/recuperação universal.",
+          "date": "2026-10-23T18:29:37.141Z"
+        }
+      ]
+    },
+    {
+      "seq": 172,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35348,
+        "y": 924
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-03] Bônus de Ataque da Individualidade\nTotal manual aplicável ao Ataque da Individualidade; valor inicial +0. Alimenta o Ataque final nesta seção. Selecionar Talento, habilidade escolhível, Variante ou Personalidade não preenche automaticamente. Usar somente efeitos que se aplicam; efeitos exclusivos de uma Técnica permanecem na sua descrição/modificações, sem repetição do mesmo bônus.",
+          "date": "2026-10-23T18:29:37.620Z"
+        }
+      ]
+    },
+    {
+      "seq": 173,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35636,
+        "y": 924
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-04] Ataque final\nLeitura calculada = Ataque base + Bônus de Ataque válido. A base contém 1d20 + atributo + proficiência quando aplicável; o bônus soma ao modificador, sem rolar automaticamente. Exemplo: 1d20 +6 com bônus +0 resulta em 1d20 +6. Atualizar após atributo, treinamento/proficiência ou bônus mudar.",
+          "date": "2026-10-23T18:29:38.102Z"
+        }
+      ]
+    },
+    {
+      "seq": 174,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35348,
+        "y": 1020
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-05] Bônus de CD da Individualidade\nTotal manual aplicável à CD da Individualidade, inicialmente +0. Alimenta a CD final. Seleções de opções não preenchem automaticamente este valor. Aplicar somente efeitos válidos, sem duplicar bônus específicos descritos na Técnica.",
+          "date": "2026-10-23T18:29:38.587Z"
+        }
+      ]
+    },
+    {
+      "seq": 175,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "boardName": "RQ-045 / Sheet / Individualidade / Review",
+      "resolved": false,
+      "position": {
+        "x": 35636,
+        "y": 1020
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-06] CD final\nLeitura calculada = CD base + Bônus de CD válido. Base = 10 + proficiência + atributo selecionado. Exemplo: 16 +0 = 16. Recalcular com mudanças das entradas; usar este resultado nas resistências pertinentes, com exceções aprovadas, sem criar nova entrada Ataque/CD no modal da Técnica.",
+          "date": "2026-10-23T18:29:39.074Z"
+        }
+      ]
+    },
+    {
+      "seq": 176,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34384,
+        "y": 1052
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-07] Acrescentar condição\nAbre o seletor existente do livro, com criação personalizada. ADICIONAR cria um novo registro e preserva os outros. Não substituir a lista inteira ao confirmar uma opção. Reabrir para adicionar quantas condições forem necessárias; regras de agravamento da mesma condição continuam válidas.",
+          "date": "2026-10-23T18:29:39.931Z"
+        }
+      ]
+    },
+    {
+      "seq": 177,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34476,
+        "y": 1124
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-08] Editar condição registrada\nLápis identifica edição do registro desta linha: nome/efeito e dados de origem/duração pertinentes. Preservar as outras condições e distinguir registro ativo da definição no catálogo. O design indica a ação; o formulário contextual e a persistência precisam ser implementados.",
+          "date": "2026-10-23T18:29:40.446Z"
+        }
+      ]
+    },
+    {
+      "seq": 178,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 34524,
+        "y": 1124
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-09] Encerrar condição registrada\n× encerra/remove somente a condição desta linha. As demais permanecem. Com lista vazia, mostrar Nenhuma condição ativa mantendo o botão de adicionar. Não apagar a definição do catálogo nem desfazer bônus não estruturados sem uma regra correspondente.",
+          "date": "2026-10-23T18:29:40.932Z"
+        }
+      ]
+    },
+    {
+      "seq": 179,
+      "boardId": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+      "boardName": "RQ-045 / Components / Resource temporary / Review",
+      "resolved": false,
+      "position": {
+        "x": 51788,
+        "y": 332
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-10] Card de recurso com temporário\nVariante reutilizada nos três recursos. Atual e temporário são entradas separadas; máximo é resultado. Temporários não ampliam máximos. A barra representa somente atual/máximo normal. Recursos temporários seguem origem/duração; não foi especificada uma ordem universal de consumo.",
+          "date": "2026-10-23T18:29:41.420Z"
+        }
+      ]
+    },
+    {
+      "seq": 180,
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "boardName": "RQ-045 / Sheet / Ficha geral / Review",
+      "resolved": false,
+      "position": {
+        "x": 33372,
+        "y": 1668
+      },
+      "comments": [
+        {
+          "content": "[DEV RQ-045 | ATUAL-11] Painel compacto de seis bônus\nUma linha com Defesa passiva, Deslocamento, Esquiva, Bloqueio, PV máximos e PE máximos. RD específica está abaixo de Condições; PV/PE/PI temporários estão nos cards superiores. Ataque/CD e seus bônus estão na Individualidade. Ataques gerais, dano geral, margem e multiplicador crítico foram retirados daqui.",
+          "date": "2026-10-23T18:29:41.902Z"
+        }
+      ]
+    }
+  ],
+  "capturedAt": "2026-10-23",
+  "scope": "Current page only; no design approval inferred"
+}

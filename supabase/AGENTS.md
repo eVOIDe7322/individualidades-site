@@ -1,0 +1,32 @@
+# Backend Supabase — instruções
+
+Leia ../AGENTS.md, PERMISSIONS, SECURITY, VERSIONING e DATA_MODEL antes de implementar. Hoje não há banco de produto nem config ativo. Não conectar produção por conveniência.
+
+## Workflow futuro
+
+1. Fechar domínio, regras, matriz de permissões e versão do RQ afetado.
+2. Carregar skills Supabase e Postgres aplicáveis e consultar docs atuais.
+3. Fixar CLI e consultar --help. Escolher/documentar engine declarativo; comandos variam por versão.
+4. Editar estado desejado em schemas por domínio, com ordem explícita de dependências em config.toml.
+5. Gerar migration pelo fluxo declarativo suportado pela engine, revisar SQL/dados/grants/RLS. Não começar por migration manual desconectada do estado atual.
+6. Recriar LOCAL por migrations+seed, validar equivalência com estado declarativo e pgTAP.
+7. Gerar tipos locais em packages/database-types; cabeçalho GENERATED FILE — DO NOT EDIT MANUALLY. Revisar diff gerado.
+8. Rodar integrações de Edge Functions e suíte pertinente.
+
+Schema atual vive em schemas; história em migrations. Não reconstruir intenção lendo centenas de migrations.
+Não escrever SQL agora para preencher diretórios. Escolha de tabela/tipo/constraint/política também exige skill de boas práticas Postgres antes de autoria.
+Documentação técnica: [schema declarativo](https://supabase.com/docs/guides/local-development/declarative-database-schemas). Verificar diferenças de engine na CLI instalada antes de copiar comandos.
+
+## Segurança
+
+RLS em tabelas expostas e privadas conforme matriz. Grants não substituem RLS. UPDATE exige visibilidade e checks de linha nova. Validar auth.uid/owner_id e vínculo; múltiplos owners não cabem em coluna única.
+Não confiar em user_metadata editável. Allowlist e estado vigente precisam valer inclusive para sessões existentes. Hook de criação não é autorização contínua.
+Preferir invoker; SECURITY DEFINER exige motivo, escopo mínimo, search_path seguro e EXECUTE restrito. Views não podem vazar dados por bypass.
+Service Role só servidor e necessidade demonstrada; nunca usar para contornar erro de permissão. Secrets fora de Git/logs. Operações privilegiadas validam caller/allowlist/papel/escopo.
+Contas/links revogados não sincronizam comandos antigos sem nova autorização.
+
+## Funções e testes
+
+Edge Functions usam contratos compartilhados; verificar imports/runtime sem duplicar tipos. APIs pagas: autenticar → allowlist → permissão → quota/rate limit → provedor → consumo/auditoria. Sem integração paga nesta fase.
+pgTAP testa SELECT/INSERT/UPDATE/DELETE em todos os papéis aplicáveis e ataques negativos; suíte privilegiada isolada não substitui teste como usuário comum.
+Seeds sintéticos só LOCAL. Reset/push/SQL em produção fora do workflow automatizado e nunca para teste. Migrações remotas só com revisão e autorização explícita do ambiente.

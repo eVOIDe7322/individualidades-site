@@ -1,0 +1,40 @@
+{
+  "capturedAt": "2026-10-23",
+  "scope": "Supporting editorial design files found outside the repository; not a new product authority",
+  "files": [
+    {
+      "path": "../DESIGN_SYSTEM.md",
+      "sha256": "00b1a61bb545f6f122dc9e7e5a93e7db93ca1f9bbbb9ea949cf9c87671b5df76"
+    },
+    {
+      "path": "../ART_DIRECTION.md",
+      "sha256": "9f51d6606f9d6a1fe1c948a5fd77d3c0a0b137df439861a70acbba74b4a32bc3"
+    },
+    {
+      "path": "../PENPOT_WORKFLOW.md",
+      "sha256": "9184be0e337fb1a83ff995f3464d70a62964339212fb6722a20d7791a3be84df"
+    },
+    {
+      "path": "../RQs/RQ-042-modification-catalog.json",
+      "sha256": "3cb0f4ad8642fd528daae37cd251dde2c1bb97db58f2f459f8a9221e952d98da"
+    },
+    {
+      "path": "../RQs/RQ-043-development-guide.md",
+      "sha256": "3265d85981f7ce3f5a0af903f203d9681be4395e2c593f85afff3239ae613013"
+    },
+    {
+      "path": "../RQs/RQ-043-development-comments.json",
+      "sha256": "9a8edbeeeb61d6a7856fce410f257de31d97296bf2802cc84892ff067471040a"
+    }
+  ],
+  "commentFileKeys": [
+    "status",
+    "file",
+    "page",
+    "scope",
+    "audit",
+    "groups",
+    "comments",
+    "updatedBy"
+  ]
+}

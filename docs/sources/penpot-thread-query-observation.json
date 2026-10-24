@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-10-23",
+  "method": "Page.findCommentThreads({onlyYours:false,showResolved:true}) for each page without switching current page",
+  "limitation": "Identical counts; page-scoped coverage is unproven. Do not sum counts.",
+  "results": [
+    {
+      "id": "db879e1e-2a0e-810a-8008-d4337802dd48",
+      "name": "00 — Sandbox",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a3e7f3",
+      "name": "01 — Foundations",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a5a19a",
+      "name": "02 — Components",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a69208",
+      "name": "03 — Page Templates",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+      "name": "04 — Experiments",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a950b4",
+      "name": "05 — Approved Pages",
+      "threads": 180
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69aa4281",
+      "name": "06 — Assets",
+      "threads": 180
+    }
+  ]
+}

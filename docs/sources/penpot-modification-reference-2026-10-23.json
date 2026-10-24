@@ -1,0 +1,174 @@
+{
+  "source": "Livro de Regras — seção 4.9",
+  "note": "Resumos para seleção; a descrição integral acompanha cada entrada.",
+  "modifications": [
+    {
+      "name": "Alcance ampliado",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Dobra o alcance original calculado, sem ampliar a área. Respeita percepção e obstáculos.",
+      "summary": "Dobra o alcance, sem ampliar a área; respeita percepção e obstáculos."
+    },
+    {
+      "name": "Precisão",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "+2 nos testes de ataque ou +1 na CD da Técnica, escolhidos na criação; vale para sua execução inteira.",
+      "summary": "+2 nos ataques ou +1 na CD, escolhido na criação."
+    },
+    {
+      "name": "Empurrão pequeno",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Empurra ou puxa um alvo até 0,75 × atributo metros, mínimo 1,5 m, além do efeito principal; exige resistência quando hostil.",
+      "summary": "Empurra/puxa 0,75 × atributo m (mín. 1,5 m); hostil exige resistência."
+    },
+    {
+      "name": "Duração curta",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Um benefício de uma rolagem fica disponível por 1 minuto e pode beneficiar duas rolagens distintas; não soma consigo mesmo.",
+      "summary": "Benefício por 1 minuto, para duas rolagens distintas; não acumula."
+    },
+    {
+      "name": "Alvo adicional limitado",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Afeta um segundo alvo diferente com metade da potência, mínimo 1 dado ou +1 de benefício; o alvo principal conserva a potência integral. Paga uma ativação.",
+      "summary": "Segundo alvo com metade da potência; principal integral. Uma ativação."
+    },
+    {
+      "name": "Movimento breve",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Acrescenta percurso de 0,75 × atributo metros, mínimo 1,5 m, antes ou depois do efeito. Integra a ativação; não concede ação nem crédito para tarefas.",
+      "summary": "+0,75 × atributo m (mín. 1,5 m); sem ação extra nem crédito para tarefas."
+    },
+    {
+      "name": "Condição Fraca",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Aplica uma condição de pequeno impacto até o fim do segundo turno do alvo; resistência ao aplicar. Registre condição e duração.",
+      "summary": "Condição leve até o fim do 2º turno do alvo; resistência inicial."
+    },
+    {
+      "name": "Reação Repetível",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Pode responder a novos gatilhos na rodada, pagando cada uso e Reação. A partir do segundo uso, reduza seu custo em 1 PI, respeitando os pisos de Eficiência.",
+      "summary": "Novos gatilhos: paga PI e Reação. Do 2º uso, −1 PI; respeita pisos."
+    },
+    {
+      "name": "Rajada",
+      "class": "Menor",
+      "spaces": 1,
+      "description": "Acrescenta +1DP técnico antes da Intensidade e divide o total entre até 3 golpes, mínimo 1 dado por golpe. Mesmo alvo ou alvos diferentes; bônus externos não se repetem.",
+      "summary": "+1DP técnico; divide em até 3 golpes. Bônus externos não se repetem."
+    },
+    {
+      "name": "Potência aumentada",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "+2DP no efeito-base rolado, antes da Intensidade e das reduções de dados por arma ou resistência. Não aumenta valores fixos.",
+      "summary": "+2DP antes da Intensidade e reduções; não aumenta valores fixos."
+    },
+    {
+      "name": "Área",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Converte efeito individual em área básica. Registre duas formas compatíveis (raio, linha ou cone) e escolha uma por uso; pode excluir criaturas em quantidade igual à Proficiência. Dano e resistência seguem 4.8.",
+      "summary": "Área básica; duas formas, uma por uso. Poupa até Proficiência criaturas."
+    },
+    {
+      "name": "Condição relevante",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Aplica uma condição Média ou Forte sem incapacitar nem conceder crítico automático, ou duas Fracas compatíveis. Dura até o fim do segundo turno do alvo; resistência inicial única contra o conjunto.",
+      "summary": "Uma condição Média/Forte ou duas Fracas; até o 2º turno, com resistência."
+    },
+    {
+      "name": "Reação",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Permite executar em Reação ou na ação original. Registre gatilho e momento antes ou depois dele; usa a potência normal do Arquétipo escolhido. 1/rodada, salvo Repetível; paga PI e Reação.",
+      "summary": "Reação ou ação original; paga PI e Reação. 1/rodada, salvo Repetível."
+    },
+    {
+      "name": "Ação Bônus",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Permite ativar por Bônus ou pela ação original. Inclui sacar a arma ou foco necessário que esteja acessível, sem gastar metros; não concede outra ação bônus.",
+      "summary": "Bônus ou ação original; inclui sacar arma/foco acessível. Sem ação extra."
+    },
+    {
+      "name": "Proteção de aliado",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Aplica proteção pessoal a um aliado ao alcance e permite interceptar com percurso de até 1,5 × atributo metros, respeitando deslocamento normal, caminho e limite de uma interceptação por rodada.",
+      "summary": "Protege aliado; intercepta até 1,5 × atributo m, respeitando limites."
+    },
+    {
+      "name": "Duração significativa",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Suporte beneficia todas as rolagens de um tipo por 3 rodadas. Proteção limitada a um ataque pode valer contra ataques durante esse prazo. Manter depois exige novo pagamento registrado; não repete dano, cura ou reparo.",
+      "summary": "Benefício por 3 rodadas; manutenção paga. Não repete resultados."
+    },
+    {
+      "name": "Perfuração",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Ignora RD igual a 3 + Bônus de Proficiência por alvo afetado e por uso, mesmo em rajada. Não ignora resistência, Barreira ou imunidade.",
+      "summary": "Ignora RD = 3 + Proficiência; não ignora resistência, Barreira ou imunidade."
+    },
+    {
+      "name": "Mobilidade adicional",
+      "class": "Maior",
+      "spaces": 2,
+      "description": "Acrescenta 3 × atributo metros ao percurso principal de Mobilidade ou Controle, antes da Intensidade; exige modalidade e caminho compatíveis.",
+      "summary": "+3 × atributo m; exige modalidade e caminho compatíveis."
+    },
+    {
+      "name": "Condição Excepcional",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "Pode incapacitar, retirar ações principais ou permitir críticos automáticos. Exige Extrema e resistência inicial; dura até o fim do segundo turno do alvo, com nova resistência ao fim do primeiro para encerrar.",
+      "summary": "Exige Extrema. Até o 2º turno; resistência inicial e ao fim do 1º."
+    },
+    {
+      "name": "Automática",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "Dispensa ação; registre até dois gatilhos alternativos, novos e independentes. Pode escolher ativar quando ocorrer um deles, 1/rodada; paga PI normalmente, sem exigir Reação.",
+      "summary": "Sem ação, até 2 gatilhos independentes; 1/rodada, paga PI. Sem Reação."
+    },
+    {
+      "name": "Grande área",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "Triplica a dimensão original da área (raio ou comprimento), sem ampliar o alcance até seu centro. Seletividade depende das propriedades da Técnica.",
+      "summary": "Triplica a dimensão da área; não amplia o alcance até seu centro."
+    },
+    {
+      "name": "Controle amplo",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "Permite agarrão remoto ou manipulação forte sobre até dois alvos ao alcance, sem dividir a distância de controle. Cada alvo resiste e pode escapar; manutenção não causa dano ou novo deslocamento gratuito.",
+      "summary": "Agarrão/manipulação forte em até 2 alvos; cada um resiste e pode escapar."
+    },
+    {
+      "name": "Ação Independente",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "A manifestação recebe uma ação registrada por rodada com potência integral do modelo equivalente. Compartilhada entre ajudantes; cada resultado paga PI. Não concede turno completo nem novas reservas.",
+      "summary": "Uma ação registrada/rodada; paga PI por resultado. Sem turno ou reserva extra."
+    },
+    {
+      "name": "Versatilidade elevada",
+      "class": "Excepcional",
+      "spaces": 3,
+      "description": "Registra três formas de resultado relacionadas e permite escolher uma por ativação. Cada forma tem parâmetros próprios e cabe na mesma Base; não executa três efeitos pelo preço de um.",
+      "summary": "Três formas de resultado relacionadas; escolhe uma por ativação."
+    }
+  ]
+}

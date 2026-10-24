@@ -1,0 +1,1268 @@
+{
+  "capturedAt": "2026-10-23",
+  "source": "../RQs/RQ-043-development-comments.json",
+  "sourceSha256": "9a8edbeeeb61d6a7856fce410f257de31d97296bf2802cc84892ff067471040a",
+  "verification": "All 180 original message contents matched the direct MCP capture exactly.",
+  "targets": [
+    {
+      "seq": 1,
+      "code": "GERAL-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetName": "RQ-045 / Sheet / Ficha geral / Review"
+    },
+    {
+      "seq": 2,
+      "code": "GERAL-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a08634f20",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 3,
+      "code": "GERAL-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a097cbcb0",
+      "targetName": "Identity / Level / Value"
+    },
+    {
+      "seq": 4,
+      "code": "GERAL-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577b27ddb0d",
+      "targetName": "Navigation / Tab / 0"
+    },
+    {
+      "seq": 5,
+      "code": "GERAL-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa0879e60",
+      "targetName": "Resources / PONTOS DE VIDA"
+    },
+    {
+      "seq": 6,
+      "code": "GERAL-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa0b5acbc",
+      "targetName": "Resources / ESTAMINA"
+    },
+    {
+      "seq": 7,
+      "code": "GERAL-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa0fea184",
+      "targetName": "Resources / Individuality / EffectiveMaximum"
+    },
+    {
+      "seq": 8,
+      "code": "GERAL-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa1993a9b",
+      "targetName": "Section / ATRIBUTOS / Title"
+    },
+    {
+      "seq": 9,
+      "code": "GERAL-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa332ff2d",
+      "targetName": "Skills / Proficiency"
+    },
+    {
+      "seq": 10,
+      "code": "GERAL-10",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa392dede",
+      "targetName": "Skills / Header / Attribute"
+    },
+    {
+      "seq": 11,
+      "code": "GERAL-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa3b98794",
+      "targetName": "Skills / Header / Trained"
+    },
+    {
+      "seq": 12,
+      "code": "GERAL-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58447b87a60",
+      "targetName": "Skills / Header / Others"
+    },
+    {
+      "seq": 13,
+      "code": "GERAL-13",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56aa3db32e3",
+      "targetName": "Skills / Header / Total"
+    },
+    {
+      "seq": 14,
+      "code": "GERAL-14",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56abde8997c",
+      "targetName": "Combat / PassiveDefense"
+    },
+    {
+      "seq": 15,
+      "code": "GERAL-15",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56abe35f4e6",
+      "targetName": "Combat / Movement"
+    },
+    {
+      "seq": 16,
+      "code": "GERAL-16",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56abe7ec421",
+      "targetName": "Combat / Dodge"
+    },
+    {
+      "seq": 17,
+      "code": "GERAL-17",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56abecc216f",
+      "targetName": "Combat / Block"
+    },
+    {
+      "seq": 18,
+      "code": "GERAL-18",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58128275cfc",
+      "targetName": "Navigation / AbilitiesShortcut"
+    },
+    {
+      "seq": 19,
+      "code": "GERAL-19",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56ac079d6c5",
+      "targetName": "EXP / Sheet / ConditionRow / Default"
+    },
+    {
+      "seq": 20,
+      "code": "GERAL-20",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56ac104e2de",
+      "targetName": "Conditions / Explanation"
+    },
+    {
+      "seq": 21,
+      "code": "BONUS-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847ab4e45b",
+      "targetName": "ChoiceBonuses / PassiveDefense"
+    },
+    {
+      "seq": 22,
+      "code": "BONUS-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847af9e5d2",
+      "targetName": "ChoiceBonuses / Movement"
+    },
+    {
+      "seq": 23,
+      "code": "BONUS-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847b3f5f5d",
+      "targetName": "ChoiceBonuses / Dodge"
+    },
+    {
+      "seq": 24,
+      "code": "BONUS-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847b872cf9",
+      "targetName": "ChoiceBonuses / Block"
+    },
+    {
+      "seq": 25,
+      "code": "BONUS-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847bcbfed4",
+      "targetName": "ChoiceBonuses / LifeMaximum"
+    },
+    {
+      "seq": 26,
+      "code": "BONUS-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847c11116b",
+      "targetName": "ChoiceBonuses / StaminaMaximum"
+    },
+    {
+      "seq": 27,
+      "code": "BONUS-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847c5d407e",
+      "targetName": "ChoiceBonuses/DamageReduction"
+    },
+    {
+      "seq": 28,
+      "code": "BONUS-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4a2de39b6",
+      "targetName": "Resource / Temporary"
+    },
+    {
+      "seq": 29,
+      "code": "BONUS-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847ceadf46",
+      "targetName": "ChoiceBonuses/Attack"
+    },
+    {
+      "seq": 30,
+      "code": "BONUS-10",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847d2e1923",
+      "targetName": "ChoiceBonuses/Damage"
+    },
+    {
+      "seq": 31,
+      "code": "BONUS-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847d7973ef",
+      "targetName": "ChoiceBonuses/CriticalMargin"
+    },
+    {
+      "seq": 32,
+      "code": "BONUS-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5847dbf3e94",
+      "targetName": "ChoiceBonuses/CriticalMultiplier"
+    },
+    {
+      "seq": 33,
+      "code": "BASE-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a0d2ce8a3",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 34,
+      "code": "BASE-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af708b5ea",
+      "targetName": "Individuality / SpecializationLinked"
+    },
+    {
+      "seq": 35,
+      "code": "BASE-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af73d4c03",
+      "targetName": "Individuality / StyleLinked"
+    },
+    {
+      "seq": 36,
+      "code": "BASE-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2ebdda93",
+      "targetName": "Individuality / MaximumPI"
+    },
+    {
+      "seq": 37,
+      "code": "BASE-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af84f1280",
+      "targetName": "Individuality / Base / Description"
+    },
+    {
+      "seq": 38,
+      "code": "BASE-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2f8565ca",
+      "targetName": "Individuality / Limits / Copy"
+    },
+    {
+      "seq": 39,
+      "code": "BASE-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af903eb21",
+      "targetName": "Individuality / Source"
+    },
+    {
+      "seq": 40,
+      "code": "BASE-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af933136c",
+      "targetName": "Individuality / Recovery"
+    },
+    {
+      "seq": 41,
+      "code": "BASE-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2fd9e062",
+      "targetName": "Individuality / Conversion"
+    },
+    {
+      "seq": 42,
+      "code": "BASE-10",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1e82a339e",
+      "targetName": "Individuality / BaseAttack"
+    },
+    {
+      "seq": 43,
+      "code": "BASE-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1e8762674",
+      "targetName": "Individuality / AttackAttribute"
+    },
+    {
+      "seq": 44,
+      "code": "BASE-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1e8bdcb8e",
+      "targetName": "Individuality / BaseCD"
+    },
+    {
+      "seq": 45,
+      "code": "BASE-13",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1e9047a2d",
+      "targetName": "Individuality / CDAttribute"
+    },
+    {
+      "seq": 46,
+      "code": "BASE-14",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d313947b4",
+      "targetName": "EXP / Sheet / BaseTrait / Default"
+    },
+    {
+      "seq": 47,
+      "code": "BASE-15",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d32fb0260",
+      "targetName": "Base / Defect / Overheat"
+    },
+    {
+      "seq": 48,
+      "code": "BASE-16",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571b0544610",
+      "targetName": "ModalTrigger / Quality"
+    },
+    {
+      "seq": 49,
+      "code": "BASE-17",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571b0af53b9",
+      "targetName": "ModalTrigger / Defect"
+    },
+    {
+      "seq": 50,
+      "code": "TALENTOS-01",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d576f6b4641c",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 51,
+      "code": "TALENTOS-02",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d576f786bc64",
+      "targetName": "Specialization / Select"
+    },
+    {
+      "seq": 52,
+      "code": "TALENTOS-03",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d576f7be74fe",
+      "targetName": "Specialization / Style"
+    },
+    {
+      "seq": 53,
+      "code": "TALENTOS-04",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d576f7f5e1f3",
+      "targetName": "Specialization / Granted"
+    },
+    {
+      "seq": 54,
+      "code": "TALENTOS-05",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58874285362",
+      "targetName": "EXP / Sheet / PersonalOption / Summary"
+    },
+    {
+      "seq": 55,
+      "code": "TALENTOS-06",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d588757ec874",
+      "targetName": "Personality / Passives"
+    },
+    {
+      "seq": 56,
+      "code": "TALENTOS-07",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58875ac9339",
+      "targetName": "EXP / Sheet / Personality / Ability"
+    },
+    {
+      "seq": 57,
+      "code": "TALENTOS-08",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d588773cdf3c",
+      "targetName": "Personality / IndividualityConnection"
+    },
+    {
+      "seq": 58,
+      "code": "TALENTOS-09",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d57745b425ea",
+      "targetName": "EXP / Sheet / SpecializationBasic / Default"
+    },
+    {
+      "seq": 59,
+      "code": "TALENTOS-10",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d57747ac348c",
+      "targetName": "Choices / OpenCatalog"
+    },
+    {
+      "seq": 60,
+      "code": "TALENTOS-11",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577488d5348",
+      "targetName": "Choices / Future / Locked"
+    },
+    {
+      "seq": 61,
+      "code": "TALENTOS-12",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d57748ee4d43",
+      "targetName": "Talents / OpenSelector"
+    },
+    {
+      "seq": 62,
+      "code": "TALENTOS-13",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5774f59f838",
+      "targetName": "EXP / Sheet / ChoiceRecord / Default"
+    },
+    {
+      "seq": 63,
+      "code": "TALENTOS-14",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576fac1633a",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d576fb859548",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 64,
+      "code": "TALENTOS-15",
+      "boardId": "478b36c0-ebbf-80ef-8008-d576fff8ae98",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d57700cf46f4",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 65,
+      "code": "EVOLUCAO-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a12b2829c",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 66,
+      "code": "EVOLUCAO-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b33f59134",
+      "targetName": "Progress / TrainingPoints"
+    },
+    {
+      "seq": 67,
+      "code": "EVOLUCAO-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b3423f8f7",
+      "targetName": "Progress / Experience"
+    },
+    {
+      "seq": 68,
+      "code": "EVOLUCAO-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b34546392",
+      "targetName": "Equipment / Money"
+    },
+    {
+      "seq": 69,
+      "code": "EVOLUCAO-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b36923737",
+      "targetName": "Training / History / Header / REGISTRO"
+    },
+    {
+      "seq": 70,
+      "code": "EVOLUCAO-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571aed5e65e",
+      "targetName": "ModalTrigger / Training"
+    },
+    {
+      "seq": 71,
+      "code": "EVOLUCAO-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577bf61777b",
+      "targetName": "ChoicesSummary / Open"
+    },
+    {
+      "seq": 72,
+      "code": "EVOLUCAO-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b3bc58fed",
+      "targetName": "Equipment / Inventory / Header / ITEM"
+    },
+    {
+      "seq": 73,
+      "code": "EVOLUCAO-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571af6fea04",
+      "targetName": "ModalTrigger / Equipment"
+    },
+    {
+      "seq": 74,
+      "code": "EVOLUCAO-10",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b441d3dd1",
+      "targetName": "Campaign / Notes / Copy"
+    },
+    {
+      "seq": 75,
+      "code": "EVOLUCAO-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b447cba5d",
+      "targetName": "Campaign / Popularity"
+    },
+    {
+      "seq": 76,
+      "code": "EVOLUCAO-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56b44c4158f",
+      "targetName": "Campaign / SuccessPoints"
+    },
+    {
+      "seq": 77,
+      "code": "TECNICAS-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2a57b535",
+      "targetName": "Identity / Title"
+    },
+    {
+      "seq": 78,
+      "code": "TECNICAS-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2cc0c054",
+      "targetName": "TechniqueEnergy / Current"
+    },
+    {
+      "seq": 79,
+      "code": "TECNICAS-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2cf36149",
+      "targetName": "TechniqueEnergy / Reserved"
+    },
+    {
+      "seq": 80,
+      "code": "TECNICAS-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56d2d25ca8f",
+      "targetName": "TechniqueEnergy / Maximum"
+    },
+    {
+      "seq": 81,
+      "code": "TECNICAS-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58ef65ed54f",
+      "targetName": "Techniques / AvailableCreations"
+    },
+    {
+      "seq": 82,
+      "code": "TECNICAS-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571b1641cc9",
+      "targetName": "ModalTrigger / Technique"
+    },
+    {
+      "seq": 83,
+      "code": "TECNICAS-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56af9fd771e",
+      "targetName": "EXP / Sheet / Technique / Summary"
+    },
+    {
+      "seq": 84,
+      "code": "TECNICAS-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56afe630f44",
+      "targetName": "Techniques / Eco de proteção"
+    },
+    {
+      "seq": 85,
+      "code": "MODAL-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d570e24eac48",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570e2cb8ac5",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 86,
+      "code": "MODAL-02",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b19f9bc15e",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1a01007d9",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 87,
+      "code": "MODAL-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5705337e6d1",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 88,
+      "code": "MODAL-04",
+      "boardId": "478b36c0-ebbf-80ef-8008-d589317066a3",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d589317066a6",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 89,
+      "code": "MODAL-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d570dbe1e41a",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570dc6171f5",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 90,
+      "code": "MODAL-06",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f55a733b2",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58f55a733b5",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 91,
+      "code": "MODAL-07",
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fb3d2609",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577fb3d260c",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 92,
+      "code": "MODAL-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d570ca34ec3b",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570caa6f9d1",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 93,
+      "code": "MODAL-09",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f576fa3f0",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58f576fa3f3",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 94,
+      "code": "MODAL-10",
+      "boardId": "478b36c0-ebbf-80ef-8008-d589dd43b9a8",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d589dd43b9ab",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 95,
+      "code": "MODAL-11",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f5a06bede",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58f5a06bf03",
+      "targetName": "SpaceBudget / Status / Label"
+    },
+    {
+      "seq": 96,
+      "code": "MODAL-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d5705fa75e50",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5706016f8a9",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 97,
+      "code": "MODAL-13",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8f0",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 98,
+      "code": "MODAL-14",
+      "boardId": "1078c1b9-eb75-8020-8008-d570e938e639",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570e9c53adc",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 99,
+      "code": "MODAL-15",
+      "boardId": "1078c1b9-eb75-8020-8008-d570cf74e4d3",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570cfe30e67",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 100,
+      "code": "MODAL-16",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b503556fed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b503d81c92",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 101,
+      "code": "MODAL-17",
+      "boardId": "1078c1b9-eb75-8020-8008-d570780a5a45",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5707894809b",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 102,
+      "code": "MODAL-18",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b1a4ca7e05",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b1a53b3db8",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 103,
+      "code": "MODAL-19",
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fa9f8d3d",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577fa9f8d40",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 104,
+      "code": "MODAL-20",
+      "boardId": "1078c1b9-eb75-8020-8008-d570d54f6db6",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570d62f1771",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 105,
+      "code": "MODAL-21",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5775102eead",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577517268ac",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 106,
+      "code": "MODAL-22",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58f7fb03c54",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58f806cdb6f",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 107,
+      "code": "MODAL-23",
+      "boardId": "478b36c0-ebbf-80ef-8008-d589ac0d7bce",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d589ac0d7bd1",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 108,
+      "code": "MODAL-24",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57157138a3c",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 109,
+      "code": "MODAL-25",
+      "boardId": "1078c1b9-eb75-8020-8008-d57066ac192c",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57067293b3b",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 110,
+      "code": "MODAL-26",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5895b603aba",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5895b603abd",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 111,
+      "code": "MODAL-27",
+      "boardId": "478b36c0-ebbf-80ef-8008-d577f9e311c1",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577f9e311c4",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 112,
+      "code": "MODAL-28",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571512bf47f",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 113,
+      "code": "MODAL-29",
+      "boardId": "1078c1b9-eb75-8020-8008-d57059230a7f",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57059974cfb",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 114,
+      "code": "MODAL-30",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b93e6e1f2d",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 115,
+      "code": "MODAL-31",
+      "boardId": "478b36c0-ebbf-80ef-8008-d589e09d2048",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d589e09d204b",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 116,
+      "code": "MODAL-32",
+      "boardId": "1078c1b9-eb75-8020-8008-d5706f40aab8",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570703e58de",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 117,
+      "code": "MODAL-33",
+      "boardId": "478b36c0-ebbf-80ef-8008-d589aef6ae4d",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d589aef6ae50",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 118,
+      "code": "MODAL-34",
+      "boardId": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5715d3220aa",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 119,
+      "code": "MODAL-35",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b212c88085",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 120,
+      "code": "MODAL-36",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b25340d04b",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b253e4933c",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 121,
+      "code": "MODAL-37",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5895a5442b1",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5895a5442b4",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 122,
+      "code": "MODAL-38",
+      "boardId": "1078c1b9-eb75-8020-8008-d570f65ab7a1",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570f722babb",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 123,
+      "code": "MODAL-39",
+      "boardId": "1078c1b9-eb75-8020-8008-d570efc81672",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570f065ee70",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 124,
+      "code": "MODAL-40",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b216fac9ee",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b217841532",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 125,
+      "code": "MODAL-41",
+      "boardId": "478b36c0-ebbf-80ef-8008-d577fbf3362e",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d577fbf33631",
+      "targetName": "Modal / Title"
+    },
+    {
+      "seq": 126,
+      "code": "FORM-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571533fb883",
+      "targetName": "TechniqueForm / Name"
+    },
+    {
+      "seq": 127,
+      "code": "FORM-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571538543b8",
+      "targetName": "TechniqueForm / Grade"
+    },
+    {
+      "seq": 128,
+      "code": "FORM-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571540de26e",
+      "targetName": "TechniqueForm / Archetype"
+    },
+    {
+      "seq": 129,
+      "code": "FORM-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57154a89037",
+      "targetName": "TechniqueForm / Attribute"
+    },
+    {
+      "seq": 130,
+      "code": "FORM-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57154f719b3",
+      "targetName": "TechniqueForm / Activation"
+    },
+    {
+      "seq": 131,
+      "code": "FORM-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571553aa31f",
+      "targetName": "TechniqueForm / RangeArea"
+    },
+    {
+      "seq": 132,
+      "code": "FORM-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5715583af07",
+      "targetName": "TechniqueForm / Target"
+    },
+    {
+      "seq": 133,
+      "code": "FORM-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57155c1c1e0",
+      "targetName": "TechniqueForm / Requirements"
+    },
+    {
+      "seq": 134,
+      "code": "FORM-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5715a8e700c",
+      "targetName": "TechniqueForm / Duration"
+    },
+    {
+      "seq": 135,
+      "code": "FORM-10",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5715ad7e0aa",
+      "targetName": "TechniqueForm / Payment"
+    },
+    {
+      "seq": 136,
+      "code": "FORM-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571609e7919",
+      "targetName": "TechniqueForm / Recharge"
+    },
+    {
+      "seq": 137,
+      "code": "FORM-12",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57160dd8e79",
+      "targetName": "TechniqueForm / Trigger"
+    },
+    {
+      "seq": 138,
+      "code": "FORM-13",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d571612259e1",
+      "targetName": "TechniqueForm / TimingFrequency"
+    },
+    {
+      "seq": 139,
+      "code": "FORM-14",
+      "boardId": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b165c7db2c",
+      "targetName": "TechniqueForm / Resistance"
+    },
+    {
+      "seq": 140,
+      "code": "FORM-15",
+      "boardId": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b16673def8",
+      "targetName": "TechniqueForm / Description"
+    },
+    {
+      "seq": 141,
+      "code": "FORM-16",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e2093f341",
+      "targetName": "SpaceBudget / Grade"
+    },
+    {
+      "seq": 142,
+      "code": "FORM-17",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e2138a5cf",
+      "targetName": "SpaceBudget / Limitations"
+    },
+    {
+      "seq": 143,
+      "code": "FORM-18",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e21aa4a88",
+      "targetName": "SpaceBudget / Improvements"
+    },
+    {
+      "seq": 144,
+      "code": "FORM-19",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e22c83593",
+      "targetName": "SpaceBudget / Header / Name"
+    },
+    {
+      "seq": 145,
+      "code": "FORM-20",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b2313fb415",
+      "targetName": "SpaceBudget / SelectModification"
+    },
+    {
+      "seq": 146,
+      "code": "FORM-21",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e26cb5c10",
+      "targetName": "SpaceBudget / Capacity"
+    },
+    {
+      "seq": 147,
+      "code": "FORM-22",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e271271dc",
+      "targetName": "SpaceBudget / Used"
+    },
+    {
+      "seq": 148,
+      "code": "FORM-23",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e275a3d59",
+      "targetName": "SpaceBudget / Remaining"
+    },
+    {
+      "seq": 149,
+      "code": "FORM-24",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e279d7827",
+      "targetName": "SpaceBudget / Sources"
+    },
+    {
+      "seq": 150,
+      "code": "FORM-25",
+      "boardId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d58e1bb1d8fb",
+      "targetName": "TechniqueStep / Continue"
+    },
+    {
+      "seq": 151,
+      "code": "CUSTOS-01",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b213e0220f",
+      "targetName": "ModificationForm / Class"
+    },
+    {
+      "seq": 152,
+      "code": "CUSTOS-02",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b2152d4dcb",
+      "targetName": "ModificationForm / Quality"
+    },
+    {
+      "seq": 153,
+      "code": "CUSTOS-03",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b2157a6fb1",
+      "targetName": "ModificationForm / Discount"
+    },
+    {
+      "seq": 154,
+      "code": "CUSTOS-04",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b215c47185",
+      "targetName": "ModificationForm / Final"
+    },
+    {
+      "seq": 155,
+      "code": "SELETORES-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570542f4a90",
+      "targetName": "Selection / Search"
+    },
+    {
+      "seq": 156,
+      "code": "SELETORES-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d570549afc3a",
+      "targetName": "Selection / SourceFilter"
+    },
+    {
+      "seq": 157,
+      "code": "SELETORES-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57056bc3bbc",
+      "targetName": "Selection / Preview / Name"
+    },
+    {
+      "seq": 158,
+      "code": "SELETORES-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57058a5d360",
+      "targetName": "Selection / Confirm"
+    },
+    {
+      "seq": 159,
+      "code": "SELETORES-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d57057c8735f",
+      "targetName": "Selection / CreateCustom"
+    },
+    {
+      "seq": 160,
+      "code": "SELETORES-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5705840aee0",
+      "targetName": "Selection / Cancel"
+    },
+    {
+      "seq": 161,
+      "code": "SELETORES-07",
+      "boardId": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5b93f5bcd19",
+      "targetName": "ModificationSelector / Search"
+    },
+    {
+      "seq": 162,
+      "code": "PADROES-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+      "targetName": "RQ-032 / Sheet / Components and Handoff / Review"
+    },
+    {
+      "seq": 163,
+      "code": "PADROES-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d5700f836b52",
+      "targetShapeId": "1078c1b9-eb75-8020-8008-d5700f836b52",
+      "targetName": "RQ-033 / Modals / Flow and Components / Review"
+    },
+    {
+      "seq": 164,
+      "code": "RD-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c211cb019d",
+      "targetName": "EXP / Sheet / DamageDefenseRow / Default"
+    },
+    {
+      "seq": 165,
+      "code": "RD-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c2128cea66",
+      "targetName": "DamageDefense / RD"
+    },
+    {
+      "seq": 166,
+      "code": "RD-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c212e010e4",
+      "targetName": "DamageDefense / Resistance"
+    },
+    {
+      "seq": 167,
+      "code": "RD-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c2130b847e",
+      "targetName": "DamageDefense / Immunity"
+    },
+    {
+      "seq": 168,
+      "code": "RD-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c213b34636",
+      "targetName": "DamageDefenses / AddType"
+    },
+    {
+      "seq": 169,
+      "code": "RD-06",
+      "boardId": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+      "targetName": "RQ-044 / Components / Damage defenses / Review"
+    },
+    {
+      "seq": 170,
+      "code": "ATUAL-01",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4a300a7dd",
+      "targetName": "Resource / Temporary"
+    },
+    {
+      "seq": 171,
+      "code": "ATUAL-02",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4a323cccc",
+      "targetName": "Resource / Temporary"
+    },
+    {
+      "seq": 172,
+      "code": "ATUAL-03",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4e09425d7",
+      "targetName": "Individuality / AttackBonus"
+    },
+    {
+      "seq": 173,
+      "code": "ATUAL-04",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4e0ee1360",
+      "targetName": "Individuality / AttackFinal"
+    },
+    {
+      "seq": 174,
+      "code": "ATUAL-05",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4e144810c",
+      "targetName": "Individuality / CDBonus"
+    },
+    {
+      "seq": 175,
+      "code": "ATUAL-06",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4e19afbf6",
+      "targetName": "Individuality / CDFinal"
+    },
+    {
+      "seq": 176,
+      "code": "ATUAL-07",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4c9aa3132",
+      "targetName": "Conditions / Add"
+    },
+    {
+      "seq": 177,
+      "code": "ATUAL-08",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4de8ad9b8",
+      "targetName": "Condition / Edit"
+    },
+    {
+      "seq": 178,
+      "code": "ATUAL-09",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c4deecbc07",
+      "targetName": "Condition / Remove"
+    },
+    {
+      "seq": 179,
+      "code": "ATUAL-10",
+      "boardId": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+      "targetShapeId": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+      "targetName": "RQ-045 / Components / Resource temporary / Review"
+    },
+    {
+      "seq": 180,
+      "code": "ATUAL-11",
+      "boardId": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "targetShapeId": "478b36c0-ebbf-80ef-8008-d5844e81cc5b",
+      "targetName": "ChoiceBonuses / ManualNote"
+    }
+  ]
+}

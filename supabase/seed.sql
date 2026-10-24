@@ -1,0 +1,2 @@
+-- Reserved for LOCAL synthetic scenarios described in docs/TEST_STRATEGY.md.
+-- No product schema or data is approved yet. Never execute against production.

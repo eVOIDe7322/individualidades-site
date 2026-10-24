@@ -1,0 +1,130 @@
+# Regras de negócio
+
+Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs aprovadas nem schema implementado. IDs são estáveis; não renumerar ao inserir. Fonte: seções do contexto registradas em SOURCES.
+
+## AUTH
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| AUTH-001 | Sem cadastro público; Google OAuth e email/senha. Google enquanto não houver custo relevante. | Produto §10 |
+| AUTH-002 | Identidade e propriedade vinculadas ao user_id, nunca ao email. | Produto §10 |
+| AUTH-003 | Recuperação de senha pelo fluxo seguro do provedor. | Produto §13 |
+
+## ACCESS
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| ACCESS-001 | Somente emails previamente autorizados por administrador podem acessar. Enforçar no servidor/Auth/RLS, não só na UI. | Produto §11 |
+| ACCESS-002 | can_access_app, can_use_ai e is_system_admin são permissões independentes. | Produto §12 |
+| ACCESS-003 | Administração persistida/segura; proibido email de admin hardcoded no frontend. | Produto §14 |
+| ACCESS-004 | Registrar consumo pago por usuário; integração de IA fora da fase inicial. | Produto §12 |
+
+## ACCOUNT
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| ACCOUNT-001 | Estados conceituais ACTIVE, DISABLED, DELETED. DISABLED mantém dados e impede acesso. | Produto §13 |
+| ACCOUNT-002 | Pedido do usuário deve preferencialmente desabilitar; admin pode reativar. Remoção definitiva administrativa depende da política futura. | Produto §13 |
+
+## CHAR
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| CHAR-001 | Ficha pode ter múltiplos OWNERs; usar relação de membros, sem owner único implícito. | Produto §15 |
+| CHAR-002 | OWNER edita e pode excluir; EDITOR edita e não exclui; VIEWER só visualiza. | Produto §16 |
+| CHAR-003 | Não inventar outras diferenças OWNER/EDITOR; autoridade de compartilhar/gerir membros está pendente. | Produto §16 |
+| CHAR-004 | Admin pode executar operações administrativas especificadas sem tornar-se OWNER. | Produto §16 |
+| CHAR-005 | Não há arquivamento. Estados da ficha: ACTIVE e TRASHED. | Produto §21 |
+
+## SHARE
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| SHARE-001 | Suportar membros e links com senha/expiração/persistência opcionais e revogação; detalhes de acesso pendentes. | Produto §17 |
+| SHARE-002 | Senha de link fora do URL e nunca em plaintext; validar server-side e emitir sessão após sucesso. | Produto §18 |
+| SHARE-003 | Sessões persistentes expiram, são revogáveis e usam token seguro; evitar exposição ao JS quando possível. | Produto §18 |
+| SHARE-004 | Preparar revogação de todas as sessões associadas ao link. | Produto §18 |
+
+## TEMPLATE
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| TEMPLATE-001 | Somente templates geram fichas; ficha comum não pode ser duplicada arbitrariamente. | Produto §19 |
+| TEMPLATE-002 | Preservar template_id e template_version; haverá ao menos um template oficial Individualidades. | Produto §§19–20 |
+| TEMPLATE-003 | Nova versão não atualiza fichas existentes silenciosamente; migração futura explícita. | Produto §19 |
+
+## TRASH
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| TRASH-001 | Exclusão comum move para TRASHED por 30 dias, depois exclusão permanente; manter trashed_at/trash_expires_at/trashed_by. | Produto §21 |
+| TRASH-002 | Restaurar antes da expiração; acesso e links durante lixeira são DECISION-REQUIRED. | Produto §21 |
+| TRASH-003 | OWNER pode pedir exclusão permanente; exigir digitar exatamente nome mostrado em CAPS antes de habilitar ação. | Produto §22 |
+| TRASH-004 | Registrar executor, timestamp e origem da exclusão permanente; admin pode excluir no painel conforme regras administrativas. | Produto §22 |
+
+## CONTENT
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| CONTENT-001 | Conteúdo oficial é administrado; categorias derivadas do livro, sem inventar catálogos. | Produto §23 |
+| CONTENT-002 | Conteúdo personalizado pertence exclusivamente ao criador; RLS impede outro usuário de listar/consultar sua biblioteca. | Produto §24 |
+| CONTENT-003 | Inserir conteúdo privado em ficha cria snapshot/instância no escopo da ficha; membros veem instância, não biblioteca de origem. | Produto §25 |
+| CONTENT-004 | Editar origem privada não propaga silenciosamente; atualização futura explícita. | Produto §26 |
+| CONTENT-005 | Reutilizar editores base quando fizer sentido entre official/custom/character instance; contexto decide destino. | Produto §§23,39 |
+
+## CALC
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| CALC-001 | Automatizar somente cálculos explicitamente indicados por design/especificação; fórmula no livro não autoriza automação. | Produto §§6,29,58 |
+| CALC-002 | Cada cálculo precisa fonte/página, entradas, saída, atualização, arredondamento, casos-limite e teste correspondente. | Produto §29 |
+
+## SAVE
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| SAVE-001 | Estados clean, dirty, saving, offline, error. Enquanto dirty, tentar salvar a cada 10 s; sem mudança não enviar autosave. | Produto §30 |
+| SAVE-002 | Sucesso limpa dirty somente para alterações efetivamente salvas; nunca perder edições posteriores à request. | Produto §30; consequência necessária da persistência de alterações |
+| SAVE-003 | Alterações offline devem sobreviver ao fechamento até sincronização; preferir IndexedDB e ordem de sincronização. | Produto §31 |
+| SAVE-004 | Detectar conflito por revisão antes de sobrescrever; política final deve ser especificada. | Produto §§31,34 |
+
+## VERSION
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| VERSION-001 | Separar template_version, character_revision, ruleset_version, schema_version e content_version. | Produto §33 |
+| VERSION-002 | Histórico próprio por ficha; snapshot registra character_id, revisão, data e autor. | Produto §32 |
+| VERSION-003 | Retenção aproximada de 30 dias; sem snapshots permanentes/fixados sem novo requisito. | Produto §32 |
+
+## DESIGN
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| DESIGN-001 | Pixel-perfect formal após design final: IDs, tokens, viewport, screenshots e regressão Playwright. | Produto §37 |
+| DESIGN-002 | Radix fornece comportamento; aparência vem do Penpot. Sem tema pronto que impeça fidelidade. | Produto §38 |
+| DESIGN-003 | Comentários são especificação formal. Ler antes do frame; vincular a feature, regra, SPEC e RQ. Contradições exigem decisão. | Produto adendo Penpot |
+| DESIGN-004 | Comentário prevalece para comportamento e frame para visual. Protótipo/placeholder não confirma implementação ou regra RPG. | Produto adendo Penpot |
+
+## ENV
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| ENV-001 | LOCAL e PRODUCTION inicialmente; nunca usar produção para testes automatizados ou seeds. | Produto §§52,54 |
+| ENV-002 | Backend inicial Supabase Cloud; hosting frontend pendente, SPA portável. | Produto §53 |
+
+## Regras derivadas do comportamento Penpot
+
+Estas regras indicam intenção explícita de UX/automação, com validação mecânica ainda parcial. Não promovê-las a fórmulas executáveis antes de confrontar o livro. Registros individuais estão em [PENPOT_NOTES](PENPOT_NOTES.md).
+
+| ID | Comportamento | Evidência |
+| --- | --- | --- |
+| UX-001 | Cinco abas compartilham um personagem e especialização; amostras não são dados finais. | PENPOT-001, 004, 018 |
+| UX-002 | Campos manuais/seleção/leitura mantêm seus papéis; efeitos de Talentos, escolhíveis, Variante e Personalidade são manuais. | PENPOT-050, 162 |
+| UX-003 | Modais preservam rascunho/contexto, foco e teclado; Esc cancela; clique externo não fecha. | PENPOT-160, 163 |
+| UX-004 | Criar opção privada não equivale a adquirir, comprar, usar ou pagar recurso. | PENPOT-070, 089, 104, 159 |
+| UX-005 | Condições/RD são listas por registro; exemplos visuais não limitam quantidade. | PENPOT-019, 164–169, 176–178 |
+| UX-006 | Básicas/Estilo têm automáticos aplicáveis por nível, escolhas internas e gatilhos; não automatizar outros textos livres. | PENPOT-035, 050, 053, 058 |
+| UX-007 | PI máximo bruto manual; disponível desconta reserva uma vez; temporários ficam separados. | PENPOT-007, 036, 078–080, 170–179 |
+| UX-008 | Grau informado pelo jogador; quatro etapas compartilham rascunho e validam capacidade antes de salvar. | PENPOT-081, 082, 095, 106, 141–154 |
+
+Não criar testes que cristalizem mecânica pendente. Regras SEC-001 em diante estão exclusivamente em [SECURITY](SECURITY.md); cálculos individuais estão em [CALCULATIONS](CALCULATIONS.md).

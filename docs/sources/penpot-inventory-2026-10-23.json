@@ -1,0 +1,618 @@
+{
+  "file": {
+    "id": "db879e1e-2a0e-810a-8008-d4337802dd47",
+    "name": "Novo arquivo 2"
+  },
+  "page": {
+    "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+    "name": "04 — Experiments"
+  },
+  "pages": [
+    {
+      "id": "db879e1e-2a0e-810a-8008-d4337802dd48",
+      "name": "00 — Sandbox"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a3e7f3",
+      "name": "01 — Foundations"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a5a19a",
+      "name": "02 — Components"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a69208",
+      "name": "03 — Page Templates"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+      "name": "04 — Experiments"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a950b4",
+      "name": "05 — Approved Pages"
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69aa4281",
+      "name": "06 — Assets"
+    }
+  ],
+  "boards": [
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45d09c716f3",
+      "name": "RQ-002 / Print Format Discovery",
+      "x": 0,
+      "y": 0,
+      "width": 1660.0000000000002,
+      "height": 1290
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45e405142f6",
+      "name": "RQ-003 / Selected 6×9 Trim — Production Specs Open",
+      "x": 1760,
+      "y": 0,
+      "width": 1660,
+      "height": 1120
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45f77c06d15",
+      "name": "RQ-004 / Editorial Grid Study",
+      "x": 3500,
+      "y": 0,
+      "width": 1660,
+      "height": 1580
+    },
+    {
+      "id": "d4cb3690-0a66-80f1-8008-d4654556e702",
+      "name": "RQ-005 / Typography Direction",
+      "x": 5300,
+      "y": 0,
+      "width": 1660,
+      "height": 1450
+    },
+    {
+      "id": "c38929e2-c2f6-80f5-8008-d46798627dc8",
+      "name": "RQ-006 / Typography Roles and Scale",
+      "x": 7060,
+      "y": 0,
+      "width": 1660,
+      "height": 1400
+    },
+    {
+      "id": "c38929e2-c2f6-80f5-8008-d468411905fc",
+      "name": "RQ-008 / Color Direction Discovery",
+      "x": 8820,
+      "y": 0,
+      "width": 1660,
+      "height": 1470
+    },
+    {
+      "id": "13c0b46e-5fd4-80e0-8008-d46946542ae1",
+      "name": "RQ-009 / Color and Chapter Accent System",
+      "x": 10580,
+      "y": 0,
+      "width": 1660,
+      "height": 1510
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46a5fcc20e1",
+      "name": "RQ-010 / Screentone Direction Discovery",
+      "x": 12340,
+      "y": 0,
+      "width": 1660,
+      "height": 1360
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46adbfbdbbf",
+      "name": "RQ-007 / Rotation and Vertical Type",
+      "x": 14060,
+      "y": 0,
+      "width": 1660,
+      "height": 1450
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46b7baae8e8",
+      "name": "RQ-013 / Rules and Editorial Callout Components",
+      "x": 15820,
+      "y": 0,
+      "width": 1660,
+      "height": 1600
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46bd7f5a951",
+      "name": "RQ-012 / Page Navigation Components",
+      "x": 17580,
+      "y": 0,
+      "width": 1660,
+      "height": 1370
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46c2080ffde",
+      "name": "RQ-014 / Illustration and Manga Framing Components",
+      "x": 19340,
+      "y": 0,
+      "width": 1660,
+      "height": 1580
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46d54427360",
+      "name": "RQ-011 / Screentone System — Candidate Families",
+      "x": 21000,
+      "y": 0,
+      "width": 1660,
+      "height": 1540
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d46e7531c7c1",
+      "name": "RQ-011 / Scale and Grayscale Check",
+      "x": 22760,
+      "y": 0,
+      "width": 1660,
+      "height": 1260
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d47285e473eb",
+      "name": "RQ-024 / Spread Rhythm / Validation Study 01",
+      "x": 24520,
+      "y": 0,
+      "width": 1660,
+      "height": 1600
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d472dda7a3c8",
+      "name": "RQ-025 / Template Consistency / Grayscale Audit 01",
+      "x": 26280,
+      "y": 0,
+      "width": 1660,
+      "height": 1500
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d47317b7b9de",
+      "name": "RQ-026 / Print Binding / Specification Gate 01",
+      "x": 28040,
+      "y": 0,
+      "width": 1660,
+      "height": 1500
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d4734d7fea62",
+      "name": "RQ-027 / Content Density / Overflow Stress Test 01",
+      "x": 29800,
+      "y": 0,
+      "width": 1660,
+      "height": 1700
+    },
+    {
+      "id": "2e49babe-060e-808a-8008-d473c1cc0f8a",
+      "name": "RQ-028 / SVG Structure / Export Check 01",
+      "x": 31560,
+      "y": 0,
+      "width": 1660,
+      "height": 1100
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+      "name": "RQ-032 / Sheet / Components and Handoff / Review",
+      "x": 34720,
+      "y": 2160,
+      "width": 1280,
+      "height": 1960
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+      "name": "RQ-045 / Sheet / Ficha geral / Review",
+      "x": 33320,
+      "y": 0,
+      "width": 1280,
+      "height": 1920
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+      "name": "RQ-045 / Sheet / Individualidade / Review",
+      "x": 34720,
+      "y": 0,
+      "width": 1280,
+      "height": 2000
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d56a1153f622",
+      "name": "RQ-034 / Sheet / Evolução e equipamento / Review",
+      "x": 37520,
+      "y": 0,
+      "width": 1280,
+      "height": 1664
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d56d29be0382",
+      "name": "RQ-040 / Sheet / Técnicas / Review",
+      "x": 36120,
+      "y": 0,
+      "width": 1280,
+      "height": 1136
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d5700f836b52",
+      "name": "RQ-033 / Modals / Flow and Components / Review",
+      "x": 41504,
+      "y": 3072,
+      "width": 2192,
+      "height": 1040
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d57052dbefca",
+      "name": "RQ-033 / Modal / Selecionar talento / Review",
+      "x": 39200,
+      "y": 0,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d589aef6ae4d",
+      "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 7–12 / Review",
+      "x": 42656,
+      "y": 4400,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d589e09d2048",
+      "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 13–17 / Review",
+      "x": 44960,
+      "y": 4400,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d589dd43b9a8",
+      "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 1–6 / Review",
+      "x": 43808,
+      "y": 4400,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d589ac0d7bce",
+      "name": "RQ-037 / Modal / Selecionar Variante Pessoal / Review",
+      "x": 41504,
+      "y": 4400,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d57059230a7f",
+      "name": "RQ-033 / Modal / Selecionar habilidade / Review",
+      "x": 40352,
+      "y": 0,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d577fb3d2609",
+      "name": "RQ-034 / Modal / Selecionar habilidade / Mutante / Review",
+      "x": 40072,
+      "y": 4200,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d577f9e311c1",
+      "name": "RQ-034 / Modal / Selecionar habilidade / Transformação / Review",
+      "x": 38920,
+      "y": 4200,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d5705fa75e50",
+      "name": "RQ-033 / Modal / Selecionar treinamento / Review",
+      "x": 41504,
+      "y": 0,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d57066ac192c",
+      "name": "RQ-033 / Modal / Selecionar equipamento / Review",
+      "x": 42656,
+      "y": 0,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d5706f40aab8",
+      "name": "RQ-033 / Modal / Selecionar condição / Review",
+      "x": 43808,
+      "y": 0,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570780a5a45",
+      "name": "RQ-033 / Modal / Selection Empty / Review",
+      "x": 39200,
+      "y": 3072,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570ca34ec3b",
+      "name": "RQ-033 / Modal / Criar talento / Review",
+      "x": 39200,
+      "y": 1024,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5895b603aba",
+      "name": "RQ-037 / Modal / Criar Personalidade / Habilidade / Review",
+      "x": 43808,
+      "y": 5600,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5895a5442b1",
+      "name": "RQ-037 / Modal / Criar Personalidade / Passivos e traço / Review",
+      "x": 42656,
+      "y": 5600,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d589317066a3",
+      "name": "RQ-037 / Modal / Criar Variante Pessoal / Review",
+      "x": 41504,
+      "y": 5600,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570cf74e4d3",
+      "name": "RQ-033 / Modal / Criar habilidade / Review",
+      "x": 40352,
+      "y": 1024,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d577fbf3362e",
+      "name": "RQ-034 / Modal / Criar habilidade / Mutante / Review",
+      "x": 40072,
+      "y": 5120,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d577fa9f8d3d",
+      "name": "RQ-034 / Modal / Criar habilidade / Transformação / Review",
+      "x": 38920,
+      "y": 5120,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570d54f6db6",
+      "name": "RQ-033 / Modal / Criar treinamento / Review",
+      "x": 41504,
+      "y": 1024,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570dbe1e41a",
+      "name": "RQ-033 / Modal / Criar equipamento / Review",
+      "x": 42656,
+      "y": 1024,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570e24eac48",
+      "name": "RQ-033 / Modal / Criar condição / Review",
+      "x": 43808,
+      "y": 1024,
+      "width": 1040,
+      "height": 896
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570e938e639",
+      "name": "RQ-033 / Modal / Criar qualidade / Review",
+      "x": 39200,
+      "y": 2048,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570efc81672",
+      "name": "RQ-033 / Modal / Criar defeito / Review",
+      "x": 40352,
+      "y": 2048,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d570f65ab7a1",
+      "name": "RQ-033 / Modal / Creation Required Field / Review",
+      "x": 40352,
+      "y": 3072,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d57150b2af51",
+      "name": "RQ-039 / Modal / Create Technique Step 1 / Review",
+      "x": 41504,
+      "y": 2048,
+      "width": 1040,
+      "height": 752
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+      "name": "RQ-040 / Modal / Create Technique Step 2 / Review",
+      "x": 42656,
+      "y": 2048,
+      "width": 1040,
+      "height": 656
+    },
+    {
+      "id": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+      "name": "RQ-039 / Modal / Create Technique Step 3 / Review",
+      "x": 43808,
+      "y": 2048,
+      "width": 1040,
+      "height": 752
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+      "name": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+      "x": 44960,
+      "y": 2048,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58f5a06bede",
+      "name": "RQ-042 / Modal / Criar Técnica / Capacidade excedida / Review",
+      "x": 46112,
+      "y": 2048,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58f576fa3f0",
+      "name": "RQ-042 / Modal / Construção / ECO DE PROTEÇÃO / Review",
+      "x": 46112,
+      "y": 5600,
+      "width": 1040,
+      "height": 968
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58f55a733b2",
+      "name": "RQ-042 / Modal / Construção / PULSO SONORO / Review",
+      "x": 44960,
+      "y": 5600,
+      "width": 1040,
+      "height": 968
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+      "name": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+      "x": 33320,
+      "y": 4200,
+      "width": 1280,
+      "height": 2576
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d576fac1633a",
+      "name": "RQ-037 / Sheet / Talentos e Especialização / Transformação / Review",
+      "x": 34720,
+      "y": 4200,
+      "width": 1280,
+      "height": 2576
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d576fff8ae98",
+      "name": "RQ-037 / Sheet / Talentos e Especialização / Mutante / Review",
+      "x": 36120,
+      "y": 4200,
+      "width": 1280,
+      "height": 2576
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5775102eead",
+      "name": "RQ-034 / Modal / Selecionar especialização / Review",
+      "x": 37520,
+      "y": 4200,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58ef426dcf1",
+      "name": "RQ-038 / Components / Technique creation / Review",
+      "x": 36120,
+      "y": 2400,
+      "width": 640,
+      "height": 208
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d58f7fb03c54",
+      "name": "RQ-038 / Modal / Selecionar Grau / Review",
+      "x": 47264,
+      "y": 5600,
+      "width": 640,
+      "height": 640
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b19f9bc15e",
+      "name": "RQ-040 / Modal / Detalhes da Técnica / PULSO SONORO / Review",
+      "x": 48320,
+      "y": 0,
+      "width": 1040,
+      "height": 896.0000000000001
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b1a4ca7e05",
+      "name": "RQ-040 / Modal / Detalhes da Técnica / ECO DE PROTEÇÃO / Review",
+      "x": 49472,
+      "y": 0,
+      "width": 1040,
+      "height": 896.0000000000001
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+      "name": "RQ-042 / Modal / Criar Modificação / Review",
+      "x": 48320,
+      "y": 2048,
+      "width": 1040,
+      "height": 800
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b216fac9ee",
+      "name": "RQ-039 / Modal / Classe da Modificação / Review",
+      "x": 49472,
+      "y": 2048,
+      "width": 640,
+      "height": 576
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b25340d04b",
+      "name": "RQ-039 / Modal / Atributo da Base / Review",
+      "x": 48320,
+      "y": 4200,
+      "width": 640,
+      "height": 784
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b503556fed",
+      "name": "RQ-040 / Modal / Recarga da Técnica / Review",
+      "x": 49472,
+      "y": 4200,
+      "width": 640,
+      "height": 800
+    },
+    {
+      "id": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+      "name": "RQ-042 / Modal / Selecionar Modificação / Review",
+      "x": 50624,
+      "y": 0,
+      "width": 1040,
+      "height": 1040
+    },
+    {
+      "id": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+      "name": "RQ-044 / Components / Damage defenses / Review",
+      "x": 51776,
+      "y": 0,
+      "width": 640,
+      "height": 256
+    },
+    {
+      "id": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+      "name": "RQ-045 / Components / Resource temporary / Review",
+      "x": 51776,
+      "y": 320,
+      "width": 640,
+      "height": 304
+    }
+  ]
+}
