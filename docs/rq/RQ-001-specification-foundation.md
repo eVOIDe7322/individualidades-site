@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW — documentação da fundação, primeiro fluxo proposto e plano de bootstrap detalhados; verificação documental aprovada em 2026-10-24. Não aprova escopo de release nem libera implementação funcional. Branch spec/000-foundation. Sem commits/push/deploy.
+DONE — fundação documental e verificação aprovadas em 2026-10-24. Isso encerra o entregável de especificação; não aprova escopo de release nem libera implementação funcional. Branch spec/000-foundation, integrado localmente após revisão; sem push/deploy.
 
 ## Context
 
@@ -84,4 +84,4 @@ Por orientação subsequente do usuário, RQ-001 também detalha o primeiro flux
 
 ## Definition of Done
 
-Critérios acima e validação documental passam; relatório de entrega explicita cobertura e limitações. Aceite de produto continua em review.
+Critérios acima e validação documental passam; relatório de entrega explicita cobertura e limitações. Aceite de produto e decisões pendentes continuam sem aprovação implícita.

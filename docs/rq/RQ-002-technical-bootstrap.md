@@ -2,7 +2,7 @@
 
 ## Status
 
-DRAFT — proposta documental. O recorte de SPEC-014/018 para bootstrap está especificado; implementação segue bloqueada até RQ-001 ser revisado/integrado e existir base Git estável. Branch pretendida após base estável: rq/002-technical-bootstrap. Não iniciar diretamente em main. Sem commits, push ou deploy nesta proposta.
+READY — escopo técnico do bootstrap especificado; implementação autorizada após integração local da fundação e abertura da branch rq/002-technical-bootstrap. Não iniciar diretamente em main. Sem push ou deploy.
 
 ## Context
 

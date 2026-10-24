@@ -1,6 +1,6 @@
 # Entrega inicial — Individualidades
 
-Data: 2026-10-23. Branch: spec/000-foundation. RQ-001 em REVIEW.
+Snapshot da entrega inicial em 2026-10-23: branch spec/000-foundation, RQ-001 inicialmente em REVIEW. O estado atualizado dos RQs fica em docs/rq/README.md.
 Esta entrega é Specification + Architecture + Repository Bootstrap documental. Nenhuma ficha funcional, UI final, auth ou tabela de produto foi implementada; Penpot permanece sem alterações.
 
 ## 1. Current State

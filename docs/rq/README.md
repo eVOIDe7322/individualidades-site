@@ -1,6 +1,6 @@
 # Requisitos de implementação
 
-RQ-001 [Fundação documental](RQ-001-specification-foundation.md) está em REVIEW; [RQ-002 — Bootstrap técnico](RQ-002-technical-bootstrap.md) está DRAFT e não autoriza implementação. [Template](RQ-000-TEMPLATE.md) para novos RQs.
+RQ-001 [Fundação documental](RQ-001-specification-foundation.md) está DONE; [RQ-002 — Bootstrap técnico](RQ-002-technical-bootstrap.md) está READY para implementação em sua branch dedicada. [Template](RQ-000-TEMPLATE.md) para novos RQs.
 
 RQ-000 é modelo; RQ-xxx nos nomes dos boards Penpot é namespace externo de design. Não assumir que existe implementação correspondente neste repositório.
 

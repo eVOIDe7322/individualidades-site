@@ -4,7 +4,7 @@ Status: proposta técnica executável por RQ posterior. A entrega atual conclui 
 
 ## Sequência a partir da auditoria
 
-1. Entregar RQ-001 documental nesta branch. Integrar com review e estabelecer main estável no primeiro commit autorizado.
+1. RQ-001 documental concluído e revisado em `spec/000-foundation`; estabelecer `main` local a partir dessa base e abrir uma branch dedicada para cada RQ de implementação.
 2. Revisar o primeiro fluxo proposto em SPEC-001 e detalhar SPEC-002/003/004/005/006/008/011/012/013/014/017/018 no subconjunto necessário. Resolver os gates citados antes de criar RQ de produto. Em paralelo, fechar SPEC-001/002/003 e o subconjunto de SPEC-014/018 necessário ao ambiente. Criar RQ vertical de bootstrap técnico com versões compatíveis fixadas, justificativa de dependências e critérios reais; bootstrap não depende de aprovar as telas ou regras funcionais finais.
 3. Criar manifests @individualidades/web, domain, contracts, database-types; Node 24/pnpm fixados, workspaces apps/* e packages/*. Verificar versões/documentação atuais antes de instalar; gerar lockfile sem edição manual.
 4. Adicionar strict tsconfig comum, ESLint flat config, import boundaries e scripts. domain com lib ES sem DOM; web com DOM; contratos sem React. Não exportar APIs fictícias nem tipos DB escritos à mão.
