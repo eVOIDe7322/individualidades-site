@@ -1,10 +1,10 @@
 # Estratégia de testes
 
-Status: plano; só check documental existe. Stack aceita: Vitest, React Testing Library, Playwright (E2E + visual), pgTAP e integração de Edge Functions. Não confundir planos com suítes executadas.
+Status: plano geral; bootstrap técnico validado. Vitest + React Testing Library executam 1 teste unitário técnico; Playwright executa 1 smoke técnico. Nenhum teste de regra RPG, banco/RLS, integração Edge ou regressão visual foi criado.
 
 | Camada | O que provar | Evidência esperada |
 | --- | --- | --- |
-| Documentação | Links, IDs e cobertura declarada consistentes | pnpm check |
+| Documentação | Links, IDs e cobertura declarada consistentes | pnpm check:docs |
 | domain | Regra pura aprovada, limites/arredondamento e não duplicação | Teste vinculado a BR/BOOK/CALC |
 | contracts | Rejeitar payload inválido/forjado e compatibilidade de versões | Schemas compartilhados e casos negativos |
 | React/RTL | Entrada vs resultado, foco, validação e rascunho | Testes por feature/comportamento |
@@ -14,13 +14,14 @@ Status: plano; só check documental existe. Stack aceita: Vitest, React Testing 
 | Visual | Comparação com design aprovado em viewport oficial | Baseline rastreada e diff revisado |
 | Offline/concor­rência | Fila sobrevive fechar/reabrir; retry idempotente; conflito detectado | Duas sessões e desligamento de rede |
 
-## Gates do bootstrap técnico
+## Evidências do bootstrap técnico (RQ-002)
 
-- Checkout limpo instala com lockfile congelado e versões fixadas.
-- pnpm check continua descrito corretamente como verificador documental até runtime checks existirem.
-- Typecheck/lint/build futuros percorrem os workspaces e falham em import proibido ou erro de fronteira.
+- Checkout instala com lockfile congelado e versões fixadas.
+- `pnpm check` conclui check documental, fronteiras de import, lint, typecheck, teste unitário e build.
+- `pnpm test:e2e` passa com Chromium e testa somente o shell placeholder.
+- `pnpm run ci` executa `check` e E2E; `pnpm ci` é o alias nativo do pnpm para instalação congelada.
 - Domain não inclui React/DOM/browser/Supabase; bundle web não contém service role, token administrativo ou chave paga.
-- Supabase local inicia e reseta sem contato com produção; seed é sintético; teste não executa com project ref/URL de produção.
+- Supabase local inicia, reseta, gera tipos e encerra sem contato com produção; seed está vazio/comentado; wrapper exige project ID local, ausência de vínculo e API URL loopback.
 - Sem schema de produto, pgTAP/RLS de produto são N/A; não inventar tabela para produzir teste artificial.
 - Sem frames aprovados e viewport definidos, visual regression de produto é N/A; não usar screenshot inferido como baseline.
 

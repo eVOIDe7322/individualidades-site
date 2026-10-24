@@ -32,4 +32,4 @@ Schemas SQL por domínio somente após DOMAIN_MODEL, PERMISSIONS e VERSIONING fe
 
 ## Estado atual
 
-A árvore é documental com slots de responsabilidade. Sem runtime dependencies, Vite, build, lint/typecheck ou supabase/config.toml ativo. BOOTSTRAP_PLAN define como introduzir tudo com versões fixadas e lockfile revisado. Essa separação evita que boilerplate incompleto pareça produto validado.
+`apps/web` contém apenas o shell técnico de RQ-002, sem UI final. `domain` e `contracts` são packages vazios com fronteiras de compilação; database-types existe somente por geração local. Supabase CLI fica fixado no lockfile, `config.toml` usa pg-delta, Auth local está desligada e não há tabela/migration de produto. Versões e comandos reproduzidos ficam em [BOOTSTRAP_PLAN](BOOTSTRAP_PLAN.md). `@supabase/supabase-js` e Radix serão instalados quando um RQ usar os pacotes; nenhum código cliente/server os exige ainda.

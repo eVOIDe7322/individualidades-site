@@ -35,6 +35,10 @@ Fonte: Produto §35 para SEC-001–009. Demais controles são diretrizes técnic
 Before User Created Hook é candidato para barrar criação não autorizada; não basta para bloquear conta existente. Operações Data API, RPC e Edge devem respeitar allowlist e estado atual sem confiar só em claim desatualizada. Fluxo de email/senha, vínculo OAuth e normalização de email precisam de SPEC-004.
 Não habilitar cadastro público para simplificar bootstrap. Primeiro admin e recuperação de acesso são pendências.
 
+### Evidência do RQ-002
+
+Auth local está desabilitada; `.env.example` não contém valores secretos; o bundle técnico não gera source maps nem contém service role/chaves pagas. `db:reset` e `db:types` exigem `project_id = individualidades-site`, ausência de `supabase/.temp/project-ref` e API URL `http://127.0.0.1:54321` ou `http://localhost:54321`; os comandos do CLI usam `--local`. Isso protege somente as operações do bootstrap local e não substitui autorização/RLS de produto.
+
 Supabase Auth usa access tokens JWT curtos e refresh tokens. Revogar refresh token impede renovação futura, mas token já emitido pode continuar válido até expirar; verificar sessão atual em operações sensíveis se uma janela de acesso residual não for aceitável. Não usar user_metadata para papéis; conferir origem e atualidade de claims. As referências consultadas e opções estão em [SPEC-014](spec/SPEC-014.md), [SPEC-004](spec/SPEC-004.md) e [SOURCES](SOURCES.md).
 
 ## Limites e ameaça

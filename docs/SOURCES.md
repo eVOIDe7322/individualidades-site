@@ -31,4 +31,11 @@ Capturas JSON em sources são evidências datadas, não substituem fonte viva. A
 - [Security](https://supabase.com/docs/guides/security), [User management](https://supabase.com/docs/guides/auth/managing-user-data), [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) e [Data API security](https://supabase.com/docs/guides/api/securing-your-api): consultados em 2026-10-24 para SPEC-014; não foi consultado nem alterado projeto Supabase remoto.
 - [Changelog Supabase](https://supabase.com/changelog): o endpoint Markdown retornou formato não suportado na consulta; revisão de mudanças relevantes permanece obrigatória antes de implementação.
 
-Nenhum projeto Supabase remoto foi consultado ou modificado. Sem seleção de engine, configuração definitiva ou schema de produto nesta entrega.
+Nenhum projeto Supabase remoto foi consultado ou modificado. RQ-002 confirmou o CLI local, selecionou pg-delta e validou o stack local vazio; nenhuma alteração remota ou schema de produto foi criado.
+
+## Referências técnicas do bootstrap (2026-10-24)
+
+- [Node.js releases](https://nodejs.org/en/blog/release) e [pnpm installation/compatibility](https://pnpm.io/installation): Node 24 LTS e suporte pnpm 12.
+- [React versions](https://react.dev/versions), [Vite guide](https://vite.dev/guide/) e [TanStack Query installation](https://tanstack.com/query/latest/docs/framework/react/installation): compatibilidade e fluxo da stack web.
+- [Supabase CLI releases](https://github.com/supabase/cli/releases), [config reference](https://supabase.com/docs/guides/local-development/cli/config), [local workflow](https://supabase.com/docs/guides/local-development/cli-workflows) e [declarative schemas](https://supabase.com/docs/guides/local-development/declarative-database-schemas): CLI 2.122.0, execução local e engine pg-delta.
+- Versões exatas das dependências ficam em package.json por workspace e pnpm-lock.yaml; foram consultadas no registry em 2026-10-24. Node.js 24.22.1 LTS é a release corrente consultada; o projeto aceita a linha Node 24, sem fixar patch local.

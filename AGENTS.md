@@ -1,10 +1,10 @@
 # Individualidades — instruções para agentes
 
-Este repositório implementará uma aplicação de fichas de RPG. A fase atual é **SPEC + arquitetura + bootstrap documental**, não implementação da ficha. Estas instruções especializam o AGENTS editorial do diretório pai. O contexto explícito de produto prevalece sobre a hierarquia editorial do pai.
+Este repositório implementará uma aplicação de fichas de RPG. A fundação SPEC/arquitetura foi concluída; a fase atual é **bootstrap técnico RQ-002**, sem implementação da ficha. Estas instruções especializam o AGENTS editorial do diretório pai. O contexto explícito de produto prevalece sobre a hierarquia editorial do pai.
 
 ## Comece aqui
 
-1. Leia [README](README.md), [RQ ativo](docs/rq/README.md), Business Rules citadas e ADRs aplicáveis.
+1. Leia [README](README.md), [RQ ativo](docs/rq/README.md), Business Rules citadas e ADRs aplicáveis. O RQ-002 só autoriza o shell técnico, ambiente local e validações documentadas.
 2. Identifique domínio, testes existentes e impacto em schema, contratos, segurança e frontend.
 3. Consulte as páginas do livro e os comentários Penpot pertinentes antes de alterar comportamento.
 4. Registre ambiguidades como DECISION-REQUIRED em OPEN_DECISIONS; continue trabalho independente.
@@ -57,7 +57,7 @@ RQ vertical mantém docs/domain/contracts/DB/frontend/testes na mesma branch/PR.
 
 ## Comandos e ambiente
 
-Node 24 LTS e pnpm fixado no package.json. Hoje apenas pnpm check e pnpm check:docs estão implementados; validam documentação, não aplicação. Consulte docs/BOOTSTRAP_PLAN.md para comandos planejados.
+Node 24 LTS e pnpm 12.15.0 fixado em package.json. `pnpm check` valida docs, fronteiras, lint, typecheck, unidade e build; `pnpm test:e2e` executa somente smoke técnico. `pnpm db:*` atua apenas em Supabase LOCAL; consulte docs/BOOTSTRAP_PLAN.md e supabase/AGENTS.md. Não anunciar o placeholder como ficha funcional.
 Não apresentar testes inexistentes como aprovados. Não testar em produção. LOCAL usa dados sintéticos e Supabase local; PRODUCTION não é alvo de reset, seed ou suíte automatizada.
 
 ## Segurança e banco
@@ -69,4 +69,4 @@ Ao alterar schema declarativo, gerar/revisar migration, reset local, testar gran
 ## Definition of Done
 
 Critérios do RQ, regras, fontes e pendências vinculados; typecheck/lint/unidade/DB/RLS/integração/E2E/visual aplicáveis aprovados com evidências; schema+migration verificados; docs atualizadas; nenhum TODO crítico oculto. Justificar N/A. Sem baseline visual inferida ou aceite baseado em “parecido”.
-Nesta fase: links e IDs verificáveis, limites de cobertura explícitos, fonte preservada, nenhuma funcionalidade final.
+O bootstrap técnico está em `rq/002-technical-bootstrap`; comandos implementados nesta branch devem ser descritos como bootstrap, não como aplicação de produto. Links/IDs documentais permanecem verificáveis e o PDF de referência preservado byte a byte.

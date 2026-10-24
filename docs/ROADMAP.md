@@ -4,7 +4,7 @@ Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência 
 
 | Épico | Capacidade provável | Gates e saídas esperadas |
 | --- | --- | --- |
-| EPIC-BOOTSTRAP | [RQ-002 técnico em DRAFT](rq/RQ-002-technical-bootstrap.md), ambiente reproduzível | BOOTSTRAP_PLAN, SPEC-014/018 fechadas para este escopo; SPA técnica/strict/lint/testes/CI/Supabase local sem UI final |
+| EPIC-BOOTSTRAP | [RQ-002 técnico concluído](rq/RQ-002-technical-bootstrap.md), ambiente reproduzível | SPA técnica/strict/lint/testes/CI/Supabase local sem UI final; build não equivale a release de produto |
 | EPIC-ACCESS | Login restrito, allowlist, estado e administração inicial | SPEC-004/006/014/015/016; primeiro admin; enforcement e casos negativos |
 | EPIC-TEMPLATES | Template oficial versionado e criação da ficha | SPEC-005/006/008/012; origem e owners iniciais fechados |
 | EPIC-SHEET | Casca fiel e campos de ficha; persistência revisionada/offline | SPEC-005/012/013/017; CALCs específicos reconciliados; acesso seguro |

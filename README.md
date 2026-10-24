@@ -2,9 +2,9 @@
 
 Aplicação web para criar fichas de RPG a partir de templates versionados, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
 
-**Fase atual: especificação e arquitetura. Não existe aplicação executável, banco de produto, autenticação ou UI final.** A stack foi escolhida; dependências de runtime serão instaladas no bootstrap técnico.
+**Fase atual: bootstrap técnico concluído em `rq/002-technical-bootstrap`.** Existe uma SPA técnica de placeholder e uma stack Supabase LOCAL reproduzível. Não existe ficha funcional, banco de produto, autenticação de produto ou UI final.
 
-Entrega atual: [relatório de fundação com cobertura, pendências e validações](docs/FOUNDATION_REPORT.md).
+Fundação documental: [relatório da entrega inicial](docs/FOUNDATION_REPORT.md). Ambiente técnico e comandos: [plano de bootstrap](docs/BOOTSTRAP_PLAN.md).
 
 ## Comece por estas fontes
 
@@ -23,20 +23,28 @@ Entrega atual: [relatório de fundação com cobertura, pendências e validaçõ
 | Qual a próxima entrega técnica? | [Bootstrap](docs/BOOTSTRAP_PLAN.md) |
 | Qual era o workspace? | [Auditoria](docs/WORKSPACE_AUDIT.md) |
 
-## Executar a validação disponível
+## Ambiente local
 
-Requer Node 24 e pnpm da versão indicada em package.json. A validação não requer secrets, rede, Docker ou dependências de aplicação.
+Requer Node 24, pnpm 12.15.0, Git e Docker Desktop para as tarefas Supabase. Nenhum secret ou projeto remoto é necessário.
 
 ```sh
-node scripts/check-docs.mjs
+pnpm install --frozen-lockfile
+pnpm dev
 pnpm check
+pnpm test:e2e
+pnpm db:start
+pnpm db:reset
+pnpm db:types
+pnpm db:stop
 ```
 
-O lockfile registra apenas o workspace documental. pnpm dev/build/test/db:* ainda são **planejados**, com escopo e critérios em BOOTSTRAP_PLAN. Não há servidor para iniciar nesta entrega.
+Instale o navegador E2E uma vez com `pnpm exec playwright install chromium`. `pnpm check` roda documentação, fronteiras, lint, typecheck, unidade e build. `pnpm run ci` acrescenta o smoke E2E. Use `pnpm run ci` porque `pnpm ci` é reservado pelo pnpm para instalação congelada. Os comandos de DB usam o CLI fixado e só atuam na instância local; `db:reset` e `db:types` verificam project ID, vínculo e endereço loopback antes de operar.
+
+O placeholder serve apenas para verificar a execução técnica e não é referência visual. A stack Supabase local não possui schema de produto nem dados de seed.
 
 ## Estrutura
 
-apps/web: SPA futura; packages/domain: regras puras; packages/contracts: contratos Zod; packages/database-types: tipos gerados; supabase: backend; docs: requisitos/fontes; tests/e2e: jornadas e comparação visual futura; references: livro preservado; scripts: verificações e extração.
+apps/web: SPA técnica e futura UI por feature; packages/domain: regras puras; packages/contracts: contratos Zod; packages/database-types: tipos gerados; supabase: backend local/de produto; docs: requisitos/fontes; tests/e2e: smoke e jornadas futuras; references: livro preservado; scripts: verificações e segurança local.
 Não criamos pastas de todas as features nem tabelas especulativas. Sua expansão seguirá RQs verticais fechados.
 
 Decisões aprovadas no contexto estão registradas como aceitas nas ADRs. SPECs em DRAFT não estão aprovadas. Pendência bloqueia apenas a capacidade afetada. Nenhuma alteração foi feita no Penpot.

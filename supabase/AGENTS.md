@@ -1,17 +1,18 @@
 # Backend Supabase — instruções
 
-Leia ../AGENTS.md, PERMISSIONS, SECURITY, VERSIONING e DATA_MODEL antes de implementar. Hoje não há banco de produto nem config ativo. Não conectar produção por conveniência.
+Leia ../AGENTS.md, PERMISSIONS, SECURITY, VERSIONING e DATA_MODEL antes de implementar. Há configuração e stack Supabase LOCAL vazias; não há schema de produto nem projeto remoto vinculado. Não conectar produção por conveniência.
 
-## Workflow futuro
+## Bootstrap técnico atual e workflow futuro
 
-1. Fechar domínio, regras, matriz de permissões e versão do RQ afetado.
-2. Carregar skills Supabase e Postgres aplicáveis e consultar docs atuais.
-3. Fixar CLI e consultar --help. Escolher/documentar engine declarativo; comandos variam por versão.
-4. Editar estado desejado em schemas por domínio, com ordem explícita de dependências em config.toml.
-5. Gerar migration pelo fluxo declarativo suportado pela engine, revisar SQL/dados/grants/RLS. Não começar por migration manual desconectada do estado atual.
-6. Recriar LOCAL por migrations+seed, validar equivalência com estado declarativo e pgTAP.
-7. Gerar tipos locais em packages/database-types; cabeçalho GENERATED FILE — DO NOT EDIT MANUALLY. Revisar diff gerado.
-8. Rodar integrações de Edge Functions e suíte pertinente.
+1. No bootstrap técnico, manter apenas config/serviços locais vazios; sem SQL de produto, Auth, policies, link ou secret.
+2. Para qualquer RQ de banco posterior, fechar domínio, regras, matriz de permissões e versão do RQ afetado.
+3. Carregar skills Supabase e Postgres aplicáveis e consultar docs atuais.
+4. Fixar CLI e consultar `--help`. O bootstrap usa Supabase CLI 2.122.0 e pg-delta; comandos variam por versão.
+5. Editar estado desejado em schemas por domínio; com pg-delta a ordenação é resolvida pelo engine. Não adicionar `schema_paths` legado.
+6. Gerar migration com `supabase db schema declarative sync`, revisar SQL/dados/grants/RLS e validar com `pnpm db:reset` (LOCAL).
+7. Recriar LOCAL por migrations+seed e validar equivalência declarativa e pgTAP.
+8. Gerar tipos locais em packages/database-types com `pnpm db:types`; cabeçalho GENERATED FILE — DO NOT EDIT MANUALLY. Revisar diff gerado.
+9. Rodar integrações de Edge Functions e suíte pertinente.
 
 Schema atual vive em schemas; história em migrations. Não reconstruir intenção lendo centenas de migrations.
 Não escrever SQL agora para preencher diretórios. Escolha de tabela/tipo/constraint/política também exige skill de boas práticas Postgres antes de autoria.

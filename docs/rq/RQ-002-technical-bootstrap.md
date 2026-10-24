@@ -2,11 +2,11 @@
 
 ## Status
 
-READY — escopo técnico do bootstrap especificado; implementação autorizada após integração local da fundação e abertura da branch rq/002-technical-bootstrap. Não iniciar diretamente em main. Sem push ou deploy.
+DONE — shell e ambiente local implantados e verificados nesta branch dedicada. Isso conclui somente o bootstrap técnico; não aprova release, regra de produto, tela final ou escopo da ficha. Sem push ou deploy.
 
 ## Context
 
-O repositório tem documentação, validador documental e esqueleto de diretórios; não há aplicação executável, runtime tests ou ambiente Supabase local comprovado. O usuário definiu React 19, TypeScript strict, Vite, TanStack Query, Zod, Radix, CSS Modules, Supabase, Node 24 e pnpm Workspaces.
+Na abertura, o repositório tinha documentação e slots de diretórios, sem runtime. O contexto definiu React 19, TypeScript strict, Vite, TanStack Query, Zod, Radix, CSS Modules, Supabase, Node 24 e pnpm Workspaces. O bootstrap entrega só a infraestrutura mínima para RQs futuros.
 
 Este RQ propõe a menor estrutura executável e verificável para desenvolvimento futuro por agentes. Não implementa autenticação, ficha ou UI final. Fontes: [BOOTSTRAP_PLAN](../BOOTSTRAP_PLAN.md), [SPEC-001](../spec/SPEC-001.md), [SPEC-014](../spec/SPEC-014.md) e [SPEC-018](../spec/SPEC-018.md).
 
@@ -29,7 +29,7 @@ Em checkout limpo, instalar dependências com lockfile congelado, iniciar um she
 - SPEC-018: critérios de install/check/build/smoke/local DB para bootstrap documentados; validar comandos reais na implementação.
 - SPEC-015/016 são dependências somente se o RQ passar a criar schema/API de produto; expansão exige novo escopo.
 
-Pendências: pesquisar versões compatíveis e comandos atuais imediatamente antes de implementar; provar localmente o mecanismo declarativo/CLI do Supabase. DECISION-018/019/022/034 bloqueiam RQs de produto, mas não este ambiente vazio.
+Versões e comandos foram conferidos antes da implementação e registrados em [BOOTSTRAP_PLAN](../BOOTSTRAP_PLAN.md). DECISION-018/019/022/034 continuam abertas para RQs de produto; não bloqueavam este ambiente vazio.
 
 ## Related ADRs
 
@@ -93,17 +93,17 @@ Supabase CLI e serviço LOCAL somente. Provar que supabase start, stop e db rese
 
 Matriz a fechar em SPEC-018:
 
-| Critério | Evidência futura |
-| --- | --- |
-| 1, 7 | install congelado em checkout limpo e instruções reproduzidas |
-| 2 | logs dos comandos root e CI; comando ausente não retorna sucesso vazio |
-| 3 | typecheck/build e teste automatizado das fronteiras de import |
-| 4 | busca/revisão do bundle de produção e source maps, com zero secrets |
-| 5 | Playwright smoke da inicialização técnica, sem baseline visual de produto |
-| 6 | Supabase CLI local start/stop/reset, inspeção de ambiente e sentinela de URL não local |
-| 8 | diff/documentação e SPEC-001/014/018; revisão de dependências e arquivos gerados |
+| Critério | Evidência executada | Resultado |
+| --- | --- | --- |
+| 1, 7 | `pnpm install --frozen-lockfile` em cópia temporária limpa dos manifests/lockfile; documentação descreve versões e comandos | PASS |
+| 2 | `pnpm check`, `pnpm test:e2e` e `pnpm run ci`; scripts têm responsabilidade real | PASS |
+| 3 | domain/contracts/web typecheck; teste de fronteiras; testes negativos de URL/projeto local | PASS |
+| 4 | build com source maps desativados e scan de marcadores de service role/chaves pagas | PASS |
+| 5 | Playwright Chromium confirma placeholder pelo Router/Query shell, sem baseline visual | PASS |
+| 6 | Supabase 2.122.0 local `start`, wrapper `db:reset`, wrapper `db:types`, `stop`; URL remota/porta/projeto rejeitados em testes | PASS |
+| 8 | Revisão de diff/config/docs: sem funcionalidade, fórmula, tabela, RLS, catálogo ou UI de produto | PASS |
 
-Não executar essas suites ao redigir este RQ; elas só existem após implementação. pgTAP/RLS de produto, E2E funcional e visual regression são N/A por ausência de schema, jornadas e frames aprovados.
+pgTAP/RLS de produto, E2E funcional e visual regression são N/A por ausência de schema, jornadas e frames aprovados. `pnpm ci` é comando nativo de instalação congelada do pnpm; a rotina do repositório chama-se `pnpm run ci`.
 
 ## Dependencies
 
@@ -118,4 +118,4 @@ Sem dados legados e sem schema de produto. Config/migrations de infraestrutura s
 
 ## Definition of Done
 
-Critérios executados em checkout limpo; dependências justificadas e fixadas; install congelado; lint/typecheck/unit/build/local Supabase aplicáveis passam; segredo ausente do bundle; docs e comandos conferidos; N/A registrados; nenhum código de produto, schema funcional ou baseline visual inferida.
+Critérios aplicáveis passaram; instalação congelada reproduzida; dependências justificadas e fixadas; lint/typecheck/unit/build/E2E/Supabase local passaram; scan de bundle sem marcadores proibidos ou source maps; docs e comandos conferidos; N/A registrados; nenhum código de produto, schema funcional ou baseline visual inferida.

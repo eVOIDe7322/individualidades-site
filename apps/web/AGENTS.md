@@ -20,4 +20,4 @@ Não duplicar DTOs compartilhados; contracts usa Zod; database-types é gerado. 
 Ler comentários antes de implementar cada frame. Registrar file/page/node e estado aprovado; não inferir fluxo ou responsividade. Valores de exemplo não viram regras. Só automatizar CALC explícito validado com livro.
 Respeitar foco, teclado, nomes acessíveis e estados de erro/leitura. Reutilizar editores entre oficial/privado/instância, com operação/contexto autorizado separado.
 RTL para comportamento; Playwright E2E e visual nos estados aprovados. “Parece parecido” não é aceite. Sem baseline inventada.
-Não criar UI final nesta fase documental. Pasta src está reservada; configuração de runtime será criada no bootstrap técnico.
+Não criar UI final no bootstrap técnico. O shell atual é apenas um placeholder para smoke tests; não é baseline de design nem tela aprovada.

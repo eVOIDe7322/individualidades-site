@@ -2,4 +2,4 @@
 
 GENERATED FILE — DO NOT EDIT MANUALLY
 
-Este package será exclusivamente gerado do Supabase/PostgreSQL. Nenhum tipo Database foi escrito à mão. O bootstrap criará gerador local que prefixa o aviso acima e valida diff; não publicar tipo vazio que pareça schema real. Ver ../../supabase/AGENTS.md.
+Este package é exclusivamente gerado do Supabase/PostgreSQL. `src/database.types.ts` foi produzido pelo CLI 2.122.0 a partir do Supabase LOCAL sem schema de produto; inclui apenas os schemas padrão vazios. Regere com `pnpm db:types`; nunca edite manualmente. Ver ../../supabase/AGENTS.md.

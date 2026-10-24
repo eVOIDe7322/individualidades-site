@@ -1,6 +1,6 @@
 # SPEC-018 — Estratégia de testes
 
-Status: DRAFT geral — critérios do bootstrap registrados; suites completas de produto e CI continuam pendentes.
+Status: DRAFT geral — RQ-002 de bootstrap técnico validado; suites completas de produto e CI continuam pendentes.
 
 ## Objetivo
 
@@ -8,23 +8,23 @@ Vincular regra, cenário, camada, ambiente e evidência para cada RQ. Não consi
 
 ## Estratégia por fase
 
-### Fase documental atual
+### Entregável documental RQ-001
 
-- Executável hoje: pnpm check / check:docs. Valida referências locais, IDs, integridade do PDF e cobertura documentada; não valida semântica do livro, layout Penpot ou runtime.
+- `pnpm check:docs` valida referências locais, IDs, integridade do PDF e cobertura documentada; não valida semântica do livro, layout Penpot ou runtime.
 - Revisão semântica: amostragem por seção/página e comentários pertinentes, com limites de leitura declarados.
-- Unit/DB/E2E/visual: N/A enquanto não houver aplicação, domínio executável, schema ou frame aprovado.
+- Unit/DB/E2E/visual eram N/A no escopo de RQ-001, antes do shell técnico de RQ-002.
 
 ### Bootstrap técnico
 
-- Instalação reproduzível com pnpm install --frozen-lockfile em checkout limpo e Node/pnpm fixados.
-- Lint, typecheck e build verificam todas as fronteiras dos workspaces e ausência de segredos no bundle.
-- Teste de domínio comprova isolamento do pacote sem React, DOM, browser ou Supabase; contrato comprova Zod no runtime e resolução de imports compartilhados.
-- Supabase local: provar inicialização/reset apenas local, execução idempotente de seed sintético e geração reprodutível de tipos quando schema declarado existir.
-- Smoke E2E testa inicialização técnica da SPA apenas se houver shell; não representa jornada de produto nem aprovação visual.
+- Instalação com `pnpm install --frozen-lockfile`; Node 24 e pnpm 12.15.0 fixados.
+- `pnpm check` passa documentação, fronteiras, lint, typecheck, teste unitário, build e verificação de bundle; `pnpm run ci` acrescenta o smoke E2E (`pnpm ci` é reservado pelo pnpm para install congelado).
+- Packages domain/contracts compilam sem DOM/React; imports proibidos são verificados pelo script de fronteiras. Não há domínio ou contratos funcionais a testar.
+- Supabase local: `start`, `db reset --local`, `gen types --local` e `stop` passaram; seed não insere dados e os tipos refletem apenas schema local padrão sem tabelas de produto.
+- Smoke E2E Playwright passa para a inicialização do placeholder técnico; não representa jornada de produto nem aprovação visual.
 - DB/RLS/pgTAP: N/A no bootstrap sem schema de produto. Não criar tabela apenas para fazer suite passar.
 - Visual regression: N/A até SPEC-017 e frames de referência aprovados (DECISION-024).
 
-Fechamento limitado para RQ-002: os critérios de install, fronteiras, build, bundle, shell e Supabase local acima são aplicáveis. Os caminhos/comandos exatos serão aceitos somente após implementação real e reprodução em checkout limpo; não presumir que scripts planejados já existem. E2E é somente smoke técnico, sem jornada funcional.
+Fechamento limitado para RQ-002: install congelado, `pnpm check`, `pnpm test:e2e` e ciclo Supabase local foram reproduzidos. O build não gera source maps e seu scan não encontrou marcadores de service role ou chaves pagas. Suites DB/RLS de produto, integrações Edge, E2E de jornada e visual regression continuam N/A.
 
 ### RQ de produto
 
