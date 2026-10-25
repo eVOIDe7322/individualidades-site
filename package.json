@@ -16,7 +16,7 @@
     "typecheck": "pnpm --recursive --if-present typecheck",
     "test": "pnpm test:unit",
     "test:unit": "pnpm --recursive --if-present test:unit && node --test scripts/supabase-local.test.mjs",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/test-e2e.mjs",
     "build": "pnpm --recursive --if-present build",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
