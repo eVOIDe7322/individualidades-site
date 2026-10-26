@@ -90,6 +90,7 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-012.
 - Possible options: Por save; lote; por operação.
 - Current recommendation: Definir com volume esperado, sem fixação permanente.
+- Partial decision (2026-10-26, direção UX explícita): restaurar cria nova revisão e preserva revisões posteriores. Frequência, granularidade, prazo exato, autorização para restaurar e concorrência continuam abertos; ver CORE-HISTORY-005 e CORE_UX_DESIGN_ARCHITECTURE.
 - Status: DECISION-REQUIRED / OPEN.
 
 ## DECISION-009 — Offline concorrente
@@ -140,6 +141,7 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-014/015.
 - Possible options: Eventos mínimos; trilha ampliada.
 - Current recommendation: Preservar mínimos de exclusão já aceitos.
+- Scope note (2026-10-26): a decisão do produto de permitir que Owner/Editor leiam o histórico de alterações da ficha, semelhante ao histórico do Google Sheets, foi registrada em SPEC-006/012. Ela não define eventos/detalhes de auditoria administrativa e de segurança, retenção desses logs ou acesso de operadores; esta DECISION continua aberta.
 - Status: DECISION-REQUIRED / OPEN.
 
 ## DECISION-014 — Exportação/importação
@@ -566,4 +568,44 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes de um RQ que modele múltiplas ativações simultâneas ou automatize duração/renovação desses efeitos.
 - Possible options: Manter aplicação e controle manuais; renovar duração do bônus sem acumular valor; descartar novas concessões enquanto efeito ativo; outra decisão explícita do Mestre/produto por efeito.
 - Current recommendation: Manter controle manual, respeitar apenas as regras explícitas de não acúmulo/conservação do maior total e não extrapolar duração ou comportamento entre os três benefícios.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-057 — Persistência de dados específicos por RPG
+
+- Question: Como compor metadados Core e dados tipados/validáveis de cada sistema?
+- Context: ADR-018; DATA_MODEL; solicitação multi-RPG itens 17–18.
+- Why it matters: Consulta, relações, RLS, validação server-side, revisão atômica e migrations precisam funcionar sem Core mecânico nem JSON irrestrito.
+- When it must be decided: Antes do RQ que persistir dados de RPG; não bloqueia adequação documental/tooling.
+- Possible options: Relacional por módulo/agregado; payload rigorosamente validado/versionado; híbrido com responsabilidade única por valor.
+- Current recommendation: Comparar com consultas e invariantes concretos do primeiro módulo; não escolher ainda.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-058 — Versões e compatibilidade de RpgSystem
+
+- Question: Como relacionar versões do módulo, ruleset, TemplateVersion, payload, conteúdo e comando offline; como resolver versões antigas ou sem suporte?
+- Context: ADR-018; SPEC-008/012/013/015/016.
+- Why it matters: Trocar implementação não pode reinterpretar fichas antigas nem aceitar payload de outro sistema.
+- When it must be decided: Antes de persistir/renderizar dados versionados ou sincronizar comandos dependentes; registry mínimo de metadados não exige SDK.
+- Possible options: Matriz explícita por módulo; adaptadores/migrações por capacidade; referência versionada com compatibilidade declarada. Não escolher formato agora.
+- Current recommendation: Preservar proveniência; sem migração silenciosa ou fallback para Individualidades; nenhuma entidade SystemVersion física é aprovada ainda.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-059 — Ciclo e administração de sistemas suportados
+
+- Question: Quais estados de sistema, critérios de publicação/retirada, autoridade administrativa e efeito sobre fichas existentes serão necessários?
+- Context: Solicitação multi-RPG itens 3, 14, 19; registry e dados administrados não devem divergir.
+- Why it matters: Um sistema declarado ativo sem renderer/validador ou template compatível pode gerar fichas inutilizáveis.
+- When it must be decided: Antes de implementar gestão/publicação de sistemas ou retirada; não para inventariar o primeiro módulo.
+- Possible options: Registro compilado administrado por release; catálogo persistido conciliado com módulos compilados. Sem criação arbitrária de RPG pelo usuário.
+- Current recommendation: Registry inicial mínimo; não criar runtime de plugins nem status enum definitivo. Separar retirada de novas criações de acesso a fichas existentes quando o fluxo for fechado.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-060 — Nome da plataforma e namespace técnico
+
+- Question: Qual nome público e namespace de packages substituirá, se necessário, a marca histórica Individualidades?
+- Context: Produto agora multi-RPG; repo e bootstrap integrado têm nomes históricos.
+- Why it matters: Renomeação envolve manifests, imports, lockfile, CI, diretórios/worktrees e possivelmente projeto local; não é apenas troca editorial.
+- When it must be decided: Antes de rebranding ou renomeação técnica; não bloqueia fronteiras Core/módulos nem um nome descritivo na documentação.
+- Possible options: Manter namespace técnico legado temporariamente; adotar novo nome aprovado em mudança rastreada.
+- Current recommendation: Usar “plataforma de fichas RPG” na descrição; preservar repo/packages/IDs/infra até decisão explícita. Não inventar marca ou renomear projeto Supabase agora.
 - Status: DECISION-REQUIRED / OPEN.

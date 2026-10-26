@@ -1,5 +1,9 @@
 # SPEC-017 — Design System
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Penpot legado é RPG System Individualidades / Sheet UI Character Sheet. A nova página CORE PLATFORM / APP SHELL tem 50 boards REVIEW, incluindo login/recuperação, conforme autorização explícita do usuário para criar design. [Design Architecture](../CORE_UX_DESIGN_ARCHITECTURE.md) documenta propostas e limites. Componentes específicos não se tornam shared/ui por semelhança visual; proposta desenhada não é baseline aprovada.
+
 Status: DRAFT — especificação parcial; não autoriza implementação visual final.
 
 ## Objetivo

@@ -1,5 +1,7 @@
 # Compartilhamento
 
+Scope: CORE. Sharing é único para todas as Sheets, por sheet_id; não depende de personagem, Técnica ou renderer. Nenhum módulo implementa seu próprio mecanismo de links/sessões/permissões.
+
 Regras SHARE-001–004, CHAR-001–004, SEC-001/004/005/009/014/019. A especificação da capacidade está em [SPEC-007](spec/SPEC-007.md) e depende da matriz [SPEC-006](spec/SPEC-006.md).
 
 Compartilhamento individual usa membership OWNER/EDITOR/VIEWER. Convite, aceite, mudança de papel, saída e autoridade de compartilhar continuam indefinidos. Links são concessões revogáveis, com senha/expiração/persistência opcionais; não equivalem automaticamente a membership permanente, identidade autenticada ou acesso allowlisted. Elegibilidade e capacidade do link dependem de DECISION-017.

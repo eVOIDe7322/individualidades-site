@@ -1,5 +1,9 @@
 # SPEC-019 — Deployment e operação
 
+Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Deploy continua uma SPA e backend Supabase; módulos compilados com o produto. Nada de microserviços, microfrontend ou plugin runtime. Bootstrap existente precisa de revisão de adequação antes de declarar arquitetura multi-RPG verificada.
+
 Status: DRAFT — limites e gates conhecidos; hosting e runbook de produção ainda não aprovados.
 
 ## Objetivo

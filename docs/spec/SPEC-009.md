@@ -1,5 +1,9 @@
 # SPEC-009 — Conteúdo oficial
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Governança, identidade, system_id e versão são Core. Categorias do livro abaixo são de Individualidades. Tipos são definidos no namespace de cada sistema, sem enum global de todos os RPGs.
+
 Status: DRAFT — categorias e critérios de curadoria identificados; catálogo e governança não aprovados.
 
 ## Objetivo

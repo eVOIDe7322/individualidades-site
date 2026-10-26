@@ -21,3 +21,9 @@ Ler comentários antes de implementar cada frame. Registrar file/page/node e est
 Respeitar foco, teclado, nomes acessíveis e estados de erro/leitura. Reutilizar editores entre oficial/privado/instância, com operação/contexto autorizado separado.
 RTL para comportamento; Playwright E2E e visual nos estados aprovados. “Parece parecido” não é aceite. Sem baseline inventada.
 Não criar UI final nesta fase documental. Pasta src está reservada; configuração de runtime será criada no bootstrap técnico.
+
+## Fronteira multi-RPG
+
+Features gerais: authentication, dashboard, sheets, templates, sharing, permissions, history, trash, library, settings, admin. equipment/techniques/talents/quirks/progression/sheet específicos vivem em features/systems/individualidades. Shared/ui não recebe regras ou editores do módulo.
+
+src/app faz composição de registro de sistemas e renderers compilados; Sheet.system_id decide renderer conhecido, sem fallback para Individualidades nem plugin runtime. Features genéricas recebem a fronteira pública composta e não importam módulo específico. Dashboard/biblioteca/admin têm contexto de sistema, com autorização central. Penpot atual é só Character Sheet de Individualidades; shell Core precisa de fontes próprias.

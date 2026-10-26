@@ -1,5 +1,9 @@
 # SPEC-018 — Estratégia de testes
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Testar fronteiras Core → systems proibidas, consistência de sistema/origem, isolamento de biblioteca e permissão equivalente em Sheet de qualquer sistema. Um segundo ID sintético pode ser usado só em teste de negação, sem implementar novo RPG. Nenhuma suíte multi-RPG foi executada nesta entrega documental.
+
 Status: DRAFT geral — critérios do bootstrap registrados; suites completas de produto e CI continuam pendentes.
 
 ## Objetivo

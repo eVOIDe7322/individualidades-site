@@ -1,5 +1,9 @@
 # SPEC-016 — Fronteiras de API
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Comandos genéricos e payloads específicos ficam em contracts/core e contracts/systems/<id>. Servidor resolve sistema/versão da origem confiável e aplica autorização central + validação do módulo; domínio não importa transporte. Runtime Edge continua exigindo prova no bootstrap.
+
 Status: DRAFT — limites arquiteturais registrados; contratos e endpoints só serão definidos por RQ com domínio fechado.
 
 ## Objetivo

@@ -1,5 +1,9 @@
 # SPEC-003 — Mapa de domínio
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+O mapa específico de personagem/atributos/Técnicas abaixo pertence exclusivamente a systems/individualidades. As relações genéricas e a direção Core ← módulo estão em DOMAIN_MODEL e ADR-018. Não derivar agregado universal desse mapa.
+
 Status: DRAFT — mapa conceitual do primeiro fluxo; não define tabelas nem fecha o domínio RPG completo.
 
 ## Objetivo

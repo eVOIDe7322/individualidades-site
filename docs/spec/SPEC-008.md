@@ -1,5 +1,9 @@
 # SPEC-008 — Templates
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Template pertence a RpgSystem e TemplateVersion pertence a Template. Sheet preserva os três vínculos consistentes. O Core governa criação/proveniência; estrutura interna é do módulo. Primeiro template oficial é de Individualidades.
+
 Status: DRAFT — governança inicial definida; aprovação visual e preservação física da versão pendentes.
 
 ## Objetivo
@@ -12,7 +16,7 @@ Especificar catálogo, versão publicada, seleção e criação de fichas a part
 - Deve existir ao menos um template oficial Individualidades (TEMPLATE-002).
 - A criação registra `template_id` e `template_version` efetivamente selecionados.
 - Nova versão não altera silenciosamente fichas existentes; migração, se criada, será operação explícita (TEMPLATE-003).
-- `template_version` é independente de `character_revision`, `ruleset_version`, `schema_version` e `content_version` (VERSION-001).
+- `template_version` é independente de `sheet_revision`, `ruleset_version`, `schema_version` e `content_version` (VERSION-001).
 - Somente System Admin persistido publica/retira versão oficial no fluxo inicial; versões publicadas são imutáveis e retirada impede novas criações sem alterar fichas existentes (TEMPLATE-004).
 - Penpot não é prova de aprovação: só uma versão de template formalmente aprovada e elegível pode ser apresentada como origem de criação (DECISION-024).
 

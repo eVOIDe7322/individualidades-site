@@ -1,5 +1,7 @@
 # Inventário inicial de cálculos explicitamente indicados
 
+Scope: SYSTEM/INDIVIDUALIDADES. Fichas CALC desta página são específicas do sistema; a política genérica de automação está nos aliases CORE-AUTOMATION-001/002. Nenhuma fórmula ou pendência foi alterada pela separação multi-RPG.
+
 CALC-001/002 são regras gerais em BUSINESS_RULES. Identificadores de cálculos individuais começam em **CALC-101** para não colidir. Todos abaixo: **DESIGN_INDICATED / NOT_IMPLEMENTATION_READY**. Comentários autorizam intenção de automação; fórmulas, exceções e fontes ainda precisam de validação detalhada. Nenhuma função implementada.
 
 Não é inventário final exaustivo. Temporários, PI bruto, XP, dinheiro, Outros, Talentos/Variante/Personalidade/escolhíveis são manuais conforme notas; texto livre não é linguagem de efeitos.

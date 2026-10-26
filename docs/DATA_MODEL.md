@@ -1,11 +1,13 @@
 # Modelo de dados — registro conceitual
 
+Scope: CROSS-CUTTING. Metadados e autorização de Sheet pertencem ao Core; dados de RPG pertencem ao respectivo módulo. system_id identifica escopo de domínio e nunca concede acesso. ADR-018 não escolhe a estratégia física.
+
 Status: **DRAFT; nenhum esquema de tabelas, coluna ou enum está aprovado ou implementado.** Esta página registra conceitos e invariantes antes da escolha de armazenamento.
 
 ## Ordem de modelagem
 
 ```text
-fonte do livro / decisão de produto / Penpot
+decisão de produto Core / livro do módulo / Penpot escopado
 → glossário e regra identificada
 → conceito e relação
 → permissão por operação
@@ -28,18 +30,20 @@ Não criar uma tabela por formulário, aba, tipo de conteúdo ou frame. Também 
 | Identidade e acesso | Autorização de administrador e IA | Capacidades protegidas, persistidas e separadas | Admin não ganha ownership; chamadas pagas exigem caminho server-side | DECISION-019/012; SPEC-004/014/016 |
 | Ficha | Ficha/arquivo colaborativo | Recurso de produto; composição física ainda não decidida | ACTIVE/TRASHED, sem arquivamento; criada só de template | SPEC-005/006/008; DECISION-004/005/034 |
 | Ficha | Membership | Relação `user_id` ↔ ficha + papel | Pode haver vários OWNERs; OWNER edita/exclui, EDITOR edita/não exclui, VIEWER consulta | DECISION-001/002/003/034; SPEC-006 |
-| Ficha | Dados do personagem RPG | Conteúdo associado à ficha, possivelmente composto | Cinco abas representam o mesmo personagem; dados e papéis são domínios distintos | SPEC-003/011; DECISION-026; cardinalidade física não assumida |
-| Ficha | Identificação (nome/campanha) | Campos de texto compartilhados entre abas | Editáveis conforme PENPOT-001/002; sem catálogo/comportamento adicional inferido | SPEC-005/017 |
-| Ficha | Valores de personagem (nível/atributos e demais campos) | Dados estruturados/manuais ou derivados conforme especificação | Sete atributos; valor exibido e significado conforme livro; automação só com CALC aprovado | SPEC-003/011/017; CALC individual |
+| Individualidades | Dados do personagem RPG | Conteúdo associado à ficha, possivelmente composto | Cinco abas representam o mesmo personagem; dados e papéis são domínios distintos | SPEC-003/011; DECISION-026; cardinalidade física não assumida |
+| Individualidades | Identificação apresentada (nome/campanha) | Campos de texto compartilhados entre abas | Editáveis conforme PENPOT-001/002; sem catálogo/comportamento adicional inferido | SPEC-005/017 |
+| Individualidades | Valores de personagem (nível/atributos e demais campos) | Dados estruturados/manuais ou derivados conforme especificação | Sete atributos; valor exibido e significado conforme livro; automação só com CALC aprovado | SPEC-003/011/017; CALC individual |
 | Template | Template oficial + versão | Definição governada e proveniência imutável a garantir | Somente template origina ficha; ficha preserva versão; publicação não migra ficha antiga silenciosamente | DECISION-022/036; SPEC-008/012 |
-| Conteúdo | Definição oficial | Catálogo administrado/versionado | Derivada do livro e validada por categoria; exemplo não vira registro oficial | DECISION-021/022/024/025; SPEC-009/011/012 |
+| Conteúdo | Definição oficial | Catálogo administrado/versionado por sistema | Estrutura específica do módulo; em Individualidades derivada do livro e validada por categoria; exemplo não vira registro oficial | DECISION-021/022/024/025; SPEC-009/011/012 |
 | Conteúdo | Definição privada | Biblioteca exclusiva do criador (`owner_id`/`user_id`) | RLS impede outro usuário de listar/ler/alterar; não conceder exceção admin implícita | SPEC-006/010/014/SECURITY |
 | Conteúdo | Instância/snapshot na ficha | Dados independentes associados à ficha | Membros veem instância conforme permissão; não atravessar para biblioteca privada; origem não propaga silenciosamente | DECISION-037 se atualização explícita; SPEC-010/012/015 |
 | Compartilhamento | Link/concessão + sessões derivadas | Dados de concessão, verificação e revogação server-side | Senha fora do URL/sem plaintext; sessões expiram/revogam; link não é membership por padrão | DECISION-003/005/017/023/035; SPEC-007/014/019 |
 | Histórico | Revisão da ficha | Marcador de concorrência e proveniência por ficha | Separada de todos os demais eixos de versão; escrita obsoleta não substitui estado atual silenciosamente | DECISION-007/008; SPEC-012/013 |
-| Histórico | Snapshot histórico | Estado recuperável/auditável conforme política da capacidade | `character_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias; sem fixação permanente implícita | DECISION-008/013/020; SPEC-012/014 |
+| Histórico | Snapshot histórico | Estado recuperável/auditável conforme política da capacidade | `sheet_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias; sem fixação permanente implícita | DECISION-008/013/020; SPEC-012/014 |
 | Operação | Evento de auditoria | Registro de operações relevantes | Exclusão permanente exige ator, timestamp e origem; outros eventos/retensão não definidos | DECISION-013; SPEC-014 |
 | Operação | Uso de API paga/quota | Contabilidade por `user_id` | Autorização e quota antes do provedor; integração de IA não faz parte desta fase | DECISION-012; SPEC-004/014/016 |
+
+`access_allowlist` é uma autorização anterior à conta, indexada semanticamente pelo email completo normalizado conforme AUTH-004 (trim externo e comparação sem distinção de caixa; sem remover pontos ou `+tag`). Não deve carregar `user_id` como identidade, nem conceder papel. Seu objeto físico deve ficar fora da Data API; cliente autenticado/anônimo sem DML ou leitura direta. O hook de Auth recebe apenas execução da função de verificação e leitura mínima da allowlist. Administração exige operação confiável com validação server-side de `is_system_admin`. Campos físicos, constraints e mecanismo de escrita aguardam o RQ; privilégios candidatos e gates de verificação OAuth estão em [SPEC-004](spec/SPEC-004.md#contrato-técnico-candidato--allowlist-e-privilégios).
 
 ## Estado fora do banco de produto
 
@@ -59,14 +63,14 @@ Os identificadores abaixo nomeiam conceitos para rastreabilidade; não aprovam f
 | Relação | Cardinalidade conceitual conhecida | Identificador/proveniência necessária | Limite ou decisão pendente |
 | --- | --- | --- | --- |
 | Identidade ↔ ficha, via membership | Muitos usuários podem pertencer a uma ficha e um usuário pode pertencer a várias fichas | `user_id`, identidade da ficha e papel no vínculo | Composição física; OWNER inicial, saída/remoção de OWNER e alteração de papéis: DECISION-001/002/034 |
-| Ficha → conteúdo de personagem | A ficha contém conteúdo RPG; cardinalidade exata não está fechada | Identidade da ficha; identidade/conteúdo de personagem se necessário ao ciclo de vida | Não assumir 1:1 físico nem que abas sejam registros separados; validar SPEC-003/005 |
+| Sheet → dados do módulo | A ficha contém dados de seu sistema; composição exata depende do módulo | sheet_id/system_id; identidade interna quando necessária ao ciclo de vida | Não presumir personagem em todo sistema, 1:1 físico ou tabela por aba; validar SPEC-003/005 |
 | Versão de template → ficha criada | Uma criação escolhe uma versão; uma versão pode originar várias fichas | Identidade do template e versão selecionada preservadas na ficha | Formato/versionamento de definição e migração explícita: DECISION-022/036 |
 | Usuário → definição privada | Um criador pode possuir várias definições privadas | `user_id` do criador e identidade da definição | Política de remoção/retensão e eventual compartilhamento futuro não aprovados; CONTENT-002 impede leitura cruzada |
 | Definição de conteúdo → instância de ficha | Uma instância pertence à ficha; uma definição pode ser copiada para nenhuma ou várias fichas | Identidade própria da instância, ficha de destino e proveniência/versão quando aplicável | Não exigir dependência viva da origem privada; campos de proveniência e atualização explícita: DECISION-037 |
 | Ficha → revisão aceita | Revisões pertencem ao histórico de uma ficha | Identidade da ficha, revisão aceita, ator e instante | Granularidade e algoritmo de revisão/conflito: DECISION-007/030 |
 | Ficha → snapshot histórico | Snapshot descreve estado de uma ficha em uma revisão | Identidade da ficha, revisão, `created_by_user_id`, `created_at` | Frequência, restauração e retenção detalhada: DECISION-008 |
 | Ficha → link de compartilhamento → sessão | Link concede acesso a uma ficha; sessões derivam de link validado | Identidades de ficha/link/sessão e dados de expiração/revogação | Elegibilidade, capacidade, senha e política de lixeira: DECISION-017/023/035 e SPEC-007 |
-| Personagem → instância ativa de condição | Instância ativa associa-se ao personagem; a definição de catálogo é conceito separado | Identidade da instância/personagem e autoria por revisão da ficha | Instância não precisa referenciar definição oficial; campos, persistência após encerramento e catálogo aguardam SPEC-011/RQ |
+| Individualidades: personagem → instância ativa de condição | Instância ativa associa-se ao personagem do módulo; catálogo é conceito separado | Identidade da instância/personagem e autoria por revisão da Sheet | Não generalizar condições para todos os RPGs; campos e persistência aguardam SPEC-011/RQ |
 
 Nenhum identificador conceitual de conteúdo privado deve ser usado para conceder acesso à biblioteca de origem. A identidade da instância e sua autorização pertencem ao escopo da ficha. Para condições ativas, as operações são individuais (COND-001–003); instâncias não recebem eixo de versão próprio além da revisão aceita da ficha.
 
@@ -75,7 +79,7 @@ Nenhum identificador conceitual de conteúdo privado deve ser usado para concede
 | Eixo | Aplica-se a | Relação permitida | Relação proibida por inferência |
 | --- | --- | --- | --- |
 | `template_version` | Definição de template selecionada na criação | A ficha registra a versão selecionada | Atualizar fichas antigas ao publicar template novo |
-| `character_revision` | Estado colaborativo aceito da ficha | Escritas verificam revisão-base e atribuem ator | Tratar fila local ou cada condição como revisão independente |
+| `sheet_revision` | Estado colaborativo aceito da ficha | Escritas verificam revisão-base e atribuem ator | Tratar fila local ou cada condição como revisão independente |
 | `ruleset_version` | Proveniência do conjunto de regras, se definida | Manter separada quando o produto definir semântica | Supor que seja igual à versão do template |
 | `schema_version` | Formato de persistência/migração | Evolui por mudança técnica controlada | Exibir como versão de regra ou de ficha |
 | `content_version` | Definição/catálogo de conteúdo versionado | Referenciar quando governança e fixação forem decididas | Pressupor que toda ficha fixa automaticamente o catálogo oficial |
@@ -123,3 +127,23 @@ Quando os gates de domínio/permissão/versionamento estiverem fechados para um 
 - Requisitos: SPEC-003/004/005/006/007/008/009/010/011/012/013/014/016.
 - Fontes primárias: `BUSINESS_RULES.md`, `SECURITY.md`, `OPEN_DECISIONS.md`, `docs/book/INVENTORY.md`, `PENPOT_NOTES.md`, `SOURCES.md`.
 - Modelo físico permanece futuro; nenhum destes documentos autoriza por si só criar migration.
+
+## Relações multi-RPG obrigatórias
+
+RpgSystem 1:N Template; Template 1:N TemplateVersion; uma Sheet referencia uma versão do Template do mesmo sistema. Sheet preserva system_id, template_id e template_version. OfficialContent pertence a um sistema; CustomContent pertence simultaneamente ao criador e a um sistema. SheetContentSnapshot pertence à Sheet e ao mesmo sistema. SheetRevision e SheetSnapshot pertencem à Sheet e preservam autoria/tempo/contexto de interpretação.
+
+Metadados candidatos de Sheet são id, system_id, template_id, template_version, name, status e tempos de criação/alteração. Não são nomes/tipos SQL aprovados. Nome de exibição pode ser genérico; nível/campanha/sete atributos/PI/PT não são colunas do Core. O módulo define sheet_type e o conteúdo interno. Relações/constraints devem impedir vínculo cruzado de sistema, inclusive update de linha nova, cópia de snapshot e consulta por identificador forjado. Formato de IDs, imutabilidade física e constraints serão definidos no RQ de dados.
+
+## Alternativas de persistência específica — DECISION-057
+
+| Opção a avaliar | Benefícios | Custos e prova necessária |
+| --- | --- | --- |
+| Tabelas relacionais por módulo/agregado, ligadas à Sheet | Tipagem, relações e consultas explícitas; migrations locais ao sistema | Mais joins/objetos; demonstrar transação de revisão e cobertura RLS/grants sem duplicar mecanismo central |
+| Envelope versionado e payload JSONB com schema específico rigoroso | Evolução localizada e registro de snapshots | Validação confiável, consultas e relações precisam ser demonstradas; JSONB irrestrito para toda a ficha não é aprovado |
+| Híbrido: metadados/relações/dados consultáveis estruturados e JSONB apenas onde justificado | Pode equilibrar integridade, evolução e snapshots | Definir fonte única de cada valor, atomicidade e migração; evitar duplicação divergente entre coluna e payload |
+
+Nenhuma opção é selecionada. Não criar uma tabela universal com todas as mecânicas nem uma tabela por campo. A escolha exige consultas concretas, relações relevantes, validação server-side, custos de RLS, histórico, offline e plano de migrations. Dados importantes continuam tipados, validáveis e consultáveis; acesso central protege todas as formas físicas.
+
+Sistema não é tenant/autorização por si só. RLS deve aplicar conta/allowlist e membership/concessão da Sheet ou owner_id da biblioteca, além de integridade de sistema. JOIN de histórico/snapshot não pode expor origem privada ou conteúdo de outro sistema. Nenhum schema, migration, reset ou tipo gerado foi alterado nesta adaptação.
+
+Referências técnicas consultadas nesta revisão documental: [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security) para separar grants de regras por linha; [schemas declarativos](https://supabase.com/docs/guides/local-development/declarative-database-schemas) para preservar estado declarativo e geração de migrations. Esses mecanismos não selecionam a estratégia de dados específica do RPG. O índice changelog.md não pôde ser lido pela ferramenta (content-type não suportado); revalidação de mudanças por versão continua exigida antes da implementação.

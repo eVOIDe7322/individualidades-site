@@ -1,5 +1,9 @@
 # SPEC-010 — Conteúdo personalizado
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+CustomContent tem owner_id e system_id; inserção exige mesmo sistema da Sheet e gera SheetContentSnapshot isolado. Modelo/validação/editores do conteúdo específico pertencem ao módulo; biblioteca genérica filtra sistema sem ampliar acesso.
+
 Status: DRAFT — fronteiras de privacidade e snapshot explícitas; atualização entre origem/instância e autoria ainda pendentes.
 
 ## Objetivo

@@ -1,0 +1,254 @@
+{
+    "date":  "2026-10-26",
+    "spec":  "SPEC-004",
+    "rules":  [
+                  "AUTH-004",
+                  "AUTH-005",
+                  "ACCESS-001",
+                  "ACCESS-005"
+              ],
+    "environment":  "LOCAL",
+    "auth_version":  "v2.197.0",
+    "postgres_version":  "17.11",
+    "adapter":  "keycloak",
+    "provider":  "Keycloak-compatible controlled HTTP fixture, not Google or a real Keycloak deployment",
+    "database_isolated":  true,
+    "schema_initialization":  "Fresh disposable database; Auth schema initialized by GoTrue migrations; no original Auth table changed",
+    "host_ports_published":  false,
+    "candidate":  {
+                      "installation_role":  "supabase_auth_admin in disposable database",
+                      "security":  "INVOKER",
+                      "search_path":  "",
+                      "trigger":  "BEFORE INSERT OR UPDATE ON auth.identities, scoped to fixture provider",
+                      "function_schema":  "private, outside managed Auth schema",
+                      "allowlist_rls":  true,
+                      "other_gates":  "Before User Created and Custom Access Token hooks remained configured",
+                      "predicate":  "provider email_verified must be JSON boolean true and normalized full email must exist in current private allowlist",
+                      "role_grants":  [
+                                          "schema USAGE",
+                                          "allowlist SELECT with RLS policy",
+                                          "functions EXECUTE"
+                                      ],
+                      "trust_source":  "NEW.identity_data from the Auth provider adapter, not editable user_metadata"
+                  },
+    "results":  [
+                    {
+                        "case":  "baseline_unlisted",
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  403,
+                        "session_issued":  false,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  false,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "keycloak"
+                                      ],
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "blocked_unlisted",
+                        "callback_http":  302,
+                        "oauth_error":  "server_error",
+                        "authorization_code_returned":  false,
+                        "exchange_http":  null,
+                        "session_issued":  false,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  true,
+                        "user_confirmed":  false,
+                        "providers":  [
+                                          "email"
+                                      ],
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "blocked_confirmed",
+                        "callback_http":  302,
+                        "oauth_error":  "server_error",
+                        "authorization_code_returned":  false,
+                        "exchange_http":  null,
+                        "session_issued":  false,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  true,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "email"
+                                      ],
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "allowed",
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "session_issued":  true,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  false,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "keycloak"
+                                      ],
+                        "logout_http":  204
+                    },
+                    {
+                        "case":  "grant_failure",
+                        "callback_http":  302,
+                        "oauth_error":  "server_error",
+                        "authorization_code_returned":  false,
+                        "exchange_http":  null,
+                        "session_issued":  false,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  true,
+                        "user_confirmed":  false,
+                        "providers":  [
+                                          "email"
+                                      ],
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "recovered",
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "session_issued":  true,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  false,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "keycloak"
+                                      ],
+                        "logout_http":  204
+                    },
+                    {
+                        "case":  "update_prepare",
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "session_issued":  true,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  false,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "keycloak"
+                                      ],
+                        "logout_http":  204
+                    },
+                    {
+                        "case":  "update_revoked",
+                        "callback_http":  302,
+                        "oauth_error":  "server_error",
+                        "authorization_code_returned":  false,
+                        "exchange_http":  null,
+                        "session_issued":  false,
+                        "user_id_preserved":  true,
+                        "original_snapshot_preserved":  true,
+                        "user_confirmed":  true,
+                        "providers":  [
+                                          "keycloak"
+                                      ],
+                        "logout_http":  null
+                    }
+                ],
+    "database_before_cleanup":  {
+                                    "users":  7,
+                                    "identities":  7,
+                                    "sessions":  0,
+                                    "rows":  [
+                                                 {
+                                                     "email":  "prelink-probe-allowed@example.invalid",
+                                                     "confirmed":  true,
+                                                     "password_cleared":  true,
+                                                     "providers":  [
+                                                                       "keycloak"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-baseline_unlisted@example.invalid",
+                                                     "confirmed":  true,
+                                                     "password_cleared":  true,
+                                                     "providers":  [
+                                                                       "keycloak"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-blocked_confirmed@example.invalid",
+                                                     "confirmed":  true,
+                                                     "password_cleared":  false,
+                                                     "providers":  [
+                                                                       "email"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-blocked_unlisted@example.invalid",
+                                                     "confirmed":  false,
+                                                     "password_cleared":  false,
+                                                     "providers":  [
+                                                                       "email"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-grant_failure@example.invalid",
+                                                     "confirmed":  false,
+                                                     "password_cleared":  false,
+                                                     "providers":  [
+                                                                       "email"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-recovered@example.invalid",
+                                                     "confirmed":  true,
+                                                     "password_cleared":  true,
+                                                     "providers":  [
+                                                                       "keycloak"
+                                                                   ]
+                                                 },
+                                                 {
+                                                     "email":  "prelink-probe-update@example.invalid",
+                                                     "confirmed":  true,
+                                                     "password_cleared":  true,
+                                                     "providers":  [
+                                                                       "keycloak"
+                                                                   ]
+                                                 }
+                                             ]
+                                },
+    "expected_error_logs":  {
+                                "lookup_permission_failure":  true,
+                                "authorization_rejection":  true
+                            },
+    "findings":  {
+                     "confirmed_and_unconfirmed_existing_accounts_preserved_on_denial":  true,
+                     "authorized_controls_and_recovery_pass":  true,
+                     "baseline_token_hook_does_not_prevent_linking":  true,
+                     "lookup_permission_failure_denies_before_mutation":  true,
+                     "guard_denies_linking_before_mutation":  true,
+                     "revoked_identity_update_rolls_back":  true,
+                     "denied_callbacks_return_generic_server_error":  true
+                 },
+    "cleanup":  {
+                    "temporary_database_remaining":  0,
+                    "probe_flows_in_original":  0,
+                    "original_config_hash_preserved":  true,
+                    "original_auth_identity_triggers_preserved":  true,
+                    "probe_users_in_original":  0,
+                    "cluster_role_configuration_preserved":  true,
+                    "original_auth_healthy":  true,
+                    "temporary_containers_absent":  true
+                },
+    "limits":  [
+                   "Temporary feasibility probe, not a product schema, migration or approved deployment.",
+                   "Google adapter behavior and hosted migration privileges were not exercised.",
+                   "Revocation was committed before the next callback; simultaneous revocation/association ordering was not tested.",
+                   "Snapshot comparison covered confirmation, user metadata and identities; password evidence confirms the credential was not cleared, without preserving password hashes.",
+                   "Managed Auth object compatibility, declarative migration/reset and user-facing treatment of server_error remain final RQ gates."
+               ],
+    "sources":  [
+                    "https://supabase.com/changelog/34270-restricting-access-on-auth-storage-and-realtime-schemas-on-april-21-2025",
+                    "https://supabase.com/docs/guides/auth/managing-user-data",
+                    "https://www.postgresql.org/docs/17/trigger-definition.html"
+                ]
+}

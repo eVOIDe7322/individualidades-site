@@ -30,3 +30,9 @@ Contas/links revogados não sincronizam comandos antigos sem nova autorização.
 Edge Functions usam contratos compartilhados; verificar imports/runtime sem duplicar tipos. APIs pagas: autenticar → allowlist → permissão → quota/rate limit → provedor → consumo/auditoria. Sem integração paga nesta fase.
 pgTAP testa SELECT/INSERT/UPDATE/DELETE em todos os papéis aplicáveis e ataques negativos; suíte privilegiada isolada não substitui teste como usuário comum.
 Seeds sintéticos só LOCAL. Reset/push/SQL em produção fora do workflow automatizado e nunca para teste. Migrações remotas só com revisão e autorização explícita do ambiente.
+
+## Separação Core / sistemas
+
+Auth/allowlist/conta/membership/sharing/histórico são Core. Sistema de RPG não concede permissão; validar também compatibilidade entre Sheet, TemplateVersion, conteúdo e snapshots. Dados específicos não entram como colunas mecânicas da Sheet central. Estratégia relacional/JSONB/híbrida segue aberta em DECISION-057; nenhuma tabela de produto é autorizada pela ADR-018.
+
+Operações servidor selecionam validação específica por sistema/versão confiáveis da Sheet e usam contratos/domínio públicos compatíveis com runtime. RLS central protege qualquer forma de persistência, incluindo dados específicos; módulo não pode contornar acesso. Tipos de conteúdo não formam enum global. Tipos DB são gerados somente após schema/migration aprovados.

@@ -1,5 +1,7 @@
 # Design System e estado do Penpot
 
+Separação arquitetural de 2026-10-26: o inventário legado abaixo é RPG System: Individualidades / Sheet UI: Character Sheet. Na tarefa posterior de Design Architecture foi criada a página separada **CORE PLATFORM / APP SHELL** (ef0556d9-3493-80a9-8008-d9db5e373f65), com 50 boards REVIEW, incluindo login/recuperação, Foundations, componentes, Drive, editor e Admin. [Relatório e acesso ao Core](CORE_UX_DESIGN_ARCHITECTURE.md), [comentários Core](core/PENPOT_NOTES.md) e [inventário](sources/core-platform-design-architecture-2026-10-26.json). As páginas anteriores foram preservadas. Os novos designs continuam em revisão, sem baseline aprovada.
+
 Fonte visual: [Penpot Individualidades](https://design.penpot.app/#/workspace?team-id=8af72ccb-2daf-802c-8008-d373475639b9&file-id=db879e1e-2a0e-810a-8008-d4337802dd47&page-id=ebd0af5f-910d-80f4-8008-d45c69a7c160&layout=layers).
 Arquivo “Novo arquivo 2”; página conectada “04 — Experiments”. Captura em 2026-10-23, sem mutações.
 

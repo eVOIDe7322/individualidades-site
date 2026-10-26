@@ -30,6 +30,8 @@ File/page/node, estado e aprovação, comentários PENPOT-xxx relidos com data, 
 
 ## Scope
 
+Classification: CORE | SYSTEM/INDIVIDUALIDADES | CROSS-CUTTING (selecionar uma). Para outro RPG, usar SYSTEM/<id> registrado. Explicar Core afetado, módulo afetado e ponto de composição. Não criar tipos de conteúdo ou UI de RPG em Core.
+
 Mudança vertical mínima em todas as camadas necessárias.
 
 ## Out of Scope

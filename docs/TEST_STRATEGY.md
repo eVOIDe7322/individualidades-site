@@ -1,5 +1,7 @@
 # Estratégia de testes
 
+Adequação multi-RPG: verificar imports Core → systems proibidos, composição pública dos módulos, isolamento de biblioteca por criador/sistema e negação de TemplateVersion/conteúdo/snapshot de sistema diferente da Sheet. Sharing, revisão e sincronização devem respeitar autorização central em todos os sistemas. Estes são critérios futuros; não há suíte multi-RPG executada nesta adaptação documental.
+
 Status: plano; só check documental existe. Critérios normativos e gates estão em [SPEC-018](spec/SPEC-018.md); este arquivo é a consulta operacional resumida. Stack aceita: Vitest, React Testing Library, Playwright (E2E + visual), pgTAP e integração de Edge Functions. Não confundir planos com suítes executadas.
 
 Cada RQ registra cenários rastreáveis a critérios, regras/fontes, camada que prova a propriedade, ambiente, fixture e evidência da execução. N/A indica capacidade ainda não aplicável e cita o gate que a desbloqueia. Mocks de frontend não comprovam autorização/RLS; testes visuais só usam frames aprovados com viewport e fontes definidos. Não existe meta percentual universal de cobertura.

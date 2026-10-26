@@ -1,5 +1,9 @@
 # SPEC-014 — Segurança
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Auth, RLS geral, sessões, auditoria e segredos são Core. Integridade entre sistema/template/conteúdo e validação específica server-side complementam a proteção; filtro de UI não autoriza acesso. Casos negativos devem cobrir sistema cruzado.
+
 Status: DRAFT geral — recorte de segurança do RQ-002 especificado; segurança de produto e RLS continuam pendentes por capacidade.
 
 ## Objetivo

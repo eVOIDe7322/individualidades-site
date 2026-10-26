@@ -1,8 +1,10 @@
 # Regras de negócio
 
+Escopo multi-RPG aprovado em 2026-10-26. Regras genéricas são CORE; mecânicas e UX do Penpot de Individualidades são IND. [Mapa canônico e aliases](core/RULE_NAMESPACES.md) preserva todos os IDs antigos; novos RQs usam os nomes qualificados. Não reclassificar fórmulas do livro como Core.
+
 Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs aprovadas nem schema implementado. IDs são estáveis; não renumerar ao inserir. Fonte: seções do contexto registradas em SOURCES.
 
-## AUTH
+## Core — autenticação (CORE-AUTH; aliases AUTH)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -12,7 +14,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | AUTH-004 | Provisionamento híbrido: email/senha por convite administrativo confiável; OAuth somente após allowlist server-side e email confirmado. Comparar endereço completo case-insensitive após trim; nunca remover ponto ou `+tag`. | DECISION-018 (2026-10-24) |
 | AUTH-005 | Identidades só são associadas por email confirmado coincidente ou ação explícita em sessão autenticada; conta preexistente não pode ser duplicada nem vinculada por metadata do cliente. | DECISION-018 (2026-10-24) |
 
-## ACCESS
+## Core — acesso (CORE-ACCESS; aliases ACCESS)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -23,14 +25,14 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | ACCESS-005 | Allowlist revogada bloqueia novas sessões e operações protegidas consultam autorização/estado atuais; JWT válido isoladamente não autoriza operação. Falha de verificação falha fechada. | DECISION-018 (2026-10-24) |
 | ACCESS-006 | Nenhuma conta ganha administração por ordem de cadastro; primeiro admin e recuperação são concedidos por procedimento controlado de operador, dirigido a user_id e auditável. | DECISION-019 (2026-10-24) |
 
-## ACCOUNT
+## Core — contas (CORE-ACCOUNT; aliases ACCOUNT)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
 | ACCOUNT-001 | Estados conceituais ACTIVE, DISABLED, DELETED. DISABLED mantém dados e impede acesso. | Produto §13 |
 | ACCOUNT-002 | Pedido do usuário deve preferencialmente desabilitar; admin pode reativar. Remoção definitiva administrativa depende da política futura. | Produto §13 |
 
-## CHAR
+## Core — Sheet (aliases CHAR)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | CHAR-005 | Não há arquivamento. Estados da ficha: ACTIVE e TRASHED. | Produto §21 |
 | CHAR-006 | Criação normal atribui OWNER ao usuário solicitante; criação administrativa em nome de terceiro exige Owner(s) alvo explícitos e não torna o admin membro automaticamente. | DECISION-034 (2026-10-24) |
 
-## SHARE
+## Core — compartilhamento (CORE-SHARE; aliases SHARE)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -50,16 +52,16 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | SHARE-003 | Sessões persistentes expiram, são revogáveis e usam token seguro; evitar exposição ao JS quando possível. | Produto §18 |
 | SHARE-004 | Preparar revogação de todas as sessões associadas ao link. | Produto §18 |
 
-## TEMPLATE
+## Core — templates (CORE-TEMPLATE; aliases TEMPLATE)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
 | TEMPLATE-001 | Somente templates geram fichas; ficha comum não pode ser duplicada arbitrariamente. | Produto §19 |
-| TEMPLATE-002 | Preservar template_id e template_version; haverá ao menos um template oficial Individualidades. | Produto §§19–20 |
+| TEMPLATE-002 | Preservar system_id, template_id e template_version consistentes; o primeiro módulo possui ao menos um template oficial Individualidades. | Produto §§19–20 |
 | TEMPLATE-003 | Nova versão não atualiza fichas existentes silenciosamente; migração futura explícita. | Produto §19 |
 | TEMPLATE-004 | No fluxo inicial, somente System Admin persistido pode criar/aprovar/publicar/retirar versão oficial; publicação é imutável e retirada só impede novas criações. Aprovação visual permanece independente. | DECISION-022 (2026-10-24) |
 
-## TRASH
+## Core — lixeira (CORE-TRASH; aliases TRASH)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -68,17 +70,17 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | TRASH-003 | OWNER pode pedir exclusão permanente; exigir digitar exatamente nome mostrado em CAPS antes de habilitar ação. | Produto §22 |
 | TRASH-004 | Registrar executor, timestamp e origem da exclusão permanente; admin pode excluir no painel conforme regras administrativas. | Produto §22 |
 
-## CONTENT
+## Core — governança e propriedade de conteúdo (CORE-CONTENT; aliases CONTENT)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
-| CONTENT-001 | Conteúdo oficial é administrado; categorias derivadas do livro, sem inventar catálogos. | Produto §23 |
+| CONTENT-001 | Conteúdo oficial é administrado e pertence a um sistema; categorias são definidas pelo módulo. Em Individualidades vêm do livro, sem inventar catálogos. | Produto §23 |
 | CONTENT-002 | Conteúdo personalizado pertence exclusivamente ao criador; RLS impede outro usuário de listar/consultar sua biblioteca. | Produto §24 |
 | CONTENT-003 | Inserir conteúdo privado em ficha cria snapshot/instância no escopo da ficha; membros veem instância, não biblioteca de origem. | Produto §25 |
 | CONTENT-004 | Editar origem privada não propaga silenciosamente; atualização futura explícita. | Produto §26 |
-| CONTENT-005 | Reutilizar editores base quando fizer sentido entre official/custom/character instance; contexto decide destino. | Produto §§23,39 |
+| CONTENT-005 | Reutilizar editores base quando fizer sentido entre official/custom/sheet instance; contexto decide destino. | Produto §§23,39 |
 
-## COND
+## Individualidades — condições (aliases COND)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -86,14 +88,14 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | COND-002 | Acrescentar, editar ou encerrar/remover uma instância preserva as demais; encerrar uma instância não apaga a definição do catálogo. | PENPOT-019/176–178 |
 | COND-003 | Efeitos, agravamento e acúmulo seguem a regra específica aprovada para cada condição/origem; não interpretar penalidades automaticamente nem assumir motor universal. | BOOK-052; PENPOT-019/020; CALC-001 |
 
-## CALC
+## Core — política de automação (CORE-AUTOMATION; aliases CALC desta página)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
 | CALC-001 | Automatizar somente cálculos explicitamente indicados por design/especificação; fórmula no livro não autoriza automação. | Produto §§6,29,58 |
 | CALC-002 | Cada cálculo precisa fonte/página, entradas, saída, atualização, arredondamento, casos-limite e teste correspondente. | Produto §29 |
 
-## SAVE
+## Core — salvamento (CORE-SAVE; aliases SAVE)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -102,15 +104,15 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | SAVE-003 | Alterações offline devem sobreviver ao fechamento até sincronização; preferir IndexedDB e ordem de sincronização. | Produto §31 |
 | SAVE-004 | Detectar conflito por revisão antes de sobrescrever; política final deve ser especificada. | Produto §§31,34 |
 
-## VERSION
+## Core — versionamento (CORE-VERSION; aliases VERSION)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
-| VERSION-001 | Separar template_version, character_revision, ruleset_version, schema_version e content_version. | Produto §33 |
-| VERSION-002 | Histórico próprio por ficha; snapshot registra character_id, revisão, data e autor. | Produto §32 |
+| VERSION-001 | Separar template_version, sheet_revision, ruleset_version, schema_version e content_version. | Produto §33 |
+| VERSION-002 | Histórico próprio por ficha; snapshot registra sheet_id, revisão, data e autor. | Produto §32 |
 | VERSION-003 | Retenção aproximada de 30 dias; sem snapshots permanentes/fixados sem novo requisito. | Produto §32 |
 
-## DESIGN
+## Core — governança de design (CORE-DESIGN; aliases DESIGN)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -119,14 +121,14 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | DESIGN-003 | Comentários são especificação formal. Ler antes do frame; vincular a feature, regra, SPEC e RQ. Contradições exigem decisão. | Produto adendo Penpot |
 | DESIGN-004 | Comentário prevalece para comportamento e frame para visual. Protótipo/placeholder não confirma implementação ou regra RPG. | Produto adendo Penpot |
 
-## ENV
+## Core — ambientes (CORE-ENV; aliases ENV)
 
 | ID | Regra | Origem |
 | --- | --- | --- |
 | ENV-001 | LOCAL e PRODUCTION inicialmente; nunca usar produção para testes automatizados ou seeds. | Produto §§52,54 |
 | ENV-002 | Backend inicial Supabase Cloud; hosting frontend pendente, SPA portável. | Produto §53 |
 
-## Regras derivadas do comportamento Penpot
+## Individualidades — comportamento Penpot (aliases UX)
 
 Estas regras indicam intenção explícita de UX/automação, com validação mecânica ainda parcial. Não promovê-las a fórmulas executáveis antes de confrontar o livro. Registros individuais estão em [PENPOT_NOTES](PENPOT_NOTES.md).
 
@@ -142,3 +144,39 @@ Estas regras indicam intenção explícita de UX/automação, com validação me
 | UX-008 | Grau informado pelo jogador; quatro etapas compartilham rascunho e validam capacidade antes de salvar. | PENPOT-081, 082, 095, 106, 141–154 |
 
 Não criar testes que cristalizem mecânica pendente. Regras SEC-001 em diante estão exclusivamente em [SECURITY](SECURITY.md); cálculos individuais estão em [CALCULATIONS](CALCULATIONS.md).
+
+## Regras multi-RPG aprovadas — 2026-10-26
+
+Fonte: mudança explícita de produto, itens 1–42, em SOURCES. Estes IDs complementam os aliases existentes.
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| CORE-SYSTEM-001 | Core Platform separado dos módulos de RPG; Core não importa um módulo específico. Individualidades é o primeiro módulo oficial. | Itens 1–3, 11, 16 |
+| CORE-SYSTEM-002 | Registry inicial contém metadados essenciais; renderers e validadores específicos são ligados pela composição, sem engine universal ou plugins externos. | Itens 13–15, 39 |
+| CORE-SHEET-007 | Sheet é genérica; preserva system_id/template_id/template_version do mesmo sistema e usa tipo definido pelo módulo. Character só existe como conceito específico. | Itens 4–5, 34 |
+| CORE-TEMPLATE-005 | Cada Template pertence a um RpgSystem; versões pertencem ao Template. Core governa origem; módulo define estrutura interna. | Itens 5–6, 29 |
+| CORE-CONTENT-006 | Conteúdo oficial tem sistema/tipo/versão; conteúdo privado tem criador/sistema/tipo. Não há enum global de todos os tipos. | Itens 7–8, 28 |
+| CORE-CONTENT-007 | Inserção exige sistema consistente e cria SheetContentSnapshot; leitura da Sheet nunca concede acesso à biblioteca privada de origem. | Itens 8–9 |
+| CORE-HISTORY-004 | Owner e Editor consultam histórico de alterações da ficha; Viewer não. Descrição específica pode vir do módulo; revisão/autor/tempo são Core. | Decisão de histórico de 2026-10-26; item 30 |
+| CORE-EXPERIENCE-001 | Dashboard identifica sistema e filtra Todos/sistema; biblioteca é contextualizada por sistema; Admin agrupa templates/versões/oficial por sistema. | Itens 19–21 |
+| IND-TEMPLATE-001 | Individualidades possui o primeiro template oficial, com conteúdo/validação/design próprios; não define estrutura universal de ficha. | Itens 6, 22, 29 |
+| IND-CONTENT-001 | Tipos/catálogos/mecânicas de Individualidades são do módulo; livro e Penpot atuais não definem mecânicas ou design geral do Core. | Itens 2, 7, 22–23 |
+
+## Direção Core UX — 2026-10-26
+
+Fonte: pedido Design Architecture (itens 1–53 e instrução adicional da nova página). Direção aceita; paleta, copy final, viewports e frames continuam REVIEW em CORE_UX_DESIGN_ARCHITECTURE. Não aprova backend nem permissões ainda abertas.
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| CORE-UX-001 | Usar familiaridade operacional de Drive/Docs/Sheets com identidade própria; não copiar branding, logos, cores oficiais ou layout pixel-perfect Google. | Direção principal; itens 47–50 |
+| CORE-UX-002 | Core neutro e funcional; ficha e modais específicos podem ser expressivos. Identidade de um RPG não altera Auth, permissões, sharing, histórico ou navegação geral. | Itens 1–2, 24–27 |
+| CORE-UX-003 | Drive Shell oferece busca, sidebar, lista/grid e ações contextuais; Sheets normais não oferecem Duplicar. Criação passa por sistema/template. | Itens 3–8 |
+| CORE-UX-004 | Editor Shell fornece top bar, toolbar, painel e abas inferiores. Template define páginas; módulo fornece conteúdo/ações; Core mantém navegação e mesma Sheet. | Itens 9–14 |
+| CORE-UX-005 | Save normal é discreto e contínuo. Salvo depende de confirmação do servidor; salvo neste dispositivo depende de persistência local; mostrar erro/fila sem aparentar sucesso. | Itens 11, 36–37 |
+| CORE-UX-006 | Painel consulta/navega; modal cria/edita/configura; página trabalha. Preservar identidade e exceções documentadas dos modais do RPG. | Itens 16–18; PENPOT-114/160/161/163 |
+| CORE-UX-007 | Usar Proprietário, Editor e Leitor na interface para OWNER/EDITOR/VIEWER. Admin e operações administrativas são condicionados a permissão, sem ownership implícito. | Itens 19–20, 28 |
+| CORE-UX-008 | Busca/biblioteca e Usado em só revelam recursos autorizados. Inserção de snapshot não abre biblioteca alheia, inclusive no painel rápido. | Itens 16, 22; CORE-CONTENT-007 |
+| CORE-UX-009 | Preparar empty/loading/error/offline com ações úteis, acessibilidade por teclado/foco/labels e estados não dependentes apenas de cor. Viewports são aprovados por capacidade. | Itens 34–42 |
+| CORE-UX-010 | Login neutro, sem signup público; negação pós-auth clara sem detalhe interno de allowlist; recuperação/respostas públicas não enumeram contas. | Itens 32–33; AUTH-001/003; RQ-003 |
+| CORE-UX-011 | Desenhar Core em página separada do mesmo arquivo Penpot; preservar frames/comentários de Individualidades e registrar novos comentários Core somente nessa página. | Instrução adicional do usuário |
+| CORE-HISTORY-005 | Restaurar uma versão cria nova revisão e preserva as posteriores. Autoridade de restauração e demais políticas de snapshot exigem fechamento próprio. | Item 15; DECISION-008 |

@@ -9,6 +9,10 @@ O bootstrap técnico foi implementado na branch `rq/002-technical-bootstrap` e v
 
 O mapeamento inicial do livro avançou de 52 para 54 conceitos em 10 capítulos, sem alegar leitura semântica completa. Quatro recomendações existentes foram aplicadas como decisões explícitas em DECISION-018/019/022/034 e ligadas às regras/SPECs. A validação documental atual cobre 126 Markdown, 440 referências, 180 threads Penpot preservadas e PDF sem alteração. A sequência depois da integração é demonstrar os fluxos de acesso em Supabase LOCAL e então criar o RQ vertical de acesso; nenhuma ficha funcional está autorizada por esse avanço.
 
+## Atualização — 2026-10-25
+
+RQ-002 foi integrado em `main` no commit `9b83dcc`; `pnpm run ci` passou no worktree de integração Windows. O worktree desta especificação continua documental. Probes descartáveis, isolados do banco de produto, demonstraram parcialmente o gate de email/senha e o formato one-shot para primeiro admin; os resultados e limites estão em [SPEC-004](spec/SPEC-004.md). OAuth, verificação real de operador/projeto, recuperação/revogação administrativa e enforcement de sessão/estado em operações protegidas ainda impedem que EPIC-ACCESS tenha um RQ READY. Nenhuma implementação de autenticação ou schema de produto foi criada.
+
 ## 1. Current State
 
 Na auditoria havia somente .git sem commits e references/Individualidades.pdf. Node v24.6.0 e pnpm 12.15.0 estavam disponíveis; Supabase CLI/Docker presentes, sem validação de serviços. O AGENTS do diretório pai descreve o livro editorial e foi especializado por instruções locais de aplicativo.
@@ -93,8 +97,7 @@ Design e testes amadurecem junto às capacidades; deployment fecha reprodução 
 
 ## 10. Proposed Next Step
 
-Revisar SPEC-001/002/003 e o primeiro lote de SPEC-011, conciliando Objetivo/Ataque-CD/arredondamento e validando catálogos/fontes por edição para as capacidades prioritárias.
-Em seguida criar RQ de bootstrap técnico delimitado pelo [plano](BOOTSTRAP_PLAN.md): tooling strict, manifests dos workspaces, Vite mínimo técnico, testes/CI, Supabase LOCAL/config e geração de tipos, sem UI final ou schema de produto prematuro.
+Continuar a fechar os gates de SPEC-004 em Supabase LOCAL, com credenciais sintéticas e isolando probes do banco de produto: OAuth, identidade/projeto/ator do operador, recuperação/revogação e validação de sessão/estado sob acesso protegido. Atualizar evidências e limites em SPEC-004 e ROADMAP; só então preparar o RQ vertical de acesso conforme o recorte fechado em SPEC-004/006/014.
 Uma primeira capacidade funcional só avança com suas regras, permissões, comentários e gates visuais fechados.
 
 ## 11. Risks / Technical Debt

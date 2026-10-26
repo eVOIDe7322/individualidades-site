@@ -1,8 +1,10 @@
 # RQ-002 — Bootstrap técnico reproduzível
 
+Scope: CROSS-CUTTING. Classificação documental de 2026-10-26 conforme ADR-018; histórico/evidências anteriores permanecem limitados ao recorte executado.
+
 ## Status
 
-IMPLEMENTED — implementação registrada na branch `rq/002-technical-bootstrap`; revisão e integração ainda pendentes. A existência da implementação não significa que os critérios foram reexecutados neste checkout. Não iniciar diretamente em main. Sem push ou deploy.
+DONE — implementado, revisado e integrado em `main` (`9b83dcc`). A revalidação de `pnpm run ci` em Windows passou em 2026-10-25 após limitar workers do Vitest e substituir o gerenciamento Playwright do servidor por runner Node. Auth continua fora do escopo e desabilitado; não há funcionalidade de produto. Sem push ou deploy.
 
 ## Context
 

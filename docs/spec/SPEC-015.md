@@ -1,5 +1,9 @@
 # SPEC-015 — Modelo de dados
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Mapear Core e dados específicos separadamente; comparar opções sem selecionar armazenamento. Não criar sheets.strength/power/quirk nem sheets.data irrestrito. Justificar dados consultáveis, relações, validação e migrations antes de SQL.
+
 Status: DRAFT — registro conceitual atualizado; nenhuma tabela, campo SQL ou política de banco aprovada.
 
 ## Objetivo
@@ -11,7 +15,7 @@ Converter domínio, permissões e versionamento fechados para uma capacidade esp
 - Fonte de estrutura conceitual: [DATA_MODEL](../DATA_MODEL.md); fontes de regra/produto não são substituídas por este documento.
 - Um RQ pode fechar e modelar seu subconjunto de dados sem declarar o domínio inteiro final.
 - Campos de Penpot informam UX e comportamento, mas não determinam tabela ou armazenamento.
-- Não usar tabela `characters.owner_id` como única autorização; ficha suporta múltiplos Owners via associação de membro (CHAR-001).
+- Não usar tabela `sheets.owner_id` como única autorização; ficha suporta múltiplos Owners via associação de membro (CHAR-001).
 - Não presumir tabela por aba/tela/formulário; relação entre agregado e tabela precisa de justificativa em consulta, transação e ciclo de vida.
 - Offline queue vive em IndexedDB e não é revisão/snapshot de servidor por padrão (SAVE-003; DECISION-038).
 - Tipos TypeScript do banco são gerados e não são entrada nem destino de modelagem manual.
@@ -82,8 +86,8 @@ Esses itens descrevem saída futura. Não criam formato, nomes SQL ou comportame
 - Identidade de propriedade é `user_id`, não email (AUTH-002).
 - Conteúdo custom privado pertence ao criador; associar instância a ficha não abre biblioteca de origem (CONTENT-002/003).
 - Ficha preserva template escolhido; migração de versão não ocorre silenciosamente (TEMPLATE-002/003; DECISION-036).
-- `template_version`, `character_revision`, `ruleset_version`, `schema_version` e `content_version` são eixos separados (VERSION-001).
-- Histórico registra `character_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias, sem snapshots permanentes sem requisito (VERSION-002/003).
+- `template_version`, `sheet_revision`, `ruleset_version`, `schema_version` e `content_version` são eixos separados (VERSION-001).
+- Histórico registra `sheet_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias, sem snapshots permanentes sem requisito (VERSION-002/003).
 - Links e tokens precisam de escopo/expiração/revogação, mas o papel/elegibilidade estão em aberto (SHARE-001–004; DECISION-017/023/035).
 - Operações offline revalidam identidade/permissão/revisão ao sincronizar; política local em DECISION-009/030/038.
 - Exclusão definitiva e auditoria dependem de autorização e decisões de retenção/conta (TRASH-003/004; DECISION-013/020/031).

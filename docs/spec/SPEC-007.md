@@ -1,5 +1,9 @@
 # SPEC-007 — Compartilhamento
 
+Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+ShareLink e ShareSession apontam à Sheet. O fluxo de compartilhamento é único e não depende de regras ou renderer do sistema; pendências de elegibilidade permanecem.
+
 Status: DRAFT — invariantes de segurança conhecidos; elegibilidade, autoridade e sessão ainda abertas.
 
 ## Objetivo

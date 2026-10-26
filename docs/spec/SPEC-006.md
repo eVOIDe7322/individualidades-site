@@ -1,5 +1,9 @@
 # SPEC-006 — Permissões
 
+Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Membership/permissões pertencem ao Core e valem para toda Sheet, independentemente de RPG. Regras específicas podem restringir dados internos sem substituir autorização central; system_id não concede acesso.
+
 Status: DRAFT — matriz conceitual parcial; células sem decisão não autorizam implementação.
 
 ## Objetivo
@@ -35,7 +39,7 @@ Instâncias ativas de condição são dados da ficha e herdam SELECT/UPDATE do p
 | Gerir outro Owner/membros | ? | ? | N | N | ? | DECISION-001–003 |
 | Ler biblioteca privada alheia | N | N | N | N | ? sem exceção explícita | CONTENT-002; SECURITY |
 | Ler instância de conteúdo na ficha | conforme acesso de leitura à ficha | conforme acesso de leitura à ficha | conforme acesso de leitura à ficha | conforme regra do link | só com autorização administrativa explícita | CONTENT-003; SPEC-007 |
-| Ler histórico/revisões | ? | ? | ? | ? | ? sem acesso geral implícito | VERSION-002/003; SPEC-012 |
+| Ler histórico/revisões da ficha | A | A | N | A somente quando o papel efetivo do link for Editor ou Owner; caso contrário N; elegibilidade do link continua em SPEC-007 | N sem membership ou autorização administrativa explícita | CORE-HISTORY-004; VERSION-002/003; SPEC-012 |
 | Criar conteúdo oficial/publicar template | N como privilégio de ficha | N como privilégio de ficha | N | N | permitido somente a System Admin persistido no escopo inicial | DECISION-021; TEMPLATE-004; SPEC-008/009 |
 
 `A` e `N` só devem ser usados quando suportados por regra fechada. `?` significa DECISION-REQUIRED e bloqueia a operação/capacidade correspondente; “conforme autorização explícita” não cria privilégio padrão nem esclarece elegibilidade.

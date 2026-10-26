@@ -1,5 +1,7 @@
 # Permissões
 
+Scope: CORE para membership, papéis e compartilhamento. As mesmas permissões operam por sheet_id em qualquer RpgSystem; system_id não concede acesso. Dados internos de módulo podem adicionar restrições, nunca substituir autorização central. Casos com condições ou catálogo de Individualidades são aplicações específicas.
+
 Status: matriz **parcial**; não implementar RLS complexa antes de fechar SPEC-006. A, N e ? significam autorizado, negado e DECISION-REQUIRED. A autorização considera identidade, estado da conta, allowlist quando aplicável, vínculo/concessão, estado do recurso e ação; A não dispensa essas precondições. `?` nunca autoriza acesso por padrão.
 
 ## Ficha ACTIVE

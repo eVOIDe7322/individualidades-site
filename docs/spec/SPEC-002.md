@@ -1,5 +1,9 @@
 # SPEC-002 — Glossário
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Sheet substitui Character no recurso colaborativo. RpgSystem é o sistema de RPG; System Admin é capacidade da plataforma. Termos do livro ficam no glossário do módulo.
+
 Status: DRAFT — vocabulário canônico de produto consolidado; inventário mecânico segue incremental com SPEC-011.
 
 ## Objetivo
@@ -16,8 +20,8 @@ Estabelecer nomes sem ambiguidade entre identidade/acesso, arquivo de ficha, per
 | Permissão de aplicativo | Direito de usar o app, independente de permissão de IA ou admin. | Autorização para uma ficha | ACCESS-002 |
 | Conta | Estado de uso associado à identidade: ACTIVE, DISABLED ou DELETED. | Sessão/token; exclusão lógica da ficha | ACCOUNT-001/002 |
 | System Admin | Papel/capacidade administrativa persistida; não implica membership/ownership de ficha. | OWNER | ACCESS-003, CHAR-004 |
-| Ficha / arquivo de personagem | Recurso colaborativo do produto que contém dados de um personagem RPG, origem de template, membros e revisões. | Personagem como conceito do livro ou template | CHAR-001, TEMPLATE-002 |
-| Personagem RPG | Entidade conceitual do livro, descrita por escolhas e atributos; sua representação digital pertence a uma ficha. | Arquivo, conta ou proprietário | BOOK-007; Livro §2.1, PDF p. 8 |
+| Sheet / arquivo de ficha | Recurso colaborativo genérico com system_id, origem de template, membros e revisões; seus dados/tipo são definidos pelo módulo RPG. | Personagem como conceito do livro ou template | CHAR-001, TEMPLATE-002 |
+| Personagem RPG (Individualidades) | Entidade conceitual do livro, descrita por escolhas e atributos; sua representação digital pertence a uma ficha. | Arquivo, conta ou proprietário | BOOK-007; Livro §2.1, PDF p. 8 |
 | Membro | Vínculo de um `user_id` com uma ficha e um papel nela. | Allowlist, admin ou destinatário de link | CHAR-001/002 |
 | OWNER / EDITOR / VIEWER | Papéis de membro. Owner edita e pode excluir; Editor edita e não exclui; Viewer só consulta. | Administrador de sistema | CHAR-002/003 |
 | Template | Modelo aprovado que pode originar fichas. | Ficha comum duplicável | TEMPLATE-001/002; governança em DECISION-022 |
@@ -29,7 +33,7 @@ Estabelecer nomes sem ambiguidade entre identidade/acesso, arquivo de ficha, per
 | Objetivo | Conceito do livro que orienta recompensas pelo Mestre. Comentário Penpot informa remoção do campo da ficha. | Campo atualmente aprovado para UI ou cálculo | BOOK-015; Livro §2.5, PDF p. 17; PENPOT-002; DECISION-026 |
 | Dado manual | Valor explicitamente editável por pessoa usuária. | Valor automaticamente recalculado | PENPOT-003/008; não determina por si só origem/autoria ou validação |
 | Cálculo automático | Resultado recalculado pelo sistema só quando design/especificação o indicar e CALC for fechado. | Fórmula meramente presente no livro | CALC-001/002 |
-| `ruleset_version` | Edição/conjunto de regras de RPG contra o qual dados são interpretados. | template_version, character_revision, schema_version, content_version | VERSION-001; sem política de atribuição definida |
+| `ruleset_version` | Edição/conjunto de regras de RPG contra o qual dados são interpretados. | template_version, sheet_revision, schema_version, content_version | VERSION-001; sem política de atribuição definida |
 | `schema_version` | Versão do formato persistido da aplicação/banco. | Edição do livro ou template | VERSION-001 |
 | `content_version` | Versão de definição oficial de conteúdo usada por uma ficha/instância, quando aplicável. | Revisão do arquivo ou versão do template | VERSION-001; escopo a fechar em SPEC-009/012 |
 | Snapshot de conteúdo | Instância/copiação de conteúdo personalizado vinculada à ficha, isolada da biblioteca privada de origem. | Snapshot histórico da ficha | CONTENT-002–004 |

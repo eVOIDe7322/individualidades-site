@@ -1,5 +1,9 @@
 # SPEC-011 — Ruleset Mapping
 
+Scope: SYSTEM/INDIVIDUALIDADES. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Individualidades.pdf e BOOK-IDs são fonte do módulo Individualidades, sem autoridade mecânica sobre Core ou outros RPGs. A cobertura anterior é preservada; nenhum catálogo extra é inventado.
+
 Status: DRAFT — inventário e revisão por lotes dos capítulos 1–10 registrados em [mapeamento do livro](../book/README.md) e nesta SPEC. §§1.1–1.8, criação/progressão pertinente, Individualidades, treinamentos, perícias, combate, equipamento, interpretação e condições têm conferência visual registrada por lote. §10.1 (pp. 147–152) identifica 37 condições. Catálogos de opções não foram todos validados item a item; exceções devem ser verificadas no escopo de cada RQ. Nenhum registro do livro autoriza automaticamente execução pelo sistema.
 
 ## Objetivo

@@ -1,5 +1,9 @@
 # SPEC-013 — Autosave e offline
 
+Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Dirty state, autosave, IndexedDB, ordem e conflito são Core. Módulos fornecem dados/validação, sem mecanismo paralelo. Comandos preservam contexto sistema/versão e revalidam autorização e revisão no servidor; envelope final depende do RQ.
+
 Status: DRAFT — estados exigidos registrados; protocolo de sincronização e conflitos pendente.
 
 ## Objetivo

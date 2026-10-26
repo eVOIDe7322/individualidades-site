@@ -1,0 +1,35 @@
+{
+  "id": "google-auth-prelink-integrated-probe-2026-10-26",
+  "date": "2026-10-26",
+  "environment": "LOCAL disposable Supabase project",
+  "cli_version": "2.122.0",
+  "purpose": "Verify the real Google OAuth adapter against the candidate pre-link identity guard and allowlist using a synthetic pre-provisioned Auth user.",
+  "results": {
+    "real_google_oauth": "passed",
+    "verified_identity_linked_to_preprovisioned_user": true,
+    "identity_user_id_matches_confirmed_auth_user": true,
+    "unapproved_identity_direct_insert_denied_before_persistence": true,
+    "rows_after_signout": {
+      "auth_users": 1,
+      "google_identities": 1,
+      "sessions": 0,
+      "allowlist_rows": 1
+    },
+    "cleanup": {
+      "auth_users": 0,
+      "google_identities": 0,
+      "sessions": 0,
+      "probe_schema_objects": 0,
+      "disposable_project_volumes": "removed"
+    },
+    "original_local_stack": "restarted after probe cleanup"
+  },
+  "harness_note": "An initial synthetic user inserted with raw SQL had invalid Auth-managed nullable fields and the first OAuth attempt failed. That synthetic row was deleted and recreated through the local Auth Admin API; the successful attempt then completed. No real user account was modified.",
+  "limits": [
+    "The unapproved identity case was exercised with a direct synthetic database insert, not a second real Google OAuth account.",
+    "Does not prove a negative OAuth callback for an unapproved Google identity.",
+    "Does not cover concurrent allowlist revocation with the real Google adapter.",
+    "Does not validate the final product schema, migrations, grants, policies, UX, or hosted operator procedure."
+  ],
+  "privacy": "No email address, user UUID, OAuth code, token, client secret, or operator principal is retained in this evidence."
+}

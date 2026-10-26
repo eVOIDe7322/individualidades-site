@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "rules": ["AUTH-004", "AUTH-005", "ACCESS-005"],
+  "environment": "LOCAL; isolated GoTrue container and disposable PostgreSQL database",
+  "auth_version": "v2.197.0",
+  "postgres_version": "17.11",
+  "provider": "Keycloak-compatible synthetic HTTP fixture; not Google or a real Keycloak deployment",
+  "flows": ["OAuth authorization callback", "PKCE code exchange", "PostgreSQL Custom Access Token Hook"],
+  "synchronization": "Concurrent allowlist DELETE trigger and token hook share pg_advisory_xact_lock keyed by normalized full email",
+  "results": [
+    {
+      "case": "revocation_commits_first",
+      "revocation_started": "after OAuth callback created the authorized identity, before PKCE exchange",
+      "auth_hook_wait_observed": true,
+      "pkce_http": 500,
+      "session_count": 0,
+      "decision_after_lock": "live allowlist check denied token issuance"
+    },
+    {
+      "case": "issuance_commits_first",
+      "revoker_wait_observed": true,
+      "pkce_http": 200,
+      "session_count_before_later_access_check": 1,
+      "allowlist_rows_after_revoke": 0
+    }
+  ],
+  "cleanup": {
+    "temporary_auth_container_removed": true,
+    "temporary_provider_container_removed": true,
+    "temporary_database_removed": true,
+    "original_auth_healthy": true,
+    "original_auth_config_modified": false,
+    "original_auth_schema_modified": false
+  },
+  "limits": [
+    "The provider fixture emulated the Keycloak HTTP endpoints used by GoTrue; Google-specific adapter behavior was not exercised.",
+    "In the issuance-first order, the committed session remained after allowlist revocation; protected operations must continue checking current state/authorization under ACCESS-005.",
+    "The fail-closed hook denial surfaced as generic HTTP 500; product error mapping and UX remain unspecified.",
+    "The allowlist mutation path exercised DELETE, not multirow updates, TRUNCATE, privileged trigger bypass, or stronger transaction isolation.",
+    "No product schema, migration, remote project, or production database was changed."
+  ]
+}

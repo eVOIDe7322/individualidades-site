@@ -1,8 +1,12 @@
-# Individualidades
+# Plataforma de fichas RPG
 
-Aplicação web para criar fichas de RPG a partir de templates versionados, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
+Plataforma multi-RPG: Individualidades é o primeiro módulo oficial. A separação aprovada Core Platform / RPG Systems está em [ADR-018](docs/adr/ADR-018-multi-rpg-platform-architecture.md). Comece pelo [relatório de adaptação](docs/MULTI_RPG_ADAPTATION.md) e use o [prompt de bootstrap revisado](docs/BOOTSTRAP_AI_FIRST_PROMPT.md) na próxima etapa.
 
-**Fase atual: especificação e arquitetura.** Este worktree continua documental: não contém aplicação executável, banco de produto, autenticação ou UI final. RQ-002 implementou o bootstrap técnico em branch/worktree dedicado e aguarda revisão e integração; consulte [status dos RQs](docs/rq/README.md) antes de assumir que o código está disponível aqui.
+Direção visual e UX: [Core Platform / App Shell](docs/CORE_UX_DESIGN_ARCHITECTURE.md), com acesso à nova página Penpot, 50 boards em revisão e separação da ficha de Individualidades preservada.
+
+Plataforma web multi-RPG, inicialmente com suporte oficial a Individualidades, para criar fichas a partir de templates versionados de cada sistema, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
+
+**Fase atual: especificação e arquitetura.** Este worktree continua documental: não contém aplicação executável, banco de produto, autenticação ou UI final. RQ-002 foi revisado e integrado em `main` no commit `9b83dcc`; consulte [status dos RQs](docs/rq/README.md) e use o worktree de `main` para executar o bootstrap.
 
 Entrega atual: [relatório de fundação com cobertura, pendências e validações](docs/FOUNDATION_REPORT.md).
 
@@ -39,4 +43,4 @@ O lockfile registra apenas o workspace documental. pnpm dev/build/test/db:* aind
 apps/web: SPA futura; packages/domain: regras puras; packages/contracts: contratos Zod; packages/database-types: tipos gerados; supabase: backend; docs: requisitos/fontes; tests/e2e: jornadas e comparação visual futura; references: livro preservado; scripts: verificações e extração.
 Não criamos pastas de todas as features nem tabelas especulativas. Sua expansão seguirá RQs verticais fechados.
 
-Decisões aprovadas no contexto estão registradas como aceitas nas ADRs. SPECs em DRAFT não estão aprovadas. Pendência bloqueia apenas a capacidade afetada. Nenhuma alteração foi feita no Penpot.
+Decisões aprovadas no contexto estão registradas como aceitas nas ADRs. SPECs em DRAFT não estão aprovadas. Pendência bloqueia apenas a capacidade afetada. A fundação original inspecionou o Penpot sem alterar; a tarefa posterior de Design Architecture criou somente a página Core e novos assets/comentários de revisão.

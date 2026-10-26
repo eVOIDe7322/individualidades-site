@@ -1,5 +1,9 @@
 # SPEC-001 — Escopo do primeiro fluxo de produto
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+O fluxo candidato agora combina plataforma genérica e primeiro módulo. Nível, campanha e sete atributos são somente de Individualidades; dashboard identifica/filtra sistemas. Acrescentar system_id à seleção/criação e preservar origem completa.
+
 Status: DRAFT — proposta para revisão; não aprova implementação ou release.
 
 ## Objetivo

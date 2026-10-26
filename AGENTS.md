@@ -1,12 +1,12 @@
-# Individualidades — instruções para agentes
+# Plataforma multi-RPG — instruções para agentes
 
-Este repositório implementará uma aplicação de fichas de RPG. A fase atual é **SPEC + arquitetura + bootstrap documental**, não implementação da ficha. Estas instruções especializam o AGENTS editorial do diretório pai. O contexto explícito de produto prevalece sobre a hierarquia editorial do pai.
+Este repositório implementará uma plataforma de fichas para múltiplos RPGs; Individualidades é o primeiro módulo oficial. A fase atual é **SPEC + arquitetura + bootstrap documental**, não implementação da ficha. Estas instruções especializam o AGENTS editorial do diretório pai. O contexto explícito de produto prevalece sobre a hierarquia editorial do pai.
 
 ## Comece aqui
 
 1. Leia [README](README.md), [RQ ativo](docs/rq/README.md), Business Rules citadas e ADRs aplicáveis.
 2. Identifique domínio, testes existentes e impacto em schema, contratos, segurança e frontend.
-3. Consulte as páginas do livro e os comentários Penpot pertinentes antes de alterar comportamento.
+3. Classifique a mudança como CORE, SYSTEM/<id> ou CROSS-CUTTING. Consulte livro/Penpot apenas do módulo pertinente e fontes próprias do Core; livro de Individualidades não governa o Core.
 4. Registre ambiguidades como DECISION-REQUIRED em OPEN_DECISIONS; continue trabalho independente.
 5. Implemente somente critérios fechados do RQ. Sugestão não vira requisito por iniciativa do agente.
 
@@ -17,7 +17,7 @@ Este repositório implementará uma aplicação de fichas de RPG. A fase atual �
 | Produto | docs/PRODUCT.md |
 | Glossário | docs/GLOSSARY.md |
 | Regras de negócio | docs/BUSINESS_RULES.md |
-| Mecânicas RPG | references/Individualidades.pdf + docs/book/ |
+| Mecânicas Individualidades | references/Individualidades.pdf + docs/book/ + docs/systems/individualidades/ |
 | Decisão arquitetural | docs/adr/ |
 | Design e comportamento | Penpot + docs/DESIGN_SYSTEM.md + docs/PENPOT_NOTES.md |
 | Regra executável | packages/domain/ (ainda sem implementação) |
@@ -70,3 +70,11 @@ Ao alterar schema declarativo, gerar/revisar migration, reset local, testar gran
 
 Critérios do RQ, regras, fontes e pendências vinculados; typecheck/lint/unidade/DB/RLS/integração/E2E/visual aplicáveis aprovados com evidências; schema+migration verificados; docs atualizadas; nenhum TODO crítico oculto. Justificar N/A. Sem baseline visual inferida ou aceite baseado em “parecido”.
 Nesta fase: links e IDs verificáveis, limites de cobertura explícitos, fonte preservada, nenhuma funcionalidade final.
+
+## Core ou RPG System?
+
+Antes de trabalhar, aplicar ADR-018 e declarar Scope no RQ. Se a funcionalidade existe por causa de regras de um RPG, colocá-la em systems/<id>; o Core usa Sheet/RpgSystem/Template e não conhece Técnica, PI/PT ou atributos. Core nunca importa módulos, inclusive por reexport; módulo depende de APIs públicas do Core. Composição web/servidor conecta renderer/validador compilados.
+
+Domain e contracts separam src/core de src/systems/individualidades; features específicas ficam em apps/web/src/features/systems/individualidades. Autorização, sharing, histórico, autosave e offline são centrais. Preservar system_id/origem compatíveis e privacidade dos snapshots; não modelar tudo como JSON irrestrito. Novos tipos de conteúdo são do sistema, sem enum global.
+
+Livro/Penpot atuais são de Individualidades; fontes históricas não são reescritas. IDs antigos permanecem aliases em docs/core/RULE_NAMESPACES.md. Usar nomes qualificados em regras novas. Sem builder, DSL, SDK de plugins, microserviços ou novos packages sem necessidade. Próximo passo é o prompt de bootstrap revisado, não funcionalidade final.

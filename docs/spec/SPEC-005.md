@@ -1,4 +1,8 @@
-# SPEC-005 — Fichas/personagens
+# SPEC-005 — Sheets
+
+Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+Sheet é arquivo genérico com system_id/template_id/template_version e tipo definido pelo módulo. Seções abaixo sobre personagem, campanha, nível ou atributos descrevem somente Individualidades. Dashboard genérico não presume personagem ou nível.
 
 Status: DRAFT — ciclo inicial e autoria dos Owners definida; campos e preservação física do template ainda limitam implementação.
 

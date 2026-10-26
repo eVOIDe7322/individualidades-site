@@ -1,0 +1,38 @@
+{
+  "id": "SOURCE-GOOGLE-GOTRUE-2026-10-26",
+  "date": "2026-10-26",
+  "classification": "static-source-review",
+  "runtime_version": "GoTrue v2.197.0",
+  "claims": [
+    {
+      "claim": "The Google adapter recognizes both verified_email and email_verified boolean fields and combines them with logical OR.",
+      "source": "https://github.com/supabase/auth/blob/v2.197.0/internal/api/provider/google.go",
+      "evidence": "googleUser fields and IsEmailVerified()"
+    },
+    {
+      "claim": "The Google adapter parses an ID token when present; otherwise it calls the Google UserInfo endpoint and carries the verification flag on the primary email.",
+      "source": "https://github.com/supabase/auth/blob/v2.197.0/internal/api/provider/google.go",
+      "evidence": "GetUserData() ID-token branch and legacy UserInfo branch"
+    },
+    {
+      "claim": "The shared OAuth callback sets user_metadata.email_verified from the selected provider email before invoking Before User Created for new accounts.",
+      "source": "https://github.com/supabase/auth/blob/v2.197.0/internal/api/external.go",
+      "evidence": "internalExternalProviderCallback email metadata assignment and hook invocation"
+    },
+    {
+      "claim": "The shared callback converts provider metadata into identity_data during account creation or identity linking.",
+      "source": "https://github.com/supabase/auth/blob/v2.197.0/internal/api/external.go",
+      "evidence": "structs.Map(userData.Metadata) passed to createNewIdentity"
+    }
+  ],
+  "interpretation": "Static source tracing supports the expected email verification field and its propagation through the shared callback in GoTrue v2.197.0. This does not prove the candidate PostgreSQL trigger/mutex with the live Google adapter or final grants/schema.",
+  "prior_runtime_evidence": {
+    "google_positive_flow": "Earlier disposable LOCAL positive OAuth flow used the configured Google provider; it predates the final candidate identity trigger/mutex integration.",
+    "negative_and_race_flows": "Disposable HTTP OAuth negative and concurrency probes used a Keycloak-compatible fixture, not the Google adapter."
+  },
+  "remaining_gate": "Run a disposable LOCAL integrated Google verification of new identity and preexisting-account linking against the candidate barrier and current authorization checks, without changing production or the original Auth credentials/configuration.",
+  "not_run": [
+    "No live Google OAuth request in this source review.",
+    "No application tests or production operation."
+  ]
+}

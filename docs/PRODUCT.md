@@ -1,40 +1,45 @@
 # Produto
 
-Status: requisitos explícitos aceitos; detalhamento SPEC em DRAFT. Fonte: Produto §§1–66 e adendo de comentários.
+Status: direção multi-RPG aprovada explicitamente em 2026-10-26; detalhamento funcional das SPECs continua DRAFT. [ADR-018](adr/ADR-018-multi-rpg-platform-architecture.md) registra a decisão.
 
-Individualidades oferece fichas digitais de RPG com armazenamento na nuvem e colaboração. O livro governa mecânicas; Penpot governa a ficha visual e comportamento descrito nos comentários. Experiência inspirada no Drive, com regras próprias.
+Plataforma web para criação, edição, gerenciamento, compartilhamento e versionamento de fichas de RPG, inicialmente com suporte oficial ao sistema Individualidades.
 
-## Usuários e capacidades
+## Core Platform
 
-Pessoas autorizadas por administrador autenticam com Google OAuth ou email/senha. Identidade e propriedade usam user_id, nunca email. Acesso ao app, consumo de IA paga e administração são permissões independentes.
-Contas ACTIVE usam o sistema; DISABLED preservam dados e não acessam; DELETED representa remoção administrativa definitiva com política a especificar. Solicitação de exclusão pelo usuário deve preferencialmente desabilitar e permitir reativação por admin.
+O Core oferece usuários, autenticação, allowlist, contas, sistemas suportados, fichas (Sheet), templates e suas versões, membros/permissões, compartilhamento, biblioteca privada, histórico, snapshots, lixeira, autosave, offline e administração. Uma Sheet pode representar personagem, NPC, criatura, veículo, organização ou outro tipo definido pelo módulo; o Core não presume personagem.
 
-Fichas têm múltiplos OWNERs, EDITORs e VIEWERs. OWNER pode editar e excluir; EDITOR pode editar e não excluir; VIEWER só consulta. Administração não concede ownership.
-Fichas nascem exclusivamente de templates, com template_id/template_version preservados. Sem duplicação arbitrária. Novas versões não migram fichas antigas silenciosamente.
+Cada Sheet preserva system_id, template_id e template_version. Um Template pertence a um RpgSystem, e cada versão pertence a esse Template. A criação ocorre por Template; fichas normais não são duplicáveis diretamente. Publicar nova versão não migra fichas existentes silenciosamente.
 
-## Conteúdo e histórico
+## Módulos de RPG
 
-Catálogo oficial administrado; biblioteca personalizada privada por usuário; inserção na ficha cria snapshot visível aos membros, sem expor a biblioteca. Edição da origem não propaga silenciosamente.
-Autosave a cada 10 s somente enquanto dirty, com fila IndexedDB e detecção de conflitos. Cada ficha tem histórico atribuído ao autor; retenção aproximada de 30 dias. Lixeira por 30 dias, restauração antes de expirar e exclusão permanente com confirmação pelo nome em maiúsculas.
+Cada sistema define regras, tipos de conteúdo, estrutura interna dos templates, dados da ficha, validações, cálculos aprovados, componentes e design. Individualidades é o primeiro módulo oficial, identificado por individualidades. Seu livro e Penpot são fontes desse módulo. O Core não conhece Força, PI/PT, Técnica, Talento, Individualidade ou Personalidade.
 
-## Escopo desta entrega
+Sistemas futuros entram como módulos desenvolvidos no código; ainda não há outros sistemas implementados. A separação não inclui criador visual de sistemas, engine universal, DSL, marketplace ou runtime de plugins.
 
-Auditoria, mapa do domínio/livro, comentários rastreados, decisões, ADRs, SPECs e proposta de bootstrap. Check documental executável; diretórios orientados por responsabilidade.
-Sem ficha funcional, catálogo completo, auth, migrations, RLS complexa, chamadas pagas, telas inferidas ou publicação.
+## Usuários e permissões
 
-## Futuro condicionado às SPECs
+Pessoas autorizadas autenticam com Google OAuth ou email/senha; user_id identifica propriedade. Allowlist, estado da conta, permissão de IA e administração são independentes de sistema e de membership. ACTIVE/DISABLED/DELETED mantêm as regras existentes, sem redefinir remoção definitiva de conta.
 
-Dashboard, templates, edição de ficha, bibliotecas, colaboração/links, histórico, lixeira e /admin. Links podem ter senha, expiração, confiança no dispositivo e revogação. Relação com acesso anônimo/allowlist ainda exige decisão.
-IA terá autenticação, allowlist, permissão, quota/rate limit e consumo por usuário no servidor; integração está fora desta fase.
-LOCAL e PRODUCTION; staging opcional. Backend Supabase Cloud; hospedagem SPA pendente.
+Sheets suportam múltiplos Owners, Editors e Viewers. Owner edita/exclui, Editor edita/não exclui, Viewer consulta. Administração não concede ownership. Compartilhamento e suas sessões pertencem ao Core e seguem as mesmas regras qualquer que seja o RPG. Histórico de alterações da ficha pode ser consultado por Editor/Owner; auditoria administrativa tem escopo próprio ainda aberto.
 
-## Aceite e prioridades
+## Conteúdo e versões
 
-Pixel-perfect formal após aprovação do design, com IDs, tokens, viewport e regressão visual. Protótipos e dados de Akira não constituem catálogo ou fluxo executável aprovado.
-Toda regra importante tem ID em BUSINESS_RULES ou SECURITY; detalhes abertos em OPEN_DECISIONS. Não atribuir data de entrega aos épicos antes de fechar dependências.
+Conteúdo oficial pertence a um sistema; conteúdo personalizado pertence exclusivamente ao criador e a um sistema. Tipos como talent, technique e equipment são de Individualidades, sem enum global. A biblioteca e as opções de inserção respeitam system_id. Conteúdo de um sistema nunca é opção para ficha de outro.
 
-## Primeiro fluxo proposto para especificação
+Adicionar conteúdo privado gera SheetContentSnapshot no escopo da Sheet. Quem acessa a ficha vê a instância autorizada, sem acesso à biblioteca original. Alterações da origem não se propagam silenciosamente. O módulo valida o conteúdo; o Core mantém identidade, origem, sistema, propriedade e autorização.
 
-Como próximo recorte de trabalho, especificar acesso de usuários autorizados, seleção de uma versão oficial de template, criação/consulta de fichas e edição de nome, campanha, nível e atributos. Campos e cálculos indicados pelo Penpot seguem SPEC-001/003 e `CALCULATIONS.md`; cálculos estão identificados como não prontos para implementação.
+## Histórico, salvamento e lixeira
 
-Este recorte orienta a especificação, não constitui aprovação do limite do primeiro release nem libera implementação. Primeiro administrador, provisionamento, governança do template, ownership inicial, Objetivo e política de autosave/conflito continuam gates nos DECISION-018/019/022/034/026/007/009/030.
+Autosave a cada 10 s enquanto dirty, fila durável IndexedDB e detecção de revisão/conflito continuam requisitos do Core. Os módulos fornecem dados/validações; o Core preserva alterações, ordem, identidade e revisão. Histórico atribui autor e timestamp, com retenção aproximada de 30 dias e detalhe ainda em SPEC-012. Módulos podem fornecer descrições específicas de alterações. Lixeira por 30 dias e confirmação de exclusão permanente permanecem conforme regras existentes.
+
+## Experiência prevista
+
+Dashboard lista Sheets de diferentes RPGs, identifica o sistema e permite filtrar Todos ou um sistema. Biblioteca privada tem contexto de sistema. Templates são escolhidos dentro de um sistema. Admin organiza usuários/allowlist e, por sistema, templates, versões e conteúdo oficial; os editores internos são específicos do módulo. Nenhuma dessas telas está implementada ou visualmente aprovada por este documento.
+
+Penpot legado: RPG System Individualidades / Sheet UI Character Sheet. A nova página CORE PLATFORM / APP SHELL contém propostas REVIEW para dashboard, templates, library, trash, sharing, admin, settings, login/recuperação e shell do editor. [Direção e relatório](CORE_UX_DESIGN_ARCHITECTURE.md). Comentários são fonte formal no próprio escopo; criar proposta não significa aprovação visual final.
+
+## Fase e próximo passo
+
+Esta entrega adapta arquitetura e documentação. RQ-002 técnico já foi integrado em main; esse fato permanece histórico e não comprova a nova arquitetura. Antes da próxima etapa, adequar o bootstrap ao [prompt AI First multi-RPG](BOOTSTRAP_AI_FIRST_PROMPT.md). Nenhuma funcionalidade final, SQL de produto, UI inferida ou novo RPG é autorizado agora.
+
+O primeiro recorte funcional continua candidato: acesso CORE, escolha de sistema/template/versionamento e criação de Sheet, com dados de personagem de Individualidades somente no módulo. Nome/campanha/nível/atributos do protótipo não se tornam campos universais. Gates e escopo de release permanecem nas SPECs; IA paga fica fora da fase inicial. LOCAL e PRODUCTION continuam separados, staging opcional e hosting SPA ainda pendente.

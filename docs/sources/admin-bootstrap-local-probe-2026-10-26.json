@@ -1,0 +1,35 @@
+{
+  "id": "SOURCE-ADMIN-BOOTSTRAP-LOCAL-2026-10-26",
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "classification": "disposable-local-procedure-probe",
+  "environment": {
+    "type": "LOCAL",
+    "project_id": "google-oauth-probe",
+    "postgres_major_version": 17,
+    "isolated_from_original_stack_data": true
+  },
+  "operator": {
+    "principal_source": "WindowsIdentity.GetCurrent().Name captured by the invoking PowerShell process",
+    "principal_value_retained": false,
+    "operator_and_reason_required": true
+  },
+  "target": "synthetic, existing Auth user with confirmed email in disposable database; UUID and email omitted",
+  "results": {
+    "wrong_project_id_refused_before_write": true,
+    "valid_project_guard_checked_in_procedure_and_database_function": true,
+    "first_grant_to_confirmed_target": true,
+    "repeated_first_grant_refused": true,
+    "revocation": true,
+    "operator_recovery_after_revocation": true,
+    "active_grants_after_recovery": 1,
+    "audit_events_across_grant_revoke_recovery": 3,
+    "schema_accessible_from_data_api": false
+  },
+  "limits": [
+    "Fixture tables and functions are not product schema and were not converted to migrations.",
+    "This proves a local operator procedure only; hosted credential source and production runbook remain out of scope.",
+    "No remote or production project was queried or modified.",
+    "Temporary database and fixture cleanup occurs after the separate Google OAuth handoff completes."
+  ]
+}

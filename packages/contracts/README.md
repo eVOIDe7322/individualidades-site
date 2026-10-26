@@ -13,3 +13,5 @@ Contratos Zod compartilhados entre frontend e operações server-side quando há
 - Durante bootstrap, provar import/export e resolução no runtime Edge além do TypeScript do frontend.
 
 Fronteiras: [SPEC-016](../../docs/spec/SPEC-016.md), arquitetura geral em [ARCHITECTURE](../../docs/ARCHITECTURE.md).
+
+Arquitetura alvo: src/core para comandos/envelopes genéricos de Sheet e src/systems/individualidades para payloads/validações específicos. Reutilizar APIs públicas do domain quando necessário; domain não depende de contracts. Não usar enum global de conteúdo ou payload aberto como substituto de validação. Composição servidor deve provar a resolução específica e imports compatíveis com runtime.
