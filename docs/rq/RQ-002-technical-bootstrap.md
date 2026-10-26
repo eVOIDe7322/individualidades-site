@@ -2,7 +2,7 @@
 
 ## Status
 
-READY — escopo técnico do bootstrap especificado; implementação autorizada após integração local da fundação e abertura da branch rq/002-technical-bootstrap. Não iniciar diretamente em main. Sem push ou deploy.
+IMPLEMENTED — implementação registrada na branch `rq/002-technical-bootstrap`; revisão e integração ainda pendentes. A existência da implementação não significa que os critérios foram reexecutados neste checkout. Não iniciar diretamente em main. Sem push ou deploy.
 
 ## Context
 
@@ -89,21 +89,19 @@ Supabase CLI e serviço LOCAL somente. Provar que supabase start, stop e db rese
 7. README/AGENTS documentam requisitos, versões, comandos, portas e falhas comuns; checkout limpo reproduz o fluxo.
 8. Nenhuma funcionalidade de produto, cálculo RPG, tabela/RLS de produto ou catálogo foi adicionada.
 
-## Tests Required
+## Tests Required and Evidence
 
-Matriz a fechar em SPEC-018:
+| Critério | Evidência executada em 2026-10-24 | Resultado |
+| --- | --- | --- |
+| 1, 7 | `pnpm install --frozen-lockfile`; Node 24.6.0 / pnpm 12.15.0; documentação revisada | PASS |
+| 2 | `pnpm run ci`; scripts root executam checks reais | PASS |
+| 3 | typecheck de domain/contracts/web e `check:boundaries` | PASS |
+| 4 | build de produção e scan de marcadores secretos/source maps | PASS |
+| 5 | Playwright Chromium verifica o shell pelo heading esperado | PASS |
+| 6 | Supabase CLI 2.122.0 local: start, reset, types, stop; guardas local/remota exercitadas | PASS |
+| 8 | Revisão do escopo/diff e documentação; sem domínio de produto, schema funcional ou baseline visual | PASS |
 
-| Critério | Evidência futura |
-| --- | --- |
-| 1, 7 | install congelado em checkout limpo e instruções reproduzidas |
-| 2 | logs dos comandos root e CI; comando ausente não retorna sucesso vazio |
-| 3 | typecheck/build e teste automatizado das fronteiras de import |
-| 4 | busca/revisão do bundle de produção e source maps, com zero secrets |
-| 5 | Playwright smoke da inicialização técnica, sem baseline visual de produto |
-| 6 | Supabase CLI local start/stop/reset, inspeção de ambiente e sentinela de URL não local |
-| 8 | diff/documentação e SPEC-001/014/018; revisão de dependências e arquivos gerados |
-
-Não executar essas suites ao redigir este RQ; elas só existem após implementação. pgTAP/RLS de produto, E2E funcional e visual regression são N/A por ausência de schema, jornadas e frames aprovados.
+O smoke E2E é executado por `scripts/test-e2e.mjs`: Vite inicia como processo Node direto, Playwright reutiliza o servidor, e o runner encerra Vite ao terminar. Isso evita o processo pendurado do `webServer` gerenciado pelo Playwright no Windows. pgTAP/RLS de produto, E2E funcional e visual regression são N/A por ausência de schema, jornadas e frames aprovados.
 
 ## Dependencies
 
@@ -118,4 +116,4 @@ Sem dados legados e sem schema de produto. Config/migrations de infraestrutura s
 
 ## Definition of Done
 
-Critérios executados em checkout limpo; dependências justificadas e fixadas; install congelado; lint/typecheck/unit/build/local Supabase aplicáveis passam; segredo ausente do bundle; docs e comandos conferidos; N/A registrados; nenhum código de produto, schema funcional ou baseline visual inferida.
+Critérios aplicáveis passaram; instalação congelada reproduzida; dependências justificadas e fixadas; lint/typecheck/unit/build/E2E/Supabase local passaram; scan de bundle sem marcadores proibidos ou source maps; docs e comandos conferidos; N/A registrados; nenhum código de produto, schema funcional ou baseline visual inferida. Evidências acima foram executadas em 2026-10-24.

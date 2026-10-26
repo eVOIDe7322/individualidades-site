@@ -55,7 +55,7 @@ Status: inicial. Definições RPG têm seção/página e BOOK-ID em [inventário
 | Popularidade | Aprovação pública contextual avaliada pelo Mestre. | BOOK-049; §9.1–9.3, PDF 145 |
 | Pontos de Sucesso | Recurso concedido pelo Mestre; expira ao fim da sessão. | BOOK-050; §9.4, PDF 146 |
 | Morte de aliado e temporários | Benefícios específicos com duração/acúmulo próprios. | BOOK-051; §9.5, PDF 146 |
-| Condição e instância ativa | Definição, aplicação, resistência, duração e encerramento. | BOOK-052; §10.1, PDF 147–152 |
+| Condição e instância ativa | Definição de catálogo com regra específica; ocorrência por personagem com origem/duração própria, distinta da definição. Mapeamento textual de 37 condições; não é motor automático. | BOOK-052; §10.1, PDF 147–152; PENPOT-019/020/176–178; [CONDITIONS](book/CONDITIONS.md) |
 
 ## Termos do produto
 

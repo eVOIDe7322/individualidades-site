@@ -626,34 +626,34 @@
   {
     "id": "BOOK-040",
     "chapter": 7,
-    "name": "Defesa passiva/Esquiva/Bloqueio",
+    "name": "Defesa passiva/Esquiva/Bloqueio/Previsão",
     "category": "defesas",
-    "definition": "Defesa contextual e reação, passiva sem reação.",
+    "definition": "Três defesas reativas, defesa passiva quando não há Reação e contra-ataques condicionais.",
     "section": "7.2",
     "pdfPages": "99–101",
     "type": "regra/cálculo",
     "likelyPersistence": "Entradas e resultados indicados",
-    "classificationCandidate": "AUTOMATIC_CALCULATION",
+    "classificationCandidate": "STRUCTURED_DATA",
     "dependencies": "VEL/TEC/treino/ajustes",
-    "notes": "PENPOT-014/016/017 explicita modificadores.",
-    "ambiguities": "Sem automatizar gasto de reação ou RD condicional.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "notes": "DEFENSES; PENPOT-014/016/017/021/023/024; CALC-106/108/109 design-indicated but not implementation-ready.",
+    "ambiguities": "Validar bônus aplicáveis e automação dos valores; reação/contra-ataque em sessão não aprovada.",
+    "status": "REVISED — textual and visual review of PDF pp. 99–101; no automatic session resolution approved"
   },
   {
     "id": "BOOK-041",
     "chapter": 7,
     "name": "Ações e manobras",
     "category": "combate",
-    "definition": "Opções e custos da sessão.",
+    "definition": "Categorias de ação e custo de turno/movimento (§7.3), seguidas de manobras (§7.4).",
     "section": "7.3–7.4",
     "pdfPages": "101–117",
     "type": "catálogo/regra",
     "likelyPersistence": "Texto consultável se escopo exigir",
     "classificationCandidate": "SESSION_STATE",
     "dependencies": "Turno/reação/movimento",
-    "notes": "Inventário estrutural por sumário.",
-    "ambiguities": "Leitura integral pendente.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "notes": "§7.3 em ACTION-TYPES, pp. 101–112; §7.4 em MANEUVERS, pp. 112–116.",
+    "ambiguities": "Sem comentário Penpot específico para resolução de manobras; consequências e regras referidas devem ser consultadas por seção.",
+    "status": "REVISED — textual and visual review of §§7.3–7.4, pp. 101–116; no automatic session execution approved"
   },
   {
     "id": "BOOK-042",
@@ -667,57 +667,73 @@
     "likelyPersistence": "Provável contexto da sessão",
     "classificationCandidate": "SESSION_STATE",
     "dependencies": "Ataque e defesas",
-    "notes": "Inventário estrutural.",
-    "ambiguities": "Sem automatizar o combate completo.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "notes": "§7.5 em CREATURE-SIZES; §7.6 em CRITICAL-HITS; §7.7 em CRITICAL-FAILURES; §7.8 em BRUTAL-INJURIES; §7.9 em FLANKING.",
+    "ambiguities": "DECISION-043 sobre intervalos/limites de altura. Críticos permanecem resolução de sessão sem interface Penpot indicada.",
+    "status": "REVIEWED — §§7.5–7.9 text and visual review complete; DECISION-043 remains open for creature height; no executable rule approved"
   },
   {
     "id": "BOOK-043",
     "chapter": 7,
     "name": "Estamina/PI/exaustão",
     "category": "recursos",
-    "definition": "Uso e esforço têm regras específicas.",
+    "definition": "Custos de esforço e manifestações, estados em limiares de PE, Conversão Corporal e recuperação por descanso/Fonte.",
     "section": "7.10",
     "pdfPages": "122–124",
     "type": "regra/estado",
     "likelyPersistence": "Saldo e efeitos contextuais",
+    "classificationCandidate": "SESSION_STATE; dados de máximo/registro de recuperação podem ser estruturados",
+    "dependencies": "§§2.3, 4.5, 4.11, 4.12, 7.2, 7.8 e 10.1; PENPOT-006/007/026/040/041",
+    "notes": "§7.10 em STAMINA-PI-EXHAUSTION, pp. 122–124; Penpot indica máximos PE/PI disponível (CALC-102/103, ainda não prontos); conversão/recuperação registradas para consulta, sem execução pelo design.",
+    "ambiguities": "Não assumir recuperação/consumo universal; execução de pagamentos, conversão e descanso não foi indicada no design. Limites e sincronização de edição de saldos ficam para SPEC/RQ.",
+    "status": "REVIEWED — §7.10 text and visual review complete; no resource executor approved"
+  },
+  {
+    "id": "BOOK-068",
+    "chapter": 7,
+    "name": "Ataque em Conjunto",
+    "category": "combate",
+    "definition": "Manobra com ações padrão reservadas por participantes, execução no turno do último na Iniciativa e benefícios condicionados a todos acertarem.",
+    "section": "7.11",
+    "pdfPages": "124–125",
+    "type": "regra/estado de sessão",
+    "likelyPersistence": "Estado temporário de combate",
     "classificationCandidate": "SESSION_STATE",
-    "dependencies": "PE/PI/fontes",
-    "notes": "Seção indexada; leitura integral pendente.",
-    "ambiguities": "Não assumir recuperação/consumo universal.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "dependencies": "§§1.1, 4.11, 7.1–7.4, 7.6 e 7.12; Reações",
+    "notes": "§7.11 em COMBINED-ATTACK; preparação, reserva, execução, resultados e exemplo conferidos textualmente/visualmente.",
+    "ambiguities": "A elegibilidade do caso ‘combinação não puder ocorrer’ e o tratamento dos custos nesse caso não são especificados; permanecem avaliação contextual do Mestre.",
+    "status": "REVIEWED — §7.11 text and visual review complete; no executable rule approved"
   },
   {
     "id": "BOOK-044",
     "chapter": 7,
     "name": "Dano, resistência, RD e barreira",
     "category": "dano",
-    "definition": "Resistência antes de RD; proteção não acumula sem regra.",
+    "definition": "Tipos de dano, ordem de resistência/RD, barreira, exceções de acúmulo e aumentos percentuais.",
     "section": "7.12",
     "pdfPages": "125–126",
-    "type": "regra/enum",
+    "type": "regra/catálogo",
     "likelyPersistence": "Linhas por tipo/contexto",
-    "classificationCandidate": "STRUCTURED_DATA",
-    "dependencies": "Origem e condição",
-    "notes": "PENPOT-164–169 indica registro manual, não resolvedor de dano.",
-    "ambiguities": "Toggle não concede imunidade universal.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "classificationCandidate": "STRUCTURED_DATA para registros; SESSION_STATE para resolução de dano",
+    "dependencies": "§§1.1, 4.8, 4.13, 7.2, 7.6, 7.11, 7.16 e 7.17; PENPOT-164–169; CALC-001/002",
+    "notes": "§7.12 em DAMAGE-TYPES; mapeados os tipos listados, resistência/RD, barreira e aumentos percentuais. PENPOT-164–169 especifica tabela contextual/toggles e semântica de resistência; PENPOT-027 resolvido é histórico do campo removido.",
+    "ambiguities": "Escopo de resolvedor automático de dano não especificado; tipo/contexto editável e texto livre não é interpretado. Toggle não concede imunidade universal.",
+    "status": "REVIEWED — §7.12 text/visual review and relevant Penpot threads read; no generic damage resolver approved"
   },
   {
     "id": "BOOK-045",
     "chapter": 7,
     "name": "Terreno e visibilidade",
     "category": "ambiente",
-    "definition": "Queda/dor/disparos/cobertura/ocultação interferem em testes e uso.",
+    "definition": "Sufocamento, terrenos, dor, disparos/escudos e condições de visibilidade/cobertura interferem em testes e uso.",
     "section": "7.13–7.18",
     "pdfPages": "126–129",
     "type": "regra/estado",
     "likelyPersistence": "Descrição contextual",
-    "classificationCandidate": "GM_DECISION",
-    "dependencies": "Ambiente/alvo",
-    "notes": "Inventário estrutural.",
-    "ambiguities": "Relevância na ficha a confirmar.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "classificationCandidate": "SESSION_STATE / GM_DECISION",
+    "dependencies": "Constituição, Fortitude, dano verdadeiro (§7.12), condições (§10.1), ambiente/alvo",
+    "notes": "§7.13 em SUFFOCATION, p. 126; §7.14 em TERRAIN, pp. 126–127; §7.15 em PAIN, p. 127; §7.16 em SHOTS-AND-SHIELDS, p. 127; §7.17 em COVERAGE, pp. 127–128; §7.18 em CONCEALMENT, pp. 128–129.",
+    "ambiguities": "DECISION-044 para sufocamento automatizado; DECISION-045 para gatilho/escopo da Dor; duração/encerramento de Enjoado depende de §10.1; modificadores ambientais/visibilidade são contextuais.",
+    "status": "REVIEWED — §§7.13–7.18 text/visual review complete; DECISION-044/045 remain open; relevant Penpot coverage/concealment threads not verified directly in MCP; no executable rule approved"
   },
   {
     "id": "BOOK-046",
@@ -731,9 +747,9 @@
     "likelyPersistence": "Inventário quantidade/peso/estado",
     "classificationCandidate": "STRUCTURED_DATA",
     "dependencies": "Catálogo/snapshot",
-    "notes": "Origem indexada; campos Penpot não validam catálogo inteiro.",
-    "ambiguities": "Peso desconhecido não é zero.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+      "notes": "§§8.1–8.4 in SUPPORT-EQUIPMENT, pp. 130–136: support team/suit, illustrative support examples, weapons, shields, uniforms, ammunition, general items, conservation, repairs. PENPOT-072/073/089/109 specify inventory, custom creation, selection without auto-equip/use/consume/purchase.",
+      "ambiguities": "Suit's 1d6 damage-type scope (DECISION-046); +1.5 m movement scope/cap (DECISION-047); Weight unit/load-cap relation (DECISION-048); unexplained asterisk on Large Shield (DECISION-049); unknown values remain unknown.",
+      "status": "REVIEWED — §§8.1–8.4, pp. 130–136, textually mapped and visually reviewed; open ambiguities remain and no production catalog/executable rule is approved"
   },
   {
     "id": "BOOK-047",
@@ -747,9 +763,9 @@
     "likelyPersistence": "Saldo e itens separados",
     "classificationCandidate": "STRUCTURED_DATA",
     "dependencies": "Item/campanha",
-    "notes": "Sem débito automático por consulta/seleção.",
-    "ambiguities": "Fluxo financeiro não fechado.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+      "notes": "§§8.5–8.6 in SUPPORT-EQUIPMENT, pp. 136–140: campaign currency, GM-adjustable reference prices, starting package, purchases/sales, seven equipment improvements, and explicit repair costs/rules. PENPOT-068 separates manual balance from price/item record; PENPOT-109 does not debit on view/selection; no captured Penpot note indicates automatic improvements/repairs.",
+      "ambiguities": "Purchase/sale transaction, price adjustments, audit and availability (DECISION-050); initial package in character creation (DECISION-051); installed improvement representation/reference value per item instance (DECISION-052).",
+      "status": "REVIEWED — §§8.5–8.6, pp. 136–140, textually mapped and visually reviewed; product operations and automation are not approved; no executable rule created"
   },
   {
     "id": "BOOK-048",
@@ -763,9 +779,9 @@
     "likelyPersistence": "Propriedades do item",
     "classificationCandidate": "STRUCTURED_DATA",
     "dependencies": "Item/requisitos",
-    "notes": "Somente indexação inicial.",
-    "ambiguities": "Sem aplicar texto como efeito universal.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+      "notes": "§8.7 in EQUIPMENT-PROPERTIES, pp. 141–144: melee/ranged weapon properties, special ammunition, protection, access, restraint, conduction and custom models. Properties are included in common model prices. PENPOT-072/073/089/109 delimit inventory/selection without automatic use/equip; PENPOT-017/165/166 cover Block/RD/resistance context without a combat engine.",
+      "ambiguities": "Product state flow for carried/stored vs wielded/readied/in-use items is unresolved (DECISION-053); specific property comments not directly verified in current MCP.",
+      "status": "REVIEWED — §8.7, pp. 141–144, textually mapped and visually reviewed; no production catalog or executable rule approved"
   },
   {
     "id": "BOOK-049",
@@ -779,9 +795,9 @@
     "likelyPersistence": "Saldo manual",
     "classificationCandidate": "GM_DECISION",
     "dependencies": "Público e ação",
-    "notes": "PENPOT-075: manual.",
-    "ambiguities": "Não derivar automaticamente de CAR.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+      "notes": "§§9.1–9.3 in POPULARITY, p. 145: meaning/sign of balance; GM evaluates at least ten people witnessing/learning of action; 1d4 × Charisma reference, modifiers, audience-specific reactions; support may facilitate contacts/cooperation/information/resources, rejection may cause distrust/opposition per GM. PENPOT-075: manual balance.",
+      "ambiguities": "Consolidating different reactions and grouping audiences for the ten-person threshold (DECISION-054 if made a product operation). Consequences remain contextual; no fixed quantitative effect.",
+      "status": "REVIEWED — §§9.1–9.3, p. 145, textually mapped and visually reviewed; evaluation/consequences remain manual/contextual; no executable rule approved"
   },
   {
     "id": "BOOK-050",
@@ -795,40 +811,56 @@
     "likelyPersistence": "Saldo manual",
     "classificationCandidate": "SESSION_STATE",
     "dependencies": "Sessão/concessão",
-    "notes": "PENPOT-076: manual.",
-    "ambiguities": "Fluxo de expirar sessão não definido.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "notes": "§9.4 in SUCCESS-POINTS, p. 146: GM may grant for coherent roleplay/striking interactions; spend 1 to automatically pass a test; unused points expire at session end. PENPOT-076: manual balance and grant/spend record per rule; distinct from XP/PT/PE/PI.",
+    "ambiguities": "Timing relative to roll and eligible test scope for automatic success (DECISION-055); book says session end but no digital-session flow is defined.",
+    "status": "REVIEWED — §9.4, p. 146, textually mapped and visually reviewed; grant/expiration rules not automated"
   },
   {
     "id": "BOOK-051",
     "chapter": 9,
     "name": "Morte de aliado e temporários",
     "category": "campanha",
-    "definition": "Benefícios específicos com duração/acúmulo próprios.",
+    "definition": "Três benefícios a cada personagem que presencia a morte de um aliado: PV temporários, +2 nos ataques e recuperação de PE, com duração/acúmulo próprios.",
     "section": "9.5",
     "pdfPages": "146",
     "type": "regra/estado",
-    "likelyPersistence": "Temporários separados",
+    "likelyPersistence": "Efeitos temporários separados por duração/origem",
     "classificationCandidate": "SESSION_STATE",
-    "dependencies": "Origem/duração",
-    "notes": "PV temporários dessa fonte não se somam indiscriminadamente.",
-    "ambiguities": "Não generalizar ordem de consumo para PE/PI temporários.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "dependencies": "Personagem testemunha, Cena, PV temporários, ataques e Estamina/PE",
+    "notes": "§9.5 em ALLY-DEATH, p. 146: PV temporários 1d10 absorvem dano antes dos PV normais e terminam no fim da Cena, conservando apenas o maior total entre fontes; +2 em ataques até o fim da Cena, sem acumular consigo; recuperação de 1d8 PE limitada à Estamina máxima, persistente até gasto. PENPOT-028 indica saldo manual de PV temporários, separado de PV atuais/máximos.",
+    "ambiguities": "Renovação de duração do bônus de ataque e concessões repetidas dos efeitos (DECISION-056); não extrapolar regra de maior total para PE/ataques.",
+    "status": "REVIEWED — §9.5, p. 146, textually mapped and visually reviewed; no automation approved"
   },
   {
     "id": "BOOK-052",
     "chapter": 10,
     "name": "Condição e instância ativa",
     "category": "condições",
-    "definition": "Definição, aplicação, resistência, duração e encerramento.",
+    "definition": "Catálogo de condições e instâncias ativas, com aplicação, tipo/severidade, resistência, duração, efeito, agravamento e encerramento conforme a condição.",
     "section": "10.1",
     "pdfPages": "147–152",
     "type": "catálogo/entidade/estado",
     "likelyPersistence": "Definição e registros independentes",
     "classificationCandidate": "STRUCTURED_DATA",
     "dependencies": "Técnica/origem/duração",
-    "notes": "PENPOT-019/176–178; texto não é motor universal.",
-    "ambiguities": "Catálogo completo/agravamentos pendentes.",
-    "status": "INITIAL — structural inventory; no executable rule approved"
+    "notes": "CONDITIONS.md mapeia textualmente §10.1, pp. 147–152, identificando 37 condições, incluindo Sangrando, Sonolento, Surdo, Terreno Difícil e Vulnerável na p. 152. PENPOT-019/020/176–178 documentam instâncias ativas repetíveis e operações por registro; texto do livro não é motor universal.",
+    "ambiguities": "Aplicação contextual e detalhes estruturados devem ser validados no escopo de cada RQ; não inferir automação nem generalizar acúmulo/agravamento entre condições.",
+    "status": "REVIEWED — §10.1, pp. 147–152 extracted, mapped, and visually reviewed; no executable effect approved"
+  },
+  {
+    "id": "BOOK-067",
+    "chapter": 7,
+    "name": "Início do combate, rodada e surpresa",
+    "category": "combate",
+    "definition": "Iniciativa organiza turnos; rodada agrupa os participantes; surpresa depende de detecção, não cria turno extra.",
+    "section": "7.1",
+    "pdfPages": "98–99",
+    "type": "regra/estado de sessão",
+    "likelyPersistence": "Participantes, ordem e estado de rodada",
+    "classificationCandidate": "SESSION_STATE",
+    "dependencies": "Iniciativa/Velocidade/Proficiência, Percepção, Furtividade, §§4.2, 7.3 e 7.18",
+    "notes": "COMBAT-OPENING; PENPOT-011 somente identifica Iniciativa como perícia; sem motor de combate aprovado.",
+    "ambiguities": "Interface e escopo de estado de combate não especificados; regras referidas ficam em seus próprios lotes.",
+    "status": "REVISED — textual and visual review of PDF pp. 98–99; no combat engine approved"
   }
 ]

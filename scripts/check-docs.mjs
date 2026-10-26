@@ -8,7 +8,7 @@ const errors = [];
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const fail = (message) => errors.push(message);
-const ignored = new Set(['.git', 'node_modules', 'tmp', 'dist', 'coverage']);
+const ignored = new Set(['.git', '.worktrees', 'node_modules', 'tmp', 'dist', 'coverage']);
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if (ignored.has(entry.name)) return [];
@@ -41,20 +41,21 @@ for (const file of markdown) {
   }
 }
 const prefixes = '(?:AUTH|ACCESS|ACCOUNT|CHAR|SHARE|TEMPLATE|TRASH|CONTENT|CALC|SAVE|VERSION|DESIGN|ENV|UX|SEC|BOOK|PENPOT|SPEC|ADR|DECISION)';
+const normalizeNewlines = (text) => text.replace(/\r\n?/g, '\n');
 const definitions = new Set();
 for (const file of markdown) {
-  const text = readFileSync(file, 'utf8');
+  const text = normalizeNewlines(readFileSync(file, 'utf8'));
   for (const match of text.matchAll(new RegExp('^(?:#{1,3} |\\| )(' + prefixes + '-[0-9]{3})(?:[ \\n|—])', 'gm'))) {
     definitions.add(match[1]);
   }
 }
 for (const file of markdown) {
-  const text = readFileSync(file, 'utf8').replace(/^>.*$/gm, '').replace(/```[\s\S]*?```/g, '');
+  const text = normalizeNewlines(readFileSync(file, 'utf8')).replace(/^>.*$/gm, '').replace(/```[\s\S]*?```/g, '');
   for (const match of text.matchAll(new RegExp('\\b' + prefixes + '-[0-9]{3}\\b', 'g'))) {
     if (!definitions.has(match[0])) fail('Undefined ID ' + match[0] + ' in ' + path.relative(root,file));
   }
 }
-const notes = read('docs/PENPOT_NOTES.md');
+const notes = normalizeNewlines(read('docs/PENPOT_NOTES.md'));
 const source = json('docs/sources/penpot-comments-2026-10-23.json');
 const inventory = json('docs/sources/penpot-inventory-2026-10-23.json');
 const boardIds = new Set(inventory.boards.map((board) => board.id));

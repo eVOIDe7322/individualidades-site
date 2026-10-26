@@ -10,8 +10,18 @@ Regras VERSION-001–003, SAVE-001–004 e TEMPLATE-002/003. Proposta técnica s
 | schema_version | Versão do formato persistido/payload | Migração técnica compatível |
 | content_version | Versão de uma definição de catálogo | Publicar alteração da definição |
 
-Os formatos (inteiro/semver/identificador) ainda serão definidos. Migration timestamp do banco não substitui schema_version do payload.
-Snapshots guardam character_id, revisão, created_at e created_by_user_id. Autoria do usuário efetivo deve permanecer auditável. Retenção de aproximadamente 30 dias; frequência, limpeza, restauração e limites pendentes. Sem “fixar versão” permanente.
+Cada eixo tem escopo e semântica próprios. Não usar um deles como atalho para os demais; por exemplo, publicar template novo não incrementa `character_revision` das fichas existentes. Os formatos (inteiro/semver/identificador) e a política de compatibilidade ainda serão definidos. Migration timestamp do banco não substitui `schema_version` do payload.
+
+Snapshots históricos guardam ao menos `character_id`, revisão, `created_at` e `created_by_user_id`. Autoria do usuário efetivo deve permanecer auditável. Retenção é aproximadamente 30 dias; frequência, limpeza, consulta, restauração, limite e definição de expiração estão pendentes de SPEC-012/DECISION-008. Não criar “fixar versão” permanente sem requisito novo.
+
+Snapshot histórico, instância de conteúdo privado na ficha, materialização de versão de template e fila offline são artefatos diferentes com ciclo de vida e permissões próprias. A existência de um deles não substitui os outros.
+
+### Condições ativas e conteúdo inserido
+
+- Alteração aceita de condição ativa é alteração da ficha: participa de `character_revision` e autoria. Não existe versão independente da condição no modelo atual (COND-001/002; CHAR-002; SAVE-002/004).
+- Definição privada inserida em ficha é instância/snapshot distinto da entrada na biblioteca privada e do snapshot histórico. Alterar a origem não reescreve a instância existente (CONTENT-003/004).
+- Política para referências a versões de conteúdo oficial já inseridas e atualizações explícitas permanece pendente em DECISION-021/037; não deduzir migração a partir de `content_version`.
+- `ruleset_version`, `content_version`, `template_version` e `character_revision` continuam eixos independentes; nenhum deles transforma uma regra descritiva em automação.
 
 ## Optimistic concurrency — proposta
 
@@ -21,5 +31,5 @@ Não implementar UPDATE de todo estado sem controle. Realtime poderá avisar rev
 ## Autosave e offline
 
 Estados: clean, dirty, saving, offline, error. Mutação gera dirty. Enquanto houver pendência, tentar a cada 10 s. Sem dirty, nenhum request. Resposta bem-sucedida só confirma o que foi enviado; se houver nova edição durante saving, manter pendência.
-Offline persiste em IndexedDB e sincroniza em ordem por ficha quando conexão retorna. Gravar fila durável antes de sinalizar proteção local. Sobreviver a fechamento é requisito; quotas/remoção do armazenamento pelo browser precisam ser comunicadas na implementação.
-Logout, troca de usuário, permissão revogada e conta desabilitada não podem reatribuir comandos. Política de fila, retenção local e resolução humana de conflito exigem DECISION-REQUIRED.
+Offline persiste em IndexedDB e sincroniza em ordem quando conexão retorna. Gravar fila durável antes de sinalizar proteção local. Sobreviver a fechamento é requisito; quotas/remoção do armazenamento pelo browser precisam ser comunicadas na implementação. Proteção local e falhas de persistência são DECISION-038.
+Logout, troca de usuário, permissão revogada e conta desabilitada não podem reatribuir comandos. Política de fila, retenção local e resolução humana de conflito exigem DECISION-007/009/030/038. Escopo da ordenação e idempotência permanecem propostas até SPEC-013/016 fecharem os mecanismos.

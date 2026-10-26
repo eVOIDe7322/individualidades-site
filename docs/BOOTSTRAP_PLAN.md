@@ -1,6 +1,10 @@
 # Plano de bootstrap
 
-Status: proposta técnica executável por RQ posterior. A entrega atual conclui fundação documental; não instala a SPA nem cria tabelas de produto.
+Status: plano técnico do RQ-002. O bootstrap está implementado e validado na branch `rq/002-technical-bootstrap`, em worktree separado; revisão final e integração ainda estão pendentes. O worktree documental atual continua sem SPA executável e sem tabelas de produto. Esta página registra o plano/contrato; consulte o RQ para escopo e evidências, e não trate a implementação como disponível neste worktree antes da integração.
+
+## Estado de acompanhamento
+
+RQ-002 adicionou a estrutura técnica mínima prevista, incluindo workspace React/Vite, packages, checks de fronteira, configuração Supabase LOCAL e comandos de suporte. `pnpm install --frozen-lockfile`, `pnpm run ci` e `db:start/reset/types/stop` passaram em ambiente local. O smoke E2E usa runner Node que inicia Vite diretamente e o encerra após o teste, evitando o teardown pendurado do servidor gerenciado pelo Playwright no Windows. Nenhuma funcionalidade de ficha foi incluída. O commit permanece separado e aguarda integração após review.
 
 ## Sequência a partir da auditoria
 
@@ -46,7 +50,7 @@ Arquivos de runtime ausentes são deliberados nesta fase. Readmes mantêm diret�
 | pnpm db:reset | ausente | reset explícito exclusivamente local |
 | pnpm db:types | ausente | geração local com cabeçalho, falha sem DB |
 | pnpm build | ausente | build SPA e verificações dos packages |
-| pnpm ci | ausente | validação completa; falhar se suíte obrigatória faltar |
+| pnpm run ci | ausente neste worktree | validação completa; use `pnpm run ci`, pois `pnpm ci` é comando nativo reservado pelo gerenciador para instalação congelada |
 
 Não criar comandos que retornem sucesso sem verificar sua responsabilidade. CI futura: install --frozen-lockfile, check, build, DB/integração/E2E/visual em ambiente local. Instalação dos browsers e Docker documentada.
 

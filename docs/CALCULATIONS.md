@@ -138,15 +138,15 @@ Não é inventário final exaustivo. Temporários, PI bruto, XP, dinheiro, Outro
 
 ## CALC-112 — PT disponível
 
-- Fonte no livro: 5.2, PDF 89 (leitura detalhada pendente); hash em SOURCES.
+- Fonte no livro: 5.2, PDF 89; custos/requisitos correlatos em §§5.1–5.6, PDF 89–95, mapeados em [TRAINING](book/TRAINING.md); hash em SOURCES.
 - Indicação explícita: PENPOT-066 / 070 (conversas; consultar originais em PENPOT_NOTES).
-- Campo de entrada: PT recebidos manual e compras confirmadas únicas.
-- Campo de saída: Recebidos menos gastos reais.
-- Momento de atualização: Mudança de recebido/compra.
-- Arredondamento: Validar custos exatos no catálogo.
-- Casos-limite: Não usar 4 PT da amostra; replay não duplica gasto.
+- Campo de entrada: PT recebidos (entrada manual acumulada) e soma dos custos de compras efetivamente confirmadas no histórico.
+- Campo de saída: PT disponíveis = recebidos − gastos confirmados.
+- Momento de atualização: Recebimento manual ou confirmação única de compra; consulta, seleção ou criação de opção personalizada não debita.
+- Arredondamento: Não aplicável ao saldo inteiro; custo vem da entrada/regra aplicável.
+- Casos-limite: O exemplo 25 − 8 = 17 é ilustrativo; replay não duplica compra; saldo negativo, reembolso/estorno e correção do histórico pendentes em DECISION-042.
 - Teste correspondente planejado: `packages/domain/src/calculations/calc-112.test.ts`, cenários de entradas/limites acima; arquivo ainda inexistente, criar só no RQ aprovado.
-- Status: DESIGN_INDICATED / NOT_IMPLEMENTATION_READY. Dependências: SPEC-003/011/017 e decisões pertinentes; fonte mecânica/regras condicionais a revisar.
+- Status: DESIGN_INDICATED / NOT_IMPLEMENTATION_READY. Dependências: SPEC-003/006/009/010/012/013/016/017, DECISION-042 e RQ de compra; custos foram conferidos em PDF 89–95, mas permissões, histórico concorrente, saldo negativo e correção/reembolso permanecem pendentes.
 
 ## CALC-113 — CD base da Individualidade
 

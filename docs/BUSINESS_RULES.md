@@ -9,6 +9,8 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | AUTH-001 | Sem cadastro público; Google OAuth e email/senha. Google enquanto não houver custo relevante. | Produto §10 |
 | AUTH-002 | Identidade e propriedade vinculadas ao user_id, nunca ao email. | Produto §10 |
 | AUTH-003 | Recuperação de senha pelo fluxo seguro do provedor. | Produto §13 |
+| AUTH-004 | Provisionamento híbrido: email/senha por convite administrativo confiável; OAuth somente após allowlist server-side e email confirmado. Comparar endereço completo case-insensitive após trim; nunca remover ponto ou `+tag`. | DECISION-018 (2026-10-24) |
+| AUTH-005 | Identidades só são associadas por email confirmado coincidente ou ação explícita em sessão autenticada; conta preexistente não pode ser duplicada nem vinculada por metadata do cliente. | DECISION-018 (2026-10-24) |
 
 ## ACCESS
 
@@ -18,6 +20,8 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | ACCESS-002 | can_access_app, can_use_ai e is_system_admin são permissões independentes. | Produto §12 |
 | ACCESS-003 | Administração persistida/segura; proibido email de admin hardcoded no frontend. | Produto §14 |
 | ACCESS-004 | Registrar consumo pago por usuário; integração de IA fora da fase inicial. | Produto §12 |
+| ACCESS-005 | Allowlist revogada bloqueia novas sessões e operações protegidas consultam autorização/estado atuais; JWT válido isoladamente não autoriza operação. Falha de verificação falha fechada. | DECISION-018 (2026-10-24) |
+| ACCESS-006 | Nenhuma conta ganha administração por ordem de cadastro; primeiro admin e recuperação são concedidos por procedimento controlado de operador, dirigido a user_id e auditável. | DECISION-019 (2026-10-24) |
 
 ## ACCOUNT
 
@@ -35,6 +39,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | CHAR-003 | Não inventar outras diferenças OWNER/EDITOR; autoridade de compartilhar/gerir membros está pendente. | Produto §16 |
 | CHAR-004 | Admin pode executar operações administrativas especificadas sem tornar-se OWNER. | Produto §16 |
 | CHAR-005 | Não há arquivamento. Estados da ficha: ACTIVE e TRASHED. | Produto §21 |
+| CHAR-006 | Criação normal atribui OWNER ao usuário solicitante; criação administrativa em nome de terceiro exige Owner(s) alvo explícitos e não torna o admin membro automaticamente. | DECISION-034 (2026-10-24) |
 
 ## SHARE
 
@@ -52,6 +57,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | TEMPLATE-001 | Somente templates geram fichas; ficha comum não pode ser duplicada arbitrariamente. | Produto §19 |
 | TEMPLATE-002 | Preservar template_id e template_version; haverá ao menos um template oficial Individualidades. | Produto §§19–20 |
 | TEMPLATE-003 | Nova versão não atualiza fichas existentes silenciosamente; migração futura explícita. | Produto §19 |
+| TEMPLATE-004 | No fluxo inicial, somente System Admin persistido pode criar/aprovar/publicar/retirar versão oficial; publicação é imutável e retirada só impede novas criações. Aprovação visual permanece independente. | DECISION-022 (2026-10-24) |
 
 ## TRASH
 
@@ -71,6 +77,14 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | CONTENT-003 | Inserir conteúdo privado em ficha cria snapshot/instância no escopo da ficha; membros veem instância, não biblioteca de origem. | Produto §25 |
 | CONTENT-004 | Editar origem privada não propaga silenciosamente; atualização futura explícita. | Produto §26 |
 | CONTENT-005 | Reutilizar editores base quando fizer sentido entre official/custom/character instance; contexto decide destino. | Produto §§23,39 |
+
+## COND
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| COND-001 | Definição do catálogo e instância ativa por personagem são conceitos distintos; registrar identidade, nome/efeito e origem/duração por instância conforme UX aprovada. | BOOK-052; PENPOT-019/020/177 |
+| COND-002 | Acrescentar, editar ou encerrar/remover uma instância preserva as demais; encerrar uma instância não apaga a definição do catálogo. | PENPOT-019/176–178 |
+| COND-003 | Efeitos, agravamento e acúmulo seguem a regra específica aprovada para cada condição/origem; não interpretar penalidades automaticamente nem assumir motor universal. | BOOK-052; PENPOT-019/020; CALC-001 |
 
 ## CALC
 

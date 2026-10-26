@@ -365,7 +365,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -384,7 +384,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3366,7 +3366,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3385,7 +3385,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3404,7 +3404,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 

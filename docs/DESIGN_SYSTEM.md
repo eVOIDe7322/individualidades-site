@@ -29,3 +29,17 @@ Extrair tokens, famílias/pesos/fontes licenciadas, cores, espaçamento, grids, 
 Cada referência deve ter aprovação explícita, file/page/node, estado, viewport, densidade, fonte/carregamento e screenshot. Baselines determinísticas sem rede/dados voláteis; tolerância justificada por diferença, não aumentada para esconder regressão.
 Radix para comportamento acessível, CSS Modules para componente, CSS Variables para tokens. Sem fontes/cores inventadas ou tema pronto.
 Responsividade, viewports, formulário contextual de condição e catálogo funcional de Estilos permanecem pendentes. Não há extração completa de tokens nem screenshots oficiais aprovados nesta fase.
+
+## Verificação MCP somente leitura — 2026-10-24
+
+O MCP confirmou o arquivo `Novo arquivo 2` (`db879e1e-2a0e-810a-8008-d4337802dd47`), revisão observada 249, e página atual `04 — Experiments` (`ebd0af5f-910d-80f4-8008-d45c69a7c160`). As sete páginas retornadas correspondem ao inventário anterior. A revisão é uma observação desta consulta, não uma afirmação de que o arquivo permaneceu inalterado após a captura.
+
+A biblioteca local expôs 32 componentes, sem entradas de cores ou tipografias e sem tokens retornados pela API consultada. Isso descreve a biblioteca local/API no momento da leitura, não prova ausência de cores ou tipografia aplicadas diretamente aos elementos dos boards. Não foi feita extração completa de estilos visuais. Nenhum dado ou elemento foi modificado.
+
+O inventário do board `04 — Experiments` contém boards de ficha e componentes variados; páginas `01 — Foundations`, `02 — Components`, `03 — Page Templates`, `05 — Approved Pages` e `06 — Assets` permanecem fontes distintas por finalidade. As dimensões registradas são dimensões dos boards. A ficha e seus formulários continuam classificados como `REVIEW` até aprovação explícita por capacidade. Os JSON datados de 2026-10-23 preservam o inventário de boards da captura anterior; esta consulta não os substitui nem atualiza seus conteúdos.
+
+Revalidação MCP somente leitura em 2026-10-24: página atual com 72 boards de nível superior; foram confirmados os boards de Ficha geral, Selecionar condição, Criar condição, Damage defenses e Resource temporary, todos com sufixo `Review`. As threads de condições seq. 19, 20 e 176–178 estão disponíveis e abertas na Ficha geral; detalhes e transcrições em [PENPOT_NOTES](PENPOT_NOTES.md). Arquivo, página e revisão observados estão registrados em [CONDITIONS](book/CONDITIONS.md). Nada foi modificado no Penpot.
+
+## Decisões de documentação para SPEC-017
+
+Aplicar estados `CAPTURED`, `REVIEW`, `PENDING` e `APPROVED` por capacidade/frame. Só `APPROVED` com evidência explícita pode originar baseline visual. Token observado não vira token oficial sem origem e aprovação; componente local existente também não significa componente pronto para o produto. Pendências e gates são detalhados em [SPEC-017](spec/SPEC-017.md) e [OPEN_DECISIONS](OPEN_DECISIONS.md).

@@ -1,6 +1,6 @@
 # SPEC-005 — Fichas/personagens
 
-Status: DRAFT — ciclo inicial descrito; decisões de ownership e campos ainda limitam implementação.
+Status: DRAFT — ciclo inicial e autoria dos Owners definida; campos e preservação física do template ainda limitam implementação.
 
 ## Objetivo
 
@@ -12,6 +12,34 @@ Definir o ciclo de uma ficha como arquivo versionado, criado somente a partir de
 
 `ACTIVE` e `TRASHED` são estados principais; não há arquivamento (CHAR-005). Lixeira, restauração, expiração de 30 dias e exclusão permanente pertencem à especificação posterior do ciclo completo.
 
+## Ciclo de vida conhecido
+
+O ciclo abaixo registra transições de produto explicitamente mencionadas. A autorização detalhada de cada comando e os efeitos sobre links/membros permanecem em SPEC-006/007; não se deve tomar a tabela como matriz RLS aprovada.
+
+| Estado atual | Comando/condição | Resultado conhecido | Regra / pendência |
+| --- | --- | --- | --- |
+| inexistente | Criar a partir de uma versão de template | Ficha ACTIVE vinculada à versão selecionada e com Owner(s) iniciais | TEMPLATE-001/002/004; CHAR-006; aprovação visual em DECISION-024; representação versionada em DECISION-036 |
+| ACTIVE | Editar campo permitido | Mudança vinculada à autoria e revisão | CHAR-002, SAVE-002/004, VERSION-001; campos em SPEC-011/017 |
+| ACTIVE | Exclusão comum | TRASHED, com `trashed_at`, `trash_expires_at` e `trashed_by`; expira após 30 dias | TRASH-001; acesso durante a lixeira em DECISION-004/005 |
+| TRASHED antes da expiração | Restaurar | Retorna ao uso ativo | TRASH-002; autoridade e efeitos sobre links/membros ainda pendentes |
+| ACTIVE ou TRASHED, conforme autoridade | Exclusão permanente | Remoção definitiva; registrar ator, horário e origem | TRASH-003/004; confirmação por nome e política de auditoria |
+| TRASHED após expiração | Retenção de 30 dias encerrada | Exclusão permanente pelo ciclo automático de retenção | TRASH-001; detalhes de execução e preservação de auditoria em SPEC-014/015 |
+
+O livro descreve o personagem como conteúdo RPG, enquanto o produto trata a ficha como arquivo colaborativo. Um arquivo contém a representação de um personagem compartilhada entre suas abas; isso não obriga que arquivo e personagem sejam uma única entidade física ou que cada aba seja uma entidade distinta.
+
+## Comandos e limites conhecidos
+
+| Comando conceitual | Invariante | O que ainda não fica decidido aqui |
+| --- | --- | --- |
+| Criar ficha | A origem é versão elegível de template; criação normal atribui Owner ao solicitante, enquanto operação administrativa em nome de terceiro exige Owner(s) alvo explícitos (CHAR-006) | Transação física e dados copiados do template (DECISION-036) |
+| Ler ficha | A pessoa precisa de uma concessão válida; membros sem papel ou usuários não autorizados não leem | Regras de link/anonymous e como a lixeira afeta leitura |
+| Atualizar ficha | Só EDITOR/OWNER podem editar; gravação detecta revisão obsoleta e atribui ator | Campos finais, resolução de conflito, granularidade da revisão e protocolo de save |
+| Mover para lixeira | OWNER pode excluir conforme regra de papel; exclusão comum tem retenção de 30 dias | Autoridade em ficha partilhada, acesso dos demais, estado de links e tratamento offline |
+| Restaurar | Ficha pode ser restaurada antes de expirar | Quem restaura e como reativar links/membros |
+| Excluir permanentemente | OWNER pode solicitar; admin pode operar pelo painel conforme regras administrativas; exigir confirmação digitando o nome apresentado em CAPS e registrar evento | Quem pode excluir estando TRASHED, validação Unicode/normalização, tombstone/auditoria e eventual recuperação |
+
+Admin não se torna membro/OWNER por executar operação administrativa. “Pode operar” não equivale a uma concessão de leitura geral; uma operação privilegiada precisa de autorização server-side específica e auditável.
+
 ## Invariantes
 
 - Uma ficha pode ter mais de um OWNER; não modelar `owner_id` único como toda a autorização (CHAR-001).
@@ -19,24 +47,36 @@ Definir o ciclo de uma ficha como arquivo versionado, criado somente a partir de
 - Operação administrativa não torna automaticamente o admin OWNER (CHAR-004).
 - A ficha guarda `template_id` e `template_version`; publicação posterior não altera ficha existente (TEMPLATE-002/003).
 - Mudanças têm autor e revisão; edição concorrente deve detectar revisão divergente, sem sobrescrever estado cegamente (SAVE-002/004, VERSION-001/002).
-- Dados privados adicionados à ficha viram snapshot/instância; isso não concede acesso à biblioteca privada de origem (CONTENT-001/002).
+- Dados privados adicionados à ficha viram snapshot/instância; isso não concede acesso à biblioteca privada de origem (CONTENT-002/003).
 - Nome e campanha são editáveis e compartilhados entre abas (PENPOT-001/002). Não reintroduzir Identidade/Objetivo de versões antigas.
+- `TRASHED` é estado de ciclo de vida, não arquivamento; expiração por retenção e exclusão permanente são conceitos distintos da exclusão comum (CHAR-005, TRASH-001/003/004).
+- A origem privada de conteúdo não é parte da autorização da ficha: a ficha guarda sua própria instância (CONTENT-003/004).
 
 ## Decisões ainda abertas
 
 - DECISION-001/002/003: múltiplos Owners, saída/remoção do último Owner e autoridades de gestão de membros.
-- DECISION-022: template oficial e responsáveis por sua publicação.
-- DECISION-034: Owner(s) inicial(is), inclusive criação administrativa em nome de terceiro.
+- DECISION-024: aprovação visual dos frames usados pela ficha.
+- DECISION-036: representação e retenção do conteúdo exato da versão de template.
 - DECISION-026: campo Objetivo em conflito entre fonte mecânica e comentário de remoção.
 - DECISION-030: sincronização offline depois de revogação.
+- DECISION-004/005: acesso, restauração e estado de links enquanto a ficha está TRASHED.
+- DECISION-006: migração explícita entre versões de template, se vier a existir.
+- DECISION-008: granularidade/retenção precisa do histórico de revisões.
+- DECISION-013/031: auditoria de operações e normalização da confirmação destrutiva por nome.
 
 ## Cenários de aceite futuros
 
 - Ficha só pode ser criada a partir de uma versão de template disponível e aprovada.
+- Criação preserva a referência da versão selecionada mesmo após nova publicação.
+- Operação administrativa não insere automaticamente o admin como OWNER nem concede leitura geral.
 - Versão escolhida permanece registrada após novas publicações.
 - Alteração aceita registra ator e revisão conforme protocolo de SPEC-012/013.
 - Revisão desatualizada não substitui silenciosamente alteração concorrente.
 - Usuário sem vínculo não descobre nem lê a ficha; editor não exclui; viewer não altera.
+- Exclusão comum de ACTIVE encaminha ao estado TRASHED, preserva os metadados de retenção exigidos e não é chamada de arquivamento.
+- Restauração antes da expiração retorna a ficha ao estado ativo apenas conforme a autoridade definida em SPEC-006.
+- Conteúdo privado associado à ficha permanece uma instância isolada; consultar a ficha não permite consultar a biblioteca privada original.
+- Exclusão permanente exige a confirmação exata definida para o nome exibido e registra executor, timestamp e origem; detalhes de normalização ficam bloqueados por DECISION-031.
 
 ## Limites
 
@@ -44,4 +84,4 @@ Esta SPEC é conceitual; não escolhe tabela/JSON, coluna ou RPC. Campos mecâni
 
 ## Critério de conclusão
 
-Modelo de estados e comandos; vínculo de membros e papéis; autoria/revisão; validações dos campos dentro do escopo; decisões que alteram o fluxo encerradas. Casos negativos definidos antes de SQL/RLS.
+Modelo de estados e comandos fechado para a capacidade do RQ, com transições, atores, metadados e casos negativos rastreados; matriz de permissões concluída em SPEC-006; campos dentro do escopo verificados contra livro/Penpot; decisões bloqueadoras encerradas. Nenhum SQL/RLS deriva apenas deste mapa conceitual.

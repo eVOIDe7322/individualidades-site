@@ -1,6 +1,6 @@
 # Decisões pendentes
 
-Todos os itens abaixo têm status **DECISION-REQUIRED (OPEN)**. Recomendações são propostas, não requisitos. Nenhum item bloqueia trabalho documental independente. Encerrar com resposta explícita, data, fonte e atualização da SPEC/ADR afetada; manter ID e histórico.
+Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As decisões 018, 019, 022 e 034 foram fechadas em 2026-10-24 aplicando as recomendações já registradas após autorização do usuário para concluir o pacote. Pendências técnicas de validação local continuam como critérios de implementação, não como escolhas de produto abertas. Recomendações dos demais itens não são requisitos. Encerrar pendências com resposta explícita, data, fonte e atualização da SPEC/ADR afetada; manter ID e histórico.
 
 ## DECISION-033 — Livro do Mestre ausente
 
@@ -189,8 +189,10 @@ Todos os itens abaixo têm status **DECISION-REQUIRED (OPEN)**. Recomendações 
 - Why it matters: Impedir cadastro livre, vínculo por email não verificado, colisão de identidades ou continuidade de acesso após retirada da autorização.
 - When it must be decided: Antes de RQ de acesso/autenticação.
 - Possible options: (A) convite administrativo em ambiente confiável, com senha definida após resgate e associação apenas a identidade verificada; (B) criação de usuário bloqueada por hook antes do cadastro, liberada somente para email autorizado; (C) política híbrida, convite para email/senha e validação de signup OAuth antes de criar a identidade. Para email: comparar valor confirmado exato após trim; normalizar domínio preservando parte local; ou normalizar o email inteiro. Não remover pontos/sufixos do provedor. Para revogação: check vivo da autorização/estado em operações protegidas ou revogação de refresh + prazo de validade de access token explicitamente aceito.
-- Current recommendation: Preferir convite iniciado por administrador no serviço confiável; exigir email confirmado e igual à autorização; aceitar associação automática apenas para identidades verificadas com o mesmo email ou associação manual iniciada por sessão autenticada. Fazer trim e comparar sem transformação específica do provedor; decidir regra de caixa com teste contra Supabase antes de fixar. Retirar allowlist deve bloquear novas sessões e, para operações protegidas, consultar autorização/estado atuais: tokens JWT já emitidos não deixam de ser aceitos só por revogar refresh tokens. Ver [convites](https://supabase.com/docs/guides/auth/users#inviting-users), [identity linking](https://supabase.com/docs/guides/auth/auth-identity-linking), [before-user-created hook](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook) e [sessões](https://supabase.com/docs/guides/auth/sessions).
-- Status: DECISION-REQUIRED / OPEN.
+- Original recommendation (historical): convite administrativo confiável, identidade confirmada, associação segura e verificação atual de autorização em operações protegidas. Referências Supabase revalidadas em 2026-10-24: [convites](https://supabase.com/docs/guides/auth/users#inviting-users), [identity linking](https://supabase.com/docs/guides/auth/auth-identity-linking), [before-user-created hook](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook) e [sessões](https://supabase.com/docs/guides/auth/sessions).
+- Decision (2026-10-24): usar fluxo híbrido. Email/senha inicia por convite administrativo em ambiente confiável; OAuth só cria identidade depois de validação server-side da allowlist. Comparar o endereço completo após trim, case-insensitive, sem regras específicas de provedor; não remover pontos nem sufixos `+tag`. Exigir email confirmado antes de associar identidade; conta preexistente exige sessão autenticada e associação explícita quando não puder ser reconciliada com segurança. Convite a conta já existente encaminha para login/associação, nunca duplica identidade. Retirar allowlist impede novas sessões e toda operação protegida consulta autorização/estado atuais; JWT ainda válido não basta para autorizar operação.
+- Verification gate: demonstrar em Supabase LOCAL (1) email com variação de caixa/espaço, (2) endereço distinto por ponto ou `+tag`, (3) conta preexistente, (4) email não confirmado, (5) allowlist revogada com sessão ativa, (6) indisponibilidade/falha fechada. Revalidar APIs e documentação oficial no RQ.
+- Status: RESOLVED — comportamento escolhido; compatibilidade/execução local é critério obrigatório de SPEC-004/RQ.
 
 ## DECISION-019 — Primeiro admin
 
@@ -199,8 +201,10 @@ Todos os itens abaixo têm status **DECISION-REQUIRED (OPEN)**. Recomendações 
 - Why it matters: Evitar lockout e impedir que o primeiro cadastro público se eleve a admin.
 - When it must be decided: Antes do RQ que implementa acesso/admin.
 - Possible options: (A) operador convida/verifica a conta no Supabase e executa um bootstrap one-shot confiável, limitado a user_id, que falha se já houver admin e grava ator/horário; (B) operador configura a conta/registro manualmente no Supabase Dashboard com procedimento documentado; (C) endpoint inicial com segredo temporário, removido após primeira execução. Não considerar “primeiro usuário vira admin” uma opção segura.
-- Current recommendation: Procedimento de operador fora do browser, reproduzível e auditável; preferir comando one-shot que valida user_id e estado do projeto, requer confirmação contextual e não aceita email/metadata vindos do cliente. Segredo de serviço só no ambiente confiável; rotação/revogação do bootstrap deve ser especificada. O dashboard pode ser alternativa operacional documentada, não requisito do runtime.
-- Status: DECISION-REQUIRED / OPEN.
+- Original recommendation (historical): procedimento de operador fora do browser, reproduzível e auditável, dirigido por user_id e com validação de projeto/alvo.
+- Decision (2026-10-24): primeiro admin e recuperação administrativa serão concedidos por procedimento one-shot de operador fora do browser, dirigido a `user_id` autenticado existente e confirmado. O procedimento valida projeto/ambiente, falha se o alvo não for elegível, exige confirmação contextual, registra ator/horário/motivo e não confia em email ou metadata do cliente. Nenhum usuário vira admin por ordem de cadastro. A execução usa credencial privilegiada somente em ambiente confiável; procedimento inclui revogação/rotação e recuperação por operador.
+- Verification gate: especificar e ensaiar em LOCAL antes de habilitar primeiro admin; comprovar que não roda em PRODUCTION por engano e que tentativa sem autorização falha.
+- Status: RESOLVED — procedimento escolhido; mecanismo concreto e ensaio são entregáveis de SPEC-004/RQ.
 
 ## DECISION-020 — Remoção de conta
 
@@ -229,8 +233,9 @@ Todos os itens abaixo têm status **DECISION-REQUIRED (OPEN)**. Recomendações 
 - Why it matters: Só versões aprovadas podem originar fichas; autoria/publicação precisa de autoridade rastreável e não pode ser confundida com aprovação visual ou de regra.
 - When it must be decided: Antes de RQ que publique templates ou crie ficha a partir deles.
 - Possible options: (A) System Admin cria/aprova/publica; (B) papel de curadoria separado cria rascunho, admin aprova/publica; (C) autores autorizados publicam diretamente, com auditoria e rollback.
-- Current recommendation: Para o primeiro template, limitar publicação ao System Admin persistido; manter criação de rascunho/curadoria fora do primeiro escopo até haver necessidade. Registrar cada versão imutável e nunca atualizar fichas existentes; retirada afeta apenas novas criações. Não tratar frame Penpot como visual final enquanto DECISION-024 estiver aberta.
-- Status: DECISION-REQUIRED / OPEN.
+- Original recommendation (historical): no primeiro fluxo, limitar publicação ao System Admin persistido; sem curadoria separada; versão publicada imutável e retirada só para novas criações. Frame Penpot não prova aprovação visual (DECISION-024).
+- Decision (2026-10-24): somente System Admin persistido pode criar/aprovar/publicar ou retirar versões do template oficial no fluxo inicial; não haverá papel de curadoria separado. Versões publicadas são imutáveis. Retirada impede novas criações e preserva fichas/proveniência existentes. Aprovação administrativa de conteúdo não equivale à aprovação visual do Penpot, que continua em DECISION-024.
+- Status: RESOLVED — governança inicial definida; representação/retencão física segue DECISION-036.
 
 ## DECISION-023 — Sessão protegida e cookie
 
@@ -339,5 +344,226 @@ Todos os itens abaixo têm status **DECISION-REQUIRED (OPEN)**. Recomendações 
 - Why it matters: A ficha precisa ter autoridade de edição/exclusão desde sua criação, sem atribuir propriedade ao ator errado ou criar ficha órfã.
 - When it must be decided: Antes do RQ de criação de fichas.
 - Possible options: (A) usuário que cria é o único Owner inicial; (B) criador escolhe um ou mais Owners entre usuários autorizados; (C) criação administrativa exige identificar explicitamente Owner(s) alvo.
-- Current recommendation: Criação normal atribui OWNER ao usuário autenticado que iniciou a operação. Criação administrativa em nome de alguém exige seleção explícita de pelo menos um Owner; o admin executor não ganha papel de ficha por isso. Inclusão de Owners adicionais segue DECISION-001/003.
+- Original recommendation (historical): criação normal atribui OWNER ao solicitante; criação administrativa em nome de terceiro exige Owner(s) alvo explícitos e não torna o admin membro. Gestão posterior segue DECISION-001/003.
+- Decision (2026-10-24): criação normal atribui OWNER ao usuário autenticado solicitante. Criação administrativa em nome de terceiro exige selecionar ao menos um OWNER elegível antes da operação; executor administrativo não ganha membership nem acesso à ficha implicitamente. Gestão posterior de owners/membros segue DECISION-001/003.
+- Status: RESOLVED — autoria inicial definida; gestão posterior permanece aberta.
+
+## DECISION-035 — Senha de link e sessões existentes
+
+- Question: Alterar ou remover a senha de um link deve invalidar as sessões de compartilhamento já emitidas por esse link?
+- Context: SHARE-002/003/004; SPEC-007.
+- Why it matters: Uma sessão emitida após validar a senha pode continuar acessando o recurso mesmo depois da senha mudar, dependendo da política de validação/revogação.
+- When it must be decided: Antes do RQ que implemente alteração de senha ou emissão de sessão de link.
+- Possible options: Invalidar todas as sessões derivadas; manter sessões até expirar ou serem revogadas individualmente; exigir confirmação e permitir escolha por operação.
+- Current recommendation: Fazer alteração de senha revogar sessões derivadas, por previsibilidade; isso é recomendação, não regra aprovada.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-036 — Conteúdo imutável de versão de template
+
+- Question: Como garantir que cada ficha continue usando exatamente o conteúdo/estrutura da versão de template selecionada, mesmo após edições ou retirada dessa versão?
+- Context: TEMPLATE-002/003; VERSION-001; SPEC-008/012/015.
+- Why it matters: Guardar apenas um identificador não preserva a versão caso o conteúdo apontado seja alterado ou removido.
+- When it must be decided: Antes do RQ que publica templates ou cria fichas a partir deles.
+- Possible options: Snapshot integral/materialização na ficha; referência a registro de versão imutável com retenção; combinação de referência imutável e snapshot necessário para compatibilidade.
+- Current recommendation: Preservar versão publicada de forma imutável e impedir remoção que quebre fichas existentes; escolher mecanismo físico depois do modelo de domínio e versionamento.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-037 — Atualização de instância de conteúdo privado
+
+- Question: Se o produto permitir atualizar uma instância em ficha a partir da definição privada original, quem pode iniciar/aprovar a atualização e como tratar divergências feitas diretamente na instância?
+- Context: CONTENT-003/004; SPEC-010/012/013.
+- Why it matters: A instância é independente; uma atualização pode sobrescrever edições colaborativas ou revelar vínculo com uma biblioteca privada.
+- When it must be decided: Antes de qualquer RQ que implemente atualização explícita entre origem e instância.
+- Possible options: Não oferecer atualização; substituir após revisão/confirmação por editor da ficha; aplicar diff selecionável com autorização tanto do criador quanto de editor da ficha.
+- Current recommendation: Adiar operação. Se for criada, exigir ação explícita autorizada na ficha e apresentar mudanças antes de aplicá-las; essa recomendação não é requisito aprovado.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-038 — Proteção e falhas da fila offline local
+
+- Question: Que proteção local é exigida para dados de ficha em IndexedDB, e qual comportamento/aviso usar quando o browser negar, limitar ou apagar essa persistência?
+- Context: SAVE-003; SEC-015/020; SPEC-013. O requisito pede sobrevivência a fechamento do navegador, mas quota/remoção local não podem ser garantidas pela aplicação.
+- Why it matters: Dados de ficha podem permanecer no dispositivo compartilhado; ao mesmo tempo, informar que uma alteração está protegida sem gravação durável gera risco de perda.
+- When it must be decided: Antes de RQ de autosave/offline; coordenação com SPEC-014 e revisão da sessão de compartilhamento.
+- Possible options: IndexedDB sob isolamento do browser com expiração/limpeza; criptografia local com política segura de chave; limitar capacidade offline e exigir sincronização antes de continuar. Em falha, bloquear novas alterações, manter sessão em memória com aviso ou permitir exportação temporária após decisão de produto.
+- Current recommendation: Não prometer durabilidade antes da confirmação do IndexedDB; separar filas por identidade, documentar limite de armazenamento e decidir controles de dispositivo conforme ameaça/custo.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-039 — Backup e recuperação de produção
+
+- Question: Qual retenção de backup, objetivo de perda de dados (RPO), objetivo de recuperação (RTO), autoridade e procedimento de restauração serão exigidos para os dados de produção?
+- Context: SPEC-019; snapshots de ficha de aproximadamente 30 dias não são backup do banco.
+- Why it matters: Rollback de código não restaura dados e retenção de histórico não cobre falha do serviço ou exclusão indevida.
+- When it must be decided: Antes de operar fichas reais em produção.
+- Possible options: Política/recursos nativos do provedor; exportação controlada; combinação com cópias externas e restauração ensaiada. Valores de retenção e RPO/RTO devem ser escolhidos conforme custo e necessidade.
+- Current recommendation: Não declarar recuperação garantida até definir e ensaiar procedimento em ambiente não produtivo.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-040 — Autoridade e gates de release
+
+- Question: Quem aprova e executa releases de produção e quais evidências são obrigatórias para cada release?
+- Context: SPEC-018/019; main estável, branches/RQs e revisão de PR já são requisitos de desenvolvimento.
+- Why it matters: Um pipeline verde não define autorização humana, resposta a incidentes nem quem pode promover artefato.
+- When it must be decided: Antes do primeiro deploy de produção.
+- Possible options: Promoção manual por mantenedor autorizado; ambiente protegido com aprovação; política equivalente provida pelo hosting/CI.
+- Current recommendation: Exigir gate rastreável e identidade autorizada; escolher mecanismo no RQ/ADR do pipeline.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-041 — Telemetria e retenção operacional
+
+- Question: Quais logs, métricas, alertas, acesso de operadores e períodos de retenção são necessários em produção?
+- Context: SEC-014; SPEC-014/019.
+- Why it matters: Diagnóstico e segurança dependem de visibilidade, mas logs podem conter dados privados ou credenciais se escopo e retenção não forem controlados.
+- When it must be decided: Antes do primeiro uso real, com revisão de privacidade/segurança.
+- Possible options: Logs mínimos de plataforma; eventos estruturados da aplicação; serviço externo com política de minimização e retenção.
+- Current recommendation: Minimizar dados e nunca registrar secrets/senhas/tokens; não selecionar serviço ou período sem necessidade comprovada.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-042 — Correção de compras e saldo de PT
+
+- Question: Como corrigir uma compra de treinamento/Técnica registrada incorretamente e o que fazer quando o total gasto superar PT recebidos?
+- Context: PENPOT-066/070; SAVE-002/003; SPEC-010/012/013/016; CALC-112. Penpot exige registro único ao confirmar compra, mas não descreve reversão, edição do histórico nem saldo negativo.
+- Why it matters: Edição destrutiva ou replay pode duplicar/deletar gasto, alterar conteúdo de ficha e causar conflito entre colaboradores.
+- When it must be decided: Antes do RQ que implementa compras em PT ou reconciliação do saldo.
+- Possible options: Lançamento compensatório auditado; correção autorizada com revisão/histórico; bloquear commits que deixam saldo negativo; permitir correção administrativa separada com trilha. Combinações exigem política explícita.
+- Current recommendation: Preservar compra confirmada como evento único e não inferir compra a partir da seleção; decidir correção/estorno e saldo negativo conforme versionamento, autoria e permissões do histórico.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-043 — Faixas de altura e porte de criatura
+
+- Question: Como classificar alturas não cobertas pela tabela de tamanho da §7.5, e como tratar os endpoints e alturas abaixo de 30 cm ou acima de 25 m?
+- Context: Individualidades.pdf §7.5, p. 117; [CREATURE-SIZES](book/CREATURE-SIZES.md); BOOK-042. As faixas impressas incluem 30–90 cm, 100–140 cm, 150–200 cm, 2,2–5 m, 6–10 m e 11–25 m, deixando intervalos sem categoria.
+- Why it matters: Uma escolha ou validação por altura pode aplicar bônus, penalidades, RD e áreas incompatíveis se preencher gaps por arredondamento ou categoria mais próxima.
+- When it must be decided: Antes de RQ que solicite porte derivado de altura, validação contínua ou cálculo automático de efeitos por tamanho.
+- Possible options: Manter porte informado manualmente e altura apenas descritiva; definir limites inclusivos/contínuos com o Mestre; revisar/estender a tabela oficial para cobrir gaps e extremos.
+- Current recommendation: Não inferir porte de altura. Preservar a categoria informada e consultar o Mestre para casos não cobertos até uma revisão explícita da tabela.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-044 — Sequência e recuperação no sufocamento
+
+- Question: Em que turno exato começam o primeiro dano e o primeiro teste após o limite de Constituição, em que ordem ocorrem a cada turno, e como termina a inconsciência causada por falha?
+- Context: Individualidades.pdf §7.13, p. 126; [SUFFOCATION](book/SUFFOCATION.md); BOOK-045. O texto define dano verdadeiro crescente por turno e Fortitude CD 10 com +5 por turno para evitar inconsciência, sem explicitar a sequência temporal completa nem a recuperação.
+- Why it matters: Um contador/resolvedor automatizado poderia aplicar dano ou condição em turnos diferentes, ou encerrar inconsciência sem regra.
+- When it must be decided: Antes de qualquer RQ que acompanhe ou automatize sufocamento. Não bloqueia o mapeamento nem o uso manual pelo Mestre.
+- Possible options: Manter a resolução inteiramente contextual pelo Mestre; definir uma sequência única para dano/teste por turno e uma regra de encerramento; consultar fonte complementar aprovada se houver.
+- Current recommendation: Não automatizar enquanto a sequência e a recuperação não forem explicitadas; preservar dano/CD progressivos do livro e encaminhar a avaliação ao Mestre.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-045 — Gatilho e alcance da regra de Dor
+
+- Question: “Dano igual a um terço dos seus PV” usa PV atuais ou máximos, exige igualdade exata ou define um limiar, mede dano antes ou depois de resistência/RD/barreira, e quais rolagens recebem desvantagem?
+- Context: Individualidades.pdf §7.15, p. 127; [PAIN](book/PAIN.md); BOOK-045. A regra solicita Fortitude CD 15 ao sofrer, em um ataque, dano igual a 1/3 dos PV; falha causa desvantagem nas rolagens até o início do próximo turno. O texto não especifica as bases/escopo acima.
+- Why it matters: As escolhas mudam quando o teste dispara e quais ações são penalizadas; inferir uma delas pode produzir resultado mecânico diferente.
+- When it must be decided: Antes de qualquer RQ que automatize detecção de dor ou aplique a desvantagem. Não bloqueia o registro/manual de sessão pelo Mestre.
+- Possible options: Resolver manualmente conforme a situação e decisão do Mestre; definir PV máximos ou atuais, dano líquido ou bruto e igualdade/limiar; especificar rolagens afetadas conforme a terminologia aprovada.
+- Current recommendation: Não criar limiar/cálculo automático enquanto o gatilho e o escopo de desvantagem não forem definidos; preservar o teste/CD/duração expressos no livro.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-046 — Tipos de dano cobertos pelo traje especializado
+
+- Question: A redução de 1d6 de dano do benefício do Traje Especializado (§8.2) aplica-se a dano de Contusão, Corte e Perfuração, ou o traje protege contra apenas um tipo escolhido?
+- Context: Individualidades.pdf §8.2, p. 130; [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-046. O texto diz “Redução de 1d6 de dano (Contusão, Corte ou Perfuração)” sem declarar se os tipos são cumulativamente cobertos ou uma escolha.
+- Why it matters: A interpretação altera quais entradas de dano podem ser reduzidas pelo traje.
+- When it must be decided: Antes de RQ que implemente ou valide redução de dano concedida por traje.
+- Possible options: Cobrir os três tipos; escolher um tipo por traje; manter resolução manual conforme decisão do Mestre até esclarecimento oficial.
+- Current recommendation: Não automatizar nem restringir/cobrir tipos por inferência; pedir decisão explícita do produto/Mestre no escopo do RQ.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-047 — Escopo do bônus de deslocamento do traje
+
+- Question: O benefício de +1,5 m do Traje Especializado modifica somente o deslocamento normal ou uma modalidade específica, e como ele consome o teto de +9 m de §2.3 quando outros bônus contínuos se aplicam?
+- Context: Individualidades.pdf §8.2, p. 130, remete ao teto de bônus contínuos de §2.3, p. 11; [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-013/046. §2.3 associa o teto de +9 m à melhoria de uma modalidade específica; §8.2 descreve o bônus do traje genericamente como deslocamento. PENPOT-022 registra ajuste manual de deslocamento normal, mas não associa este traje ou seus limites.
+- Why it matters: O modelo e o valor exibido podem diferir por modalidade, e aplicar o teto ao conjunto errado pode ultrapassar ou reduzir o limite do livro.
+- When it must be decided: Antes de RQ que implemente ou valide deslocamento concedido por traje.
+- Possible options: Aplicar apenas ao deslocamento normal; escolher uma modalidade específica; tratar como bônus contínuo geral submetido a teto definido pelo Mestre/produto.
+- Current recommendation: Preservar a indicação de +1,5 m e sua participação no teto de §2.3, mas não decidir a modalidade ou agregar bônus até esclarecimento explícito.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-048 — Unidade de peso e capacidade de carga
+
+- Question: Qual unidade representa o Peso dos itens e como os valores de Peso se relacionam com a capacidade de carga 6 + Força?
+- Context: Individualidades.pdf §8.3, pp. 131–135, imprime pesos numéricos sem unidade; §8.4, p. 132, define capacidade como 6 + Força sem explicitar a unidade correspondente. [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-046. PENPOT-072 exige preservar valor não informado sem assumir zero.
+- Why it matters: Exibir unidade incorreta ou somar/validar valores como quilogramas pode alterar a regra e os dados dos itens.
+- When it must be decided: Antes de implementar conversão, soma ou validação de carga; registro/display de pesos impressos pode preservar os valores numéricos e unidade como não especificada.
+- Possible options: Tratar como unidades abstratas do livro; especificar uma unidade física; manter peso e limite como valores de referência manuais até esclarecimento do Mestre/produto.
+- Current recommendation: Preservar os números e a ausência de unidade; não converter para medida física nem automatizar carga enquanto a relação não for decidida.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-049 — Asterisco no Escudo Grande
+
+- Question: O que significa o asterisco impresso junto a “Escudo Grande*” na tabela de §8.4?
+- Context: Individualidades.pdf §8.4, p. 134; [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-046. A marca aparece ao lado do nome na tabela de escudos e não foi localizada nota correspondente nas pp. 132–136 nem em busca textual da edição disponível.
+- Why it matters: A marca pode apontar uma condição ou exceção que altere elegibilidade/uso do item; omiti-la ou presumir seu significado pode distorcer a regra.
+- When it must be decided: Antes de RQ que apresente ou valide condição específica para Escudo Grande; se confirmado como marcador editorial sem efeito, documentar a errata/fonte.
+- Possible options: Consultar errata/autor; manter asterisco sem semântica até esclarecimento; confirmar que é resíduo tipográfico sem efeito.
+- Current recommendation: Preservar evidência do asterisco e não atribuir condição mecânica sem fonte aprovada.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-050 — Operações de compra e venda
+
+- Question: O produto oferecerá transações explícitas de compra/venda que alteram saldo e inventário juntos, ou manterá dinheiro e posse dos itens como registros editados separadamente? Como preços de referência ajustados pelo Mestre, disponibilidade e histórico entram nesse fluxo?
+- Context: Individualidades.pdf §8.5, pp. 136–139; [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-047. Livro orienta pagar o preço e descreve venda por metade do valor de referência para item Íntegro se houver comprador; item Danificado/Quebrado depende do Mestre. PENPOT-068 define saldo manual e separado de preço/registro. PENPOT-109 impede que consultar/selecionar equipamento debite dinheiro automaticamente.
+- Why it matters: Compra parcial, concorrência de edições, preço de campanha e venda podem deixar saldo e inventário inconsistentes ou registrar operação não confirmada.
+- When it must be decided: Antes de RQ que implemente compra, venda, débito ou crédito automático. Consulta e seleção de item podem continuar sem transação.
+- Possible options: Manter dinheiro/inventário manuais; transação explícita com confirmação que atualiza ambos atomicamente; registrar eventos auditáveis de compra/venda e ajustes autorizados, com preço de campanha validado no momento da ação.
+- Current recommendation: Não debitar ao consultar ou selecionar. Até a decisão, preservar saldo manual, preço de referência e inventário como dados separados; preço/estoque final segue campanha e Mestre.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-051 — Aplicação do equipamento inicial
+
+- Question: Ao criar uma ficha, o sistema deve inserir automaticamente Uniforme Básico, Mochila, a arma/conjunto de ferramentas escolhido e a munição compatível, ou apresentar o pacote como orientação para registro manual? Como representar os $500 adicionais sem confundi-los com troco da escolha inicial?
+- Context: Individualidades.pdf §8.5, p. 137, define item inicial e $500 para demais compras, afirma que a escolha de até $1.000 não gera troco e permite adaptação do pacote pelo Mestre. [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-047. PENPOT-073/109 descrevem seleção para adicionar ao inventário, sem grant inicial automático.
+- Why it matters: Inicialização automática pode duplicar itens, alterar fichas antigas ou conceder itens/munição sem confirmação do Mestre/campanha.
+- When it must be decided: Antes de RQ que implemente a criação de ficha ou aplique o pacote inicial por template.
+- Possible options: Não aplicar automaticamente; etapa explícita de configuração que registra o pacote aprovado; aplicar o conjunto padrão ao criar, com escolhas de arma/ferramentas e munição confirmadas antes de salvar.
+- Current recommendation: Não alterar inventário ao criar ficha até definir integração com versão do template, autorização do Mestre e confirmação das escolhas; preservar claramente o saldo adicional de $500 e a regra de não gerar troco.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-052 — Registro de melhorias instaladas
+
+- Question: Como representar cada melhoria instalada na instância do equipamento e seu custo de referência para reparo/venda, mantendo efeito, compatibilidade e origem rastreáveis?
+- Context: Individualidades.pdf §8.6, pp. 139–140; [SUPPORT-EQUIPMENT](book/SUPPORT-EQUIPMENT.md); BOOK-047. Reparo usa preço de referência do item somado às melhorias instaladas; venda de item íntegro usa valor de referência incluindo melhorias (§8.5). PENPOT-072/089 descrevem propriedade/função e estado/uso/conservação do item, mas não um modelo estruturado de melhorias instaladas.
+- Why it matters: Sem vínculo estruturado, valores podem ser duplicados ou divergentes e efeitos numéricos podem ser aplicados sem verificar finalidade, limite de repetição e compatibilidade.
+- When it must be decided: Antes de RQ que permita instalar/remover melhorias, calcular reparo/revenda ou aplicar benefícios de aprimoramento.
+- Possible options: Preservar melhorias como propriedades textuais manuais; manter registros estruturados vinculados à instância do item; guardar histórico de instalação e composição atual derivada com auditoria.
+- Current recommendation: Não automatizar custo/efeito nem inferir instalação a partir de texto livre. Registrar melhorias aprovadas e sua origem explicitamente quando houver requisito visual/funcional fechado.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-053 — Estado de uso do equipamento
+
+- Question: Quais estados de produto distinguem item apenas possuído/carregado, guardado, empunhado/preparado e atualmente em uso, e que operações alteram esses estados?
+- Context: Individualidades.pdf §§7.3, 8.4 e 8.7, pp. 101–112, 132–144; [EQUIPMENT-PROPERTIES](book/EQUIPMENT-PROPERTIES.md); BOOK-046/048. Regras dependem de escudo empunhado, arco apoiado, uma ou duas mãos, item acessível/na mochila, munição carregada e função do próprio item. PENPOT-072/073/109 distinguem registro no inventário de uso/equipamento, mas não fecham os estados e transições.
+- Why it matters: Aplicar propriedade a item apenas possuído pode conceder benefício indevido; estado “equipado” pode ainda misturar mão usada, item pronto, armazenamento e ativação.
+- When it must be decided: Antes de RQ que aplique efeitos de equipamento, suporte ataque/recarga ou modele ações de sacar/guardar/empunhar.
+- Possible options: Manter apenas registro manual sem status de uso; status simples (guardado/carregado/em mãos); modelar localização, mão, preparo e ativação como estados distintos conforme regras/UX validadas.
+- Current recommendation: Não aplicar propriedade por mera presença no inventário; só modelar estado/ação quando a seção e o fluxo aprovado definirem exatamente a transição.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-054 — Consolidação da Popularidade por público
+
+- Question: Quando uma mesma ação provoca reações diferentes em públicos distintos, como o produto deve identificar/grupar as pessoas para o limiar de dez e consolidar aprovação e rejeição no saldo de Popularidade?
+- Context: Individualidades.pdf §9.2, p. 145; [POPULARITY](book/POPULARITY.md); BOOK-049. A regra usa dez pessoas que presenciem ou saibam da ação, permite reações diferentes conforme o público e fornece `1d4 × Carisma` como referência com modificadores, mas não define segmentação ou saldo líquido entre grupos.
+- Why it matters: Um fluxo automático poderia contar uma pessoa em públicos diferentes, ultrapassar limiar por soma de grupos, ou cancelar/repetir ajustes de modo incompatível com a decisão do Mestre.
+- When it must be decided: Antes de RQ que automatize ou registre transações de Popularidade separadas por ação/público. Registro manual do saldo e avaliação do Mestre podem continuar sem essa decisão.
+- Possible options: Registrar somente valor final manual; um lançamento por ação com público consolidado pelo Mestre; lançamentos independentes por público e decisão explícita do Mestre sobre consolidação.
+- Current recommendation: Manter saldo manual e deixar limiar, grupos, reação, modificadores e valor final à avaliação do Mestre; não automatizar a fórmula de referência.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-055 — Uso do Ponto de Sucesso em um teste
+
+- Question: Em que momento um Ponto de Sucesso deve ser gasto em relação à rolagem, e quais tipos/situações de teste aceitam que o personagem passe automaticamente?
+- Context: Individualidades.pdf §9.4, p. 146; [SUCCESS-POINTS](book/SUCCESS-POINTS.md); BOOK-050. O texto permite gastar 1 ponto para passar automaticamente em “um teste”, mas não indica se a escolha ocorre antes/depois de rolar nem delimita testes opostos, resistências ou situações com requisitos especiais. PENPOT-076 registra saldo manual e concessões/gastos, sem esses detalhes.
+- Why it matters: Timing e elegibilidade podem mudar resultados já rolados ou substituir procedimentos específicos de teste/contestação.
+- When it must be decided: Antes de RQ que aplique o gasto a um teste, altere seu resultado automaticamente ou imponha elegibilidade por categoria.
+- Possible options: Permitir gastar antes de rolar em qualquer teste; permitir gastar após ver resultado; restringir categorias/etapas com decisão explícita do Mestre; manter concessão e gasto sob registro manual sem resolvedor.
+- Current recommendation: Não definir timing ou escopo por inferência e não implementar sucesso automático no software antes de decisão explícita; conservar uso manual conforme arbitragem da mesa.
+- Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-056 — Repetição dos benefícios por morte de aliado
+
+- Question: Como tratar novas ativações dos benefícios de §9.5 antes que os efeitos atuais terminem, especialmente renovação do +2 em ataques e recebimento repetido dos PE?
+- Context: Individualidades.pdf §9.5, p. 146; [ALLY-DEATH](book/ALLY-DEATH.md); BOOK-051; PENPOT-028. O texto determina que PV temporários de outra fonte conservam apenas o maior total e que o bônus de ataque não se acumula consigo mesmo, mas não define atualização da duração ou repetição dos gatilhos. PE recuperados permanecem até serem gastos.
+- Why it matters: Um registro digital poderia substituir, acumular ou renovar duração/valores de modo incompatível com a decisão da mesa; a regra do maior total se aplica explicitamente aos PV temporários, não aos outros efeitos.
+- When it must be decided: Antes de um RQ que modele múltiplas ativações simultâneas ou automatize duração/renovação desses efeitos.
+- Possible options: Manter aplicação e controle manuais; renovar duração do bônus sem acumular valor; descartar novas concessões enquanto efeito ativo; outra decisão explícita do Mestre/produto por efeito.
+- Current recommendation: Manter controle manual, respeitar apenas as regras explícitas de não acúmulo/conservação do maior total e não extrapolar duração ou comportamento entre os três benefícios.
 - Status: DECISION-REQUIRED / OPEN.

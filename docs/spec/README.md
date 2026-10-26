@@ -1,6 +1,14 @@
 # SPEC roadmap
 
-Todas as SPECs estão em **DRAFT**; a tarefa atual apenas estabelece estrutura e entradas conhecidas. Não alegar aprovação de escopo ainda pendente. Ciclos de consulta não impedem ordem: SPEC-011 é incremental e realimenta glossário/domínio.
+Todas as SPECs permanecem em **DRAFT** em nível geral; maturidade parcial de uma capacidade não aprova as demais. Ciclos de consulta não impedem ordem: SPEC-011 é incremental e realimenta glossário/domínio.
+
+## Estado atual
+
+- RQ-001 de fundação documental está concluído. RQ-002 de bootstrap técnico foi implementado em worktree/branch dedicada e aguarda revisão e integração; o worktree documental continua sem runtime executável. Ver [índice de RQs](../rq/README.md) e [plano de bootstrap](../BOOTSTRAP_PLAN.md).
+- SPEC-011 mapeia capítulos 1–10 por lotes, com limites de cobertura e fontes em [book/README](../book/README.md). Isso não valida todo item de catálogo nem fecha automação mecânica para qualquer RQ.
+- SPEC-015 contém mapa conceitual de dados e identificadores/relações; modelo físico, tabelas e políticas continuam fora de escopo até o RQ afetado fechar gates.
+- SPEC-016 define critérios de seleção de fronteiras, sem endpoints de produto. SPEC-017 continua bloqueada para UI final por aprovação de frames/viewports; SPEC-018/019 são critérios planejados, não suites ou pipeline executáveis neste worktree.
+- EPIC-ACCESS é a próxima capacidade candidata, não um RQ READY: DECISION-018/019 e o recorte pertinente de SPEC-004/006 precisam ser resolvidos. [ROADMAP](../ROADMAP.md#gate-detalhado-do-próximo-rq-candidato).
 
 Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 → 006 → 007/009/010 → 012 → 013/014 → 015 → 016; 017 e 018 amadurecem junto às capacidades; 019 fecha reprodução/deploy. Implementação só exige subconjunto suficientemente fechado da capacidade, não todas as páginas do livro.
 

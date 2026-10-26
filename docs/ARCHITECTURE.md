@@ -25,6 +25,8 @@ TanStack Query gere estado remoto; estado de formulário/rascunho é local. Cach
 Fila offline persistida em IndexedDB: sequência por ficha, identidade do autor, baseRevision e identificador idempotente. Esses campos são proposta técnica da SPEC-013; conflitos não são sobrescritos.
 Operações simples autorizadas podem usar Data API + RLS. Operações compostas/revisionadas precisam de transação/RPC. Secrets, senha de link e APIs pagas usam Edge Functions. Fronteira HTTP/cookie do link exige prova antes de implementação.
 
+Seleção de fronteira e controles estão detalhados em [SPEC-016](spec/SPEC-016.md): Data API para CRUD simples com grants+RLS; RPC para operações transacionais/dados; Edge Functions para secrets/serviços externos ou operações server-side que as SPECs definam. Isto é guia de escolha, não catálogo de endpoints. Contratos são fechados por RQ em `packages/contracts`; autorização não se move para client Zod.
+
 ## Runtimes
 
 Frontend SPA estática portável. Edge Functions usam o runtime do Supabase, distinto do Node das ferramentas; confirmar imports compartilhados e versão no bootstrap. Não assumir resolução de workspace do browser nas funções.

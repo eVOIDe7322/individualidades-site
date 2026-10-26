@@ -3,6 +3,12 @@
 Snapshot da entrega inicial em 2026-10-23: branch spec/000-foundation, RQ-001 inicialmente em REVIEW. O estado atualizado dos RQs fica em docs/rq/README.md.
 Esta entrega é Specification + Architecture + Repository Bootstrap documental. Nenhuma ficha funcional, UI final, auth ou tabela de produto foi implementada; Penpot permanece sem alterações.
 
+## Atualização — 2026-10-24
+
+O bootstrap técnico foi implementado na branch `rq/002-technical-bootstrap` e validado separadamente: instalação congelada, `pnpm run ci` (documentação, fronteiras, lint, typecheck, unitários, build/scan e smoke E2E) e ciclo Supabase LOCAL passaram. O runner E2E agora gerencia Vite diretamente para evitar o processo pendurado do `webServer` Playwright no Windows. A integração do código ainda está pendente; este worktree continua sem runtime funcional.
+
+O mapeamento inicial do livro avançou de 52 para 54 conceitos em 10 capítulos, sem alegar leitura semântica completa. Quatro recomendações existentes foram aplicadas como decisões explícitas em DECISION-018/019/022/034 e ligadas às regras/SPECs. A validação documental atual cobre 126 Markdown, 440 referências, 180 threads Penpot preservadas e PDF sem alteração. A sequência depois da integração é demonstrar os fluxos de acesso em Supabase LOCAL e então criar o RQ vertical de acesso; nenhuma ficha funcional está autorizada por esse avanço.
+
 ## 1. Current State
 
 Na auditoria havia somente .git sem commits e references/Individualidades.pdf. Node v24.6.0 e pnpm 12.15.0 estavam disponíveis; Supabase CLI/Docker presentes, sem validação de serviços. O AGENTS do diretório pai descreve o livro editorial e foi especializado por instruções locais de aplicativo.

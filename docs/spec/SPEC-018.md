@@ -69,3 +69,38 @@ Relógio e dados fixos para retenção, autosave e screenshots. Isolar cenários
 - RQ registra saída, ambiente, versão de dependências e resultado; nenhum teste inexistente é anunciado como aprovado.
 - Requisito visual precisa de frame/Node aprovado e viewport conhecido; sem “parecido”.
 - Suite obrigatória ausente falha no CI; N/A é justificado por escopo e fonte.
+- N/A não elimina a obrigação futura: registrar o gate e a SPEC/DECISION que o desbloqueia.
+- CI pode separar verificações rápidas de pull request de suítes mais pesadas somente se isso não fizer validação obrigatória parecer opcional; o gate final do RQ executa todas as suítes aplicáveis.
+- Evidências de uma mudança registram checkout/commit, versões efetivamente usadas, ambiente e saída. Nesta fase o estado é documental; nenhuma suite de runtime ou cobertura da aplicação está declarada.
+
+## Contrato de cada cenário
+
+Todo cenário de aceite deve registrar:
+
+- ID estável do cenário, RQ e critério de aceite;
+- BR/SEC/BOOK/CALC e SPEC de origem, com página/Node quando aplicável;
+- condição inicial, identidade/papel, ação, resultado observável e resultado proibido;
+- camada que dá a prova principal e ambiente/fixture necessários;
+- evidência produzida, comando executado e resultado; cenário planejado não é evidência de execução.
+
+Um cenário pode ter cobertura complementar em mais de uma camada, mas deve declarar qual camada prova a propriedade. Testes de UI não substituem teste de política no banco; mock de autorização não prova RLS. Teste não deve codificar recomendação pendente nem inferir comportamento a partir da implementação.
+
+## Critérios de qualidade e execução
+
+- Priorizar comportamento e invariantes observáveis, inclusive limites e casos negativos derivados de regra aprovada; não fixar detalhes privados da implementação sem necessidade.
+- Usar identidades, fixtures, relógio e resultados externos controlados. Testes de Edge não chamam serviços pagos reais; produção nunca é destino de testes, reset, seed ou migração de teste.
+- Um teste de segurança deve falhar quando a política estiver ausente. Cobrir operações relevantes em cada papel, incluindo acesso direto ao banco/API, e não apenas elementos ocultos pela interface.
+- Testes que alteram estado precisam isolar dados e limpar exclusivamente o ambiente local dedicado. Paralelismo só é permitido quando project IDs, portas, banco e fixtures não colidem.
+- Retries não podem transformar falha intermitente em sucesso silencioso. Investigar e corrigir flakiness; registrar ambiente e causa de qualquer execução repetida.
+- Não estabelecer percentual universal de cobertura como substituto de critérios. Toda regra executável aprovada precisa de cenários que distingam resultados válidos e inválidos pertinentes; limitações ficam explícitas no RQ.
+- Atualização de snapshot visual exige referência Penpot aprovada e revisão explícita do diff. Nunca atualizar baseline automaticamente para fazer CI passar.
+
+## Gates visuais
+
+SPEC-017 permanece DRAFT. Visual regression de produto só é aplicável ao RQ quando design, estado, viewport, escala/densidade, carregamento de fonte e fixture estão aprovados e rastreados. Até lá, uma UI técnica de bootstrap pode ter smoke estrutural, mas não recebe critério de fidelidade nem screenshot de referência inferida. Mudanças visuais sem baseline aprovada devem ser descritas e revisadas manualmente no escopo do RQ, sem declarar pixel-perfect.
+
+## Escopo e conclusão da fase atual
+
+O repositório ainda não contém a aplicação React, pacote de domínio executável nem schema de produto. `pnpm check` e `pnpm check:docs` existem e validam documentação. Não há hoje testes unitários, pgTAP/RLS, integração de Edge, E2E ou visual executáveis. Isso é uma fotografia do escopo, não um aceite dessas capacidades.
+
+SPEC-018 pode ser detalhada por RQ conforme cada camada passa a existir. Para fechar o documento para uma capacidade, o RQ deve indicar cenários, evidências, gates e justificativas N/A; não é necessário decidir cenários de domínio que dependem de regras ainda abertas.

@@ -1,6 +1,8 @@
 # Estratégia de testes
 
-Status: plano; só check documental existe. Stack aceita: Vitest, React Testing Library, Playwright (E2E + visual), pgTAP e integração de Edge Functions. Não confundir planos com suítes executadas.
+Status: plano; só check documental existe. Critérios normativos e gates estão em [SPEC-018](spec/SPEC-018.md); este arquivo é a consulta operacional resumida. Stack aceita: Vitest, React Testing Library, Playwright (E2E + visual), pgTAP e integração de Edge Functions. Não confundir planos com suítes executadas.
+
+Cada RQ registra cenários rastreáveis a critérios, regras/fontes, camada que prova a propriedade, ambiente, fixture e evidência da execução. N/A indica capacidade ainda não aplicável e cita o gate que a desbloqueia. Mocks de frontend não comprovam autorização/RLS; testes visuais só usam frames aprovados com viewport e fontes definidos. Não existe meta percentual universal de cobertura.
 
 | Camada | O que provar | Evidência esperada |
 | --- | --- | --- |
@@ -13,6 +15,8 @@ Status: plano; só check documental existe. Stack aceita: Vitest, React Testing 
 | E2E | Jornadas verticais e persistência real local | Playwright com seeds sintéticos |
 | Visual | Comparação com design aprovado em viewport oficial | Baseline rastreada e diff revisado |
 | Offline/concor­rência | Fila sobrevive fechar/reabrir; retry idempotente; conflito detectado | Duas sessões e desligamento de rede |
+
+O estado do workspace nesta fase é documental: não há runtime React/domínio/schema de produto nem suites de aplicação. O `pnpm check` atual valida documentação; sua aprovação não deve ser descrita como aprovação de testes de runtime.
 
 ## Gates do bootstrap técnico
 

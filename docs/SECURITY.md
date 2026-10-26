@@ -30,6 +30,8 @@ Fonte: Produto §35 para SEC-001–009. Demais controles são diretrizes técnic
 | SEC-019 | Tokens de link com escopo/expiração/revogação e proteção contra tentativa de senha. | Revogado/expirado/senha errada falham |
 | SEC-020 | Texto livre não vira HTML executável ou comando de regra; renderização segura. | Conteúdo hostil e XSS |
 
+SEC-010–020 são controles técnicos propostos para especificação/teste, não permissões adicionais de produto. Aplicar conforme risco e escopo do RQ, sem omitir os requisitos aceitos SEC-001–009.
+
 ## Auth e allowlist
 
 Before User Created Hook é candidato para barrar criação não autorizada; não basta para bloquear conta existente. Operações Data API, RPC e Edge devem respeitar allowlist e estado atual sem confiar só em claim desatualizada. Fluxo de email/senha, vínculo OAuth e normalização de email precisam de SPEC-004.
@@ -37,7 +39,9 @@ Não habilitar cadastro público para simplificar bootstrap. Primeiro admin e re
 
 Supabase Auth usa access tokens JWT curtos e refresh tokens. Revogar refresh token impede renovação futura, mas token já emitido pode continuar válido até expirar; verificar sessão atual em operações sensíveis se uma janela de acesso residual não for aceitável. Não usar user_metadata para papéis; conferir origem e atualidade de claims. As referências consultadas e opções estão em [SPEC-014](spec/SPEC-014.md), [SPEC-004](spec/SPEC-004.md) e [SOURCES](SOURCES.md).
 
+Data API exige revisão conjunta de grants e RLS: grants limitam acesso a objetos/operações; RLS limita linhas. RLS não cobre diretamente funções RPC; views, `SECURITY DEFINER`, `EXECUTE`, `search_path` e privilégios default precisam de auditoria própria. Exposição de schema é parte da superfície de ataque; novos objetos não devem herdar grants permissivos sem revisão. Validar estes detalhes contra a versão/configuração do Supabase usada pelo RQ; não copiar exemplos SQL desta documentação para produção.
+
 ## Limites e ameaça
 
 Principais riscos: IDOR entre fichas, leitura da biblioteca alheia via snapshot/JOIN, owner removido indevidamente, link permanente após revogação, replay offline, sobrescrita concorrente e secrets em VITE_*. A matriz PERMISSIONS e testes negativos são pré-condição para RLS.
-Remoção definitiva de conta com fichas de múltiplos owners, backups e retenção legal exigem política; não apagar cascatas por inferência.
+Dados já baixados para o dispositivo não podem ser apagados remotamente por garantia; proteção local, expiração/limpeza e comportamento com storage indisponível ficam em DECISION-030/038. Remoção definitiva de conta com fichas de múltiplos owners, backups e retenção legal exigem política; não apagar cascatas por inferência.

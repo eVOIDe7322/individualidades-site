@@ -2,7 +2,7 @@
 
 Aplicação web para criar fichas de RPG a partir de templates versionados, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
 
-**Fase atual: especificação e arquitetura. Não existe aplicação executável, banco de produto, autenticação ou UI final.** A stack foi escolhida; dependências de runtime serão instaladas no bootstrap técnico.
+**Fase atual: especificação e arquitetura.** Este worktree continua documental: não contém aplicação executável, banco de produto, autenticação ou UI final. RQ-002 implementou o bootstrap técnico em branch/worktree dedicado e aguarda revisão e integração; consulte [status dos RQs](docs/rq/README.md) antes de assumir que o código está disponível aqui.
 
 Entrega atual: [relatório de fundação com cobertura, pendências e validações](docs/FOUNDATION_REPORT.md).
 
@@ -20,7 +20,7 @@ Entrega atual: [relatório de fundação com cobertura, pendências e validaçõ
 | Como testar? | [Estratégia](docs/TEST_STRATEGY.md) |
 | O que falta decidir e especificar? | [Decisões](docs/OPEN_DECISIONS.md), [SPEC roadmap](docs/spec/README.md) |
 | Como criar RQ? | [Workflow](docs/rq/README.md), [template](docs/rq/RQ-000-TEMPLATE.md) |
-| Qual a próxima entrega técnica? | [Bootstrap](docs/BOOTSTRAP_PLAN.md) |
+| Qual o próximo passo? | [Status dos RQs](docs/rq/README.md), [roadmap](docs/ROADMAP.md) e [gates do bootstrap](docs/BOOTSTRAP_PLAN.md) |
 | Qual era o workspace? | [Auditoria](docs/WORKSPACE_AUDIT.md) |
 
 ## Executar a validação disponível
