@@ -1,5 +1,9 @@
 # SPEC-003 — Mapa de domínio
 
+Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
+
+O mapa específico de personagem/atributos/Técnicas abaixo pertence exclusivamente a systems/individualidades. As relações genéricas e a direção Core ← módulo estão em DOMAIN_MODEL e ADR-018. Não derivar agregado universal desse mapa.
+
 Status: DRAFT — mapa conceitual do primeiro fluxo; não define tabelas nem fecha o domínio RPG completo.
 
 ## Objetivo
@@ -9,6 +13,8 @@ Descrever conceitos, fronteiras, relações e invariantes antes de qualquer mode
 ## Fronteira do fluxo
 
 O primeiro fluxo proposto liga quatro contextos conceituais: acesso à aplicação; governança/seleção de template; arquivo colaborativo de ficha; revisão e persistência. Os dados RPG da ficha são conteúdo do domínio, mas o recorte de criação não dá licença para modelar todo o sistema de regras.
+
+O mapa de fluxo abaixo é detalhado para a proposta do primeiro recorte. Para não confundir esse recorte com o domínio inteiro, os demais contextos conhecidos do produto são registrados em “Contextos do domínio completo” e terão relações detalhadas nas SPECs responsáveis.
 
 ## Mapa conceitual
 
@@ -47,6 +53,31 @@ Linhas tracejadas representam responsabilidade conceitual com autoridade ainda p
 | Revisão da ficha | Base de concorrência para aceitar alteração e compor histórico atribuível. | Eixos de versão independentes; revisão desatualizada não deve sobrescrever silenciosamente estado atual. | UX de conflito: DECISION-007; retenção/granularidade: DECISION-008; VERSION-001–003, SAVE-002/004 |
 | Fila local | Alterações duráveis não confirmadas no servidor. | Permanece até sincronizar; ordem e autorização precisam ser verificadas antes de aplicar. | Concorrência offline/revogação: DECISION-009/030; SAVE-003/004, SPEC-013/014 |
 
+## Contextos do domínio completo
+
+Estes contextos são parte do produto conhecido, mesmo quando não entram na proposta inicial. A lista funciona como mapa de cobertura para as SPECs seguintes; não constitui aprovação de escopo de release.
+
+| Contexto | Conceitos relevantes | Relação/invariante já conhecida | SPEC/gate |
+| --- | --- | --- | --- |
+| Acesso e administração | identidade, estado de conta, allowlist, papel administrativo, permissão de app/IA, consumo | identidade estável é `user_id`; autorização de app, IA e admin são independentes; admin não ganha ownership automaticamente | SPEC-004/014; DECISION-018/019/020 |
+| Fichas e colaboração | ficha, membro, papel, estado ACTIVE/TRASHED, ator da ação | pode haver vários OWNERs; EDITOR não exclui; não existe arquivamento; direitos adicionais não podem ser inferidos | SPEC-005/006; DECISION-001–005/034 |
+| Templates | template oficial, versão publicada, ficha originada | só templates criam fichas; a ficha preserva a versão de origem; nova publicação não altera ficha antiga silenciosamente | SPEC-008/012; DECISION-006/022 |
+| Compartilhamento | concessão por membro/link, senha, expiração, sessão, revogação | senha não vai no URL nem é persistida em texto puro; política de link versus allowlist continua em aberto | SPEC-006/007/014; DECISION-017/023 |
+| Conteúdo oficial | definição oficial, estado/publicação e versões de conteúdo | catálogo é derivado do livro; só conteúdo validado é oficial; política de versão e vínculo na ficha ainda não foram fechados | SPEC-009/011/012; DECISION-021 |
+| Conteúdo privado | biblioteca por criador, instância/snapshot associada à ficha | privacidade da origem não se transfere aos membros; edição da origem não altera instância em ficha silenciosamente | SPEC-010/014/015 |
+| Regras de RPG | catálogo, entidade mecânica, progressão, requisito, efeito, estado de sessão, decisão do Mestre | fonte primária é o livro; somente automação indicada por design/SPEC pode virar cálculo, após validar regra e casos-limite | SPEC-011 incremental; BOOK-001–052; DECISION-026–029/033 |
+| Revisão e sincronização | revisão, snapshot histórico, comando offline, conflito, retenção | revisão de ficha, versão de template, ruleset, schema e conteúdo são eixos independentes; conflito não pode sobrescrever estado atual sem detecção | SPEC-012/013/014; DECISION-007–009/030 |
+| Operação e portabilidade | ambiente, hosting, exportação/importação, auditoria | LOCAL usa dados sintéticos; testes nunca usam produção; hosting e export/import continuam sem decisão | SPEC-014/018/019; DECISION-010/013/014 |
+
+### Relações entre contextos que exigem atenção
+
+- Acesso ao aplicativo não é acesso a uma ficha. A ficha autoriza por membership ou por mecanismo de compartilhamento ainda sujeito a DECISION-017.
+- A biblioteca privada do criador e a instância de conteúdo na ficha têm fronteiras de autorização distintas; vínculo da instância não concede leitura da biblioteca.
+- Uma ficha referencia a versão de template usada na criação. Isso não determina se conteúdo oficial atualizado passa a ser referenciado ou copiado; essa política depende de SPEC-009/012 e DECISION-021.
+- Desabilitar uma conta, remover um membro, revogar um link e colocar uma ficha na lixeira são eventos distintos. Efeitos sobre sessões e dados locais dependem de SPEC-006/007/013/014 e decisões abertas.
+- Uma revisão é a base para concorrência e histórico; uma operação offline pode carregar revisão desatualizada e precisa revalidar autorização e base antes de sincronizar. Política de resolução segue pendente.
+- A definição de uma regra RPG, a informação estruturada guardada na ficha e a execução automática dessa regra são responsabilidades distintas. Não deduzir uma da outra.
+
 ## Relações conceituais do fluxo
 
 - Uma pessoa pode ter uma identidade persistente; provedor pode oferecer email mutável, que não deve ser usado como identidade de propriedade.
@@ -71,6 +102,8 @@ Linhas tracejadas representam responsabilidade conceitual com autoridade ainda p
 | Autosave/offline | SESSION_STATE + validação de persistência | Estados SAVE-001/003; não é regra RPG e não se implementa antes da SPEC-013. |
 | Fórmula no livro sem indicação de UI | Não classificada como AUTOMATIC_CALCULATION | CALC-001; fórmula sozinha não autoriza cálculo executável. |
 
+Esta classificação é do domínio de produto/dados do recorte, não uma garantia de implementação. `AUTOMATIC_CALCULATION indicada` significa que há intenção explícita em comentário para avaliar um cálculo; não significa que regra, entradas, exceções, arredondamento, autorização ou testes já estejam validados. O estado individual de cada cálculo é a ficha correspondente em [CALCULATIONS](../CALCULATIONS.md).
+
 ## Conceitos RPG deliberadamente não modelados aqui
 
 Este fluxo não fecha entidades de Individualidade, Base, Técnicas, Talentos, progressão, perícias, equipamentos, condições ou catálogos. O inventário inicial [BOOK](../book/INVENTORY.md) registra 52 conceitos em 10 capítulos, com cobertura semântica parcial. SPEC-011 deve verificar capítulo e seção de cada capacidade antes do modelo completo. `BOOK-007–017` são as principais entradas do primeiro personagem; referenciá-las não significa que todo o conteúdo esteja transcrito ou validado.
@@ -85,4 +118,4 @@ Entradas: SPEC-002; SPEC-011 iterativa; BUSINESS_RULES; PENPOT-001/002/003/004/0
 
 ## Critério de conclusão
 
-Para cada conceito do RQ alvo, registrar fonte, definição, relação, permissão, versão e classificação de execução; dependências do livro verificadas; conflitos pendentes ligados a decisões; nenhum schema ou cálculo derivado escolhido por inferência.
+Para cada conceito do RQ alvo, registrar fonte, definição, relação, permissão, versão e classificação de execução; dependências do livro verificadas com cobertura declarada; contextos do produto conhecidos localizados; conflitos pendentes ligados a decisões; nenhum schema ou cálculo derivado escolhido por inferência. O domínio RPG completo permanece incremental até SPEC-011 verificar as seções pertinentes à capacidade de cada RQ.

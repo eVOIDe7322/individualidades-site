@@ -8,7 +8,7 @@ const errors = [];
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const fail = (message) => errors.push(message);
-const ignored = new Set(['.git', 'node_modules', 'tmp', 'dist', 'coverage']);
+const ignored = new Set(['.git', '.worktrees', 'node_modules', 'tmp', 'dist', 'coverage']);
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if (ignored.has(entry.name)) return [];
@@ -24,7 +24,12 @@ const required = ['AGENTS.md', 'README.md', 'apps/web/AGENTS.md', 'supabase/AGEN
     'TEST_STRATEGY','OPEN_DECISIONS','PENPOT_NOTES','BOOTSTRAP_PLAN','SOURCES','ROADMAP']
     .map((name) => 'docs/' + name + '.md'),
   'docs/book/README.md', 'docs/book/TOC.md', 'docs/book/INVENTORY.md',
-  'docs/spec/README.md', 'docs/rq/RQ-000-TEMPLATE.md'];
+  'docs/spec/README.md', 'docs/rq/RQ-000-TEMPLATE.md',
+  'docs/MULTI_RPG_ADAPTATION.md', 'docs/BOOTSTRAP_AI_FIRST_PROMPT.md',
+  'docs/core/README.md', 'docs/core/RULE_NAMESPACES.md',
+  'docs/systems/individualidades/README.md', 'docs/systems/individualidades/DOMAIN_MODEL.md',
+  'docs/systems/individualidades/GLOSSARY.md',
+  'docs/adr/ADR-018-multi-rpg-platform-architecture.md'];
 for (const file of required) {
   if (!existsSync(path.join(root, file))) fail('Missing required document: ' + file);
 }
@@ -40,7 +45,15 @@ for (const file of markdown) {
     }
   }
 }
-const prefixes = '(?:AUTH|ACCESS|ACCOUNT|CHAR|SHARE|TEMPLATE|TRASH|CONTENT|CALC|SAVE|VERSION|DESIGN|ENV|UX|SEC|BOOK|PENPOT|SPEC|ADR|DECISION)';
+const prefixes = '(?:(?:CORE|IND)-[A-Z]+|AUTH|ACCESS|ACCOUNT|CHAR|SHARE|TEMPLATE|TRASH|CONTENT|COND|CALC|SAVE|VERSION|DESIGN|ENV|UX|SEC|BOOK|PENPOT|SPEC|ADR|DECISION)';
+for (const file of markdown) {
+  const relative = path.relative(root, file).replaceAll(path.sep, '/');
+  const isSpec = /^docs\/spec\/SPEC-\d{3}\.md$/.test(relative);
+  const isRq = /^docs\/rq\/RQ-\d{3}-/.test(relative) && !relative.includes('RQ-000-');
+  if ((isSpec || isRq) && !/^Scope: (?:CORE|CROSS-CUTTING|SYSTEM\/[A-Za-z0-9-]+)[.\s]/m.test(readFileSync(file, 'utf8'))) {
+    fail('Missing architecture Scope in ' + relative);
+  }
+}
 const normalizeNewlines = (text) => text.replace(/\r\n?/g, '\n');
 const definitions = new Set();
 for (const file of markdown) {

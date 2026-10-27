@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@individualidades/domain/core": "./packages/domain/src/core/index.ts",
+    "@individualidades/domain/systems/individualidades": "./packages/domain/src/systems/individualidades/index.ts",
+    "@individualidades/contracts/core": "./packages/contracts/src/core/index.ts",
+    "@individualidades/contracts/systems/individualidades": "./packages/contracts/src/systems/individualidades/index.ts",
+    "zod": "./vendor/zod/index.js"
+  }
+}

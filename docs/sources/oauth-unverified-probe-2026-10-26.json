@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "rules": ["AUTH-004", "AUTH-005", "ACCESS-001"],
+  "environment": "LOCAL",
+  "method": "OAuth authorization code and PKCE through isolated GoTrue and a controlled Keycloak-compatible HTTP fixture; no real Google or Keycloak account",
+  "auth_version": "v2.197.0",
+  "auth_image_digest": "sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+  "node_version": "v24.6.0",
+  "node_image_digest": "sha256:51dbfc749ec3018c7d4bf8b9ee65299ff9a908e38918ce163b0acfcd5dd931d9",
+  "cli_version": "2.122.0",
+  "host_ports_published": false,
+  "hook": {
+    "security": "INVOKER",
+    "search_path": "",
+    "schema_exposed_to_data_api": false,
+    "allowlist_rls_enabled": true,
+    "auth_role": "supabase_auth_admin",
+    "grants": ["schema USAGE", "allowlist SELECT with role-specific RLS policy", "function EXECUTE"],
+    "client_schema_and_function_access": "revoked from PUBLIC, anon, authenticated",
+    "predicate": "normalized full email in allowlist; provider keycloak only for fixture; email_verified must be JSON boolean true"
+  },
+  "results": [
+    {"case": "allowlisted_verified", "provider_email_verified": true, "callback_http": 302, "pkce_exchange_http": 200, "email_confirmed": true, "logout_http": 204},
+    {"case": "allowlisted_unverified", "provider_email_verified": false, "callback_http": 302, "oauth_error": "access_denied", "hook_reason": "probe_unverified_email", "authorization_code_returned": false},
+    {"case": "allowlisted_verification_missing", "provider_email_verified": null, "callback_http": 302, "oauth_error": "access_denied", "hook_reason": "probe_unverified_email", "authorization_code_returned": false},
+    {"case": "not_allowlisted_verified", "provider_email_verified": true, "callback_http": 302, "oauth_error": "access_denied", "hook_reason": "probe_not_allowlisted", "authorization_code_returned": false}
+  ],
+  "provider_requests": {"authorize": 4, "token": 4, "userinfo": 4},
+  "database_before_cleanup": {"negative_users": 0, "negative_identities": 0, "positive_confirmed_users": 1, "positive_sessions_after_logout": 0},
+  "cleanup": {"temporary_containers_removed": true, "temporary_users_and_schema_remaining": 0, "fixture_flow_states_removed": 3, "fixture_flow_states_remaining": 0, "synthetic_user_audit_entries_removed": 3, "synthetic_user_audit_entries_remaining": 0, "original_config_hash_preserved": true, "original_auth_healthy": true, "original_signup_disabled": true, "original_email_signup_disabled": true, "original_hook_absent": true},
+  "limits": [
+    "Exercises the common GoTrue OAuth callback using the Keycloak adapter with a protocol fixture, not Google's provider-specific response handling.",
+    "The missing email_verified claim is mapped to false by the Keycloak adapter before the hook.",
+    "No pre-existing unconfirmed user was reconciled or linked.",
+    "Temporary schema and grants are feasibility evidence, not a product migration or final schema acceptance."
+  ],
+  "sources": ["https://github.com/supabase/auth/blob/v2.197.0/internal/api/provider/keycloak.go", "https://github.com/supabase/auth/blob/v2.197.0/internal/api/external.go", "https://supabase.com/docs/guides/auth/auth-hooks"]
+}

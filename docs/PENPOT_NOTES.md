@@ -1,5 +1,7 @@
 # Notas formais do Penpot
 
+Scope da fonte: SYSTEM/INDIVIDUALIDADES — RPG System Individualidades / Sheet UI Character Sheet. As 180 transcrições abaixo permanecem íntegras e formais nesse escopo. A página nova Core Platform / App Shell tem [comentários próprios](core/PENPOT_NOTES.md), preservados separadamente; não promover silenciosamente layout/UX do módulo ao Core.
+
 Fonte: arquivo db879e1e-2a0e-810a-8008-d4337802dd47, página ebd0af5f-910d-80f4-8008-d45c69a7c160 (“04 — Experiments”). Captura: 2026-10-23. **180 conversas, textos e respostas preservados sem alteração no design.** [Evidência JSON](sources/penpot-comments-2026-10-23.json).
 
 PENPOT-NNN identifica seqNumber N desta captura. A leitura é obrigatória antes do frame; cada original abaixo é fonte, e a interpretação é um índice resumido, sem substituir ressalvas do texto. RQ-xxx no original é design externo, não RQ deste repo. Status resolved não significa requisito dispensado ou produto aprovado.
@@ -365,7 +367,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -384,7 +386,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3366,7 +3368,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3385,7 +3387,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 
@@ -3404,7 +3406,7 @@ Comentário original:
 - Business Rules relacionadas: UX-005; DESIGN-003/004.
 - SPEC relacionada: SPEC-005 / SPEC-017.
 - RQ futuro: a definir após SPEC, no EPIC-SHEET de [ROADMAP](ROADMAP.md); não confundir com RQ externo do comentário.
-- Status: CAPTURED / MAPPED; validação detalhada e aprovação do frame pendentes.
+- Status: CAPTURED / MAPPED; conteúdo e associação ao board revalidados no MCP em 2026-10-24 (thread aberta); node alvo, validação visual e aprovação do frame pendentes.
 
 Comentário original:
 

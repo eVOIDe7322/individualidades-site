@@ -1,5 +1,7 @@
 # RQ-001 — Fundação de especificação e arquitetura
 
+Scope: CROSS-CUTTING. Classificação documental de 2026-10-26 conforme ADR-018; histórico/evidências anteriores permanecem limitados ao recorte executado.
+
 ## Status
 
 DONE — fundação documental e verificação aprovadas em 2026-10-24. Isso encerra o entregável de especificação; não aprova escopo de release nem libera implementação funcional. Branch spec/000-foundation, integrado localmente após revisão; sem push/deploy.

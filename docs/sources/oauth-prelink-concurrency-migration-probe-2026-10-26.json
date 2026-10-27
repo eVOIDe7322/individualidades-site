@@ -1,0 +1,100 @@
+{
+    "date":  "2026-10-26",
+    "spec":  "SPEC-004",
+    "rules":  [
+                  "AUTH-004",
+                  "ACCESS-005"
+              ],
+    "environment":  "LOCAL",
+    "postgres_version":  "17.11",
+    "isolation":  "READ COMMITTED",
+    "concurrency":  {
+                        "locking":  "Transaction-scoped pg_advisory_xact_lock keyed by hash of lower(btrim(full email)); same helper in identity and allowlist INSERT/UPDATE/DELETE triggers",
+                        "results":  [
+                                        {
+                                            "case":  "without_mutex",
+                                            "revocation_committed_before_association":  true,
+                                            "association_committed":  true,
+                                            "unsafe_order_reproduced":  true
+                                        },
+                                        {
+                                            "case":  "association_first",
+                                            "revocation_wait_observed":  true,
+                                            "association_committed_before_revocation":  true,
+                                            "later_association_denied":  true,
+                                            "case_and_trim_share_mutex":  true
+                                        },
+                                        {
+                                            "case":  "revocation_first",
+                                            "association_wait_observed":  true,
+                                            "association_denied_after_recheck":  true,
+                                            "identities_created":  0
+                                        },
+                                        {
+                                            "case":  "lock_timeout",
+                                            "probe_lock_timeout_ms":  200,
+                                            "association_denied":  true,
+                                            "identities_created":  0
+                                        },
+                                        {
+                                            "case":  "different_emails",
+                                            "second_email_revoked_while_first_transaction_open":  true
+                                        }
+                                    ],
+                        "test_only_lock_timeout_ms":  200,
+                        "multi_key_order":  "Distinct hashed keys sorted before locking old/new email keys",
+                        "fixture_table_not_full_oauth":  true,
+                        "normalization":  "Full email, case-insensitive after outer trim, without removing dots or +tags",
+                        "snapshot":  "VOLATILE PL/pgSQL rechecks authorization after lock acquisition under READ COMMITTED",
+                        "coordination":  "Separate interactive psql connections; advisory waiting verified in pg_stat_activity before releasing the competing transaction"
+                    },
+    "declarative":  {
+                        "desired_source_sha256":  "67CE5ADA73FDA642DF2F35C13916318201A0F367DA2A0F12F822E6FEAA55A4A6",
+                        "engine":  "pg-delta",
+                        "desired_source_sql":  "CREATE SCHEMA race_probe;\nREVOKE ALL ON SCHEMA race_probe FROM PUBLIC,anon,authenticated;\nGRANT USAGE ON SCHEMA race_probe TO supabase_auth_admin;\nCREATE TABLE race_probe.allowlist(email_key text PRIMARY KEY CHECK(email_key=lower(btrim(email_key))));\nALTER TABLE race_probe.allowlist ENABLE ROW LEVEL SECURITY;\nCREATE POLICY auth_read ON race_probe.allowlist FOR SELECT TO supabase_auth_admin USING(true);\nGRANT SELECT ON race_probe.allowlist TO supabase_auth_admin;\nCREATE FUNCTION race_probe.lock_email(a text,b text DEFAULT NULL) RETURNS void LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path=\u0027\u0027 AS $lock$\nDECLARE k bigint;\nBEGIN\n FOR k IN SELECT DISTINCT hashtextextended(lower(btrim(e)),626326::bigint) FROM unnest(ARRAY[a,b]) e WHERE e IS NOT NULL ORDER BY 1 LOOP\n  PERFORM pg_advisory_xact_lock(k);\n END LOOP;\nEND;\n$lock$;\nCREATE FUNCTION race_probe.guard_identity() RETURNS trigger LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path=\u0027\u0027 AS $guard$\nBEGIN\n PERFORM race_probe.lock_email(NEW.identity_data-\u003e\u003e\u0027email\u0027);\n IF NEW.identity_data-\u003e\u0027email_verified\u0027 IS DISTINCT FROM \u0027true\u0027::jsonb OR NOT EXISTS(SELECT 1 FROM race_probe.allowlist WHERE email_key=lower(btrim(NEW.identity_data-\u003e\u003e\u0027email\u0027))) THEN\n  RAISE EXCEPTION USING ERRCODE=\u002742501\u0027,MESSAGE=\u0027probe_identity_not_authorized\u0027;\n END IF;\n RETURN NEW;\nEND;\n$guard$;\nCREATE FUNCTION race_probe.lock_allowlist() RETURNS trigger LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path=\u0027\u0027 AS $writer$\nBEGIN\n IF TG_OP=\u0027UPDATE\u0027 THEN\n  PERFORM race_probe.lock_email(OLD.email_key,NEW.email_key);\n  RETURN NEW;\n ELSIF TG_OP=\u0027DELETE\u0027 THEN\n  PERFORM race_probe.lock_email(OLD.email_key);\n  RETURN OLD;\n ELSE\n  PERFORM race_probe.lock_email(NEW.email_key);\n  RETURN NEW;\n END IF;\nEND;\n$writer$;\nREVOKE ALL ON FUNCTION race_probe.lock_email(text,text),race_probe.guard_identity(),race_probe.lock_allowlist() FROM PUBLIC,anon,authenticated;\nGRANT EXECUTE ON FUNCTION race_probe.lock_email(text,text),race_probe.guard_identity() TO supabase_auth_admin;\nCREATE TRIGGER prelink_guard BEFORE INSERT OR UPDATE ON auth.identities FOR EACH ROW WHEN(NEW.provider=\u0027google\u0027) EXECUTE FUNCTION race_probe.guard_identity();\nCREATE TRIGGER allowlist_mutex BEFORE INSERT OR UPDATE OR DELETE ON race_probe.allowlist FOR EACH ROW EXECUTE FUNCTION race_probe.lock_allowlist();\n",
+                        "review":  {
+                                       "mutex_captured":  true,
+                                       "allowlist_trigger_captured":  true,
+                                       "no_security_definer":  true,
+                                       "auth_identity_trigger_captured":  true,
+                                       "no_managed_table_create_alter_drop":  true,
+                                       "rls_captured":  true
+                                   },
+                        "migration_replayed_in_shadow":  true,
+                        "generated_migration_sql":  "SET local check_function_bodies = off;\n\nCREATE SCHEMA \"race_probe\";\n\nCREATE TABLE \"race_probe\".\"allowlist\" (\n  \"email_key\" text NOT NULL,\n  CONSTRAINT \"allowlist_email_key_check\" CHECK ((email_key = lower(btrim(email_key)))),\n  CONSTRAINT \"allowlist_pkey\" PRIMARY KEY (email_key)\n);\n\nALTER TABLE \"race_probe\".\"allowlist\"\n  ENABLE ROW LEVEL SECURITY;\n\nCREATE OR REPLACE FUNCTION race_probe.guard_identity()\n  RETURNS TRIGGER\n  LANGUAGE plpgsql\n  SET search_path TO \u0027\u0027\n  AS $function$\nBEGIN\n PERFORM race_probe.lock_email(NEW.identity_data-\u003e\u003e\u0027email\u0027);\n IF NEW.identity_data-\u003e\u0027email_verified\u0027 IS DISTINCT FROM \u0027true\u0027::jsonb OR NOT EXISTS(SELECT 1 FROM race_probe.allowlist WHERE email_key=lower(btrim(NEW.identity_data-\u003e\u003e\u0027email\u0027))) THEN\n  RAISE EXCEPTION USING ERRCODE=\u002742501\u0027,MESSAGE=\u0027probe_identity_not_authorized\u0027;\n END IF;\n RETURN NEW;\nEND;\n$function$;\n\nCREATE OR REPLACE FUNCTION race_probe.lock_allowlist()\n  RETURNS TRIGGER\n  LANGUAGE plpgsql\n  SET search_path TO \u0027\u0027\n  AS $function$\nBEGIN\n IF TG_OP=\u0027UPDATE\u0027 THEN\n  PERFORM race_probe.lock_email(OLD.email_key,NEW.email_key);\n  RETURN NEW;\n ELSIF TG_OP=\u0027DELETE\u0027 THEN\n  PERFORM race_probe.lock_email(OLD.email_key);\n  RETURN OLD;\n ELSE\n  PERFORM race_probe.lock_email(NEW.email_key);\n  RETURN NEW;\n END IF;\nEND;\n$function$;\n\nCREATE OR REPLACE FUNCTION race_probe.lock_email (\n  a text,\n  b text DEFAULT NULL::text\n)\n  RETURNS void\n  LANGUAGE plpgsql\n  SET search_path TO \u0027\u0027\n  AS $function$\nDECLARE k bigint;\nBEGIN\n FOR k IN SELECT DISTINCT hashtextextended(lower(btrim(e)),626326::bigint) FROM unnest(ARRAY[a,b]) e WHERE e IS NOT NULL ORDER BY 1 LOOP\n  PERFORM pg_advisory_xact_lock(k);\n END LOOP;\nEND;\n$function$;\n\nCREATE TRIGGER prelink_guard\n  BEFORE INSERT OR UPDATE ON auth.identities\n  FOR EACH ROW\n  WHEN ((new.provider = \u0027google\u0027::text))\n  EXECUTE FUNCTION race_probe.guard_identity();\n\nCREATE TRIGGER allowlist_mutex\n  BEFORE INSERT OR DELETE OR UPDATE ON race_probe.allowlist\n  FOR EACH ROW\n  EXECUTE FUNCTION race_probe.lock_allowlist();\n\nCREATE POLICY \"auth_read\" ON \"race_probe\".\"allowlist\"\n  FOR SELECT\n  TO \"supabase_auth_admin\"\n  USING (true);\n\nREVOKE ALL ON FUNCTION \"race_probe\".\"guard_identity\"() FROM PUBLIC;\n\nGRANT EXECUTE ON FUNCTION \"race_probe\".\"guard_identity\"() TO \"supabase_auth_admin\";\n\nREVOKE ALL ON FUNCTION \"race_probe\".\"lock_allowlist\"() FROM PUBLIC;\n\nREVOKE ALL ON FUNCTION \"race_probe\".\"lock_email\"(text, text) FROM PUBLIC;\n\nGRANT EXECUTE ON FUNCTION \"race_probe\".\"lock_email\"(text, text) TO \"supabase_auth_admin\";\n\nGRANT USAGE ON SCHEMA \"race_probe\" TO \"supabase_auth_admin\";\n\nGRANT SELECT ON TABLE \"race_probe\".\"allowlist\" TO \"supabase_auth_admin\";\n",
+                        "second_sync_output":  "No schema changes found",
+                        "strict_coverage":  true,
+                        "project_id":  "prelink_migration_probe_20261026",
+                        "cli_version":  "2.122.0",
+                        "no_apply":  true,
+                        "second_sync_exit":  0,
+                        "migration_sha256":  "F96CB4085D2A642DEEBD1D4847938BB1D471208BC81B539101922B13BF0EAA54",
+                        "first_sync_exit":  0,
+                        "migration_name":  "20261026184724_prelink_guard_probe.sql",
+                        "generated_migrations":  1
+                    },
+    "cleanup":  {
+                    "temporary_database_remaining":  0,
+                    "temporary_volumes_remaining":  0,
+                    "trigger_in_original":  0,
+                    "race_connections_remaining":  0,
+                    "original_auth_healthy":  true,
+                    "temporary_containers_remaining":  0,
+                    "temporary_network_removed":  true,
+                    "schema_in_original":  0
+                },
+    "limits":  [
+                   "Concurrency used a fixture identity table and direct SQL connections, not simultaneous OAuth HTTP callbacks.",
+                   "Full OAuth integration with the locking variant and the final schema remains an RQ gate.",
+                   "READ COMMITTED was exercised; stronger isolation levels were not tested.",
+                   "Multirow administration, concurrent key changes and deadlock handling still need integration coverage.",
+                   "TRUNCATE/disabled triggers or privileged operator bypass are outside the ordinary access-management write protocol.",
+                   "The 200ms timeout was a test setting, not a product timeout decision.",
+                   "Migration generation/replay occurred only in the disposable project shadow environment; no product migration or live database apply was performed."
+               ],
+    "sources":  [
+                    "https://www.postgresql.org/docs/17/explicit-locking.html#ADVISORY-LOCKS",
+                    "https://www.postgresql.org/docs/17/xfunc-volatility.html",
+                    "https://supabase.com/docs/guides/local-development/declarative-database-schemas"
+                ]
+}

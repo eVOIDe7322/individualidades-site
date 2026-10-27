@@ -1,0 +1,2093 @@
+{
+  "fileId": "db879e1e-2a0e-810a-8008-d4337802dd47",
+  "revision": 303,
+  "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+  "pageName": "CORE PLATFORM / APP SHELL",
+  "boards": [
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dbca8d8474",
+      "name": "00 / Core Platform / Mapa e direção / REVIEW",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dbce225eb2",
+      "name": "01 / Foundations / Cor e tipografia / REVIEW",
+      "x": 1600,
+      "y": 0,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dbd86b2c62",
+      "name": "02 / Foundations / Layout, acesso e estados / REVIEW",
+      "x": 3200,
+      "y": 0,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dbf486c569",
+      "name": "03 / Core Components / Controles / REVIEW",
+      "x": 4800,
+      "y": 0,
+      "width": 1440,
+      "height": 1320
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dc6705a2fa",
+      "name": "04 / Core Components / Padrões / REVIEW",
+      "x": 6400,
+      "y": 0,
+      "width": 1440,
+      "height": 1320
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dc871280c0",
+      "name": "10 / Auth / Login / REVIEW",
+      "x": 0,
+      "y": 1500,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dc885282ca",
+      "name": "11 / Auth / Acesso não autorizado / REVIEW",
+      "x": 1600,
+      "y": 1500,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dc8923a912",
+      "name": "12 / Auth / Recuperação / REVIEW",
+      "x": 3200,
+      "y": 1500,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dc89fa000e",
+      "name": "13 / Auth / Recuperação enviada / REVIEW",
+      "x": 4800,
+      "y": 1500,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dce74c9af9",
+      "name": "20 / Drive / Início / REVIEW",
+      "x": 0,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dcf043f33c",
+      "name": "21 / Drive / Minhas fichas · Lista / REVIEW",
+      "x": 1600,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9ddc942274b",
+      "name": "34 / Drive / Configurações / REVIEW",
+      "x": 6400,
+      "y": 3900,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9ddc66fbc64",
+      "name": "33 / Drive / Lixeira / REVIEW",
+      "x": 4800,
+      "y": 3900,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd99eae3de",
+      "name": "32 / Drive / Minha biblioteca / REVIEW",
+      "x": 3200,
+      "y": 3900,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd966e4a72",
+      "name": "31 / Drive / Templates / REVIEW",
+      "x": 1600,
+      "y": 3900,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd92a63566",
+      "name": "30 / Drive / Nova ficha / REVIEW",
+      "x": 0,
+      "y": 3900,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd646487e5",
+      "name": "26 / Drive / Busca global / REVIEW",
+      "x": 9600,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd6313bb37",
+      "name": "25 / Drive / Favoritas / REVIEW",
+      "x": 8000,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd61d37b45",
+      "name": "24 / Drive / Recentes / REVIEW",
+      "x": 6400,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dd603d5b5c",
+      "name": "23 / Drive / Compartilhadas comigo / REVIEW",
+      "x": 4800,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dcf9558d86",
+      "name": "22 / Drive / Minhas fichas · Grid / REVIEW",
+      "x": 3200,
+      "y": 2700,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9ddcbb2bbf6",
+      "name": "35 / Dialog / Exclusão permanente / REVIEW",
+      "x": 8000,
+      "y": 3900,
+      "width": 640,
+      "height": 520
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9ddccfc6db4",
+      "name": "36 / Popover / Menu da ficha / REVIEW",
+      "x": 8800,
+      "y": 3900,
+      "width": 284,
+      "height": 350
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9de7eaebfd7",
+      "name": "40 / Editor / Individualidades · integração / REVIEW",
+      "x": 0,
+      "y": 5100,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ea519877-765b-8090-8008-d9e253cce601",
+      "name": "81 / History / Restauração confirmada / REVIEW",
+      "x": 6880,
+      "y": 9000,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e0a26283bc",
+      "name": "80 / Individualidades no Core / Evolução e equipamento / REVIEW",
+      "x": 5160,
+      "y": 9000,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e097c54e73",
+      "name": "80 / Individualidades no Core / Técnicas / REVIEW",
+      "x": 3440,
+      "y": 9000,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e086ec5059",
+      "name": "80 / Individualidades no Core / Talentos e Habilidades / REVIEW",
+      "x": 1720,
+      "y": 9000,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e079f35bda",
+      "name": "80 / Individualidades no Core / Individualidade / REVIEW",
+      "x": 0,
+      "y": 9000,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e01c6f99b1",
+      "name": "47 / Editor / Visualizar revisão / REVIEW",
+      "x": 10200,
+      "y": 5100,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9de839098df",
+      "name": "41 / Editor / Histórico / REVIEW",
+      "x": 1720,
+      "y": 5100,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9debaf091fa",
+      "name": "42 / Editor / Biblioteca / REVIEW",
+      "x": 3440,
+      "y": 5100,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dec3a7e694",
+      "name": "43 / Editor / Detalhes / REVIEW",
+      "x": 5160,
+      "y": 5100,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9decd1a6e53",
+      "name": "44 / Dialog / Compartilhamento / REVIEW",
+      "x": 6880,
+      "y": 5100,
+      "width": 640,
+      "height": 740
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9ded170342c",
+      "name": "45 / Dialog / Link protegido · PENDENTE / REVIEW",
+      "x": 7700,
+      "y": 5100,
+      "width": 640,
+      "height": 740
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9df2958b32b",
+      "name": "50 / Admin / Sistemas / REVIEW",
+      "x": 0,
+      "y": 6300,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9df534e639c",
+      "name": "54 / Admin / Templates e versões / REVIEW",
+      "x": 6400,
+      "y": 6300,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9df4a52cebc",
+      "name": "53 / Admin / Conteúdo oficial / REVIEW",
+      "x": 4800,
+      "y": 6300,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9df421686d9",
+      "name": "52 / Admin / Allowlist / REVIEW",
+      "x": 3200,
+      "y": 6300,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9df354dee00",
+      "name": "51 / Admin / Usuários / REVIEW",
+      "x": 1600,
+      "y": 6300,
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dfaac32b52",
+      "name": "60 / Global States / Vazios / REVIEW",
+      "x": 0,
+      "y": 7500,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dfaf1fa203",
+      "name": "61 / Global States / Loading / REVIEW",
+      "x": 1600,
+      "y": 7500,
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dfb56c648a",
+      "name": "62 / Global States / Erros / REVIEW",
+      "x": 3200,
+      "y": 7500,
+      "width": 1440,
+      "height": 1300
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dfbc312151",
+      "name": "63 / Global States / Autosave, offline e conflito / REVIEW",
+      "x": 4800,
+      "y": 7500,
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dfc22d15bc",
+      "name": "46 / Dialog / Restaurar revisão / REVIEW",
+      "x": 8520,
+      "y": 5100,
+      "width": 640,
+      "height": 400
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e00af343bb",
+      "name": "70 / Responsive / Laptop · 1280 / REVIEW",
+      "x": 6400,
+      "y": 7500,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e012f57dcf",
+      "name": "71 / Responsive / Tablet editor · tablet / REVIEW",
+      "x": 8000,
+      "y": 7500,
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e018e7633b",
+      "name": "72 / Responsive / Tablet · painel overlay / REVIEW",
+      "x": 9200,
+      "y": 7500,
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e0ae1b2f2a",
+      "name": "48 / Individualidades / Catálogo · referência preservada / REVIEW",
+      "x": 12000,
+      "y": 5100,
+      "width": 1040,
+      "height": 848
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9e0ae6c04bd",
+      "name": "49 / Individualidades / EquipmentEditor · referência preservada / REVIEW",
+      "x": 13200,
+      "y": 5100,
+      "width": 1040,
+      "height": 896
+    }
+  ],
+  "pages": [
+    {
+      "id": "db879e1e-2a0e-810a-8008-d4337802dd48",
+      "name": "00 — Sandbox",
+      "boards": []
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a3e7f3",
+      "name": "01 — Foundations",
+      "boards": [
+        {
+          "id": "2e49babe-060e-808a-8008-d4740b3907bd",
+          "name": "Foundation / Editorial Trim 6x9 / Approved",
+          "x": 0,
+          "y": 0,
+          "width": 1660.0000000000002,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a5a19a",
+      "name": "02 — Components",
+      "boards": [
+        {
+          "id": "c9b0e934-a17c-80c5-8008-d47f325c52e5",
+          "name": "Approved Components / Editorial Core",
+          "x": 0,
+          "y": 0,
+          "width": 1660.0000000000002,
+          "height": 1450
+        },
+        {
+          "id": "c9b0e934-a17c-80c5-8008-d47f6700067d",
+          "name": "Approved Components / Navigation and Manga Frames",
+          "x": 1760,
+          "y": 0,
+          "width": 1660,
+          "height": 1250
+        }
+      ]
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a69208",
+      "name": "03 — Page Templates",
+      "boards": [
+        {
+          "id": "2e49babe-060e-808a-8008-d46cb046b86d",
+          "name": "RQ-015 / Page-Rules-Active / Prototype 01",
+          "x": 0,
+          "y": 0,
+          "width": 1660.0000000000002,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d4705a750047",
+          "name": "RQ-016 / Lore Page / Quiet Prototype 01",
+          "x": 1760,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d470cea984e3",
+          "name": "RQ-017 / Ability-Power / Active Prototype 01",
+          "x": 3520,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d471094786ec",
+          "name": "RQ-018 / Character-Archetype / Active Prototype 01",
+          "x": 5280,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d471309706e3",
+          "name": "RQ-019 / Equipment / Active Prototype 01",
+          "x": 7040,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d4716eacdcc9",
+          "name": "RQ-020 / Creature-Opponent / Active Prototype 01",
+          "x": 8800,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d471a652e8f4",
+          "name": "RQ-021 / Chapter-Opening / Impact Prototype 01",
+          "x": 10560,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d471ea8e3e13",
+          "name": "RQ-022 / Section-Opening / Active Prototype 01",
+          "x": 12320,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d4721ad81fc4",
+          "name": "RQ-023 / Table-Reference / Quiet Prototype 01",
+          "x": 14080,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        }
+      ]
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+      "name": "04 — Experiments",
+      "boards": [
+        {
+          "id": "ebd0af5f-910d-80f4-8008-d45d09c716f3",
+          "name": "RQ-002 / Print Format Discovery",
+          "x": 0,
+          "y": 0,
+          "width": 1660.0000000000002,
+          "height": 1290
+        },
+        {
+          "id": "ebd0af5f-910d-80f4-8008-d45e405142f6",
+          "name": "RQ-003 / Selected 6×9 Trim — Production Specs Open",
+          "x": 1760,
+          "y": 0,
+          "width": 1660,
+          "height": 1120
+        },
+        {
+          "id": "ebd0af5f-910d-80f4-8008-d45f77c06d15",
+          "name": "RQ-004 / Editorial Grid Study",
+          "x": 3500,
+          "y": 0,
+          "width": 1660,
+          "height": 1580
+        },
+        {
+          "id": "d4cb3690-0a66-80f1-8008-d4654556e702",
+          "name": "RQ-005 / Typography Direction",
+          "x": 5300,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "c38929e2-c2f6-80f5-8008-d46798627dc8",
+          "name": "RQ-006 / Typography Roles and Scale",
+          "x": 7060,
+          "y": 0,
+          "width": 1660,
+          "height": 1400
+        },
+        {
+          "id": "c38929e2-c2f6-80f5-8008-d468411905fc",
+          "name": "RQ-008 / Color Direction Discovery",
+          "x": 8820,
+          "y": 0,
+          "width": 1660,
+          "height": 1470
+        },
+        {
+          "id": "13c0b46e-5fd4-80e0-8008-d46946542ae1",
+          "name": "RQ-009 / Color and Chapter Accent System",
+          "x": 10580,
+          "y": 0,
+          "width": 1660,
+          "height": 1510
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46a5fcc20e1",
+          "name": "RQ-010 / Screentone Direction Discovery",
+          "x": 12340,
+          "y": 0,
+          "width": 1660,
+          "height": 1360
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46adbfbdbbf",
+          "name": "RQ-007 / Rotation and Vertical Type",
+          "x": 14060,
+          "y": 0,
+          "width": 1660,
+          "height": 1450
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46b7baae8e8",
+          "name": "RQ-013 / Rules and Editorial Callout Components",
+          "x": 15820,
+          "y": 0,
+          "width": 1660,
+          "height": 1600
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46bd7f5a951",
+          "name": "RQ-012 / Page Navigation Components",
+          "x": 17580,
+          "y": 0,
+          "width": 1660,
+          "height": 1370
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46c2080ffde",
+          "name": "RQ-014 / Illustration and Manga Framing Components",
+          "x": 19340,
+          "y": 0,
+          "width": 1660,
+          "height": 1580
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46d54427360",
+          "name": "RQ-011 / Screentone System — Candidate Families",
+          "x": 21000,
+          "y": 0,
+          "width": 1660,
+          "height": 1540
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d46e7531c7c1",
+          "name": "RQ-011 / Scale and Grayscale Check",
+          "x": 22760,
+          "y": 0,
+          "width": 1660,
+          "height": 1260
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d47285e473eb",
+          "name": "RQ-024 / Spread Rhythm / Validation Study 01",
+          "x": 24520,
+          "y": 0,
+          "width": 1660,
+          "height": 1600
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d472dda7a3c8",
+          "name": "RQ-025 / Template Consistency / Grayscale Audit 01",
+          "x": 26280,
+          "y": 0,
+          "width": 1660,
+          "height": 1500
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d47317b7b9de",
+          "name": "RQ-026 / Print Binding / Specification Gate 01",
+          "x": 28040,
+          "y": 0,
+          "width": 1660,
+          "height": 1500
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d4734d7fea62",
+          "name": "RQ-027 / Content Density / Overflow Stress Test 01",
+          "x": 29800,
+          "y": 0,
+          "width": 1660,
+          "height": 1700
+        },
+        {
+          "id": "2e49babe-060e-808a-8008-d473c1cc0f8a",
+          "name": "RQ-028 / SVG Structure / Export Check 01",
+          "x": 31560,
+          "y": 0,
+          "width": 1660,
+          "height": 1100
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d56a02a7ef7a",
+          "name": "RQ-032 / Sheet / Components and Handoff / Review",
+          "x": 34720,
+          "y": 2160,
+          "width": 1280,
+          "height": 1960
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d56a0759c8bb",
+          "name": "RQ-045 / Sheet / Ficha geral / Review",
+          "x": 33320,
+          "y": 0,
+          "width": 1280,
+          "height": 1920
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d56a0c158e46",
+          "name": "RQ-045 / Sheet / Individualidade / Review",
+          "x": 34720,
+          "y": 0,
+          "width": 1280,
+          "height": 2000
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d56a1153f622",
+          "name": "RQ-034 / Sheet / Evolução e equipamento / Review",
+          "x": 37520,
+          "y": 0,
+          "width": 1280,
+          "height": 1664
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d56d29be0382",
+          "name": "RQ-040 / Sheet / Técnicas / Review",
+          "x": 36120,
+          "y": 0,
+          "width": 1280,
+          "height": 1136
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d5700f836b52",
+          "name": "RQ-033 / Modals / Flow and Components / Review",
+          "x": 41504,
+          "y": 3072,
+          "width": 2192,
+          "height": 1040
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d57052dbefca",
+          "name": "RQ-033 / Modal / Selecionar talento / Review",
+          "x": 39200,
+          "y": 0,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d589aef6ae4d",
+          "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 7–12 / Review",
+          "x": 42656,
+          "y": 4400,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d589e09d2048",
+          "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 13–17 / Review",
+          "x": 44960,
+          "y": 4400,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d589dd43b9a8",
+          "name": "RQ-037 / Modal / Selecionar Personalidade / Opções 1–6 / Review",
+          "x": 43808,
+          "y": 4400,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d589ac0d7bce",
+          "name": "RQ-037 / Modal / Selecionar Variante Pessoal / Review",
+          "x": 41504,
+          "y": 4400,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d57059230a7f",
+          "name": "RQ-033 / Modal / Selecionar habilidade / Review",
+          "x": 40352,
+          "y": 0,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d577fb3d2609",
+          "name": "RQ-034 / Modal / Selecionar habilidade / Mutante / Review",
+          "x": 40072,
+          "y": 4200,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d577f9e311c1",
+          "name": "RQ-034 / Modal / Selecionar habilidade / Transformação / Review",
+          "x": 38920,
+          "y": 4200,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d5705fa75e50",
+          "name": "RQ-033 / Modal / Selecionar treinamento / Review",
+          "x": 41504,
+          "y": 0,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d57066ac192c",
+          "name": "RQ-033 / Modal / Selecionar equipamento / Review",
+          "x": 42656,
+          "y": 0,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d5706f40aab8",
+          "name": "RQ-033 / Modal / Selecionar condição / Review",
+          "x": 43808,
+          "y": 0,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570780a5a45",
+          "name": "RQ-033 / Modal / Selection Empty / Review",
+          "x": 39200,
+          "y": 3072,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570ca34ec3b",
+          "name": "RQ-033 / Modal / Criar talento / Review",
+          "x": 39200,
+          "y": 1024,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5895b603aba",
+          "name": "RQ-037 / Modal / Criar Personalidade / Habilidade / Review",
+          "x": 43808,
+          "y": 5600,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5895a5442b1",
+          "name": "RQ-037 / Modal / Criar Personalidade / Passivos e traço / Review",
+          "x": 42656,
+          "y": 5600,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d589317066a3",
+          "name": "RQ-037 / Modal / Criar Variante Pessoal / Review",
+          "x": 41504,
+          "y": 5600,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570cf74e4d3",
+          "name": "RQ-033 / Modal / Criar habilidade / Review",
+          "x": 40352,
+          "y": 1024,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d577fbf3362e",
+          "name": "RQ-034 / Modal / Criar habilidade / Mutante / Review",
+          "x": 40072,
+          "y": 5120,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d577fa9f8d3d",
+          "name": "RQ-034 / Modal / Criar habilidade / Transformação / Review",
+          "x": 38920,
+          "y": 5120,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570d54f6db6",
+          "name": "RQ-033 / Modal / Criar treinamento / Review",
+          "x": 41504,
+          "y": 1024,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570dbe1e41a",
+          "name": "RQ-033 / Modal / Criar equipamento / Review",
+          "x": 42656,
+          "y": 1024,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570e24eac48",
+          "name": "RQ-033 / Modal / Criar condição / Review",
+          "x": 43808,
+          "y": 1024,
+          "width": 1040,
+          "height": 896
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570e938e639",
+          "name": "RQ-033 / Modal / Criar qualidade / Review",
+          "x": 39200,
+          "y": 2048,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570efc81672",
+          "name": "RQ-033 / Modal / Criar defeito / Review",
+          "x": 40352,
+          "y": 2048,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d570f65ab7a1",
+          "name": "RQ-033 / Modal / Creation Required Field / Review",
+          "x": 40352,
+          "y": 3072,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d57150b2af51",
+          "name": "RQ-039 / Modal / Create Technique Step 1 / Review",
+          "x": 41504,
+          "y": 2048,
+          "width": 1040,
+          "height": 752
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d57156a3b8cc",
+          "name": "RQ-040 / Modal / Create Technique Step 2 / Review",
+          "x": 42656,
+          "y": 2048,
+          "width": 1040,
+          "height": 656
+        },
+        {
+          "id": "1078c1b9-eb75-8020-8008-d5715cb8f67e",
+          "name": "RQ-039 / Modal / Create Technique Step 3 / Review",
+          "x": 43808,
+          "y": 2048,
+          "width": 1040,
+          "height": 752
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58e1bb1d8ed",
+          "name": "RQ-042 / Modal / Criar Técnica / Espaços e revisão / Review",
+          "x": 44960,
+          "y": 2048,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58f5a06bede",
+          "name": "RQ-042 / Modal / Criar Técnica / Capacidade excedida / Review",
+          "x": 46112,
+          "y": 2048,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58f576fa3f0",
+          "name": "RQ-042 / Modal / Construção / ECO DE PROTEÇÃO / Review",
+          "x": 46112,
+          "y": 5600,
+          "width": 1040,
+          "height": 968
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58f55a733b2",
+          "name": "RQ-042 / Modal / Construção / PULSO SONORO / Review",
+          "x": 44960,
+          "y": 5600,
+          "width": 1040,
+          "height": 968
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d576f5da5c6a",
+          "name": "RQ-037 / Sheet / Talentos e Especialização / Emissora / Review",
+          "x": 33320,
+          "y": 4200,
+          "width": 1280,
+          "height": 2576
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d576fac1633a",
+          "name": "RQ-037 / Sheet / Talentos e Especialização / Transformação / Review",
+          "x": 34720,
+          "y": 4200,
+          "width": 1280,
+          "height": 2576
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d576fff8ae98",
+          "name": "RQ-037 / Sheet / Talentos e Especialização / Mutante / Review",
+          "x": 36120,
+          "y": 4200,
+          "width": 1280,
+          "height": 2576
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5775102eead",
+          "name": "RQ-034 / Modal / Selecionar especialização / Review",
+          "x": 37520,
+          "y": 4200,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58ef426dcf1",
+          "name": "RQ-038 / Components / Technique creation / Review",
+          "x": 36120,
+          "y": 2400,
+          "width": 640,
+          "height": 208
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d58f7fb03c54",
+          "name": "RQ-038 / Modal / Selecionar Grau / Review",
+          "x": 47264,
+          "y": 5600,
+          "width": 640,
+          "height": 640
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b19f9bc15e",
+          "name": "RQ-040 / Modal / Detalhes da Técnica / PULSO SONORO / Review",
+          "x": 48320,
+          "y": 0,
+          "width": 1040,
+          "height": 896.0000000000001
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b1a4ca7e05",
+          "name": "RQ-040 / Modal / Detalhes da Técnica / ECO DE PROTEÇÃO / Review",
+          "x": 49472,
+          "y": 0,
+          "width": 1040,
+          "height": 896.0000000000001
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b21243ac45",
+          "name": "RQ-042 / Modal / Criar Modificação / Review",
+          "x": 48320,
+          "y": 2048,
+          "width": 1040,
+          "height": 800
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b216fac9ee",
+          "name": "RQ-039 / Modal / Classe da Modificação / Review",
+          "x": 49472,
+          "y": 2048,
+          "width": 640,
+          "height": 576
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b25340d04b",
+          "name": "RQ-039 / Modal / Atributo da Base / Review",
+          "x": 48320,
+          "y": 4200,
+          "width": 640,
+          "height": 784
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b503556fed",
+          "name": "RQ-040 / Modal / Recarga da Técnica / Review",
+          "x": 49472,
+          "y": 4200,
+          "width": 640,
+          "height": 800
+        },
+        {
+          "id": "478b36c0-ebbf-80ef-8008-d5b93dd56985",
+          "name": "RQ-042 / Modal / Selecionar Modificação / Review",
+          "x": 50624,
+          "y": 0,
+          "width": 1040,
+          "height": 1040
+        },
+        {
+          "id": "f5beac06-6a21-802c-8008-d5c1d080f14d",
+          "name": "RQ-044 / Components / Damage defenses / Review",
+          "x": 51776,
+          "y": 0,
+          "width": 640,
+          "height": 256
+        },
+        {
+          "id": "f5beac06-6a21-802c-8008-d5c485fddcdb",
+          "name": "RQ-045 / Components / Resource temporary / Review",
+          "x": 51776,
+          "y": 320,
+          "width": 640,
+          "height": 304
+        }
+      ]
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69a950b4",
+      "name": "05 — Approved Pages",
+      "boards": []
+    },
+    {
+      "id": "ebd0af5f-910d-80f4-8008-d45c69aa4281",
+      "name": "06 — Assets",
+      "boards": []
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "name": "CORE PLATFORM / APP SHELL",
+      "boards": [
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dbca8d8474",
+          "name": "00 / Core Platform / Mapa e direção / REVIEW",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1100
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dbce225eb2",
+          "name": "01 / Foundations / Cor e tipografia / REVIEW",
+          "x": 1600,
+          "y": 0,
+          "width": 1440,
+          "height": 1100
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dbd86b2c62",
+          "name": "02 / Foundations / Layout, acesso e estados / REVIEW",
+          "x": 3200,
+          "y": 0,
+          "width": 1440,
+          "height": 1100
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dbf486c569",
+          "name": "03 / Core Components / Controles / REVIEW",
+          "x": 4800,
+          "y": 0,
+          "width": 1440,
+          "height": 1320
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dc6705a2fa",
+          "name": "04 / Core Components / Padrões / REVIEW",
+          "x": 6400,
+          "y": 0,
+          "width": 1440,
+          "height": 1320
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dc871280c0",
+          "name": "10 / Auth / Login / REVIEW",
+          "x": 0,
+          "y": 1500,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dc885282ca",
+          "name": "11 / Auth / Acesso não autorizado / REVIEW",
+          "x": 1600,
+          "y": 1500,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dc8923a912",
+          "name": "12 / Auth / Recuperação / REVIEW",
+          "x": 3200,
+          "y": 1500,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dc89fa000e",
+          "name": "13 / Auth / Recuperação enviada / REVIEW",
+          "x": 4800,
+          "y": 1500,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dce74c9af9",
+          "name": "20 / Drive / Início / REVIEW",
+          "x": 0,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dcf043f33c",
+          "name": "21 / Drive / Minhas fichas · Lista / REVIEW",
+          "x": 1600,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9ddc942274b",
+          "name": "34 / Drive / Configurações / REVIEW",
+          "x": 6400,
+          "y": 3900,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9ddc66fbc64",
+          "name": "33 / Drive / Lixeira / REVIEW",
+          "x": 4800,
+          "y": 3900,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd99eae3de",
+          "name": "32 / Drive / Minha biblioteca / REVIEW",
+          "x": 3200,
+          "y": 3900,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd966e4a72",
+          "name": "31 / Drive / Templates / REVIEW",
+          "x": 1600,
+          "y": 3900,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd92a63566",
+          "name": "30 / Drive / Nova ficha / REVIEW",
+          "x": 0,
+          "y": 3900,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd646487e5",
+          "name": "26 / Drive / Busca global / REVIEW",
+          "x": 9600,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd6313bb37",
+          "name": "25 / Drive / Favoritas / REVIEW",
+          "x": 8000,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd61d37b45",
+          "name": "24 / Drive / Recentes / REVIEW",
+          "x": 6400,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dd603d5b5c",
+          "name": "23 / Drive / Compartilhadas comigo / REVIEW",
+          "x": 4800,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dcf9558d86",
+          "name": "22 / Drive / Minhas fichas · Grid / REVIEW",
+          "x": 3200,
+          "y": 2700,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9ddcbb2bbf6",
+          "name": "35 / Dialog / Exclusão permanente / REVIEW",
+          "x": 8000,
+          "y": 3900,
+          "width": 640,
+          "height": 520
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9ddccfc6db4",
+          "name": "36 / Popover / Menu da ficha / REVIEW",
+          "x": 8800,
+          "y": 3900,
+          "width": 284,
+          "height": 350
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9de7eaebfd7",
+          "name": "40 / Editor / Individualidades · integração / REVIEW",
+          "x": 0,
+          "y": 5100,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ea519877-765b-8090-8008-d9e253cce601",
+          "name": "81 / History / Restauração confirmada / REVIEW",
+          "x": 6880,
+          "y": 9000,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e0a26283bc",
+          "name": "80 / Individualidades no Core / Evolução e equipamento / REVIEW",
+          "x": 5160,
+          "y": 9000,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e097c54e73",
+          "name": "80 / Individualidades no Core / Técnicas / REVIEW",
+          "x": 3440,
+          "y": 9000,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e086ec5059",
+          "name": "80 / Individualidades no Core / Talentos e Habilidades / REVIEW",
+          "x": 1720,
+          "y": 9000,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e079f35bda",
+          "name": "80 / Individualidades no Core / Individualidade / REVIEW",
+          "x": 0,
+          "y": 9000,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e01c6f99b1",
+          "name": "47 / Editor / Visualizar revisão / REVIEW",
+          "x": 10200,
+          "y": 5100,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9de839098df",
+          "name": "41 / Editor / Histórico / REVIEW",
+          "x": 1720,
+          "y": 5100,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9debaf091fa",
+          "name": "42 / Editor / Biblioteca / REVIEW",
+          "x": 3440,
+          "y": 5100,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dec3a7e694",
+          "name": "43 / Editor / Detalhes / REVIEW",
+          "x": 5160,
+          "y": 5100,
+          "width": 1600,
+          "height": 1000
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9decd1a6e53",
+          "name": "44 / Dialog / Compartilhamento / REVIEW",
+          "x": 6880,
+          "y": 5100,
+          "width": 640,
+          "height": 740
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9ded170342c",
+          "name": "45 / Dialog / Link protegido · PENDENTE / REVIEW",
+          "x": 7700,
+          "y": 5100,
+          "width": 640,
+          "height": 740
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9df2958b32b",
+          "name": "50 / Admin / Sistemas / REVIEW",
+          "x": 0,
+          "y": 6300,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9df534e639c",
+          "name": "54 / Admin / Templates e versões / REVIEW",
+          "x": 6400,
+          "y": 6300,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9df4a52cebc",
+          "name": "53 / Admin / Conteúdo oficial / REVIEW",
+          "x": 4800,
+          "y": 6300,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9df421686d9",
+          "name": "52 / Admin / Allowlist / REVIEW",
+          "x": 3200,
+          "y": 6300,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9df354dee00",
+          "name": "51 / Admin / Usuários / REVIEW",
+          "x": 1600,
+          "y": 6300,
+          "width": 1440,
+          "height": 960
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dfaac32b52",
+          "name": "60 / Global States / Vazios / REVIEW",
+          "x": 0,
+          "y": 7500,
+          "width": 1440,
+          "height": 1100
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dfaf1fa203",
+          "name": "61 / Global States / Loading / REVIEW",
+          "x": 1600,
+          "y": 7500,
+          "width": 1440,
+          "height": 1100
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dfb56c648a",
+          "name": "62 / Global States / Erros / REVIEW",
+          "x": 3200,
+          "y": 7500,
+          "width": 1440,
+          "height": 1300
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dfbc312151",
+          "name": "63 / Global States / Autosave, offline e conflito / REVIEW",
+          "x": 4800,
+          "y": 7500,
+          "width": 1440,
+          "height": 1200
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9dfc22d15bc",
+          "name": "46 / Dialog / Restaurar revisão / REVIEW",
+          "x": 8520,
+          "y": 5100,
+          "width": 640,
+          "height": 400
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e00af343bb",
+          "name": "70 / Responsive / Laptop · 1280 / REVIEW",
+          "x": 6400,
+          "y": 7500,
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e012f57dcf",
+          "name": "71 / Responsive / Tablet editor · tablet / REVIEW",
+          "x": 8000,
+          "y": 7500,
+          "width": 1024,
+          "height": 768
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e018e7633b",
+          "name": "72 / Responsive / Tablet · painel overlay / REVIEW",
+          "x": 9200,
+          "y": 7500,
+          "width": 1024,
+          "height": 768
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e0ae1b2f2a",
+          "name": "48 / Individualidades / Catálogo · referência preservada / REVIEW",
+          "x": 12000,
+          "y": 5100,
+          "width": 1040,
+          "height": 848
+        },
+        {
+          "id": "ef0556d9-3493-80a9-8008-d9e0ae6c04bd",
+          "name": "49 / Individualidades / EquipmentEditor · referência preservada / REVIEW",
+          "x": 13200,
+          "y": 5100,
+          "width": 1040,
+          "height": 896
+        }
+      ]
+    }
+  ],
+  "components": {
+    "existing": 32,
+    "core": [
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc4028d761",
+        "name": "Permissions",
+        "path": "Core / Review / Dropdown"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3f4cc2f6",
+        "name": "Editor",
+        "path": "Core / Review / PermissionSelector"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc68f222a8",
+        "name": "Default",
+        "path": "Core / Review / FileCard"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3f2055df",
+        "name": "Default",
+        "path": "Core / Review / Tooltip"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3fe526dc",
+        "name": "List",
+        "path": "Core / Review / Skeleton"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc1889a732",
+        "name": "Default",
+        "path": "Core / Review / Input"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc185361f1",
+        "name": "Default",
+        "path": "Core / Review / UserAvatar"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6a042cd7",
+        "name": "Header",
+        "path": "Core / Review / SidePanel"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc181adf33",
+        "name": "Default",
+        "path": "Core / Review / IconButton"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dbf53b8d8e",
+        "name": "Primary",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc40613649",
+        "name": "Undo",
+        "path": "Core / Review / Toast"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6b0ac43e",
+        "name": "Restore",
+        "path": "Core / Review / Dialog"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6b956e5c",
+        "name": "Offline",
+        "path": "Core / Review / StatusIndicator"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc18c2259d",
+        "name": "Focus",
+        "path": "Core / Review / Input"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc409b9d2c",
+        "name": "Default",
+        "path": "Core / Review / Breadcrumb"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc173ff697",
+        "name": "Ghost",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dbf58311b6",
+        "name": "Secondary",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3ed524b0",
+        "name": "Default",
+        "path": "Core / Review / Select"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc17f0d6da",
+        "name": "Focus",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc1783beff",
+        "name": "Destructive",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6cbdb720",
+        "name": "Details",
+        "path": "Core / Review / SidePanel"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3f9780bb",
+        "name": "Bottom",
+        "path": "Core / Review / Tabs"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3e782778",
+        "name": "Error",
+        "path": "Core / Review / Input"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc67de47fc",
+        "name": "Header",
+        "path": "Core / Review / Table"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6993cdf0",
+        "name": "Template",
+        "path": "Core / Review / Card"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc6a942f89",
+        "name": "FileMenu",
+        "path": "Core / Review / Popover"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc67a27e6f",
+        "name": "FileRow",
+        "path": "Core / Review / Table"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc69c67b1c",
+        "name": "Selected",
+        "path": "Core / Review / Navigation"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc17b1f21e",
+        "name": "Disabled",
+        "path": "Core / Review / Button"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3f04bbff",
+        "name": "Global",
+        "path": "Core / Review / Search"
+      },
+      {
+        "id": "ef0556d9-3493-80a9-8008-d9dc3fc22d06",
+        "name": "Saved",
+        "path": "Core / Review / StatusIndicator"
+      }
+    ]
+  },
+  "colors": [
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db98f6e1f7",
+      "name": "action",
+      "color": "#315F57"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9caf9f1c",
+      "name": "system",
+      "color": "#B63D30"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9676f729",
+      "name": "canvas",
+      "color": "#F5F4F0"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9a252214",
+      "name": "focus",
+      "color": "#14766A"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9b92c203",
+      "name": "warningBg",
+      "color": "#FBF3E1"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9c2f824b",
+      "name": "success",
+      "color": "#2B6550"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9b2a8774",
+      "name": "warning",
+      "color": "#815B1C"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9847a76e",
+      "name": "muted",
+      "color": "#626C72"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9a7c98ed",
+      "name": "danger",
+      "color": "#A63E36"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9dbca30ad22",
+      "name": "control",
+      "color": "#7C8780"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db98a02fff",
+      "name": "border",
+      "color": "#D9DEDA"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db973fffef",
+      "name": "subtle",
+      "color": "#EEF0ED"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9ad3e828",
+      "name": "dangerBg",
+      "color": "#FBEEEB"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db998353e3",
+      "name": "selected",
+      "color": "#E6EFEB"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db96de4247",
+      "name": "surface",
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db97ed4554",
+      "name": "ink",
+      "color": "#222A30"
+    }
+  ],
+  "typographies": [
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9d229f14",
+      "name": "Caption",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "12",
+      "fontWeight": "400"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9d5a392d",
+      "name": "Body",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "14",
+      "fontWeight": "400"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9d8c665d",
+      "name": "Label",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "14",
+      "fontWeight": "500"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9db9c3a9",
+      "name": "Subheading",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "16",
+      "fontWeight": "600"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9de70cc9",
+      "name": "Heading",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "24",
+      "fontWeight": "600"
+    },
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db9e1540cb",
+      "name": "Display",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": "32",
+      "fontWeight": "600"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "ef0556d9-3493-80a9-8008-d9db967383ac",
+      "name": "Core/Review",
+      "count": 32
+    }
+  ],
+  "comments": [
+    {
+      "seq": 181,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "overview",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dbca8d8474",
+      "content": "[CORE / INTENÇÃO / REVIEW] Direção fornecida pelo produto em 2026-10-26: familiaridade operacional de Drive/Docs/Sheets com identidade própria. Core neutro; RPG expressivo. Esta página é exclusiva do Core; páginas/frames/comentários anteriores não foram movidos. Tokens e telas são propostas em revisão, sem aceite de implementação."
+    },
+    {
+      "seq": 182,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "foundations",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dbce225eb2",
+      "content": "[CORE / FOUNDATION / PENDÊNCIA] Paleta neutra quente, ação verde-petróleo e IBM Plex Sans. Assets estão em Core/Review, separados dos componentes existentes. Fonte, densidade e viewports precisam de aprovação por capacidade (DECISION-015/016/024). Não são cores/branding Google nem tokens herdados do livro."
+    },
+    {
+      "seq": 183,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "components",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dbf486c569",
+      "content": "[CORE / COMPONENTES] Componentes globais nativos e editáveis. Não promover EquipmentEditor/TechniqueEditor/TalentEditor para Core. Reutilizar editor do módulo em contexto privado/oficial altera destino e autorização, sem ampliar permissões. Princípios e inventário completos em docs/CORE_UX_DESIGN_ARCHITECTURE.md."
+    },
+    {
+      "seq": 184,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "home",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dce74c9af9",
+      "content": "[CORE / NAVEGAÇÃO / PLACEHOLDER] Lista/grid identificam sistema e múltiplos proprietários. Favoritas são atalhos pessoais, sem mudar acesso. Busca mostra somente recursos autorizados. Outro RPG/veículo é fixture visual para validar o modelo multi-RPG, não suporte implementado. Criação sempre usa Template; não existe Duplicar em Sheet normal."
+    },
+    {
+      "seq": 185,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "editor",
+      "boardId": "ef0556d9-3493-80a9-8008-d9de7eaebfd7",
+      "content": "[CORE / INTEGRAÇÃO / COMPORTAMENTO] Preservar PENPOT-001/004/018/051/071: cinco abas compartilham ficha/especialização. Nomes confirmados: Ficha Geral, Individualidade, Talentos e Habilidades, Técnicas, Evolução/Equipamento. Nesta demonstração, exports da fonte são previews não editáveis; recorte oculta somente a navegação superior legada na prévia para mostrar abas inferiores sem duplicação. Originais permanecem intactos. Nenhuma mecânica ou campo foi redesenhado."
+    },
+    {
+      "seq": 186,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "history",
+      "boardId": "ef0556d9-3493-80a9-8008-d9de839098df",
+      "content": "[CORE / HISTÓRICO / REGRA E PENDÊNCIA] Leitura para Editor/Owner. Restaurar cria nova revisão e preserva as posteriores, conforme direção explícita do usuário nesta tarefa. Autoridade para restaurar, granularidade e prazo exato continuam pendentes em SPEC-006/012 e DECISION-008. O protótipo representa cenário de proprietário e usa dados ilustrativos."
+    },
+    {
+      "seq": 187,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "editor-library",
+      "boardId": "ef0556d9-3493-80a9-8008-d9debaf091fa",
+      "content": "[CORE / BIBLIOTECA / PRIVACIDADE] Painel consulta/navega; modal cria/edita/configura; página trabalha. Oficial/Meus pertencem ao sistema aberto. Criar privado não adquire nem paga recurso (PENPOT-089/104/159). Snapshot da ficha não abre biblioteca do criador; Usado em não revela fichas não autorizadas."
+    },
+    {
+      "seq": 188,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "share",
+      "boardId": "ef0556d9-3493-80a9-8008-d9decd1a6e53",
+      "content": "[CORE / COMPARTILHAMENTO / PENDÊNCIA] Cenário restrito de proprietário. Proprietário/Editor/Leitor correspondem a OWNER/EDITOR/VIEWER; admin não vira proprietário. Elegibilidade de link público/allowlist, troca de papéis e autoridade de compartilhar continuam DECISION-001–005/017/023/035. Configurar link está preparado visualmente, sem conceder acesso público. Preservar foco/retorno e não fechar dialogs por clique externo."
+    },
+    {
+      "seq": 189,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "admin-systems",
+      "boardId": "ef0556d9-3493-80a9-8008-d9df2958b32b",
+      "content": "[CORE / ADMIN / CONDIÇÃO] Sidebar e operações administrativas só aparecem com permissão. Sistema de RPG não é papel de administração. Módulos são desenvolvidos no código, sem RPG builder. Conteúdo/templates/versões têm contexto do sistema; editor do RPG pode ser reutilizado com autorização/destino próprios."
+    },
+    {
+      "seq": 190,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "save",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dfbc312151",
+      "content": "[CORE / ESTADO / REGRA] Salvo exige confirmação do servidor; Offline — salvo neste dispositivo exige persistência local confirmada. Mostrar fila e erro sem fingir sucesso. Autosave normal é discreto. Conflito não sobrescreve; resolução/logout/troca de conta permanecem nas decisões de offline. Nenhum dado é persistido por este protótipo."
+    },
+    {
+      "seq": 191,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "tablet-panel",
+      "boardId": "ef0556d9-3493-80a9-8008-d9e018e7633b",
+      "content": "[CORE / RESPONSIVO / PENDÊNCIA] Propostas: desktop 1440×960, editor 1600×1000, laptop 1280×800, tablet 1024×768. No tablet, painel sobrepõe em vez de comprimir a ficha. A ficha raster de referência não comprova responsividade interna do módulo. Mobile e viewports oficiais dependem de aprovação."
+    },
+    {
+      "seq": 192,
+      "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+      "boardKey": "login",
+      "boardId": "ef0556d9-3493-80a9-8008-d9dc871280c0",
+      "content": "[CORE / AUTH / EXCEÇÃO] Sem cadastro público. Estado de acesso não autorizado é pós-autenticação; falhas públicas não enumeram contas/allowlist. Recuperação usa resposta neutra. Botões do protótipo só navegam entre frames: não autenticam, não chamam Google nem alteram dados. Comentários/presença e controles específicos sem conexão completa são futuras capacidades, não funcionalidades disponíveis."
+    }
+  ],
+  "flows": [
+    {
+      "name": "Core / Drive",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9dce74c9af9"
+    },
+    {
+      "name": "Core / Login e recuperação",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+    },
+    {
+      "name": "Core / Editor e cinco páginas",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9de7eaebfd7"
+    },
+    {
+      "name": "Core / Administração",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9df2958b32b"
+    },
+    {
+      "name": "Core / Laptop",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9e00af343bb"
+    },
+    {
+      "name": "Core / Tablet",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9e012f57dcf"
+    },
+    {
+      "name": "Core / Acesso não autorizado",
+      "startingBoard": "ef0556d9-3493-80a9-8008-d9dc885282ca"
+    }
+  ],
+  "interactiveShapes": 443,
+  "invalidLinks": [],
+  "nativeValidation": [],
+  "textOverflow": [],
+  "date": "2026-10-26",
+  "status": "REVIEW",
+  "finalRevision": 305,
+  "criticalPrototypePaths": [
+    {
+      "from": "home",
+      "to": "create",
+      "reachable": true
+    },
+    {
+      "from": "create",
+      "to": "editor",
+      "reachable": true
+    },
+    {
+      "from": "editor",
+      "to": "history",
+      "reachable": true
+    },
+    {
+      "from": "history",
+      "to": "preview",
+      "reachable": true
+    },
+    {
+      "from": "history",
+      "to": "restore",
+      "reachable": true
+    },
+    {
+      "from": "restore",
+      "to": "restore-success",
+      "reachable": true
+    },
+    {
+      "from": "login",
+      "to": "recovery-sent",
+      "reachable": true
+    },
+    {
+      "from": "editor",
+      "to": "editor-evolucao",
+      "reachable": true
+    },
+    {
+      "from": "tablet",
+      "to": "tablet-panel",
+      "reachable": true
+    }
+  ],
+  "reviewVersion": "Core Platform / App Shell — REVIEW — navigation checked",
+  "originalInventoryAudit": {
+    "sourceBoardCount": 72,
+    "liveSourceBoardCount": 72,
+    "changedBoards": [],
+    "sourceBoardInventoryExactMatch": true,
+    "originalPages": [
+      {
+        "id": "db879e1e-2a0e-810a-8008-d4337802dd48",
+        "name": "00 — Sandbox",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69a3e7f3",
+        "name": "01 — Foundations",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69a5a19a",
+        "name": "02 — Components",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69a69208",
+        "name": "03 — Page Templates",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69a7c160",
+        "name": "04 — Experiments",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69a950b4",
+        "name": "05 — Approved Pages",
+        "preserved": true
+      },
+      {
+        "id": "ebd0af5f-910d-80f4-8008-d45c69aa4281",
+        "name": "06 — Assets",
+        "preserved": true
+      }
+    ],
+    "preexistingBoards": 84,
+    "pageCount": 8
+  },
+  "originalCommentAudit": {
+    "sourceCount": 180,
+    "liveCount": 180,
+    "exactMatch": true,
+    "differences": []
+  },
+  "beforeVersion": "Before Core Platform / App Shell — 2026-10-26",
+  "visualReview": {
+    "representativeExportsInspected": [
+      "Original Individualidades Ficha Geral",
+      "Original equipment selector",
+      "Core login",
+      "Drive home",
+      "Editor history integration",
+      "Admin systems",
+      "Tablet overlay",
+      "Foundations"
+    ],
+    "scope": "Representative visual review and native text-bound checks; no approved visual baseline or application accessibility test."
+  },
+  "contrastChecks": [
+    [
+      "ink/surface",
+      14.56
+    ],
+    [
+      "muted/surface",
+      5.37
+    ],
+    [
+      "surface/action",
+      7.23
+    ],
+    [
+      "focus/surface",
+      5.48
+    ],
+    [
+      "control/surface",
+      3.73
+    ],
+    [
+      "warning/warningBg",
+      5.52
+    ],
+    [
+      "action/selected",
+      6.17
+    ]
+  ],
+  "limits": [
+    "Design prototype only; no authentication, save, search, grants or database operations are performed.",
+    "RPG content uses raster references from preserved source boards; Core controls are native editable shapes/components.",
+    "The legacy module navigation strip is cropped only in reference previews. Source boards remain unchanged.",
+    "Preservation comparison covers original page identities, 72-board source inventory/geometry and all 180 source comment texts/states/board links, not an exhaustive per-layer binary comparison.",
+    "Tokens, viewport proposals and copy remain REVIEW; permissions/link/offline decisions remain gated."
+  ]
+}

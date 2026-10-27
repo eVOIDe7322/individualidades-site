@@ -1,10 +1,14 @@
-# Individualidades
+# Plataforma de fichas RPG
 
-Aplicação web para criar fichas de RPG a partir de templates versionados, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
+Plataforma multi-RPG: Individualidades é o primeiro módulo oficial. A separação aprovada Core Platform / RPG Systems está em [ADR-018](docs/adr/ADR-018-multi-rpg-platform-architecture.md). Consulte o [relatório de adaptação](docs/MULTI_RPG_ADAPTATION.md) e o [prompt de bootstrap revisado](docs/BOOTSTRAP_AI_FIRST_PROMPT.md), aplicado no RQ-004.
 
-**Fase atual: bootstrap técnico concluído em `rq/002-technical-bootstrap`.** Existe uma SPA técnica de placeholder e uma stack Supabase LOCAL reproduzível. Não existe ficha funcional, banco de produto, autenticação de produto ou UI final.
+Direção visual e UX: [Core Platform / App Shell](docs/CORE_UX_DESIGN_ARCHITECTURE.md), com acesso à nova página Penpot, 50 boards em revisão e separação da ficha de Individualidades preservada.
 
-Fundação documental: [relatório da entrega inicial](docs/FOUNDATION_REPORT.md). Ambiente técnico e comandos: [plano de bootstrap](docs/BOOTSTRAP_PLAN.md).
+Plataforma web multi-RPG, inicialmente com suporte oficial a Individualidades, para criar fichas a partir de templates versionados de cada sistema, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
+
+**Fase atual: especificação de acesso pronta para implementação.** RQ-004 bootstrap continua em REVIEW, sem commit/merge. RQ-003 está READY FOR IMPLEMENTATION após aprovações explícitas de auditoria, UX desktop Auth 10–19 e contrato de erro/recuperação. A implementação deve seguir o escopo e os limites de viewport do [RQ-003](docs/rq/RQ-003-controlled-access.md); o [roadmap](docs/ROADMAP.md) registra a sequência.
+
+Entrega atual: [relatório de fundação com cobertura, pendências e validações](docs/FOUNDATION_REPORT.md).
 
 ## Comece por estas fontes
 
@@ -20,31 +24,26 @@ Fundação documental: [relatório da entrega inicial](docs/FOUNDATION_REPORT.md
 | Como testar? | [Estratégia](docs/TEST_STRATEGY.md) |
 | O que falta decidir e especificar? | [Decisões](docs/OPEN_DECISIONS.md), [SPEC roadmap](docs/spec/README.md) |
 | Como criar RQ? | [Workflow](docs/rq/README.md), [template](docs/rq/RQ-000-TEMPLATE.md) |
-| Qual a próxima entrega técnica? | [Bootstrap](docs/BOOTSTRAP_PLAN.md) |
+| Qual o próximo passo? | [Status dos RQs](docs/rq/README.md), [roadmap](docs/ROADMAP.md) e [gates do bootstrap](docs/BOOTSTRAP_PLAN.md) |
 | Qual era o workspace? | [Auditoria](docs/WORKSPACE_AUDIT.md) |
 
-## Ambiente local
+## Executar a validação disponível
 
-Requer Node 24, pnpm 12.15.0, Git e Docker Desktop para as tarefas Supabase. Nenhum secret ou projeto remoto é necessário.
+Requer Node 24 e pnpm da versão indicada em package.json. Instale as dependências com lockfile congelado. A prova Edge requer Docker local; o smoke E2E requer Chromium do Playwright. Nenhum check requer credenciais reais.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
 pnpm check
 pnpm test:e2e
-pnpm db:start
-pnpm db:reset
-pnpm db:types
-pnpm db:stop
+pnpm test:edge
+pnpm dev
 ```
 
-Instale o navegador E2E uma vez com `pnpm exec playwright install chromium`. `pnpm check` roda documentação, fronteiras, lint, typecheck, unidade e build. `pnpm run ci` acrescenta o smoke E2E. Use `pnpm run ci` porque `pnpm ci` é reservado pelo pnpm para instalação congelada. Os comandos de DB usam o CLI fixado e só atuam na instância local; `db:reset` e `db:types` verificam project ID, vínculo e endereço loopback antes de operar.
-
-O placeholder serve apenas para verificar a execução técnica e não é referência visual. A stack Supabase local não possui schema de produto nem dados de seed.
+`pnpm check` executa documentação, fronteiras, lint, tipos, unidade e build com scan do bundle. `pnpm dev` abre o placeholder técnico em http://127.0.0.1:5173. Comandos de banco e limites estão em [BOOTSTRAP_PLAN](docs/BOOTSTRAP_PLAN.md); iniciar Docker não reseta volumes.
 
 ## Estrutura
 
-apps/web: SPA técnica e futura UI por feature; packages/domain: regras puras; packages/contracts: contratos Zod; packages/database-types: tipos gerados; supabase: backend local/de produto; docs: requisitos/fontes; tests/e2e: smoke e jornadas futuras; references: livro preservado; scripts: verificações e segurança local.
+apps/web: SPA técnica; packages/domain: Core puro e módulo Individualidades; packages/contracts: contratos Zod separados por responsabilidade; packages/database-types: tipos gerados; supabase: infraestrutura local; docs: requisitos/fontes; tests/e2e: smoke técnico; tests/edge: prova isolada de imports; references: livro preservado; scripts: verificações e extração. Jornadas e comparação visual de produto são futuras.
 Não criamos pastas de todas as features nem tabelas especulativas. Sua expansão seguirá RQs verticais fechados.
 
-Decisões aprovadas no contexto estão registradas como aceitas nas ADRs. SPECs em DRAFT não estão aprovadas. Pendência bloqueia apenas a capacidade afetada. Nenhuma alteração foi feita no Penpot.
+Decisões aprovadas no contexto estão registradas como aceitas nas ADRs. SPECs em DRAFT não estão aprovadas. Pendência bloqueia apenas a capacidade afetada. A fundação original inspecionou o Penpot sem alterar; a tarefa posterior de Design Architecture criou somente a página Core e novos assets/comentários de revisão.

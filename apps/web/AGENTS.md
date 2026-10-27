@@ -20,4 +20,10 @@ Não duplicar DTOs compartilhados; contracts usa Zod; database-types é gerado. 
 Ler comentários antes de implementar cada frame. Registrar file/page/node e estado aprovado; não inferir fluxo ou responsividade. Valores de exemplo não viram regras. Só automatizar CALC explícito validado com livro.
 Respeitar foco, teclado, nomes acessíveis e estados de erro/leitura. Reutilizar editores entre oficial/privado/instância, com operação/contexto autorizado separado.
 RTL para comportamento; Playwright E2E e visual nos estados aprovados. “Parece parecido” não é aceite. Sem baseline inventada.
-Não criar UI final no bootstrap técnico. O shell atual é apenas um placeholder para smoke tests; não é baseline de design nem tela aprovada.
+Não criar UI final neste bootstrap. src contém shell técnico, router/providers e composição estática mínima de metadados. A composição em app pode importar módulos públicos; features genéricas não importam regras/UI de sistemas. Design Core permanece REVIEW.
+
+## Fronteira multi-RPG
+
+Features gerais: authentication, dashboard, sheets, templates, sharing, permissions, history, trash, library, settings, admin. equipment/techniques/talents/quirks/progression/sheet específicos vivem em features/systems/individualidades. Shared/ui não recebe regras ou editores do módulo.
+
+src/app faz composição de registro de sistemas e renderers compilados; Sheet.system_id decide renderer conhecido, sem fallback para Individualidades nem plugin runtime. Features genéricas recebem a fronteira pública composta e não importam módulo específico. Dashboard/biblioteca/admin têm contexto de sistema, com autorização central. Penpot atual é só Character Sheet de Individualidades; shell Core precisa de fontes próprias.

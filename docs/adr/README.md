@@ -21,3 +21,4 @@ Status Accepted significa decisão já explícita no contexto do usuário; não 
 | [ADR-015](ADR-015-visual-regression.md) | Fidelidade visual verificável | Accepted |
 | [ADR-016](ADR-016-admin-in-web.md) | Admin inicialmente na SPA | Accepted |
 | [ADR-017](ADR-017-sources-and-comments.md) | Fontes e comentários como especificação | Accepted |
+| [ADR-018](ADR-018-multi-rpg-platform-architecture.md) | Core Platform + módulos RPG; Individualidades como primeiro sistema | Accepted — 2026-10-26 |

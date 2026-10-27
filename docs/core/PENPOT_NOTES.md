@@ -1,0 +1,118 @@
+# Comentários formais — Core Platform
+
+Scope: CORE. Arquivo db879e1e-2a0e-810a-8008-d4337802dd47, página CORE PLATFORM / APP SHELL (ef0556d9-3493-80a9-8008-d9db5e373f65), inventário de 2026-10-26 com aprovações posteriores registradas abaixo. Não substitui os [180 comentários preservados de Individualidades](../PENPOT_NOTES.md). Em 2026-10-27 o usuário aprovou visualmente os estados 10–19 somente para desktop 1440×960; esse aceite não aprova implementação, teclado/acessibilidade ou outros viewports.
+
+## PENPOT-181
+
+- Board: overview — `ef0556d9-3493-80a9-8008-d9dbca8d8474`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / INTENÇÃO / REVIEW] Direção fornecida pelo produto em 2026-10-26: familiaridade operacional de Drive/Docs/Sheets com identidade própria. Core neutro; RPG expressivo. Esta página é exclusiva do Core; páginas/frames/comentários anteriores não foram movidos. Tokens e telas são propostas em revisão, sem aceite de implementação.
+
+## PENPOT-182
+
+- Board: foundations — `ef0556d9-3493-80a9-8008-d9dbce225eb2`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / FOUNDATION / PENDÊNCIA] Paleta neutra quente, ação verde-petróleo e IBM Plex Sans. Assets estão em Core/Review, separados dos componentes existentes. Fonte, densidade e viewports precisam de aprovação por capacidade (DECISION-015/016/024). Não são cores/branding Google nem tokens herdados do livro.
+
+## PENPOT-183
+
+- Board: components — `ef0556d9-3493-80a9-8008-d9dbf486c569`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / COMPONENTES] Componentes globais nativos e editáveis. Não promover EquipmentEditor/TechniqueEditor/TalentEditor para Core. Reutilizar editor do módulo em contexto privado/oficial altera destino e autorização, sem ampliar permissões. Princípios e inventário completos em docs/CORE_UX_DESIGN_ARCHITECTURE.md.
+
+## PENPOT-184
+
+- Board: home — `ef0556d9-3493-80a9-8008-d9dce74c9af9`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / NAVEGAÇÃO / PLACEHOLDER] Lista/grid identificam sistema e múltiplos proprietários. Favoritas são atalhos pessoais, sem mudar acesso. Busca mostra somente recursos autorizados. Outro RPG/veículo é fixture visual para validar o modelo multi-RPG, não suporte implementado. Criação sempre usa Template; não existe Duplicar em Sheet normal.
+
+## PENPOT-185
+
+- Board: editor — `ef0556d9-3493-80a9-8008-d9de7eaebfd7`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / INTEGRAÇÃO / COMPORTAMENTO] Preservar PENPOT-001/004/018/051/071: cinco abas compartilham ficha/especialização. Nomes confirmados: Ficha Geral, Individualidade, Talentos e Habilidades, Técnicas, Evolução/Equipamento. Nesta demonstração, exports da fonte são previews não editáveis; recorte oculta somente a navegação superior legada na prévia para mostrar abas inferiores sem duplicação. Originais permanecem intactos. Nenhuma mecânica ou campo foi redesenhado.
+
+## PENPOT-186
+
+- Board: history — `ef0556d9-3493-80a9-8008-d9de839098df`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / HISTÓRICO / REGRA E PENDÊNCIA] Leitura para Editor/Owner. Restaurar cria nova revisão e preserva as posteriores, conforme direção explícita do usuário nesta tarefa. Autoridade para restaurar, granularidade e prazo exato continuam pendentes em SPEC-006/012 e DECISION-008. O protótipo representa cenário de proprietário e usa dados ilustrativos.
+
+## PENPOT-187
+
+- Board: editor-library — `ef0556d9-3493-80a9-8008-d9debaf091fa`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / BIBLIOTECA / PRIVACIDADE] Painel consulta/navega; modal cria/edita/configura; página trabalha. Oficial/Meus pertencem ao sistema aberto. Criar privado não adquire nem paga recurso (PENPOT-089/104/159). Snapshot da ficha não abre biblioteca do criador; Usado em não revela fichas não autorizadas.
+
+## PENPOT-188
+
+- Board: share — `ef0556d9-3493-80a9-8008-d9decd1a6e53`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / COMPARTILHAMENTO / PENDÊNCIA] Cenário restrito de proprietário. Proprietário/Editor/Leitor correspondem a OWNER/EDITOR/VIEWER; admin não vira proprietário. Elegibilidade de link público/allowlist, troca de papéis e autoridade de compartilhar continuam DECISION-001–005/017/023/035. Configurar link está preparado visualmente, sem conceder acesso público. Preservar foco/retorno e não fechar dialogs por clique externo.
+
+## PENPOT-189
+
+- Board: admin-systems — `ef0556d9-3493-80a9-8008-d9df2958b32b`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / ADMIN / CONDIÇÃO] Sidebar e operações administrativas só aparecem com permissão. Sistema de RPG não é papel de administração. Módulos são desenvolvidos no código, sem RPG builder. Conteúdo/templates/versões têm contexto do sistema; editor do RPG pode ser reutilizado com autorização/destino próprios.
+
+## PENPOT-190
+
+- Board: save — `ef0556d9-3493-80a9-8008-d9dfbc312151`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / ESTADO / REGRA] Salvo exige confirmação do servidor; Offline — salvo neste dispositivo exige persistência local confirmada. Mostrar fila e erro sem fingir sucesso. Autosave normal é discreto. Conflito não sobrescreve; resolução/logout/troca de conta permanecem nas decisões de offline. Nenhum dado é persistido por este protótipo.
+
+## PENPOT-191
+
+- Board: tablet-panel — `ef0556d9-3493-80a9-8008-d9e018e7633b`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / RESPONSIVO / PENDÊNCIA] Propostas: desktop 1440×960, editor 1600×1000, laptop 1280×800, tablet 1024×768. No tablet, painel sobrepõe em vez de comprimir a ficha. A ficha raster de referência não comprova responsividade interna do módulo. Mobile e viewports oficiais dependem de aprovação.
+
+## PENPOT-192
+
+- Board: login — `ef0556d9-3493-80a9-8008-d9dc871280c0`.
+- Estado: aberto; intenção/regra/pendência indicada no texto.
+
+> [CORE / AUTH / EXCEÇÃO] Sem cadastro público. Estado de acesso não autorizado é pós-autenticação; falhas públicas não enumeram contas/allowlist. Recuperação usa resposta neutra. Botões do protótipo só navegam entre frames: não autenticam, não chamam Google nem alteram dados. Comentários/presença e controles específicos sem conexão completa são futuras capacidades, não funcionalidades disponíveis.
+
+## PENPOT-193
+
+- Board: `82b062ca-47dd-805e-8008-da020929606a`.
+- Estado: aberto / REVIEW; proposta UX, sem aprovação implícita.
+
+> [CORE / AUTH / PROPOSTA / REVIEW] Falhas públicas de senha/OAuth, state inválido, cancelamento e timeout não confirmam se a conta existe, foi desativada ou consta na allowlist. Não exibir parâmetros/códigos/tokens nem erros internos do provedor. Cada nova tentativa inicia um fluxo novo; não repetir callback nem vínculo mutável automaticamente. Mensagens e timeout ainda dependem de revisão do produto. PENPOT-192 permanece vigente.
+
+## PENPOT-194
+
+- Board: `82b062ca-47dd-805e-8008-da02098124a4`.
+- Estado: aberto / REVIEW; proposta UX, sem aprovação implícita.
+
+> [CORE / AUTH / RECUPERAÇÃO / REVIEW] Este frame representa contexto de recuperação validado pelo provedor; não valida token no browser por conta própria e não implementa cadastro público. Confirmar senha é proposta UX; política e estados de validação dependem da configuração aprovada do Auth. Sucesso só após confirmação do provedor; link inválido/expirado/reutilizado falha fechado. Protótipo navega entre frames e não muda senha nem cria sessão. Voltar à entrada não garante cancelamento de operação já enviada; revalidar contexto e ignorar retorno obsoleto.
+
+Relatório: [Design Architecture](../CORE_UX_DESIGN_ARCHITECTURE.md). Inventário original: [evidência](../sources/core-platform-design-architecture-2026-10-26.json). Revisão posterior: [prontidão de acesso](ACCESS_READINESS.md) e [evidência dos seis estados adicionais](../sources/access-design-readiness-2026-10-26.json).
+
+## PENPOT-195
+
+- Board: falha de login — `82b062ca-47dd-805e-8008-da02086085aa`.
+- Estado: aprovação do usuário, restrita aos seis estados 14–19 e ao viewport desktop 1440×960.
+
+> [CORE / AUTH / APROVAÇÃO / DESKTOP] O usuário aprovou os seis estados adicionais de autenticação desta página para o viewport desktop 1440×960. Aprovação visual limitada a esses frames e viewport; PENPOT-193/194 mantêm seus limites comportamentais. Não aprova integração OAuth/backend, fluxo funcional, acessibilidade/teclado, responsividade ou estados não representados. Os frames base 10–13 permanecem em revisão.
+
+## Atualização comportamental posterior — PENPOT-193/194
+
+Em 2026-10-27, o usuário aprovou o contrato comportamental mínimo de erro/recuperação descrito em [ACCESS_READINESS](ACCESS_READINESS.md#contrato-comportamental-aprovado-para-penpot-193194) e consolidado em CORE-AUTH-006. A aprovação não escolhe cópia literal, duração numérica de timeout, política de senha ou efeito sobre outras sessões. As threads originais PENPOT-193/194 permanecem preservadas como registro histórico da proposta; a decisão posterior está registrada nesta documentação porque a aba Penpot foi suspensa e não foi possível adicionar respostas às threads.
+
+## Registro de aprovação visual — frames Auth 10–13
+
+Em resposta explícita de 2026-10-27, o usuário aprovou visualmente os boards base **10 / Login**, **11 / Acesso não autorizado**, **12 / Recuperação** e **13 / Recuperação enviada**, somente em desktop 1440×960. IDs dos boards: `ef0556d9-3493-80a9-8008-d9dc871280c0`, `ef0556d9-3493-80a9-8008-d9dc885282ca`, `ef0556d9-3493-80a9-8008-d9dc8923a912` e `ef0556d9-3493-80a9-8008-d9dc89fa000e`. O aceite é visual e restrito ao viewport; não altera comentários comportamentais existentes nem aprova acessibilidade, teclado, tablet/mobile ou implementação. O comentário vivo não foi adicionado nesta sessão porque o plugin Penpot informou que a aba estava suspensa; esta aprovação está registrada aqui e em ACCESS_READINESS, sem inventar um número PENPOT.

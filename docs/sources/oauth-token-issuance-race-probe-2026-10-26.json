@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "rules": ["AUTH-004", "AUTH-005", "ACCESS-005"],
+  "environment": "LOCAL; separate disposable PostgreSQL database and GoTrue container",
+  "auth_version": "v2.197.0",
+  "postgres_version": "17.11",
+  "http_grant": "password",
+  "hook": "Custom Access Token PostgreSQL function; SECURITY INVOKER; shared transaction-scoped email mutex",
+  "provider": null,
+  "results": [
+    {
+      "case": "revocation_commits_first",
+      "observed": "Auth hook waited for the allowlist delete mutex; after revocation committed, the live allowlist check denied token issuance.",
+      "http_status": 500,
+      "session_created": false,
+      "lock_wait_observed": true
+    },
+    {
+      "case": "issuance_commits_first",
+      "observed": "Allowlist deletion waited on the hook transaction mutex; the token grant committed, then revocation committed.",
+      "http_status": 200,
+      "session_created_before_revocation": true,
+      "allowlist_row_after_revocation": false,
+      "lock_wait_observed": true
+    },
+    {
+      "case": "hook_exceeds_local_statement_timeout",
+      "observed": "An artificial four-second hook pause exceeded the local PostgreSQL statement timeout (about two seconds); Auth returned HTTP 500 and created no session.",
+      "session_created": false,
+      "product_timeout_decided": false
+    }
+  ],
+  "cleanup": {
+    "temporary_database_removed": true,
+    "temporary_auth_container_removed": true,
+    "original_auth_healthy": true,
+    "original_auth_config_modified": false,
+    "original_auth_schema_modified": false
+  },
+  "limits": [
+    "The concurrent HTTP requests used the password grant, not OAuth callback or PKCE. GoTrue v2.197.0 routes PKCE issuance through the same IssueRefreshToken transaction, as documented in oauth-token-issuance-order-2026-10-26.json.",
+    "A session committed before revocation remains present; protected operations must continue checking current account/authorization state, consistent with ACCESS-005.",
+    "HTTP 500 is fail-closed but is not a user-friendly product error contract; mapping and UX remain RQ work.",
+    "The artificial wait was reduced to one second to complete below the local statement timeout. The four-second timeout case is recorded separately; no production timeout value was selected."
+  ],
+  "no_product_schema_or_migration_applied": true
+}

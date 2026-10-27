@@ -1,0 +1,86 @@
+{
+    "id":  "google-auth-negative-race-probe-2026-10-27",
+    "date":  "2026-10-27",
+    "scope":  "CORE",
+    "environment":  "Disposable local Supabase project; no product schema or remote project",
+    "fixture_project_id":  "google-oauth-probe-20261027",
+    "versions":  {
+                     "supabase_cli":  "2.122.0",
+                     "gotrue":  "v2.197.0",
+                     "postgres_major":  17
+                 },
+    "provider":  "Real Google OAuth adapter; user completed consent in browser",
+    "candidate_controls":  {
+                               "identity_guard":  "BEFORE INSERT OR UPDATE ON auth.identities for provider google; requires identity_data.email_verified JSON true and a private allowlist match",
+                               "token_hook":  "PostgreSQL Custom Access Token Hook checks current allowlist and shares transaction-scoped advisory lock with allowlist INSERT/UPDATE/DELETE trigger",
+                               "fixture_schema":  "race_probe; private schema, SECURITY INVOKER, limited Auth grants"
+                           },
+    "cases":  [
+                  {
+                      "case":  "google_callback_without_allowlist",
+                      "callback":  "Provider error returned to local callback receiver; no authorization code",
+                      "auth_users":  0,
+                      "google_identities":  0,
+                      "sessions":  0,
+                      "allowlist_rows":  0,
+                      "result":  "passed"
+                  },
+                  {
+                      "case":  "google_verified_callback_with_allowlist",
+                      "callback":  "Real Google callback produced PKCE authorization code; identity_data.email_verified was true",
+                      "auth_users":  1,
+                      "google_identities":  1,
+                      "sessions_before_exchange":  0,
+                      "pkce_http":  200,
+                      "access_and_refresh_tokens_issued":  true,
+                      "signout_http":  204,
+                      "sessions_after_signout":  0,
+                      "result":  "passed"
+                  },
+                  {
+                      "case":  "revocation_commits_first",
+                      "synchronization":  "Two advisory-lock waiters observed; DELETE was queued before PKCE exchange",
+                      "pkce_http":  500,
+                      "access_token_issued":  false,
+                      "sessions_after_both_commits":  0,
+                      "allowlist_rows_after_both_commits":  0,
+                      "result":  "passed"
+                  },
+                  {
+                      "case":  "issuance_commits_first",
+                      "synchronization":  "Two advisory-lock waiters observed; PKCE exchange was queued before DELETE",
+                      "pkce_http":  200,
+                      "access_token_issued":  true,
+                      "sessions_after_both_commits":  1,
+                      "allowlist_rows_after_both_commits":  0,
+                      "signout_http":  204,
+                      "sessions_after_signout":  0,
+                      "result":  "passed"
+                  }
+              ],
+    "harness_notes":  [
+                          "Both ordering probes used a PKCE code returned by the real Google adapter. The revocation-first token-hook failure rolled back and left the code exchange retryable; after re-adding the temporary allowlist row, the same code was used for the issuance-first ordering. This reuse is recorded explicitly.",
+                          "An earlier manual lock attempt exceeded the fixture Auth statement timeout before the second waiter was queued. It was excluded from race results; after releasing the blocker, the same code exchanged successfully. No session remained from that attempt."
+                      ],
+    "cleanup":  {
+                    "fixture_containers_removed":  true,
+                    "fixture_volumes_removed":  true,
+                    "fixture_sessions_before_removal":  0,
+                    "original_project_id_reused":  true,
+                    "original_db_volume_preserved":  true,
+                    "original_config_restored_byte_for_byte":  true,
+                    "temporary_root_env_removed":  true,
+                    "original_auth_google_enabled":  true,
+                    "original_auth_signup_disabled":  true,
+                    "original_auth_users":  0,
+                    "original_auth_identities":  0,
+                    "original_auth_sessions":  0,
+                    "original_probe_schema_count":  0
+                },
+    "limits":  [
+                   "Candidate SQL and hooks were installed only in the disposable fixture; no product schema, migration, grants, RLS, or application code were changed.",
+                   "This test did not repeat the separate current-state RLS/Data API probe with the Google-issued JWT.",
+                   "Does not close product UX/error mapping, final data model, grants, operator runbook, or hosted configuration."
+               ],
+    "privacy":  "No email, user UUID, OAuth code, access/refresh token, Google client ID/secret, or operator identity is retained."
+}

@@ -3,7 +3,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "**/playwright-report/**", "**/test-results/**"] },
+  { ignores: ["**/dist/**", "**/node_modules/**", "**/playwright-report/**", "**/test-results/**", ".worktrees/**", "tmp/**", ".supabase/**"] },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -13,5 +13,9 @@ export default tseslint.config(
   {
     files: ["apps/web/src/**/*.{js,jsx,ts,tsx}"],
     rules: { "no-console": ["error", { allow: ["warn", "error"] }] },
+  },
+  {
+    files: ["tests/edge/**/*.ts"],
+    languageOptions: { globals: { Deno: "readonly" } },
   },
 );

@@ -1,0 +1,35 @@
+{
+  "id": "SOURCE-ACCESS-BOUNDARY-COVERAGE-2026-10-26",
+  "date": "2026-10-26",
+  "classification": "evidence-scope-audit",
+  "inputs": [
+    "oauth-token-issuance-race-probe-2026-10-26.json",
+    "oauth-pkce-revocation-race-probe-2026-10-26.json",
+    "access-current-state-rls-probe-2026-10-26.json",
+    "google-auth-adapter-review-2026-10-26.json"
+  ],
+  "confirmed_coverage": {
+    "session_issuance_concurrency": [
+      "password grant over HTTP",
+      "OAuth callback and PKCE exchange with Keycloak-compatible synthetic fixture"
+    ],
+    "refresh_after_revocation": "Custom Access Token Hook returned HTTP 500 after committed allowlist revocation and after DISABLED in a disposable Supabase project.",
+    "current_state_authorization": [
+      "PostgreSQL RLS direct SQL under authenticated role",
+      "SELECT on one isolated fixture table",
+      "PostgREST HTTP SELECT/INSERT/UPDATE/DELETE on an isolated fixture",
+      "invoker RPC and Edge-to-Data-API forwarding with the same unexpired JWT after DISABLED and allowlist revocation"
+    ],
+    "google": "Static source trace in GoTrue v2.197.0 plus earlier disposable positive Google OAuth flow; no integrated run with the candidate identity trigger/mutex."
+  },
+  "not_covered": [
+    "refresh-token exchange racing concurrently with allowlist/state revocation",
+    "final product schema, grants, and policies across all protected operations",
+    "privileged RPC handlers and Edge paths that bypass RLS or use a service key",
+    "integrated Google OAuth with the candidate trigger/mutex",
+    "production-grade timeout/error mapping and UX"
+  ],
+  "interpretation": "These are evidence boundaries and technical gates for the access RQ. They do not select new product behavior or authorize schema changes.",
+  "no_runtime_action": true,
+  "no_schema_or_auth_configuration_changed": true
+}

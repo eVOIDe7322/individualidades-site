@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "rules": ["ACCESS-001", "ACCESS-005"],
+  "environment": "LOCAL; isolated GoTrue v2.197.0 and disposable PostgreSQL 17.11 database",
+  "method": "Password grant over HTTP created a real, signed, unexpired Auth JWT and session. PostgreSQL then evaluated fixture RLS as role authenticated with the JWT claims in request.jwt.claims.",
+  "results": [
+    {
+      "case": "ACTIVE_and_allowlisted",
+      "protected_rows": 1
+    },
+    {
+      "case": "DISABLED_with_same_unexpired_jwt",
+      "protected_rows": 0
+    },
+    {
+      "case": "allowlist_revoked_with_same_unexpired_jwt",
+      "protected_rows": 0,
+      "jwt_unexpired": true,
+      "auth_session_still_present": true
+    }
+  ],
+  "cleanup": {
+    "temporary_database_removed": true,
+    "temporary_auth_container_removed": true,
+    "original_auth_healthy": true,
+    "original_auth_schema_modified": false
+  },
+  "limits": [
+    "This exercised PostgreSQL RLS directly, not a PostgREST/Data API HTTP request.",
+    "The table and policies were isolated fixtures, not product schema or final grants.",
+    "The result proves that these live-state predicates deny the fixture row even with an unexpired JWT; final RQ must apply and verify equivalent policies for each protected product operation and any RPC/Edge boundary.",
+    "No production or remote project was accessed or changed."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "auth_version": "v2.197.0",
+  "environment": "upstream source review; no service or database modified",
+  "source": "https://github.com/supabase/auth/blob/v2.197.0/internal/tokens/service.go",
+  "observations": [
+    {
+      "function": "IssueRefreshToken",
+      "order": [
+        "opens conn.Transaction",
+        "inserts auth.sessions row through tx.Create(session)",
+        "calls GenerateAccessToken with tx",
+        "returns from transaction callback; commit occurs after callback succeeds"
+      ],
+      "source_lines": "3624-3651, 3702-3737"
+    },
+    {
+      "function": "GenerateAccessToken",
+      "order": [
+        "invokes Custom Access Token Hook with the same tx connection",
+        "signs JWT after successful hook"
+      ],
+      "source_lines": "3377-3417"
+    }
+  ],
+  "inference": "A transaction-scoped advisory lock acquired by a PostgreSQL custom access token hook can remain held through the session transaction commit/rollback, allowing the hook and an allowlist mutation trigger to serialize through the shared email mutex.",
+  "not_proven": [
+    "Two simultaneous OAuth HTTP requests with an actual PostgreSQL hook and concurrent allowlist revocation",
+    "Refresh-token issuance/replay ordering against revocation",
+    "Behavior under stronger isolation levels or multirow administration",
+    "Immediate invalidation of an already-issued JWT; protected operations still need current-state authorization"
+  ],
+  "product_state": "No product SQL, schema, migration, or original Auth instance was modified."
+}

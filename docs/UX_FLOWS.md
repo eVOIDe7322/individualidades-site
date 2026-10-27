@@ -1,6 +1,10 @@
 # Fluxos UX iniciais
 
+Scope: CROSS-CUTTING. Fluxos gerais pertencem à plataforma; fluxos de personagem e campos do Penpot atual são exclusivos de Individualidades. Dashboard identifica sistema e filtra Todos/sistema; criação escolhe sistema/TemplateVersion compatível; biblioteca usa sistema; admin agrupa conteúdo oficial/templates/versões por sistema. São requisitos conceituais sem telas aprovadas.
+
 Status: produto conhecido + intenção Penpot; sem telas implementadas.
+
+Direção atual: [Core Design Architecture](CORE_UX_DESIGN_ARCHITECTURE.md). O protótipo REVIEW conecta Drive → sistema/template → editor; as cinco abas de Individualidades compartilham a mesma Sheet. Painéis consultam sem sair da ficha, modais configuram/criam e páginas são áreas de trabalho. Histórico restaura por nova revisão, preservando as posteriores. Interações Penpot não autenticam nem persistem dados; permissões abertas continuam gates próprios.
 
 | Fluxo | Origem | Resultado / pendência |
 | --- | --- | --- |

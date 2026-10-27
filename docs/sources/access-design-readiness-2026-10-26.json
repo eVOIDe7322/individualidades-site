@@ -1,0 +1,205 @@
+{
+  "fileId": "db879e1e-2a0e-810a-8008-d4337802dd47",
+  "pageId": "ef0556d9-3493-80a9-8008-d9db5e373f65",
+  "readOnlyBaseline": {
+    "pages": 8,
+    "coreBoards": 50,
+    "comments": 192
+  },
+  "preservation": {
+    "changedComments": [],
+    "changedBoards": [],
+    "pagesUnchanged": true
+  },
+  "boards": [
+    {
+      "key": "loginError",
+      "id": "82b062ca-47dd-805e-8008-da02086085aa",
+      "name": "14 / Auth / Falha de login / APPROVED · Desktop 1440×960",
+      "x": 0,
+      "y": 10400,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Não foi possível entrar",
+        "Confira os dados e tente novamente.",
+        "Se precisar, recupere sua senha na tela de entrada.",
+        "Voltar para entrar"
+      ],
+      "links": [
+        {
+          "source": "Button / Voltar para entrar",
+          "target": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+        }
+      ],
+      "overflows": []
+    },
+    {
+      "key": "processing",
+      "id": "82b062ca-47dd-805e-8008-da0208d24ab5",
+      "name": "15 / Auth / Retorno em verificação / APPROVED · Desktop 1440×960",
+      "x": 1600,
+      "y": 10400,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Concluindo acesso",
+        "Aguarde enquanto verificamos seu acesso.",
+        "Não feche esta página durante a verificação.",
+        "Voltar para entrar"
+      ],
+      "links": [
+        {
+          "source": "Button / Voltar para entrar",
+          "target": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+        }
+      ],
+      "overflows": []
+    },
+    {
+      "key": "oauthRejected",
+      "id": "82b062ca-47dd-805e-8008-da020929606a",
+      "name": "16 / Auth / Retorno rejeitado / APPROVED · Desktop 1440×960",
+      "x": 3200,
+      "y": 10400,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Acesso não concluído",
+        "Não foi possível concluir o acesso.",
+        "Volte à tela de entrada para iniciar uma nova tentativa.",
+        "Voltar para entrar"
+      ],
+      "links": [
+        {
+          "source": "Button / Voltar para entrar",
+          "target": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+        }
+      ],
+      "overflows": []
+    },
+    {
+      "key": "reset",
+      "id": "82b062ca-47dd-805e-8008-da02098124a4",
+      "name": "17 / Auth / Definir senha / APPROVED · Desktop 1440×960",
+      "x": 0,
+      "y": 11600,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Definir nova senha",
+        "Escolha uma nova senha para concluir a recuperação.",
+        "Nova senha",
+        "Confirmar nova senha",
+        "••••••••••",
+        "••••••••••",
+        "Atualizar senha",
+        "← Voltar para entrar"
+      ],
+      "links": [
+        {
+          "source": "Button / Atualizar senha",
+          "target": "82b062ca-47dd-805e-8008-da020a977f5e"
+        },
+        {
+          "source": "Text / ← Voltar para entrar",
+          "target": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+        }
+      ],
+      "overflows": []
+    },
+    {
+      "key": "invalidLink",
+      "id": "82b062ca-47dd-805e-8008-da020a2b674f",
+      "name": "18 / Auth / Link indisponível / APPROVED · Desktop 1440×960",
+      "x": 1600,
+      "y": 11600,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Link indisponível",
+        "Não foi possível usar este link.",
+        "Solicite novas instruções para continuar.",
+        "Solicitar novas instruções"
+      ],
+      "links": [
+        {
+          "source": "Button / Solicitar novas instruções",
+          "target": "ef0556d9-3493-80a9-8008-d9dc8923a912"
+        }
+      ],
+      "overflows": []
+    },
+    {
+      "key": "passwordUpdated",
+      "id": "82b062ca-47dd-805e-8008-da020a977f5e",
+      "name": "19 / Auth / Senha atualizada / APPROVED · Desktop 1440×960",
+      "x": 3200,
+      "y": 11600,
+      "width": 1440,
+      "height": 960,
+      "texts": [
+        "Fichas",
+        "Uma plataforma para suas mesas de RPG.",
+        "Senha atualizada",
+        "Sua senha foi atualizada.",
+        "Entre novamente para acessar suas fichas.",
+        "Voltar para entrar"
+      ],
+      "links": [
+        {
+          "source": "Button / Voltar para entrar",
+          "target": "ef0556d9-3493-80a9-8008-d9dc871280c0"
+        }
+      ],
+      "overflows": []
+    }
+  ],
+  "addedComments": [
+    {
+      "seq": 193,
+      "boardId": "82b062ca-47dd-805e-8008-da020929606a",
+      "content": "[CORE / AUTH / PROPOSTA / REVIEW] Falhas públicas de senha/OAuth, state inválido, cancelamento e timeout não confirmam se a conta existe, foi desativada ou consta na allowlist. Não exibir parâmetros/códigos/tokens nem erros internos do provedor. Cada nova tentativa inicia um fluxo novo; não repetir callback nem vínculo mutável automaticamente. Mensagens e timeout ainda dependem de revisão do produto. PENPOT-192 permanece vigente."
+    },
+    {
+      "seq": 194,
+      "boardId": "82b062ca-47dd-805e-8008-da02098124a4",
+      "content": "[CORE / AUTH / RECUPERAÇÃO / REVIEW] Este frame representa contexto de recuperação validado pelo provedor; não valida token no browser por conta própria e não implementa cadastro público. Confirmar senha é proposta UX; política e estados de validação dependem da configuração aprovada do Auth. Sucesso só após confirmação do provedor; link inválido/expirado/reutilizado falha fechado. Protótipo navega entre frames e não muda senha nem cria sessão. Voltar à entrada não garante cancelamento de operação já enviada; revalidar contexto e ignorar retorno obsoleto."
+    }
+  ],
+  "limits": [
+    "REVIEW proposals; no approval or authentication implemented",
+    "Geometry preservation checks names and bounds, not every shape property",
+    "Prototype clicks do not exercise Supabase or Google"
+  ],
+  "date": "2026-10-26",
+  "classification": "design-review-proposal",
+  "visualInspection": {
+    "exportedBoards": [
+      "82b062ca-47dd-805e-8008-da02098124a4",
+      "82b062ca-47dd-805e-8008-da020929606a"
+    ],
+    "result": "reviewed PNG exports; no observed clipping",
+    "automatedTextOverflowCount": 0
+  },
+  "postReviewApproval": {
+    "date": "2026-10-27",
+    "commentId": "PENPOT-195",
+    "scope": "Frames 14–19 only; desktop 1440×960",
+    "approvedBy": "user",
+    "limits": [
+      "Base frames 10–13 remain in review",
+      "No responsive, accessibility, keyboard, OAuth/backend or unrepresented state approval"
+    ]
+  }
+}\n

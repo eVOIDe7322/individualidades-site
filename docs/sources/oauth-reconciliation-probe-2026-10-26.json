@@ -1,0 +1,213 @@
+{
+    "date":  "2026-10-26",
+    "spec":  "SPEC-004",
+    "rules":  [
+                  "AUTH-004",
+                  "AUTH-005",
+                  "ACCESS-005"
+              ],
+    "environment":  "LOCAL",
+    "auth_version":  "v2.197.0",
+    "adapter":  "keycloak",
+    "simulated_provider":  true,
+    "method":  "Existing unconfirmed users seeded by isolated Auth Admin API; Keycloak-compatible fixture; authorization code with PKCE; custom access token hook in observe/enforce modes",
+    "host_ports_published":  false,
+    "initial_accounts":  {
+                             "client_metadata_email_verified":  true,
+                             "credential":  "random synthetic password, never preserved",
+                             "email_confirmed":  false
+                         },
+    "results":  [
+                    {
+                        "case":  "allowed_verified",
+                        "phase":  "observe",
+                        "provider_verified":  true,
+                        "allowlisted":  true,
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "oauth_error_description":  null,
+                        "hook_unverified_reason":  false,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "exchange_error":  null,
+                        "session_issued":  true,
+                        "same_user_id":  true,
+                        "persisted_user_id_preserved":  true,
+                        "user_confirmed":  true,
+                        "identity_providers":  [
+                                                   "keycloak"
+                                               ],
+                        "old_password_login_http":  400,
+                        "logout_http":  204
+                    },
+                    {
+                        "case":  "allowed_unverified",
+                        "phase":  "observe",
+                        "provider_verified":  false,
+                        "allowlisted":  true,
+                        "callback_http":  302,
+                        "oauth_error":  "access_denied",
+                        "oauth_error_description":  "probe_not_allowlisted",
+                        "hook_unverified_reason":  false,
+                        "authorization_code_returned":  false,
+                        "exchange_http":  null,
+                        "exchange_error":  null,
+                        "session_issued":  false,
+                        "same_user_id":  null,
+                        "persisted_user_id_preserved":  true,
+                        "user_confirmed":  false,
+                        "identity_providers":  [
+                                                   "email"
+                                               ],
+                        "old_password_login_http":  400,
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "unlisted_observe",
+                        "phase":  "observe",
+                        "provider_verified":  true,
+                        "allowlisted":  false,
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "oauth_error_description":  null,
+                        "hook_unverified_reason":  false,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "exchange_error":  null,
+                        "session_issued":  true,
+                        "same_user_id":  true,
+                        "persisted_user_id_preserved":  true,
+                        "user_confirmed":  true,
+                        "identity_providers":  [
+                                                   "keycloak"
+                                               ],
+                        "old_password_login_http":  400,
+                        "logout_http":  204
+                    },
+                    {
+                        "case":  "unlisted_enforce",
+                        "phase":  "enforce",
+                        "provider_verified":  true,
+                        "allowlisted":  false,
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "oauth_error_description":  null,
+                        "hook_unverified_reason":  false,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  403,
+                        "exchange_error":  "unknown",
+                        "session_issued":  false,
+                        "same_user_id":  null,
+                        "persisted_user_id_preserved":  true,
+                        "user_confirmed":  true,
+                        "identity_providers":  [
+                                                   "keycloak"
+                                               ],
+                        "old_password_login_http":  400,
+                        "logout_http":  null
+                    },
+                    {
+                        "case":  "allowed_enforce",
+                        "phase":  "enforce",
+                        "provider_verified":  true,
+                        "allowlisted":  true,
+                        "callback_http":  302,
+                        "oauth_error":  null,
+                        "oauth_error_description":  null,
+                        "hook_unverified_reason":  false,
+                        "authorization_code_returned":  true,
+                        "exchange_http":  200,
+                        "exchange_error":  null,
+                        "session_issued":  true,
+                        "same_user_id":  true,
+                        "persisted_user_id_preserved":  true,
+                        "user_confirmed":  true,
+                        "identity_providers":  [
+                                                   "keycloak"
+                                               ],
+                        "old_password_login_http":  400,
+                        "logout_http":  204
+                    }
+                ],
+    "database_before_cleanup":  [
+                                    {
+                                        "email":  "reconcile-probe-allowed_enforce@example.invalid",
+                                        "users":  1,
+                                        "confirmed":  true,
+                                        "password_cleared":  true,
+                                        "providers":  [
+                                                          "keycloak"
+                                                      ],
+                                        "sessions":  0
+                                    },
+                                    {
+                                        "email":  "reconcile-probe-allowed_unverified@example.invalid",
+                                        "users":  1,
+                                        "confirmed":  false,
+                                        "password_cleared":  false,
+                                        "providers":  [
+                                                          "email"
+                                                      ],
+                                        "sessions":  0
+                                    },
+                                    {
+                                        "email":  "reconcile-probe-allowed_verified@example.invalid",
+                                        "users":  1,
+                                        "confirmed":  true,
+                                        "password_cleared":  true,
+                                        "providers":  [
+                                                          "keycloak"
+                                                      ],
+                                        "sessions":  0
+                                    },
+                                    {
+                                        "email":  "reconcile-probe-unlisted_enforce@example.invalid",
+                                        "users":  1,
+                                        "confirmed":  true,
+                                        "password_cleared":  true,
+                                        "providers":  [
+                                                          "keycloak"
+                                                      ],
+                                        "sessions":  0
+                                    },
+                                    {
+                                        "email":  "reconcile-probe-unlisted_observe@example.invalid",
+                                        "users":  1,
+                                        "confirmed":  true,
+                                        "password_cleared":  true,
+                                        "providers":  [
+                                                          "keycloak"
+                                                      ],
+                                        "sessions":  0
+                                    }
+                                ],
+    "findings":  {
+                     "unverified_provider_does_not_link_or_create_duplicate":  true,
+                     "prelink_allowlist_requirement_fully_satisfied":  false,
+                     "token_hook_prevents_identity_linking":  false,
+                     "verified_provider_preserves_user_id_and_clears_unconfirmed_password":  true,
+                     "token_hook_denies_unlisted_session_at_pkce_exchange_http":  403,
+                     "before_user_created_does_not_gate_existing_account_linking":  true
+                 },
+    "source_interpretation":  "GoTrue linking.go clears CandidateEmail.Email when an unverified provider email collides with an existing account. The hook then rejects the empty candidate; no fallback to editable metadata email is permitted.",
+    "limits":  [
+                   "Protocol fixture through the Keycloak adapter, not a Google-specific reconciliation test.",
+                   "Token denial does not undo identity linking, email confirmation or password removal already committed by the OAuth callback.",
+                   "The strict DECISION-018 requirement to validate allowlist before identity creation/linking remains a technical gate.",
+                   "The denied token response body was not retained; the harness asserted HTTP 403 and absence of session."
+               ],
+    "cleanup":  {
+                    "remaining_flow_states":  0,
+                    "temporary_containers_removed":  true,
+                    "remaining_schemas":  0,
+                    "remaining_synthetic_audit_entries":  0,
+                    "original_auth_healthy":  true,
+                    "remaining_users":  0,
+                    "original_config_hash_preserved":  true
+                },
+    "sources":  [
+                    "https://github.com/supabase/auth/blob/v2.197.0/internal/models/linking.go",
+                    "https://github.com/supabase/auth/blob/v2.197.0/internal/api/hooks.go",
+                    "https://supabase.com/docs/guides/auth/auth-identity-linking"
+                ]
+}

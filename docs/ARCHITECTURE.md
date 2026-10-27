@@ -1,35 +1,45 @@
 # Arquitetura
 
-Stack aceita: React 19, TypeScript strict, Vite, React Router, TanStack Query, Zod, Radix Primitives, CSS Modules/CSS Variables e supabase-js. Node 24, pnpm Workspaces. Backend Supabase (PostgreSQL/Auth/Data API/RLS, RPC e Edge Functions quando apropriado). Realtime somente quando necessário.
+Direção aprovada: Core Platform + módulos RPG no mesmo monorepo, conforme [ADR-018](adr/ADR-018-multi-rpg-platform-architecture.md). Separação de código e domínio, sem runtime de plugins ou engine universal.
 
-## Responsabilidades e dependências
+Stack aceita preservada: React 19, TypeScript strict, Vite, React Router, TanStack Query, Zod, Radix Primitives, CSS Modules/CSS Variables, supabase-js, Node 24 e pnpm Workspaces. Backend Supabase; RPC/Edge conforme necessidade demonstrada. Versões operacionais devem ser verificadas no bootstrap.
 
-| Área | Responsabilidade | Dependências permitidas |
-| --- | --- | --- |
-| apps/web/src/app | composição, providers e roteador | features e shared |
-| routes | composição de jornadas | APIs públicas de features |
-| features/<nome> | capacidade vertical e seus componentes/queries/mutations/model/tests | shared, packages, APIs públicas necessárias |
-| shared/ui | UI genérica seguindo Penpot | Radix, CSS e utilitários genéricos |
-| packages/domain | regras puras aprovadas e funções determinísticas | TypeScript; sem DOM, React, Supabase |
-| packages/contracts | comandos, respostas, DTOs e validações compartilhadas | Zod; domain quando necessário, sem ciclo |
-| packages/database-types | representação gerada do banco | saída do gerador, sem lógica |
-| supabase | estado declarativo, migrations, RLS, RPC, operações privilegiadas | contracts/domain compatíveis com runtime |
+## Responsabilidades e direção
 
-domain não usa contracts como transporte. Frontend não importa código server-side. Queries/mutations da feature isolam acesso a dados; não criar services globais ou um repositório genérico antes de haver necessidade.
-Formulários compartilham editor base entre official/custom/character instance; contexto define destino e autorização, sem triplicar UI. /admin permanece em apps/web com composição isolada (ADR-016).
+| Área | Responsabilidade / imports permitidos |
+| --- | --- |
+| packages/domain/src/core | User/Access/RpgSystem/Sheet/Template/membership/sharing/history/trash/content; TypeScript puro; nunca importa systems |
+| packages/domain/src/systems/individualidades | Regras/validações/cálculos aprovados; importa APIs públicas de core; sem React/DOM/browser/Supabase |
+| packages/contracts/src/core | Comandos e envelopes genéricos validados com Zod; sem campos de RPG |
+| packages/contracts/src/systems/individualidades | Payloads/comandos específicos; pode consumir Core e domínio público, sem ciclos |
+| packages/database-types | Somente saída gerada do banco; sem tipos editados à mão |
+| apps/web/src/app | Providers, router e composição estática do registry de sistemas/renderers |
+| apps/web/src/features | authentication, dashboard, sheets, templates, sharing, permissions, history, trash, library, settings, admin |
+| apps/web/src/features/systems/individualidades | sheet, equipment, techniques, talents, quirks, progression; UI e queries/mutations específicas |
+| apps/web/src/shared/ui | Componentes comprovadamente genéricos; não recebe editores de Técnica/Talento |
+| supabase/functions | Operações servidor e composição de validadores compatíveis com runtime; Auth/autorização central antes da operação |
+| supabase/schemas e migrations | Estado declarativo e histórico, somente após RQ fechar dados/permissões |
 
-## Fluxos de dados propostos, não implementados
+Domain não importa contracts como transporte. Features consomem APIs públicas index.ts, sem imports internos ou ciclos. Features genéricas não importam um módulo RPG diretamente para determinar comportamento: a composição da aplicação conecta os pontos necessários. Não criar package por RPG, apps/api, SDK ou dezenas de diretórios vazios.
 
-Edição local → validação compartilhada → comando com revisão esperada → autorização no servidor → operação atômica → nova revisão + autoria → resposta → invalidar/atualizar cache.
-TanStack Query gere estado remoto; estado de formulário/rascunho é local. Cache de query não substitui fila durável.
-Fila offline persistida em IndexedDB: sequência por ficha, identidade do autor, baseRevision e identificador idempotente. Esses campos são proposta técnica da SPEC-013; conflitos não são sobrescritos.
-Operações simples autorizadas podem usar Data API + RLS. Operações compostas/revisionadas precisam de transação/RPC. Secrets, senha de link e APIs pagas usam Edge Functions. Fronteira HTTP/cookie do link exige prova antes de implementação.
+## Registry e renderização
 
-## Runtimes
+Contrato conceitual mínimo: RpgSystemDefinition com id/name. React, layout e execução de fórmulas não entram nele. Sheet.system_id resolve, na composição web, o renderer compilado apropriado. As opções disponíveis podem ser listadas pelo dashboard; filtro Todos/sistema opera sobre metadados genéricos. Templates e biblioteca usam contexto de sistema; Admin agrupa templates/versões/conteúdo oficial por sistema, mantendo usuários/allowlist globais.
 
-Frontend SPA estática portável. Edge Functions usam o runtime do Supabase, distinto do Node das ferramentas; confirmar imports compartilhados e versão no bootstrap. Não assumir resolução de workspace do browser nas funções.
-Schemas SQL por domínio somente após DOMAIN_MODEL, PERMISSIONS e VERSIONING fechados. Sem apps/api, microfrontends, task runner extra ou abstrações especulativas.
+Servidor resolve sistema e versão a partir da Sheet/Template persistidos e seleciona validação específica antes da escrita. system_id informado pelo browser não concede acesso nem permite trocar o sistema de uma ficha. Sistema/versão sem suporte tem resposta explícita; nunca renderizar ou validar por Individualidades como fallback. Política de retirada/compatibilidade aguarda DECISION-058/059.
 
-## Estado atual
+## Salvamento e fronteiras confiáveis
 
-`apps/web` contém apenas o shell técnico de RQ-002, sem UI final. `domain` e `contracts` são packages vazios com fronteiras de compilação; database-types existe somente por geração local. Supabase CLI fica fixado no lockfile, `config.toml` usa pg-delta, Auth local está desligada e não há tabela/migration de produto. Versões e comandos reproduzidos ficam em [BOOTSTRAP_PLAN](BOOTSTRAP_PLAN.md). `@supabase/supabase-js` e Radix serão instalados quando um RQ usar os pacotes; nenhum código cliente/server os exige ainda.
+Draft local → validação específica do módulo → comando com sheet_id/revisão esperada → autorização central server-side → resolução/validação específica no servidor → persistência atômica de estado/autoria/revisão → resposta e atualização do cache.
+
+Core mantém dirty state, autosave, fila IndexedDB, identidade, ordem, revisão e conflitos. Não interpreta atributo ou pagamento de PT. Um comando pendente mantém sistema/versão necessários para validar sua compatibilidade; envelope final e política de migração/retry ainda dependem de SPEC-013/016. Alteração não conhecida não pode ser descartada silenciosamente. TanStack Query não substitui formulário local ou fila durável.
+
+Data API serve operações simples com grants/RLS; RPC serve transações/dados; Edge serve secrets/serviços externos e fronteiras definidas pelo RQ. Payload de RPG exige validação confiável mesmo quando o cliente já validou. Não assumir que uma função TypeScript do domínio é executável em SQL; SPEC-016 deve fechar a estratégia de escrita e validação no runtime escolhido.
+
+## Estrutura alvo
+
+Ver árvore detalhada e transição em [relatório](MULTI_RPG_ADAPTATION.md) e [prompt de bootstrap](BOOTSTRAP_AI_FIRST_PROMPT.md). docs/core e docs/systems/individualidades organizam fontes por responsabilidade; documentos transversais/IDs SPEC/RQ/ADR mantêm caminhos. references/Individualidades.pdf e docs/book ficam preservados por rastreabilidade, semanticamente pertencentes ao módulo.
+
+## Estado e limites
+
+RQ-004 reúne a base técnica RQ-002 e a especificação multi-RPG em branch própria. O runtime contém somente shell técnico, contrato Core de metadados e módulo Individualidades id/name. Exports explícitos e checker AST verificam direção de imports, inclusive reexports e ciclos; a composição web usa APIs públicas. Não há renderer, persistência de ficha ou armazenamento físico escolhido. Sem microserviços, microfrontends, event bus, service mesh, DSL, builder, editor visual ou marketplace. Evidências e limites estão no RQ-004.

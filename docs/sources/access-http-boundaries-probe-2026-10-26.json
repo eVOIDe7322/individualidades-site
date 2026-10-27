@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-26",
+  "spec": "SPEC-004",
+  "supabase_cli_version": "2.122.0",
+  "auth_version": "GoTrue v2.197.0",
+  "postgres_major_version": 17,
+  "classification": "disposable-local-integration-probe",
+  "environment": "New Supabase CLI project access-boundary-probe; isolated ports 60320-60329; GoTrue v2.197.0; PostgreSQL 17; synthetic account only",
+  "no_original_stack_or_remote_project_modified": true,
+  "fixture_only_not_product_schema": true,
+  "identity": "access-probe@example.invalid",
+  "flow": "Password grant issued a real local JWT; same unexpired JWT was used against PostgREST, an invoker RPC, and a local Edge Function.",
+  "active_results": {
+    "password_login": "HTTP 200; Custom Access Token Hook accepted ACTIVE and allowlisted synthetic account",
+    "data_api_select_rows": 1,
+    "data_api_insert": "HTTP 201; one row",
+    "data_api_update": "HTTP 200; one row",
+    "data_api_delete": "HTTP 200; one row",
+    "invoker_rpc": "HTTP 200; visible row count 1",
+    "edge_without_user_jwt": "HTTP 401",
+    "edge_with_active_user_jwt": "HTTP 200; visible row count 1"
+  },
+  "allowlist_revocation_with_same_unexpired_jwt": {
+    "data_api_select_rows": 0,
+    "insert": "HTTP 403",
+    "update": "HTTP 200; empty representation; no row changed",
+    "delete": "HTTP 200; empty representation; row remained",
+    "invoker_rpc": "HTTP 200; visible row count 0",
+    "edge": "HTTP 200; visible row count 0",
+    "refresh_token_exchange": "HTTP 500; no successful token response",
+    "anonymous_insert": "HTTP 401",
+    "anonymous_rpc": "HTTP 401"
+  },
+  "disabled_state_with_same_unexpired_jwt": {
+    "data_api_select_body": "[]",
+    "invoker_rpc_visible_rows": 0,
+    "edge_visible_rows": 0,
+    "refresh_token_exchange_http": 500,
+    "password_login_http": 500
+  },
+  "grants": {
+    "supabase_auth_admin_schema_usage": true,
+    "supabase_auth_admin_custom_hook_execute": true,
+    "authenticated_custom_hook_execute": false,
+    "anon_custom_hook_execute": false,
+    "authenticated_private_access_select": "granted with self-only RLS",
+    "anon_private_access_select": false,
+    "authenticated_document_insert": true,
+    "anon_document_insert": false,
+    "anon_document_select": false
+  },
+  "finding": "Supabase local default privileges initially granted anon INSERT on a new public fixture table. The fixture was corrected with explicit REVOKE ALL from anon on the table and sequence, then reset and the full probe repeated; final ACL checks show anon cannot SELECT/INSERT and its RPC/Edge requests are rejected.",
+  "limits": [
+    "This validates the candidate pattern with an HTTP PostgREST fixture, invoker RPC, and Edge function, not final product tables, grants, contracts, or policies.",
+    "The Edge fixture forwards the user's JWT to the Data API; it does not validate privileged Edge workflows or a real product handler.",
+    "The Custom Access Token Hook returned generic HTTP 500 for revoked/disabled login and refresh; product error mapping and UX remain open.",
+    "No Google OAuth callback was run against this disposable instance; integration of the real Google adapter with the candidate trigger/mutex remains pending.",
+    "No product schema, migration, original Auth schema/configuration, credentials, remote project, or production database was changed."
+  ],
+  "cleanup": {
+    "disposable_containers_and_volumes_removed": true,
+    "disposable_project_files_removed": true,
+    "original_auth_and_database_healthy": true,
+    "original_database_contains_no_probe_fixture": true,
+    "synthetic_user_and_database_removed": true
+  }
+}
