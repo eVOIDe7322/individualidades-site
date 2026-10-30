@@ -75,3 +75,7 @@ Seletores conectados a 277 opções da edição atual, criação privada com ret
 ## RQ-008 — publicação administrativa
 
 Edição por System Admin das básicas/escolhíveis está REVIEW com publicação versionada, atualização em duas fichas/jogadores e testes negativos. Consulta/edição não depende de membership. Demais tipos de conteúdo, UI de versões anteriores, criação/exclusão e painel administrativo completo continuam fora do recorte. [RQ-008](rq/RQ-008-official-abilities.md).
+
+## Estado de integração — 2026-10-29
+
+A implementação local consolidada contém RQ-003 a RQ-013, mantendo limites hospedados e critérios ainda abertos nos respectivos documentos. Registros anteriores de READY/IN PROGRESS representam suas datas; não significam ausência do código entregue. Ver [INTEGRATION_MAIN](INTEGRATION_MAIN.md).

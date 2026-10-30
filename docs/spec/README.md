@@ -53,3 +53,7 @@ Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 
 Não iniciar novo RPG ou engine para comprovar extensibilidade. RQ-004 executou o bootstrap multi-RPG. RQ-003 segue no fluxo de acesso. RQ-005 alcançou READY para criação por Template em 2026-10-28; [contrato](../core/SHEET_CREATION_CONTRACT.md), DECISION-063 e fonte atual fecham o recorte. A execução começa no domínio/contratos e depende de integrar RQ-003 para persistência e UI.
 
 Execução em 2026-10-28: RQ-005 IN PROGRESS com domínio/contratos e CALC-122 implementados e base de acesso incorporada por snapshot. Persistência, RLS, operação idempotente e UI de criação ainda não foram implementados.
+
+## Implementação consolidada — 2026-10-29
+
+O roteiro acima conserva a sequência histórica. Acesso local RQ-003 e recortes RQ-005 a RQ-013 estão implementados, incluindo criação/edição, catálogos e apresentação de cálculos. As suites técnicas e locais existem e foram exercitadas; SPECs futuras e operação hospedada não são promovidas por essas provas. Status/evidências atuais no [índice de RQs](../rq/README.md) e [integração](../INTEGRATION_MAIN.md).

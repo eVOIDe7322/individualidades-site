@@ -91,3 +91,5 @@ Esta SPEC é conceitual; não escolhe tabela/JSON, coluna ou RPC. Campos mecâni
 ## Critério de conclusão
 
 Modelo de estados e comandos fechado para a capacidade do RQ, com transições, atores, metadados e casos negativos rastreados; matriz de permissões concluída em SPEC-006; campos dentro do escopo verificados contra livro/Penpot; decisões bloqueadoras encerradas. Nenhum SQL/RLS deriva apenas deste mapa conceitual.
+
+Operações administrativas em nome de terceiro exigem Owner(s) alvo explícitos (CHAR-006); permanecem fora do fluxo normal de criação do RQ-005. Isso não concede autoria ou acesso a Templates ao System Admin.

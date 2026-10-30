@@ -31,3 +31,7 @@ RQ-006 [Fidelidade e edição persistida](RQ-006-sheet-editing.md) executa o ped
 RQ-007 [Seletores de conteúdo e biblioteca privada](RQ-007-content-catalogs.md) está REVIEW na branch rq/007-content-catalogs. Amplia explicitamente os registros manuais do RQ-006: catálogo atual do livro, seleção separada da criação privada, snapshots e referência oficial atualizável. Sem reset do banco de uso.
 
 RQ-008 [Edição administrativa de habilidades oficiais](RQ-008-official-abilities.md) está REVIEW na branch rq/008-official-abilities. System Admin publica básicas/escolhíveis sem membership de Sheet; snapshots privados e autorização das fichas permanecem independentes.
+
+## Estado consolidado da integração — 2026-10-29
+
+RQ-003 tem gates LOCAL fechados: 47 pgTAP de acesso, integração Auth/Edge e revogação Google/Data API e alerta de retenção, conforme ACCESS_READINESS. Identidade de operador e operação hospedada continuam limitadas ao ambiente configurado; nenhum remoto foi promovido. RQ-005 a RQ-013 têm os recortes locais implementados e evidências próprias. Parágrafos anteriores de prontidão/execução são históricos. Integração em main em [INTEGRATION_MAIN](../INTEGRATION_MAIN.md).
