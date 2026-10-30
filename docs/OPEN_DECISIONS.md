@@ -163,7 +163,8 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-017.
 - Possible options: Frames específicos; regras aprovadas.
 - Current recommendation: Solicitar decisão visual apenas no gate da tela.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): aprovado o escopo responsivo das propostas atuais: desktop como experiência principal, laptop com lista/ações adaptadas e tablet landscape com sidebar recolhida e painéis em overlay. Mobile completo fica fora do primeiro escopo visual e exigirá decisão/frame próprio antes de implementação mobile.
+- Status: RESOLVED para o escopo visual atual; mobile completo permanece fora de escopo.
 
 ## DECISION-016 — Viewports oficiais
 
@@ -173,7 +174,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes de visual regression.
 - Possible options: Conjunto por breakpoint aprovado.
 - Current recommendation: Não usar tamanho do board como viewport automaticamente.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usuário aprovou as propostas atuais de viewport do Penpot: desktop 1440×960, laptop 1280×800 e tablet landscape 1024×768. IBM Plex Sans é a tipografia proposta para o Core; espaçamento base proposto é 4 px. A dimensão do board não é, por si só, viewport.
+- Remaining: densidade/escala de captura e tolerância de comparação visual serão definidas quando SPEC-017 fechar a referência reproduzível.
+- Status: PARTIAL — viewports e direção tipográfica/espaçamento aprovados; tolerância visual pendente.
 
 ## DECISION-017 — Links e allowlist
 
@@ -209,6 +212,10 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - Verification gate: especificar e ensaiar em LOCAL antes de habilitar primeiro admin; comprovar que não roda em PRODUCTION por engano e que tentativa sem autorização falha.
 - Status: RESOLVED — procedimento escolhido; mecanismo concreto e ensaio são entregáveis de SPEC-004/RQ.
 
+### Atualização RQ-003 — 2026-10-27
+
+As funções de operador de RQ-003 agora exigem papel PostgreSQL `postgres`, confirmação contextual e `expected_project_id`; não aceitam principal textual. A auditoria deriva `actor_ref` de `session_user`. Isso registra o principal de banco autenticado, mas em LOCAL aparece como `postgres`; ainda falta escolher/provar credencial individual e guarda efetiva do project-ref para execução hospedada. O workflow automatizado bloqueia destinos remotos; o SQL da migration não deve ser tratado como prova suficiente de ambiente para operação hospedada. O procedimento tem prova local, mas DECISION-019 fica parcialmente resolvida até existir runbook hospedado verificável.
+
 ## DECISION-020 — Remoção de conta
 
 - Question: O que acontece com ownership, compartilhados, snapshots e backups após DELETED?
@@ -232,13 +239,13 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 ## DECISION-022 — Templates e autoridade
 
 - Question: Quem pode criar rascunhos, aprovar/publicar versões do template oficial e retirar uma versão da seleção para novas fichas?
-- Context: TEMPLATE-001/002/003; ACCESS-003; SPEC-008. O sistema terá ao menos um template oficial Individualidades e o painel de administração gerenciará conteúdo oficial; aprovação visual do Penpot continua pendente por frame (DECISION-024).
+- Context: TEMPLATE-001/002/003; ACCESS-003; SPEC-008. O sistema terá ao menos um template oficial Individualidades e o painel de administração gerenciará conteúdo oficial; aprovação visual do Penpot é independente e está registrada em DECISION-024.
 - Why it matters: Só versões aprovadas podem originar fichas; autoria/publicação precisa de autoridade rastreável e não pode ser confundida com aprovação visual ou de regra.
 - When it must be decided: Antes de RQ que publique templates ou crie ficha a partir deles.
 - Possible options: (A) System Admin cria/aprova/publica; (B) papel de curadoria separado cria rascunho, admin aprova/publica; (C) autores autorizados publicam diretamente, com auditoria e rollback.
-- Original recommendation (historical): no primeiro fluxo, limitar publicação ao System Admin persistido; sem curadoria separada; versão publicada imutável e retirada só para novas criações. Frame Penpot não prova aprovação visual (DECISION-024).
-- Decision (2026-10-24): somente System Admin persistido pode criar/aprovar/publicar ou retirar versões do template oficial no fluxo inicial; não haverá papel de curadoria separado. Versões publicadas são imutáveis. Retirada impede novas criações e preserva fichas/proveniência existentes. Aprovação administrativa de conteúdo não equivale à aprovação visual do Penpot, que continua em DECISION-024.
-- Status: RESOLVED — governança inicial definida; representação/retencão física segue DECISION-036.
+- Original recommendation (historical): no primeiro fluxo, limitar publicação ao System Admin persistido; sem curadoria separada; versão publicada imutável e retirada só para novas criações. Frame Penpot não prova aprovação visual automaticamente (DECISION-024).
+- Decision (2026-10-24): somente System Admin persistido pode criar/aprovar/publicar ou retirar versões do template oficial no fluxo inicial; não haverá papel de curadoria separado. Versões publicadas são imutáveis. Retirada impede novas criações e preserva fichas/proveniência existentes. Aprovação administrativa de conteúdo permanece distinta da aprovação visual do Penpot.
+- Status: RESOLVED — governança inicial e política conceitual de retenção (DECISION-036) definidas.
 
 ## DECISION-023 — Sessão protegida e cookie
 
@@ -258,7 +265,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-017 por frame.
 - Possible options: Promoção; registro explícito de aprovação.
 - Current recommendation: Não presumir aprovação por nome ou resolved.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usuário aprovou todos os designs visuais existentes apresentados para o Core Platform / App Shell e as fichas de Individualidades, incluindo o escopo e viewports propostos em DECISION-015/016. Nos boards 30 e 31, o aceite inclui somente a composição visual; “Akira Ren” e outros dados demonstrativos não se tornam defaults ou regras. O frame 40 continua sendo preview não editável conforme PENPOT-185. Comentários existentes permanecem preservados como fontes de comportamento; esta aprovação não os resolve nem altera seu conteúdo.
+- Registro: página Core `ef0556d9-3493-80a9-8008-d9db5e373f65`; página-fonte Individualidades `ebd0af5f-910d-80f4-8008-d45c69a7c160`; aprovação visual registrada em 2026-10-27. A aprovação não cobre funções não desenhadas, mobile completo ou conteúdo futuro.
+- Status: RESOLVED para os designs e estados atualmente apresentados; novos estados/capacidades exigem aprovação própria.
 
 ## DECISION-025 — Validação das referências editoriais externas
 
@@ -369,7 +378,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes do RQ que publica templates ou cria fichas a partir deles.
 - Possible options: Snapshot integral/materialização na ficha; referência a registro de versão imutável com retenção; combinação de referência imutável e snapshot necessário para compatibilidade.
 - Current recommendation: Preservar versão publicada de forma imutável e impedir remoção que quebre fichas existentes; escolher mecanismo físico depois do modelo de domínio e versionamento.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usar referência à `TemplateVersion` publicada, imutável e retida enquanto houver Sheets vinculadas. Versões retiradas deixam de originar novas Sheets, mas continuam disponíveis para interpretar as existentes. Só adicionar snapshot/materialização de compatibilidade quando um artefato necessário não estiver coberto por essa versão imutável; nunca atualizar ou remover silenciosamente conteúdo referenciado.
+- Limite: forma física da retenção, integridade referencial e procedimento de backup são definidos no RQ de dados, sem tabela/SQL prescritos por esta decisão.
+- Status: RESOLVED — política de proveniência e retenção conceitual definida.
 
 ## DECISION-037 — Atualização de instância de conteúdo privado
 
@@ -579,7 +590,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes do RQ que persistir dados de RPG; não bloqueia adequação documental/tooling.
 - Possible options: Relacional por módulo/agregado; payload rigorosamente validado/versionado; híbrido com responsabilidade única por valor.
 - Current recommendation: Comparar com consultas e invariantes concretos do primeiro módulo; não escolher ainda.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): adotar abordagem híbrida guiada por agregados tipados do módulo. Metadados Core, membership, proveniência de TemplateVersion e revisão permanecem estruturados e consultáveis. Dados de um RPG usam relações quando integridade, consulta, ciclo de vida ou autorização exigirem; payload JSON só é permitido para subestruturas coesas com schema/versionamento estritos, validação server-side e fonte única por valor. JSON irrestrito da ficha inteira e schema universal de mecânicas são proibidos.
+- Limite: agregados, campos, constraints, regras de compatibilidade e forma física serão escolhidos pelo RQ com consultas/casos concretos do sistema; esta decisão não autoriza SQL nem uma tabela por aba/campo.
+- Status: RESOLVED — estratégia arquitetural; desenho físico permanece no RQ de dados.
 
 ## DECISION-058 — Versões e compatibilidade de RpgSystem
 
@@ -610,3 +623,14 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - Possible options: Manter namespace técnico legado temporariamente; adotar novo nome aprovado em mudança rastreada.
 - Current recommendation: Usar “plataforma de fichas RPG” na descrição; preservar repo/packages/IDs/infra até decisão explícita. Não inventar marca ou renomear projeto Supabase agora.
 - Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-061 — Nome da Sheet e nome da entidade do sistema
+
+- Question: No fluxo de criação, o valor de “Nome da ficha” preenche somente o nome genérico da Sheet ou também o nome da entidade específica definida pelo sistema (por exemplo, personagem)? Se ambos forem preenchidos, eles permanecem independentes após a criação?
+- Context: ADR-018 mantém Sheet como arquivo genérico; o frame Core `30 / Drive / Nova ficha / REVIEW` tem um campo “Nome da ficha” com o exemplo “Akira Ren”, enquanto PENPOT-002 define nome do personagem/campanha como dados de Individualidades compartilhados entre suas abas. O editor Core `40` exibe o mesmo nome na barra e na ficha de exemplo.
+- Why it matters: Evitar que Core passe a conhecer personagem, esconder dois nomes independentes sob um único controle ou sincronizar valores sem regra explícita. Fichas futuras podem representar outros tipos de entidade.
+- When it must be decided: Antes do RQ de criação que abra um Template cujo módulo tenha nome próprio de entidade.
+- Possible options: (A) nome Core e nome do módulo são independentes e cada fluxo os solicita; (B) o valor inicial é copiado para ambos quando o tipo do módulo for character, mas depois cada campo é independente; (C) Core armazena apenas seu nome genérico e o módulo solicita o nome específico ao abrir a ficha.
+- Current recommendation: Avaliar B para Individualidades se o módulo declarar `sheet_type = character`; a composição faria a cópia inicial sem o Core interpretar o dado. Não sincronizar edições posteriores sem decisão própria. Sistemas de outros tipos continuam definindo seus dados iniciais.
+- Decision (2026-10-27): adotar B para Individualidades: a composição do módulo declara `sheet_type = character` e usa o nome inicial informado no fluxo para inicializar também o nome do personagem. Depois da criação, nome genérico da Sheet e nome da entidade RPG são campos independentes; editar um não sincroniza o outro. O Core trata apenas `Sheet.name`; a inicialização específica pertence ao módulo. Outros tipos de Sheet seguem o contrato próprio do sistema.
+- Status: RESOLVED para o fluxo inicial de Individualidades; não define campos ou comportamento de outros tipos de Sheet.

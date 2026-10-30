@@ -1,8 +1,8 @@
 # Core Platform — Design Architecture
 
-Atualização posterior em 2026-10-26: a [revisão de prontidão de acesso](core/ACCESS_READINESS.md) acrescentou seis boards Auth (14–19), aprovados pelo usuário somente para desktop 1440×960 em PENPOT-195, e PENPOT-193/194. O Core passa a 56 boards; contagens abaixo e inventário original descrevem a primeira entrega de 50. A aprovação não se estende aos estados base, outros viewports, acessibilidade ou comportamento/backend. [Evidência adicional](sources/access-design-readiness-2026-10-26.json).
+Atualização de 2026-10-27: o usuário aprovou as propostas visuais atualmente apresentadas no Core App Shell e nas fichas de Individualidades, incluindo os viewports propostos em DECISION-015/016. Os boards 30/31 tiveram aceite inicial de visual desktop 1440×960; o aceite posterior cobre os demais designs existentes. Não aprova estados não desenhados, mobile completo, acessibilidade comprovada, operação de backend ou baseline de regressão. Comentários de comportamento permanecem fontes formais e não foram resolvidos pela aprovação visual. O Core tem 56 boards após os seis boards Auth (14–19); contagens abaixo descrevem a entrega original de 50. [Evidência adicional](sources/access-design-readiness-2026-10-26.json).
 
-Scope: CROSS-CUTTING. Direção de UX fornecida explicitamente pelo usuário em 2026-10-26 (itens 1–53 e instrução adicional de nova página). Estado visual: REVIEW; não é aceite de implementação ou baseline pixel-perfect.
+Scope: CROSS-CUTTING. Direção de UX fornecida explicitamente pelo usuário em 2026-10-26 (itens 1–53 e instrução adicional de nova página). Estado visual: propostas existentes aprovadas em 2026-10-27; não é aceite de implementação ou baseline pixel-perfect.
 
 ## 1. Current Penpot State
 
@@ -70,7 +70,7 @@ Editores Equipment/Technique/Talent são do módulo. Podem ser usados em context
 
 ## 10. Foundations
 
-Proposta para revisão, não tokens finais aprovados: superfícies neutras claras/quentes, texto grafite, bordas suaves, ação verde-petróleo discreta e accent ferrugem somente em identificação do sistema. IBM Plex Sans (disponível no arquivo) em 400/500/600; escala 12/14/16/20/24/32. Spacing 4/8/12/16/24/32/48; radius 4/6, avatar circular; borda 1; sombra restrita a sobreposição. Ícones lineares próprios em grade 24, com nome acessível/tooltip.
+Proposta visual aprovada em 2026-10-27: superfícies neutras claras/quentes, texto grafite, bordas suaves, ação verde-petróleo discreta e accent ferrugem somente em identificação do sistema. IBM Plex Sans (disponível no arquivo) em 400/500/600; escala 12/14/16/20/24/32. Spacing 4/8/12/16/24/32/48; radius 4/6, avatar circular; borda 1; sombra restrita a sobreposição. Ícones lineares próprios em grade 24, com nome acessível/tooltip. Extração dos valores para tokens de produção e licenças/carregamento de fonte precisam ser verificados no handoff.
 
 Motion proposto 120 ms feedback/180 ms painel e alternativa reduced motion sem deslocamento. Layers: base 0, sticky 10, rail/panel 20, menu 30, dialog scrim 40/dialog 50, toast 60, tooltip 70. São papéis conceituais, sem CSS final. Foco de 2 px com afastamento, texto e ícone além de cor para estado. Checar contraste das combinações propostas; não alegar auditoria assistiva de aplicação inexistente.
 
@@ -80,7 +80,7 @@ Core controla navegação, permissões, compartilhamento, histórico, auth, lixe
 
 ## 12. Responsive Strategy
 
-Proposta de frames de revisão: desktop 1440 × 960 (editor de integração 1600 × 1000), laptop 1280 × 800 e tablet landscape 1024 × 768. Não são viewports oficiais até aprovação. Sidebar compacta/recolhível; painel vira overlay no tablet para preservar largura de ficha; abas rolam horizontalmente com controle/foco. Reduzir colunas secundárias da lista sem perder nome/sistema/ações. Ficha pode exigir scroll interno na referência preservada; não alegar que foi redesenhada responsivamente. Mobile completo continua separado.
+Viewports aprovados para o escopo atual: desktop 1440 × 960 (editor de integração 1600 × 1000), laptop 1280 × 800 e tablet landscape 1024 × 768. Sidebar compacta/recolhível; painel vira overlay no tablet para preservar largura de ficha; abas rolam horizontalmente com controle/foco. Reduzir colunas secundárias da lista sem perder nome/sistema/ações. Ficha pode exigir scroll interno na referência preservada; não alegar que foi redesenhada responsivamente. Mobile completo continua separado.
 
 ## 13. Accessibility Considerations
 
@@ -89,7 +89,7 @@ Contraste AA como objetivo, foco visível, hit target proposto 40 px desktop/44 
 ## 14. Open Design Decisions
 
 - Marca, logotipo e nome público continuam em DECISION-060; usar identificação descritiva provisória.
-- Aprovação da paleta, fonte, densidade e viewports permanece em DECISION-015/016/024; esta execução cria propostas visuais REVIEW.
+- Aprovação visual das propostas atuais e viewports consta em DECISION-015/016/024. Extração verificável de tokens, acessibilidade e baseline determinística continuam pendentes.
 - Acesso geral por link, allowlist/anônimo, autoridade de compartilhar/trocar papéis/último Owner e lixeira continuam em DECISION-001–005/017/023/035. Desenhar cenário restrito Owner; opção pública é PENDING, não um grant aprovado.
 - Restauração não destrutiva foi decidida pelo usuário; quem restaura e demais detalhes de snapshot continuam em DECISION-008/SPEC-006.
 - Conflito/offline/logout/troca de conta permanecem em DECISION-007/009/030/038. “Salvo neste dispositivo” só após persistência local confirmada; “Salvo” só após confirmação do servidor. Erro não pode aparentar sucesso.
@@ -98,11 +98,11 @@ Contraste AA como objetivo, foco visível, hit target proposto 40 px desktop/44 
 
 ## 15. Recommended Next Design Task
 
-Revisar os boards Core, primeiro a navegação Drive → criação → editor e os estados save/offline; depois compartilhar/histórico/papéis. Aprovar tokens/viewports por capacidade antes de baseline e implementação. Formalizar decisões de permissão remanescentes antes de tornar variantes de grant restaurar/compartilhar operáveis. O próximo trabalho continua design, sem React, CSS final, banco ou API.
+Usar os designs aprovados como referência ao preparar o RQ vertical de criação por Template. Antes de baseline visual, completar extração de tokens, reprodução de fonte/fixtures e critério de comparação; antes de implementar sharing/histórico, fechar as decisões de autorização correspondentes. A aprovação visual não é autorização para React, CSS final, banco ou API fora de RQ.
 
 ## Estado de execução
 
-Análise registrada antes de criar a página. Foram estruturados 50 boards REVIEW: mapa (00), Foundations (01–02), componentes (03–04), Auth (10–13), Drive (20–26), criação/templates/library/trash/settings/dialogs (30–36), editor/painéis/sharing/history (40–49), Admin (50–54), estados globais (60–63), responsividade (70–72), quatro páginas adicionais do módulo no shell (80) e confirmação de restauração (81).
+Análise registrada antes de criar a página. Foram estruturados 50 boards (mapa 00, Foundations 01–02, componentes 03–04, Auth 10–13, Drive 20–26, criação/templates/library/trash/settings/dialogs 30–36, editor/painéis/sharing/history 40–49, Admin 50–54, estados globais 60–63, responsividade 70–72, quatro páginas adicionais do módulo no shell 80 e confirmação de restauração 81). A aprovação visual de 2026-10-27 aplica-se às propostas existentes, sem tornar operáveis as demonstrações nem resolver comentários de produto.
 
 Biblioteca criada: 31 componentes Core nativos, 16 cores, seis tipografias e 32 tokens em Core/Review. Os 32 componentes anteriores permanecem separados. Controles Core são editáveis; fichas e modais são referências raster da fonte preservada. O recorte da faixa de navegação superior ocorre apenas nas prévias, para demonstrar as abas inferiores sem duplicação; a fonte mantém a navegação original. A integração futura do módulo editável deve seguir explicitamente essa decisão.
 

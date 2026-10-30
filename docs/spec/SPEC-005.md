@@ -4,7 +4,7 @@ Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-mu
 
 Sheet é arquivo genérico com system_id/template_id/template_version e tipo definido pelo módulo. Seções abaixo sobre personagem, campanha, nível ou atributos descrevem somente Individualidades. Dashboard genérico não presume personagem ou nível.
 
-Status: DRAFT — ciclo inicial e autoria dos Owners definida; campos e preservação física do template ainda limitam implementação.
+Status: DRAFT — autoria inicial e políticas conceituais de proveniência/armazenamento definidas; estados, campos, autorização completa e protocolo de gravação ainda limitam implementação.
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ O ciclo abaixo registra transições de produto explicitamente mencionadas. A au
 
 | Estado atual | Comando/condição | Resultado conhecido | Regra / pendência |
 | --- | --- | --- | --- |
-| inexistente | Criar a partir de uma versão de template | Ficha ACTIVE vinculada à versão selecionada e com Owner(s) iniciais | TEMPLATE-001/002/004; CHAR-006; aprovação visual em DECISION-024; representação versionada em DECISION-036 |
+| inexistente | Criar a partir de uma versão de template | Ficha ACTIVE vinculada à versão selecionada e com Owner(s) iniciais | TEMPLATE-001/002/004; CHAR-006; DECISION-024/036 |
 | ACTIVE | Editar campo permitido | Mudança vinculada à autoria e revisão | CHAR-002, SAVE-002/004, VERSION-001; campos em SPEC-011/017 |
 | ACTIVE | Exclusão comum | TRASHED, com `trashed_at`, `trash_expires_at` e `trashed_by`; expira após 30 dias | TRASH-001; acesso durante a lixeira em DECISION-004/005 |
 | TRASHED antes da expiração | Restaurar | Retorna ao uso ativo | TRASH-002; autoridade e efeitos sobre links/membros ainda pendentes |
@@ -35,7 +35,7 @@ O livro descreve o personagem como conteúdo RPG, enquanto o produto trata a fic
 
 | Comando conceitual | Invariante | O que ainda não fica decidido aqui |
 | --- | --- | --- |
-| Criar ficha | A origem é versão elegível de template; criação normal atribui Owner ao solicitante, enquanto operação administrativa em nome de terceiro exige Owner(s) alvo explícitos (CHAR-006) | Transação física e dados copiados do template (DECISION-036) |
+| Criar ficha | A origem é versão elegível e imutável de template; criação normal atribui Owner ao solicitante, enquanto operação administrativa em nome de terceiro exige Owner(s) alvo explícitos (CHAR-006) | Transação física e estado inicial tipado do módulo no RQ |
 | Ler ficha | A pessoa precisa de uma concessão válida; membros sem papel ou usuários não autorizados não leem | Regras de link/anonymous e como a lixeira afeta leitura |
 | Atualizar ficha | Só EDITOR/OWNER podem editar; gravação detecta revisão obsoleta e atribui ator | Campos finais, resolução de conflito, granularidade da revisão e protocolo de save |
 | Mover para lixeira | OWNER pode excluir conforme regra de papel; exclusão comum tem retenção de 30 dias | Autoridade em ficha partilhada, acesso dos demais, estado de links e tratamento offline |
@@ -50,6 +50,7 @@ Admin não se torna membro/OWNER por executar operação administrativa. “Pode
 - OWNER edita e pode excluir; EDITOR edita e não pode excluir; VIEWER só visualiza (CHAR-002). Não acrescentar diferenças não especificadas (CHAR-003).
 - Operação administrativa não torna automaticamente o admin OWNER (CHAR-004).
 - A ficha guarda `template_id` e `template_version`; publicação posterior não altera ficha existente (TEMPLATE-002/003).
+- A criação de Individualidades com `sheet_type = character` inicializa o nome do personagem pelo nome da Sheet; após criação, são independentes (CORE-SHEET-008 / DECISION-061).
 - Mudanças têm autor e revisão; edição concorrente deve detectar revisão divergente, sem sobrescrever estado cegamente (SAVE-002/004, VERSION-001/002).
 - Dados privados adicionados à ficha viram snapshot/instância; isso não concede acesso à biblioteca privada de origem (CONTENT-002/003).
 - Nome e campanha são editáveis e compartilhados entre abas (PENPOT-001/002). Não reintroduzir Identidade/Objetivo de versões antigas.
@@ -59,8 +60,9 @@ Admin não se torna membro/OWNER por executar operação administrativa. “Pode
 ## Decisões ainda abertas
 
 - DECISION-001/002/003: múltiplos Owners, saída/remoção do último Owner e autoridades de gestão de membros.
-- DECISION-024: aprovação visual dos frames usados pela ficha.
-- DECISION-036: representação e retenção do conteúdo exato da versão de template.
+- DECISION-024: resolvida para os designs existentes; novos estados/capacidades exigem aprovação própria.
+- DECISION-036: política conceitual resolvida; implementação de retenção e integridade fica no RQ de dados.
+- DECISION-057: estratégia híbrida aprovada; agregados concretos e validações ainda dependem do RQ.
 - DECISION-026: campo Objetivo em conflito entre fonte mecânica e comentário de remoção.
 - DECISION-030: sincronização offline depois de revogação.
 - DECISION-004/005: acesso, restauração e estado de links enquanto a ficha está TRASHED.

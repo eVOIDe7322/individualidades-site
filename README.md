@@ -6,7 +6,7 @@ Direção visual e UX: [Core Platform / App Shell](docs/CORE_UX_DESIGN_ARCHITECT
 
 Plataforma web multi-RPG, inicialmente com suporte oficial a Individualidades, para criar fichas a partir de templates versionados de cada sistema, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
 
-**Fase atual: especificação de acesso pronta para implementação.** RQ-004 bootstrap continua em REVIEW, sem commit/merge. RQ-003 está READY FOR IMPLEMENTATION após aprovações explícitas de auditoria, UX desktop Auth 10–19 e contrato de erro/recuperação. A implementação deve seguir o escopo e os limites de viewport do [RQ-003](docs/rq/RQ-003-controlled-access.md); o [roadmap](docs/ROADMAP.md) registra a sequência.
+**Fase atual: bootstrap multi-RPG revisado e acesso em implementação local.** RQ-004 foi implementado e revalidado; permanece em REVIEW. RQ-003 está IN PROGRESS: os gates locais de banco/RLS, Auth/Edge, revogação Google e alerta de retenção passaram; restam requisitos operacionais hospedados que dependem de projeto e identidade de operador configurados. Nenhum projeto remoto foi alterado. Consulte o [RQ-003](docs/rq/RQ-003-controlled-access.md), o [registro de acesso](docs/core/ACCESS_READINESS.md) e o [roadmap](docs/ROADMAP.md).
 
 Entrega atual: [relatório de fundação com cobertura, pendências e validações](docs/FOUNDATION_REPORT.md).
 

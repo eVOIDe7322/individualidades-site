@@ -46,7 +46,7 @@ O futuro pipeline de release deve executar, no mínimo:
 5. criação do artefato uma vez, com origem rastreada a commit e versões; deploy apenas após gate/review definidos em RQ/ADR;
 6. pós-deploy: smoke apropriado sem mutação destrutiva, verificação de versão/saúde e registro de resultado.
 
-Nenhum comando deve declarar sucesso sem verificar sua responsabilidade. Scripts planejados no BOOTSTRAP_PLAN só passam a existir quando implementados e exercitados; não documentar CI como existente antes disso. Em fase documental atual, somente `pnpm check` e `pnpm check:docs` estão implementados, e apenas verificam documentação.
+Nenhum comando deve declarar sucesso sem verificar sua responsabilidade. Scripts planejados no BOOTSTRAP_PLAN só passam a existir quando implementados e exercitados; não documentar CI como existente antes disso. No bootstrap, `pnpm check` verificava a fundação técnica; na execução atual de RQ-003, `pnpm check`, `pnpm test:e2e`, `pnpm test:edge` e os testes locais de Auth/DB também estão implementados e exercitados. Essas verificações não autorizam deploy nem provam comportamento hospedado.
 
 ## Banco e migrations
 

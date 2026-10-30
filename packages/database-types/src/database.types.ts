@@ -30,7 +30,21 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "admin_record_invitation_sent":
+{ Args: { "allowlist_id": string,"reason": string }; Returns: undefined
+                           },
+"admin_set_account_state":
+{ Args: { "reason": string,"state": string,"target_user_id": string }; Returns: undefined
+                           },
+"admin_set_email_authorization":
+{ Args: { "allowed": boolean,"email": string,"reason": string }; Returns: string
+                           },
+"current_user_access":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"current_user_is_system_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
           }
           Enums: {
             [_ in never]: never

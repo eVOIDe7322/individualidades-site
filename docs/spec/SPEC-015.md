@@ -4,7 +4,11 @@ Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/A
 
 Mapear Core e dados específicos separadamente; comparar opções sem selecionar armazenamento. Não criar sheets.strength/power/quirk nem sheets.data irrestrito. Justificar dados consultáveis, relações, validação e migrations antes de SQL.
 
-Status: DRAFT — registro conceitual atualizado; nenhuma tabela, campo SQL ou política de banco aprovada.
+Status: DRAFT para o modelo de dados geral; o subconjunto de acesso RQ-003 tem schema físico implementado em branch.
+
+### Subconjunto implementado pelo RQ-003 — 2026-10-27
+
+O escopo de acesso controlado adotou três tabelas privadas: `app_private.authorized_emails`, `account_access` e `access_audit_events`. As duas primeiras têm grants SELECT limitados ao `supabase_auth_admin`; nenhuma tabela de auditoria é acessível via Data API. A retenção usa `expires_at` e pg_cron; os eventos administrativos são transacionais para mutações no mesmo banco. A especificação completa do Core continua DRAFT; esta escolha não define persistência de Sheet/conteúdo nem decisão geral JSONB/relacional. SQL e evidências locais em [ACCESS_READINESS](../core/ACCESS_READINESS.md#implementação-rq-003--registro-de-execução--2026-10-27).
 
 ## Objetivo
 

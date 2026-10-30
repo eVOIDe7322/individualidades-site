@@ -161,6 +161,7 @@ Fonte: mudança explícita de produto, itens 1–42, em SOURCES. Estes IDs compl
 | CORE-SYSTEM-001 | Core Platform separado dos módulos de RPG; Core não importa um módulo específico. Individualidades é o primeiro módulo oficial. | Itens 1–3, 11, 16 |
 | CORE-SYSTEM-002 | Registry inicial contém metadados essenciais; renderers e validadores específicos são ligados pela composição, sem engine universal ou plugins externos. | Itens 13–15, 39 |
 | CORE-SHEET-007 | Sheet é genérica; preserva system_id/template_id/template_version do mesmo sistema e usa tipo definido pelo módulo. Character só existe como conceito específico. | Itens 4–5, 34 |
+| CORE-SHEET-008 | Para Individualidades com `sheet_type = character`, a composição inicializa o nome do personagem com o nome informado para a Sheet; após criação, os dois nomes são independentes. Outros tipos seguem inicialização definida pelo módulo. | DECISION-061 (2026-10-27) |
 | CORE-TEMPLATE-005 | Cada Template pertence a um RpgSystem; versões pertencem ao Template. Core governa origem; módulo define estrutura interna. | Itens 5–6, 29 |
 | CORE-CONTENT-006 | Conteúdo oficial tem sistema/tipo/versão; conteúdo privado tem criador/sistema/tipo. Não há enum global de todos os tipos. | Itens 7–8, 28 |
 | CORE-CONTENT-007 | Inserção exige sistema consistente e cria SheetContentSnapshot; leitura da Sheet nunca concede acesso à biblioteca privada de origem. | Itens 8–9 |

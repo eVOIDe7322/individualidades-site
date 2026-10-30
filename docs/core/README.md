@@ -18,4 +18,6 @@ Permissões consultam conta/allowlist e vínculo/concessão da ficha; escolher R
 
 Entradas: [Produto](../PRODUCT.md), [domínio](../DOMAIN_MODEL.md), [regras e aliases](../BUSINESS_RULES.md), [permissões](../PERMISSIONS.md), [dados](../DATA_MODEL.md), [versionamento](../VERSIONING.md), [sincronização](../spec/SPEC-013.md). O livro de Individualidades não é fonte mecânica do Core.
 
+Operação de acesso RQ-003: [prontidão](ACCESS_READINESS.md), [runbook local](ACCESS_OPERATOR_RUNBOOK.md) e [desenho de operação hospedada](ACCESS_OPERATIONS.md).
+
 Design próprio em revisão: [Core UX Design Architecture](../CORE_UX_DESIGN_ARCHITECTURE.md), com página separada no Penpot e [comentários formais Core](PENPOT_NOTES.md). Ficha de Individualidades preservada e demonstrada dentro do Editor Shell; nenhuma funcionalidade final nesta etapa.

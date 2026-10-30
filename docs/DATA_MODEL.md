@@ -2,7 +2,7 @@
 
 Scope: CROSS-CUTTING. Metadados e autorização de Sheet pertencem ao Core; dados de RPG pertencem ao respectivo módulo. system_id identifica escopo de domínio e nunca concede acesso. ADR-018 não escolhe a estratégia física.
 
-Status: **DRAFT; nenhum esquema de tabelas, coluna ou enum está aprovado ou implementado.** Esta página registra conceitos e invariantes antes da escolha de armazenamento.
+Status: **DRAFT; nenhum esquema de produto está aprovado ou implementado.** DECISION-057 seleciona a estratégia arquitetural híbrida, mas campos, tabelas, colunas, tipos, constraints, políticas e migrations continuam dependentes de RQ.
 
 ## Ordem de modelagem
 
@@ -134,15 +134,15 @@ RpgSystem 1:N Template; Template 1:N TemplateVersion; uma Sheet referencia uma v
 
 Metadados candidatos de Sheet são id, system_id, template_id, template_version, name, status e tempos de criação/alteração. Não são nomes/tipos SQL aprovados. Nome de exibição pode ser genérico; nível/campanha/sete atributos/PI/PT não são colunas do Core. O módulo define sheet_type e o conteúdo interno. Relações/constraints devem impedir vínculo cruzado de sistema, inclusive update de linha nova, cópia de snapshot e consulta por identificador forjado. Formato de IDs, imutabilidade física e constraints serão definidos no RQ de dados.
 
-## Alternativas de persistência específica — DECISION-057
+## Estratégia de persistência específica — DECISION-057
 
-| Opção a avaliar | Benefícios | Custos e prova necessária |
+| Alternativa comparada | Benefícios | Custos e prova necessária |
 | --- | --- | --- |
 | Tabelas relacionais por módulo/agregado, ligadas à Sheet | Tipagem, relações e consultas explícitas; migrations locais ao sistema | Mais joins/objetos; demonstrar transação de revisão e cobertura RLS/grants sem duplicar mecanismo central |
 | Envelope versionado e payload JSONB com schema específico rigoroso | Evolução localizada e registro de snapshots | Validação confiável, consultas e relações precisam ser demonstradas; JSONB irrestrito para toda a ficha não é aprovado |
 | Híbrido: metadados/relações/dados consultáveis estruturados e JSONB apenas onde justificado | Pode equilibrar integridade, evolução e snapshots | Definir fonte única de cada valor, atomicidade e migração; evitar duplicação divergente entre coluna e payload |
 
-Nenhuma opção é selecionada. Não criar uma tabela universal com todas as mecânicas nem uma tabela por campo. A escolha exige consultas concretas, relações relevantes, validação server-side, custos de RLS, histórico, offline e plano de migrations. Dados importantes continuam tipados, validáveis e consultáveis; acesso central protege todas as formas físicas.
+DECISION-057 seleciona a abordagem híbrida. A escolha concreta de cada agregado continua exigindo consultas, relações relevantes, validação server-side, custos de RLS, histórico, offline e plano de migrations. Não criar uma tabela universal com todas as mecânicas nem uma tabela por campo. Dados importantes continuam tipados, validáveis e consultáveis; acesso central protege todas as formas físicas. Payload JSON só pode representar subestruturas coesas com schema/versionamento estritos e uma fonte única por valor.
 
 Sistema não é tenant/autorização por si só. RLS deve aplicar conta/allowlist e membership/concessão da Sheet ou owner_id da biblioteca, além de integridade de sistema. JOIN de histórico/snapshot não pode expor origem privada ou conteúdo de outro sistema. Nenhum schema, migration, reset ou tipo gerado foi alterado nesta adaptação.
 

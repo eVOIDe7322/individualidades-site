@@ -4,7 +4,7 @@ Scope: CORE. Classificação documental de 2026-10-26 conforme ADR-018; históri
 
 ## Status
 
-**READY FOR IMPLEMENTATION — 2026-10-27.** O usuário aprovou a semântica de auditoria, matriz administrativa, contrato público de erro/recuperação (CORE-AUTH-006) e visual Auth 10–19 somente para desktop 1440×960. Callback Google autorizado/negado e dois ordenamentos da concorrência passaram em fixture LOCAL descartável; a evidência continua limitada à barreira/mutex candidata e deve ser revalidada contra o schema implementado. Grants, credencial operacional concreta, scheduler, schema/migration e testes finais são critérios da execução deste RQ. Não aplicar fixtures ao schema do produto.
+**IN PROGRESS — 2026-10-27; gates locais fechados.** Semântica de auditoria, matriz administrativa, contrato público de erro/recuperação e visual Auth 10–19 (somente desktop 1440×960) estão aprovados. Schema/migrations, reset local, tipos gerados, pgTAP (47/47), integração Auth/Edge (9/9), Data API com JWT Google após revogação (6 checks) e alerta sintético Discord (HTTP 204) estão registrados em [ACCESS_READINESS](../core/ACCESS_READINESS.md). Restam apenas requisitos operacionais de hospedagem — identidade individual do operador e webhook em projeto real — que dependem de project-ref e autorização específicos. Não aplicar ao remoto.
 
 ## Context
 
@@ -41,7 +41,7 @@ ADR-004 e ADR-013 conforme aplicabilidade documentada em SPEC-004/014. Nenhuma d
 
 Na captura inicial não havia design de login: a fonte existente era a ficha de Individualidades. O usuário autorizou depois a criação do Core. A página separada CORE PLATFORM / APP SHELL (ef0556d9-3493-80a9-8008-d9db5e373f65) contém login, acesso não autorizado e recuperação. Frames Auth 10–19 estão aprovados visualmente somente para desktop 1440×960; limites e registro do aceite de 10–13 em [comentários próprios](../core/PENPOT_NOTES.md). [Relatório](../CORE_UX_DESIGN_ARCHITECTURE.md), [inventário de frames](../sources/core-platform-design-architecture-2026-10-26.json).
 
-Os 180 comentários de Individualidades permanecem históricos e não substituem essas fontes Core. Os estados Auth 10–19 têm aprovação visual restrita ao viewport desktop 1440×960. Acessibilidade, teclado, outros viewports e integração não estão incluídos nessa aprovação. PENPOT-193/194 continuam pendentes quanto ao contrato comportamental de erros/recuperação; não há aceite de cópia além das regras de privacidade já fechadas.
+Os 180 comentários de Individualidades permanecem históricos e não substituem essas fontes Core. Os estados Auth 10–19 têm aprovação visual restrita ao viewport desktop 1440×960. Acessibilidade, teclado, outros viewports e integração não estão incluídos nessa aprovação. O contrato comportamental PENPOT-193/194 foi aprovado em 2026-10-27; não há aceite de cópia além das regras de privacidade já fechadas.
 
 ## Scope
 
@@ -146,4 +146,4 @@ Ready: aceite semântico, visual desktop e contrato de erro/recuperação regist
 
 [ACCESS_READINESS](../core/ACCESS_READINESS.md) consolida gates, dicionário semântico, contrato UX, resultados Google e ensaios restantes. Na revisão de prontidão de 2026-10-26, os frames base Auth 10–13 e outros viewports ainda aguardavam aprovação; em 2026-10-27, 10–19 foram aprovados visualmente somente para desktop 1440×960. PENPOT-193/194 continuam definindo limites comportamentais de erro/recuperação. Auditoria semântica do RQ-003 foi aprovada em 2026-10-27; isso não fecha auditoria de ficha/infraestrutura nem define schema físico. A evidência Google negativa e concorrente não cobre schema final ou operações protegidas com JWT Google após revogação.
 
-Em 2026-10-27, o usuário aprovou semântica de auditoria/matriz administrativa, visual Auth 10–13 em desktop 1440×960 e contrato público de erro/recuperação. Registros em [ACCESS_READINESS](../core/ACCESS_READINESS.md), [PENPOT_NOTES](../core/PENPOT_NOTES.md), [DECISION-013](../OPEN_DECISIONS.md) e [SPEC-006](../spec/SPEC-006.md). RQ-003 está READY FOR IMPLEMENTATION; não ampliar o aceite visual para outros viewports.
+Em 2026-10-27, o usuário aprovou semântica de auditoria/matriz administrativa, visual Auth 10–19 em desktop 1440×960 e contrato público de erro/recuperação. O estado de execução substitui o status anterior READY e está registrado em [ACCESS_READINESS](../core/ACCESS_READINESS.md). Integração local também comprova que JWT antigo de conta DISABLED não passa na checagem atual e que refresh não emite sessão; não ampliar o aceite visual para outros viewports.

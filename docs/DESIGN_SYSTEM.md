@@ -1,6 +1,6 @@
 # Design System e estado do Penpot
 
-Separação arquitetural de 2026-10-26: o inventário legado abaixo é RPG System: Individualidades / Sheet UI: Character Sheet. Na tarefa posterior de Design Architecture foi criada a página separada **CORE PLATFORM / APP SHELL** (ef0556d9-3493-80a9-8008-d9db5e373f65), com 50 boards REVIEW, incluindo login/recuperação, Foundations, componentes, Drive, editor e Admin. [Relatório e acesso ao Core](CORE_UX_DESIGN_ARCHITECTURE.md), [comentários Core](core/PENPOT_NOTES.md) e [inventário](sources/core-platform-design-architecture-2026-10-26.json). As páginas anteriores foram preservadas. Os novos designs continuam em revisão, sem baseline aprovada.
+Separação arquitetural de 2026-10-26: o inventário legado abaixo é RPG System: Individualidades / Sheet UI: Character Sheet. Na tarefa posterior de Design Architecture foi criada a página separada **CORE PLATFORM / APP SHELL** (ef0556d9-3493-80a9-8008-d9db5e373f65), com 56 boards Core, incluindo login/recuperação, Foundations, componentes, Drive, editor e Admin. O usuário aprovou em 2026-10-27 as propostas visuais existentes do Core e das fichas de Individualidades, dentro dos viewports registrados em DECISION-015/016. [Relatório e acesso ao Core](CORE_UX_DESIGN_ARCHITECTURE.md), [comentários Core](core/PENPOT_NOTES.md) e [inventário](sources/core-platform-design-architecture-2026-10-26.json). As páginas anteriores foram preservadas. A aprovação visual não estabelece baseline nem aprova operação de backend.
 
 Fonte visual: [Penpot Individualidades](https://design.penpot.app/#/workspace?team-id=8af72ccb-2daf-802c-8008-d373475639b9&file-id=db879e1e-2a0e-810a-8008-d4337802dd47&page-id=ebd0af5f-910d-80f4-8008-d45c69a7c160&layout=layers).
 Arquivo “Novo arquivo 2”; página conectada “04 — Experiments”. Captura em 2026-10-23, sem mutações.
@@ -28,9 +28,9 @@ Inventário completo com IDs em [JSON de páginas](sources/penpot-pages-2026-10-
 ## Entrega futura da SPEC-017
 
 Extrair tokens, famílias/pesos/fontes licenciadas, cores, espaçamento, grids, bordas, estados, inputs, ícones/assets, componentes e breakpoints. Registrar token → node → CSS variable → componente React → teste visual.
-Cada referência deve ter aprovação explícita, file/page/node, estado, viewport, densidade, fonte/carregamento e screenshot. Baselines determinísticas sem rede/dados voláteis; tolerância justificada por diferença, não aumentada para esconder regressão.
+Cada referência aprovada deve ter file/page/node, estado, viewport, densidade, fonte/carregamento e screenshot. Baselines determinísticas sem rede/dados voláteis; tolerância justificada por diferença, não aumentada para esconder regressão. A aprovação visual atual está registrada em DECISION-024; a baseline ainda não está pronta.
 Radix para comportamento acessível, CSS Modules para componente, CSS Variables para tokens. Sem fontes/cores inventadas ou tema pronto.
-Responsividade, viewports, formulário contextual de condição e catálogo funcional de Estilos permanecem pendentes. Não há extração completa de tokens nem screenshots oficiais aprovados nesta fase.
+Responsividade e viewports do Core foram aprovados para o escopo atual em DECISION-015/016; mobile completo continua fora do escopo visual. Formulário contextual de condição e catálogo funcional de Estilos permanecem pendentes. A extração completa de tokens e screenshots oficiais de baseline ainda não foram concluídas.
 
 ## Verificação MCP somente leitura — 2026-10-24
 

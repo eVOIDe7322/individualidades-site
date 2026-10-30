@@ -6,13 +6,14 @@ Todas as SPECs permanecem em **DRAFT** em nível geral; maturidade parcial de um
 
 ## Estado atual
 
-- RQ-001 de fundação documental está concluído. RQ-002 de bootstrap técnico foi integrado em `main` (`9b83dcc`); este worktree documental continua sem runtime executável. Ver [índice de RQs](../rq/README.md) e [plano de bootstrap](../BOOTSTRAP_PLAN.md).
+- RQ-001 de fundação documental e RQ-002 de bootstrap técnico estão concluídos; RQ-002 foi integrado em `main` (`9b83dcc`). O runtime atual foi adequado ao contrato multi-RPG no [RQ-004](../rq/RQ-004-multi-rpg-bootstrap.md), tecnicamente implementado e revalidado, ainda em revisão. Ver [índice de RQs](../rq/README.md) e [plano de bootstrap](../BOOTSTRAP_PLAN.md).
 - SPEC-011 mapeia capítulos 1–10 por lotes, com limites de cobertura e fontes em [book/README](../book/README.md). Isso não valida todo item de catálogo nem fecha automação mecânica para qualquer RQ.
 - SPEC-015 contém mapa conceitual de dados e identificadores/relações; modelo físico, tabelas e políticas continuam fora de escopo até o RQ afetado fechar gates.
 - SPEC-016 define critérios de seleção de fronteiras, sem endpoints de produto. SPEC-017 continua bloqueada para UI final por aprovação de frames/viewports; SPEC-018/019 são critérios planejados, não suites ou pipeline executáveis neste worktree.
-- EPIC-ACCESS é a próxima capacidade candidata, não um RQ READY: DECISION-018/019 foram resolvidas; permanecem evidências técnicas locais e o recorte pertinente de SPEC-004/006. SPEC-004 registra probes parciais de email/senha e bootstrap de primeiro admin; OAuth, recuperação/revogação administrativa, verificação de operador/projeto e controles de sessão/estado seguem pendentes. [ROADMAP](../ROADMAP.md#gate-detalhado-do-próximo-rq-candidato).
+- RQ-003 de acesso controlado está IN PROGRESS na branch `rq/003-controlled-access`. Seus gates locais estão fechados: schema/migrations, pgTAP 47/47, integração Auth/Edge 9/9, Data API com JWT Google após revogação (6 verificações) e alerta sintético Discord HTTP 204. Permanecem requisitos operacionais hospedados: identidade individual de operador, project-ref configurado e webhook no projeto real; nenhum projeto remoto foi alterado. Ver [RQ-003](../rq/RQ-003-controlled-access.md), [ACCESS_READINESS](../core/ACCESS_READINESS.md) e [ROADMAP](../ROADMAP.md).
+- O próximo recorte candidato de especificação é a criação de uma Sheet a partir de Template oficial. A proposta e seus gates estão em [SHEET_CREATION_READINESS](../core/SHEET_CREATION_READINESS.md); ainda não é RQ READY nem autorização de implementação.
 
-Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 → 006 → 007/009/010 → 012 → 013/014 → 015 → 016; 017 e 018 amadurecem junto às capacidades; 019 fecha reprodução/deploy. Implementação só exige subconjunto suficientemente fechado da capacidade, não todas as páginas do livro.
+Sequência de especificação recomendada: 001 → 002 + lotes pertinentes de 011 → 003 → 004/005/008 → 006 → 007/009/010 → 012 → 013/014 → 015 → 016; 017 e 018 amadurecem junto às capacidades; 019 fecha reprodução/deploy. RQ-004 já executou o bootstrap multi-RPG. RQ-003 segue em implementação local e sua pendência hospedada não autoriza operação remota. Implementação de produto só exige subconjunto suficientemente fechado e aprovado da capacidade, não todas as páginas do livro.
 
 | ID | Nome | Dependências | Critério de conclusão |
 | --- | --- | --- | --- |
@@ -44,10 +45,10 @@ Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 
 | --- | --- | --- |
 | 1 | SPEC-001/002/003: vocabulário, Sheet, RpgSystem, matriz de fronteiras | CROSS-CUTTING; direção aprovada por ADR-018, funcionalidades DRAFT |
 | 2 | SPEC-005/008/009/010/012: proveniência por sistema e isolamento de conteúdo | Core + estrutura específica; sem payload/tabela inventados |
-| 3 | SPEC-014/015/016: integridade cruzada, opções de armazenamento e validação confiável | DECISION-057/058 antes da persistência específica; nada de SQL agora |
-| 4 | Revisar RQ técnico e executar bootstrap AI First adequado à base existente | Sem funcionalidade final; checks de imports/runtimes/contratos conforme RQ READY |
-| 5 | SPEC-004/006/007/013: acesso, colaboração e sincronização genéricos | CORE; gates anteriores continuam por capacidade |
+| 3 | SPEC-014/015/016: integridade cruzada, agregados e validação confiável | DECISION-057 seleciona estratégia híbrida; DECISION-058 e RQ ainda fecham compatibilidade/campos/SQL |
+| 4 | RQ-004: bootstrap AI First multi-RPG adequado à base existente | Tecnicamente implementado e revalidado; revisão registrada no RQ |
+| 5 | RQ-003 / SPEC-004/006: acesso controlado | CORE; gates LOCAL fechados; requisitos operacionais hospedados aguardam ambiente e identidade de operador |
 | 6 | SPEC-011 + partes específicas de SPEC-003/009/017: primeiro módulo Individualidades | Livro/Penpot apenas do módulo; CALCs e visual aprovados por capacidade |
 | Contínua | SPEC-017/018/019: shell visual separado, validação e reprodução | Sem baseline ou pipeline multi-RPG alegados como concluídos |
 
-Não iniciar novo RPG ou engine para comprovar extensibilidade. A arquitetura permite acrescentá-lo depois sem alterar o domínio de Individualidades. RQ-003 permanece CORE, DRAFT e condicionado aos seus gates; o próximo passo imediato é adequação de bootstrap, não login/ficha funcional.
+Não iniciar novo RPG ou engine para comprovar extensibilidade. A arquitetura permite acrescentá-lo depois sem alterar o domínio de Individualidades. O próximo RQ de produto deve vir de SPECs com recorte suficiente e decisão explícita; não ampliar o RQ-003 a hospedagem sem ambiente configurado nem iniciar funcionalidade de ficha antes de fechar as decisões aplicáveis de Sheet, Template e permissões.

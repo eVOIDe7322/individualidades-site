@@ -3,6 +3,9 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
+  // Read the shared root .env; only VITE_* values are exposed to browser code.
+  envDir: "../..",
+  server: { host: "127.0.0.1" },
   build: { sourcemap: false },
   test: {
     environment: "jsdom",

@@ -1,5 +1,7 @@
 # Edge Functions
 
-Sem endpoints nesta fase. Operações com secrets/serviços pagos/autorização privilegiada serão implementadas com contratos compartilhados e testes de integração locais.
+`admin-invite` is the controlled email/password invitation path for RQ-003. It validates the caller through Auth and the persisted System Admin RPC, authorizes the normalized email through the same admin RPC, sends the invitation with the server-only service key, and records a confirmed invitation operation. Failures return a generic message; provider details, account lookup results, tokens, and credentials never reach the browser.
 
-Operações Core aplicam identidade/allowlist/membership/revisão; composição de servidor seleciona validador específico por sistema/versão confiáveis. Não permitir que módulo substitua a autorização central; não importar renderer/React. Demonstrar resolução de imports core/systems no runtime no RQ técnico pertinente.
+Allowlist mutation and Auth email delivery span two services and are not a distributed transaction. If delivery or its audit confirmation fails after allowlisting, an administrator must inspect the account and audit state before retrying. Supabase Auth rejects invitations for an existing confirmed account; this endpoint does not call public signup and does not deliberately create a second account.
+
+Core operations must apply identity, current allowlist, membership, and revision checks. Server composition selects a system-specific validator using trusted Sheet/system version metadata. RPG modules cannot replace central authorization or import renderer/React code into Edge Functions.

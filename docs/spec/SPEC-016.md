@@ -6,6 +6,10 @@ Comandos genéricos e payloads específicos ficam em contracts/core e contracts/
 
 Status: DRAFT — limites arquiteturais registrados; contratos e endpoints só serão definidos por RQ com domínio fechado.
 
+### Endpoint do RQ-003 — 2026-10-27
+
+`supabase/functions/admin-invite` é a primeira operação privilegiada do Core. Ela recebe JWT do chamador, valida a identidade via Auth e o papel persistido por RPC, atualiza allowlist pelo RPC administrativo e usa a service key somente no Edge Runtime para `inviteUserByEmail`. Após sucesso do provedor registra o evento por RPC sob a identidade System Admin. A mutação da allowlist, envio externo e evento posterior não formam transação distribuída; falha exige inspeção antes de repetir. Request inválido/sem papel/erro de Auth/provedor retorna mensagem genérica. Ver [código](../../supabase/functions/admin-invite/index.ts) e [registro](../core/ACCESS_READINESS.md#implementação-rq-003--registro-de-execução--2026-10-27).
+
 ## Objetivo
 
 Definir qual camada é responsável por ler/escrever dados, validar contratos, autorizar operações e interagir com serviços privilegiados. Evitar lógica de autorização apenas no browser, contratos duplicados e uma API Node separada sem necessidade.

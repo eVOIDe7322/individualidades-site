@@ -1,8 +1,8 @@
 # Backend Supabase — instruções
 
-Leia ../AGENTS.md, PERMISSIONS, SECURITY, VERSIONING e DATA_MODEL antes de implementar. Há configuração e stack Supabase LOCAL vazias; não há schema de produto nem projeto remoto vinculado. Não conectar produção por conveniência.
+Leia ../AGENTS.md, PERMISSIONS, SECURITY, VERSIONING e DATA_MODEL antes de implementar. A branch de RQ-003 possui schema Core de acesso no estado declarativo e migrations; não há tabelas de Sheet/mecânicas RPG nem project-ref remoto vinculado. Não conectar produção por conveniência.
 
-## Bootstrap técnico atual e workflow futuro
+## Histórico do bootstrap técnico e workflow atual
 
 1. No bootstrap técnico, manter apenas config/serviços locais vazios; sem SQL de produto, Auth, policies, link ou secret.
 2. Para qualquer RQ de banco posterior, fechar domínio, regras, matriz de permissões e versão do RQ afetado.

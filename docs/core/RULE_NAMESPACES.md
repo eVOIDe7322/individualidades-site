@@ -24,6 +24,7 @@ ADR-018 separa regras Core e regras de módulo. Os IDs canônicos abaixo identif
 | CORE-SHEET-004 | CHAR-004 em [BUSINESS_RULES](../BUSINESS_RULES.md) |
 | CORE-SHEET-005 | CHAR-005 em [BUSINESS_RULES](../BUSINESS_RULES.md) |
 | CORE-SHEET-006 | CHAR-006 em [BUSINESS_RULES](../BUSINESS_RULES.md) |
+| CORE-SHEET-008 | Regra nova em [BUSINESS_RULES](../BUSINESS_RULES.md); inicialização de nome específica do módulo, sem alias histórico |
 | CORE-SHARE-001 | SHARE-001 em [BUSINESS_RULES](../BUSINESS_RULES.md) |
 | CORE-SHARE-002 | SHARE-002 em [BUSINESS_RULES](../BUSINESS_RULES.md) |
 | CORE-SHARE-003 | SHARE-003 em [BUSINESS_RULES](../BUSINESS_RULES.md) |

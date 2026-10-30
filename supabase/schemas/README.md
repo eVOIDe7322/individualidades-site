@@ -1,5 +1,7 @@
 # Estado declarativo
 
-Sem tabelas de produto nesta fase. Após SPEC-015, organizar por domínio e ordenar dependências explicitamente em config.toml. Gerar migration revisada pelo fluxo da engine escolhida; nunca só editar histórico.
+`access.sql` contém apenas o subconjunto Core do RQ-003: allowlist, estado/capacidades de acesso, auditoria, hooks, RPCs e retenção. As tabelas permanecem no schema privado `app_private`; nenhuma tabela Sheet ou mecânica de RPG está implementada.
 
-Organização física Core/sistemas e estratégia dos dados específicos aguardam DATA_MODEL/DECISION-057 e RQ de dados. Não criar schema SQL por RPG nem colunas/tabelas universais por inferência da árvore de domínio.
+Para mudanças, edite o estado atual em `schemas/`, gere e revise migrations pelo fluxo pg-delta, faça reset somente LOCAL, compare novamente o estado declarativo e execute pgTAP. O histórico fica em `migrations/`; não altere migrations antigas para esconder uma evolução.
+
+Organização física Core/sistemas de ficha e estratégia dos dados específicos aguardam DATA_MODEL/DECISION-057 e RQs de dados. Não criar schema SQL por RPG nem colunas/tabelas universais por inferência da árvore de domínio.
