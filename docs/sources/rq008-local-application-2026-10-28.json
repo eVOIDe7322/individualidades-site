@@ -1,0 +1,21 @@
+{
+  "rq": "RQ-008",
+  "environment": "LOCAL",
+  "migration": "20261028233438_official_ability_publication.sql",
+  "before": {
+    "users": 1,
+    "sheets": 1,
+    "vault": 1,
+    "systemAdmins": 0
+  },
+  "after": {
+    "users": 1,
+    "sheets": 1,
+    "vault": 1,
+    "systemAdmins": 0
+  },
+  "reset": false,
+  "remoteChanges": false,
+  "roleGrantsPerformed": false,
+  "basicAbilities": 18
+}

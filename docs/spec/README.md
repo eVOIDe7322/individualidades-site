@@ -9,7 +9,7 @@ Todas as SPECs permanecem em **DRAFT** em nível geral; maturidade parcial de um
 - RQ-001 de fundação documental está concluído. RQ-002 de bootstrap técnico foi integrado em `main` (`9b83dcc`); este worktree documental continua sem runtime executável. Ver [índice de RQs](../rq/README.md) e [plano de bootstrap](../BOOTSTRAP_PLAN.md).
 - SPEC-011 mapeia capítulos 1–10 por lotes, com limites de cobertura e fontes em [book/README](../book/README.md). Isso não valida todo item de catálogo nem fecha automação mecânica para qualquer RQ.
 - SPEC-015 contém mapa conceitual de dados e identificadores/relações; modelo físico, tabelas e políticas continuam fora de escopo até o RQ afetado fechar gates.
-- SPEC-016 define critérios de seleção de fronteiras, sem endpoints de produto. SPEC-017 continua bloqueada para UI final por aprovação de frames/viewports; SPEC-018/019 são critérios planejados, não suites ou pipeline executáveis neste worktree.
+- SPEC-016 define critérios de seleção de fronteiras, sem endpoints de produto. As propostas visuais atuais de Core e Individualidades estão aprovadas em DECISION-024; SPEC-017 ainda precisa de handoff de tokens, acessibilidade e referência determinística. SPEC-018/019 são critérios planejados, não suites ou pipeline executáveis neste worktree.
 - EPIC-ACCESS é a próxima capacidade candidata, não um RQ READY: DECISION-018/019 foram resolvidas; permanecem evidências técnicas locais e o recorte pertinente de SPEC-004/006. SPEC-004 registra probes parciais de email/senha e bootstrap de primeiro admin; OAuth, recuperação/revogação administrativa, verificação de operador/projeto e controles de sessão/estado seguem pendentes. [ROADMAP](../ROADMAP.md#gate-detalhado-do-próximo-rq-candidato).
 
 Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 → 006 → 007/009/010 → 012 → 013/014 → 015 → 016; 017 e 018 amadurecem junto às capacidades; 019 fecha reprodução/deploy. Implementação só exige subconjunto suficientemente fechado da capacidade, não todas as páginas do livro.
@@ -44,10 +44,12 @@ Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 
 | --- | --- | --- |
 | 1 | SPEC-001/002/003: vocabulário, Sheet, RpgSystem, matriz de fronteiras | CROSS-CUTTING; direção aprovada por ADR-018, funcionalidades DRAFT |
 | 2 | SPEC-005/008/009/010/012: proveniência por sistema e isolamento de conteúdo | Core + estrutura específica; sem payload/tabela inventados |
-| 3 | SPEC-014/015/016: integridade cruzada, opções de armazenamento e validação confiável | DECISION-057/058 antes da persistência específica; nada de SQL agora |
+| 3 | SPEC-014/015/016: integridade cruzada, agregados e validação confiável | DECISION-057 seleciona estratégia híbrida; DECISION-058 e o RQ fecham compatibilidade/campos/SQL |
 | 4 | Revisar RQ técnico e executar bootstrap AI First adequado à base existente | Sem funcionalidade final; checks de imports/runtimes/contratos conforme RQ READY |
 | 5 | SPEC-004/006/007/013: acesso, colaboração e sincronização genéricos | CORE; gates anteriores continuam por capacidade |
 | 6 | SPEC-011 + partes específicas de SPEC-003/009/017: primeiro módulo Individualidades | Livro/Penpot apenas do módulo; CALCs e visual aprovados por capacidade |
 | Contínua | SPEC-017/018/019: shell visual separado, validação e reprodução | Sem baseline ou pipeline multi-RPG alegados como concluídos |
 
-Não iniciar novo RPG ou engine para comprovar extensibilidade. A arquitetura permite acrescentá-lo depois sem alterar o domínio de Individualidades. RQ-003 permanece CORE, DRAFT e condicionado aos seus gates; o próximo passo imediato é adequação de bootstrap, não login/ficha funcional.
+Não iniciar novo RPG ou engine para comprovar extensibilidade. RQ-004 executou o bootstrap multi-RPG. RQ-003 segue no fluxo de acesso. RQ-005 alcançou READY para criação por Template em 2026-10-28; [contrato](../core/SHEET_CREATION_CONTRACT.md), DECISION-063 e fonte atual fecham o recorte. A execução começa no domínio/contratos e depende de integrar RQ-003 para persistência e UI.
+
+Execução em 2026-10-28: RQ-005 IN PROGRESS com domínio/contratos e CALC-122 implementados e base de acesso incorporada por snapshot. Persistência, RLS, operação idempotente e UI de criação ainda não foram implementados.

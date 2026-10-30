@@ -116,3 +116,53 @@ Em 2026-10-27, o usuário aprovou o contrato comportamental mínimo de erro/recu
 ## Registro de aprovação visual — frames Auth 10–13
 
 Em resposta explícita de 2026-10-27, o usuário aprovou visualmente os boards base **10 / Login**, **11 / Acesso não autorizado**, **12 / Recuperação** e **13 / Recuperação enviada**, somente em desktop 1440×960. IDs dos boards: `ef0556d9-3493-80a9-8008-d9dc871280c0`, `ef0556d9-3493-80a9-8008-d9dc885282ca`, `ef0556d9-3493-80a9-8008-d9dc8923a912` e `ef0556d9-3493-80a9-8008-d9dc89fa000e`. O aceite é visual e restrito ao viewport; não altera comentários comportamentais existentes nem aprova acessibilidade, teclado, tablet/mobile ou implementação. O comentário vivo não foi adicionado nesta sessão porque o plugin Penpot informou que a aba estava suspensa; esta aprovação está registrada aqui e em ACCESS_READINESS, sem inventar um número PENPOT.
+
+## PENPOT-196
+
+- Board: `30 / Drive / Nova ficha / APPROVED · visual desktop 1440×960` — `ef0556d9-3493-80a9-8008-d9dd92a63566`.
+- Estado: thread aberta; comentário inicial de aprovação desktop seguido por complemento de aprovação ampla.
+
+> Comentário inicial: usuário aprovou o visual desktop em 1440×960; exemplo não é default e o aceite inicial não cobria interação/responsividade.
+
+> Complemento em 2026-10-27: confirmação ampla posterior aprova o visual deste frame e a estratégia de viewports registrada em DECISION-015/016. A aprovação é visual; não transforma dados demonstrativos em defaults nem aprova operações de produto além das regras/comentários já especificados.
+
+## PENPOT-197
+
+- Board: `31 / Drive / Templates / APPROVED · visual desktop 1440×960` — `ef0556d9-3493-80a9-8008-d9dd966e4a72`.
+- Estado: thread aberta; comentário inicial de aprovação desktop seguido por complemento de aprovação ampla.
+
+> Comentário inicial: usuário aprovou o visual desktop em 1440×960; conteúdo demonstrativo não é regra.
+
+> Complemento em 2026-10-27: confirmação ampla posterior aprova o visual deste frame e a estratégia de viewports registrada em DECISION-015/016. A aprovação é visual; não transforma conteúdo demonstrativo em defaults nem aprova operações de produto além das regras/comentários já especificados.
+
+## PENPOT-198
+
+- Board: `40 / Editor / Individualidades · integração / APPROVED · visual preview 1600×1000` — `ef0556d9-3493-80a9-8008-d9de7eaebfd7`.
+- Estado: comentário aberto de aprovação visual; PENPOT-185 continua aberto como especificação da integração.
+
+> Aprovação visual registrada em 2026-10-27 após confirmação ampla do usuário. Escopo: aparência e viewport indicado; não aprova conteúdo demonstrativo como regra, operação real de backend nem comportamento fora dos comentários de produto preservados. O preview continua não editável e os originais permanecem preservados.
+
+## PENPOT-199
+
+- Board: `54 / Admin / Templates e versões / APPROVED · visual 1440×960` — `ef0556d9-3493-80a9-8008-d9df534e639c`.
+- Estado: comentário aberto de aprovação visual; não autoriza implementação administrativa.
+
+> Aprovação visual registrada em 2026-10-27 após confirmação ampla do usuário. Escopo: design existente em 1440×960; não aprova operações administrativas nem regras fora dos requisitos já registrados.
+
+## PENPOT-200
+
+- Board: `RQ-045 / Sheet / Ficha geral / APPROVED · visual 1280×1920` — `1078c1b9-eb75-8020-8008-d56a0759c8bb`.
+- Estado: comentário aberto de aprovação visual; 43 comentários originais preservados.
+
+> Aprovação visual registrada em 2026-10-27 após confirmação ampla do usuário. O aceite é visual para o frame existente; comentários originais permanecem fontes formais de comportamento e regra. Não altera mecânicas nem aprova implementação de campos sem RQ.
+
+## PENPOT-201
+
+- Board: `RQ-045 / Sheet / Individualidade / APPROVED · visual 1280×2000` — `1078c1b9-eb75-8020-8008-d56a0c158e46`.
+- Estado: comentário aberto de aprovação visual; 21 comentários originais preservados.
+
+> Aprovação visual registrada em 2026-10-27 após confirmação ampla do usuário. O aceite é visual para o frame existente; comentários originais permanecem fontes formais de comportamento e regra. Não altera mecânicas nem aprova implementação de campos sem RQ.
+
+## Atualização de autoria por Template — 2026-10-27
+
+DECISION-062 é a regra normativa: usuários recebem concessão individual por Template, e somente o autor designado cria/gerencia versões e concede/remove acessos. Frame Core 54 e PENPOT-199 permanecem preservados como desenho anterior. Uma cópia de autoria e o modal de concessão seguem pendentes de criação no Penpot. Não atribuir número PENPOT a comentários que não existem.

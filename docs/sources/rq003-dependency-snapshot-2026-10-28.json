@@ -1,0 +1,196 @@
+{
+  "capturedOn": "2026-10-28",
+  "sourceBranch": "rq/003-controlled-access",
+  "sourceHead": "e9bfe99fe121d8a65ba21c57dd575a3522817b8c",
+  "sourceState": "Uncommitted RQ-003 implementation copied as a dependency snapshot; original worktree preserved. No commit or merge.",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "ca1ffcd8bcf4dd04eafbf2c704ccbb3ddb4931ccc1cea714243379fe46f08b70"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "1c77bb92c8eec24edc5be9cd82dc259ea736c0ee51061ca3beef883869c3c31b"
+    },
+    {
+      "path": "apps/web/src/app/App.test.tsx",
+      "sha256": "19b266eff27cddf46fc7cb362d5fa8fa2ea8765630d6720124df4ccda5d2be44"
+    },
+    {
+      "path": "apps/web/src/app/App.tsx",
+      "sha256": "0ee673f039080fbe71b33d935fef65ba39c21cd66434a5e8b087ce9aa8afad65"
+    },
+    {
+      "path": "apps/web/src/shared/styles/global.css",
+      "sha256": "0cc4510c34d7f29328795d1d483a053588d267b7c0dddfdfc9c6ba6fce427258"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "585fa57174144153810a364444a0189522662f9e6d890b0256ef981091659352"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "4f82973b4f835a7bc76e885a322b3719ebb286794a71ac70a772549212e594ea"
+    },
+    {
+      "path": "docs/core/ACCESS_READINESS.md",
+      "sha256": "bec93be6356caabcafd1da3ea96f4fb4e70a9d3eb243ee75766f901fd557957d"
+    },
+    {
+      "path": "docs/rq/RQ-003-controlled-access.md",
+      "sha256": "f0a70aeff05fc0da257d770f739a8539303061d4c4f34090ec4452fef11798c9"
+    },
+    {
+      "path": "docs/spec/SPEC-004.md",
+      "sha256": "a81451f401920563a66f318008424a1f9623d806212aaa6a7a085d86f94dff24"
+    },
+    {
+      "path": "packages/database-types/src/database.types.ts",
+      "sha256": "9ae01bd8ea18fe786007e21d652c990fd58bf3d98375330156a578e481db2c4e"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "d3201b44b9aac756cf73467a5e909568275e467d9aec4d25c8e76e77e7a63752"
+    },
+    {
+      "path": "supabase/AGENTS.md",
+      "sha256": "d87844472c9c50151e31dbff823adcb3fbc42d1d9aecd4e46b9af605606a685a"
+    },
+    {
+      "path": "supabase/README.md",
+      "sha256": "072fba50fd64738a974035a15ca55814af83cc2f1756a460792691ab1bd9b88f"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "0fee5e9a489b3cbc860d8480db9dd83e6a918d57e3e18bb5631e2a720d26da17"
+    },
+    {
+      "path": "supabase/functions/README.md",
+      "sha256": "fa81988e9e8b1dc7938f02a78652028a692aca1a4bfe0fdc22e1d93a489c54f5"
+    },
+    {
+      "path": "supabase/schemas/README.md",
+      "sha256": "4da2895915283ea58f086d7656dd149edc03e670c6c4d40e541c1cf3466c47b8"
+    },
+    {
+      "path": "supabase/tests/README.md",
+      "sha256": "43d17f8c6f8f92d9037848e81f701794f4d362ce517c0c9308a40c6229ae4c21"
+    },
+    {
+      "path": "tests/e2e/smoke.spec.ts",
+      "sha256": "f93a07d27f7853c7efb65a627a1b1508187e6e9d4e209f9e18ec64017235b0cf"
+    },
+    {
+      "path": "apps/web/src/features/authentication/AuthProvider.tsx",
+      "sha256": "ceec96e4ad255cc30da063115d794e7213498c8708aeca41c40072667f266076"
+    },
+    {
+      "path": "apps/web/src/features/authentication/LocalGoogleRevocationProbe.tsx",
+      "sha256": "56cdbec16cc28a20273438c5998f3c0580d2db4fa4b6958d2e1c3180e4f3e8cf"
+    },
+    {
+      "path": "apps/web/src/features/authentication/RouteGuards.tsx",
+      "sha256": "1de460eb35f05188300de092cc8a9e43d596fb1a191f9643b38b4918e457384d"
+    },
+    {
+      "path": "apps/web/src/features/authentication/index.ts",
+      "sha256": "d25b501038e3e1f731cd0ce6f8cf6eeb16fd34e1c70a3f07c6a3778fa9dd6397"
+    },
+    {
+      "path": "apps/web/src/features/authentication/pages.module.css",
+      "sha256": "2375689ca0fa622f299c80780704186999b06552f21cacf79ddebd4c63dba767"
+    },
+    {
+      "path": "apps/web/src/features/authentication/pages.tsx",
+      "sha256": "b91592c72ecf4d65f1a6cbb1d114e49de4bf10bf1cf304459924b549f4dadbae"
+    },
+    {
+      "path": "apps/web/src/features/authentication/supabase.ts",
+      "sha256": "1686e8a9f2abf9ebe8e0a9ee6d6cec2903d23ec5c0998c8b4e03057736bf6470"
+    },
+    {
+      "path": "docs/core/ACCESS_OPERATIONS.md",
+      "sha256": "ca8c397f84ffc241f234ca05a66dcbcb977d4779be38b3bd20b3aa08dd15861c"
+    },
+    {
+      "path": "docs/core/ACCESS_OPERATOR_RUNBOOK.md",
+      "sha256": "3d74b834f0055a967f3c2e4d4244ccd9395df3e66e307e37591c568eebc25e9d"
+    },
+    {
+      "path": "docs/sources/google-data-api-revocation-probe-2026-10-27.json",
+      "sha256": "073bac72bcdbeae59385e3e352fc5a344f27bb0f303cc2eb140e122e12e0dd06"
+    },
+    {
+      "path": "scripts/set-local-discord-webhook.ps1",
+      "sha256": "bdd1842e5227608115a9d9b4cd351de4cff7689a95970123558288dcf415ac1f"
+    },
+    {
+      "path": "scripts/test-rq003-auth-local.mjs",
+      "sha256": "3147d26d5d559953a5ba8d2dfe41994bc31e3eae93612c497edf5e72a5c4ffc2"
+    },
+    {
+      "path": "scripts/test-rq003-google-revocation-local.mjs",
+      "sha256": "9f92bd779f8aa0d3b40aad28acbdf5ed8df7791c7beaf525393d976bcad0269b"
+    },
+    {
+      "path": "scripts/test-rq003-retention-alert-local.mjs",
+      "sha256": "ed909357d21c1e985b4a3a5400e11b8b294ec83f2b3bb1865c2b4d54dfa82123"
+    },
+    {
+      "path": "supabase/functions/admin-invite/index.ts",
+      "sha256": "e2c743b8db8c3574f47e90b601fe6eb6771c090d49f157b927c0e83e3a3d05f2"
+    },
+    {
+      "path": "supabase/migrations/20261027173423_access_core.sql",
+      "sha256": "6defad5a92ae7384c95cf68701eeadf2fa1e3c7f90380206fc6b9e0d0f31da12"
+    },
+    {
+      "path": "supabase/migrations/20261027173721_access_core.sql",
+      "sha256": "bec9c098f5e69aca993a9ac98d71fa9c8115a2882dce554cbbb678b1049dd208"
+    },
+    {
+      "path": "supabase/migrations/20261027174326_access_core.sql",
+      "sha256": "2c40bb40a68732ecdc26b3026861c0e47b22f2a665ca96e7e77247ffcb24460f"
+    },
+    {
+      "path": "supabase/migrations/20261027175626_access_core.sql",
+      "sha256": "60f6cad6ea74144773e332a0935eecfbe40c07f69a58b84924a58e4d656d4f04"
+    },
+    {
+      "path": "supabase/migrations/20261027175943_access_core.sql",
+      "sha256": "37cdabdff48ee65794a362573fdb3e826ed77b5f5ff6fb5f78d219a87656315f"
+    },
+    {
+      "path": "supabase/migrations/20261027180341_access_core.sql",
+      "sha256": "b89bf558ac80b274f7a058067dd9a6c8d80ada788fda4fe50cb523be27a07f12"
+    },
+    {
+      "path": "supabase/migrations/20261027210005_access_operator_identity.sql",
+      "sha256": "cffd34d9fbcbe6ee45037df3d0a79b53d3af747bddc1e7be6e41ddc8aa788930"
+    },
+    {
+      "path": "supabase/migrations/20261027220550_discord_audit_monitor.sql",
+      "sha256": "eb09241c792f10823dcb9e7f8d3804dd9a9cb3f7455dbe17b009129c99e1b833"
+    },
+    {
+      "path": "supabase/migrations/20261027220656_discord_audit_monitor.sql",
+      "sha256": "79cf08da4892480b2ad163212173ed77f13c7479b807e0f8044e76b31f61793f"
+    },
+    {
+      "path": "supabase/migrations/20261027220831_discord_audit_monitor_retry.sql",
+      "sha256": "4391174827cc0bcb84eb25caa76f842d0c9677d439e883f56c7025ff9ad83464"
+    },
+    {
+      "path": "supabase/migrations/20261027221218_discord_audit_monitor_running.sql",
+      "sha256": "8590730c2d79037a44f5c4a000ad6fac8ae9bc62987e01e2308f0ad324cac663"
+    },
+    {
+      "path": "supabase/schemas/access.sql",
+      "sha256": "2bd37a582bf269757b3253e5fffe71f24b5eb40dbff21a026d7d6d0802b35329"
+    },
+    {
+      "path": "supabase/tests/access.test.sql",
+      "sha256": "a5e86c7e38210e551c1d38f703bc043fb2975289604881c105390f707be1509f"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Arquétipos, Dados de Potência e Maestria — mapeamento do livro
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: leitura textual e conferência visual de PDF pp. 64–68, §§4.8 e alcance/área. Fonte/hash em [SOURCES](../SOURCES.md). Este é um inventário mecânico; não define motor de resolução nem esquema de banco.
 
 ## Papel dos Arquétipos

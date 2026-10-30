@@ -1,5 +1,7 @@
 # Tipos de ações
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.3, pp. 101–112. Este documento mapeia o orçamento e as opções de turno; não implementa um motor de combate.
 
 ## Orçamento do turno

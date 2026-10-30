@@ -2,7 +2,7 @@
 
 Scope: CROSS-CUTTING. Metadados e autorização de Sheet pertencem ao Core; dados de RPG pertencem ao respectivo módulo. system_id identifica escopo de domínio e nunca concede acesso. ADR-018 não escolhe a estratégia física.
 
-Status: **DRAFT; nenhum esquema de tabelas, coluna ou enum está aprovado ou implementado.** Esta página registra conceitos e invariantes antes da escolha de armazenamento.
+Status: **DRAFT; nenhum esquema de produto está aprovado ou implementado.** DECISION-057 seleciona a estratégia arquitetural híbrida, mas campos, tabelas, colunas, tipos, constraints, políticas e migrations continuam dependentes de RQ.
 
 ## Ordem de modelagem
 
@@ -33,7 +33,7 @@ Não criar uma tabela por formulário, aba, tipo de conteúdo ou frame. Também 
 | Individualidades | Dados do personagem RPG | Conteúdo associado à ficha, possivelmente composto | Cinco abas representam o mesmo personagem; dados e papéis são domínios distintos | SPEC-003/011; DECISION-026; cardinalidade física não assumida |
 | Individualidades | Identificação apresentada (nome/campanha) | Campos de texto compartilhados entre abas | Editáveis conforme PENPOT-001/002; sem catálogo/comportamento adicional inferido | SPEC-005/017 |
 | Individualidades | Valores de personagem (nível/atributos e demais campos) | Dados estruturados/manuais ou derivados conforme especificação | Sete atributos; valor exibido e significado conforme livro; automação só com CALC aprovado | SPEC-003/011/017; CALC individual |
-| Template | Template oficial + versão | Definição governada e proveniência imutável a garantir | Somente template origina ficha; ficha preserva versão; publicação não migra ficha antiga silenciosamente | DECISION-022/036; SPEC-008/012 |
+| Template | Template oficial + versão | Definição governada, autor e concessões por usuário; proveniência imutável a garantir | Somente template origina ficha; ficha preserva versão; publicação não migra ficha antiga silenciosamente | DECISION-036/062; SPEC-008/012 |
 | Conteúdo | Definição oficial | Catálogo administrado/versionado por sistema | Estrutura específica do módulo; em Individualidades derivada do livro e validada por categoria; exemplo não vira registro oficial | DECISION-021/022/024/025; SPEC-009/011/012 |
 | Conteúdo | Definição privada | Biblioteca exclusiva do criador (`owner_id`/`user_id`) | RLS impede outro usuário de listar/ler/alterar; não conceder exceção admin implícita | SPEC-006/010/014/SECURITY |
 | Conteúdo | Instância/snapshot na ficha | Dados independentes associados à ficha | Membros veem instância conforme permissão; não atravessar para biblioteca privada; origem não propaga silenciosamente | DECISION-037 se atualização explícita; SPEC-010/012/015 |
@@ -130,20 +130,36 @@ Quando os gates de domínio/permissão/versionamento estiverem fechados para um 
 
 ## Relações multi-RPG obrigatórias
 
-RpgSystem 1:N Template; Template 1:N TemplateVersion; uma Sheet referencia uma versão do Template do mesmo sistema. Sheet preserva system_id, template_id e template_version. OfficialContent pertence a um sistema; CustomContent pertence simultaneamente ao criador e a um sistema. SheetContentSnapshot pertence à Sheet e ao mesmo sistema. SheetRevision e SheetSnapshot pertencem à Sheet e preservam autoria/tempo/contexto de interpretação.
+RpgSystem 1:N Template; Template 1:N TemplateVersion; Template tem autor designado e concessões explícitas por user_id; uma Sheet referencia uma versão do Template do mesmo sistema. Sheet preserva system_id, template_id e template_version. OfficialContent pertence a um sistema; CustomContent pertence simultaneamente ao criador e a um sistema. SheetContentSnapshot pertence à Sheet e ao mesmo sistema. SheetRevision e SheetSnapshot pertencem à Sheet e preservam autoria/tempo/contexto de interpretação. Relações e cardinalidades físicas seguem pendentes no RQ.
 
 Metadados candidatos de Sheet são id, system_id, template_id, template_version, name, status e tempos de criação/alteração. Não são nomes/tipos SQL aprovados. Nome de exibição pode ser genérico; nível/campanha/sete atributos/PI/PT não são colunas do Core. O módulo define sheet_type e o conteúdo interno. Relações/constraints devem impedir vínculo cruzado de sistema, inclusive update de linha nova, cópia de snapshot e consulta por identificador forjado. Formato de IDs, imutabilidade física e constraints serão definidos no RQ de dados.
 
-## Alternativas de persistência específica — DECISION-057
+## Estratégia de persistência específica — DECISION-057
 
-| Opção a avaliar | Benefícios | Custos e prova necessária |
+| Alternativa comparada | Benefícios | Custos e prova necessária |
 | --- | --- | --- |
 | Tabelas relacionais por módulo/agregado, ligadas à Sheet | Tipagem, relações e consultas explícitas; migrations locais ao sistema | Mais joins/objetos; demonstrar transação de revisão e cobertura RLS/grants sem duplicar mecanismo central |
 | Envelope versionado e payload JSONB com schema específico rigoroso | Evolução localizada e registro de snapshots | Validação confiável, consultas e relações precisam ser demonstradas; JSONB irrestrito para toda a ficha não é aprovado |
 | Híbrido: metadados/relações/dados consultáveis estruturados e JSONB apenas onde justificado | Pode equilibrar integridade, evolução e snapshots | Definir fonte única de cada valor, atomicidade e migração; evitar duplicação divergente entre coluna e payload |
 
-Nenhuma opção é selecionada. Não criar uma tabela universal com todas as mecânicas nem uma tabela por campo. A escolha exige consultas concretas, relações relevantes, validação server-side, custos de RLS, histórico, offline e plano de migrations. Dados importantes continuam tipados, validáveis e consultáveis; acesso central protege todas as formas físicas.
+DECISION-057 seleciona a abordagem híbrida. A escolha concreta de cada agregado continua exigindo consultas, relações relevantes, validação server-side, custos de RLS, histórico, offline e plano de migrations. Não criar uma tabela universal com todas as mecânicas nem uma tabela por campo. Dados importantes continuam tipados, validáveis e consultáveis; acesso central protege todas as formas físicas. Payload JSON só pode representar subestruturas coesas com schema/versionamento estritos e uma fonte única por valor.
 
 Sistema não é tenant/autorização por si só. RLS deve aplicar conta/allowlist e membership/concessão da Sheet ou owner_id da biblioteca, além de integridade de sistema. JOIN de histórico/snapshot não pode expor origem privada ou conteúdo de outro sistema. Nenhum schema, migration, reset ou tipo gerado foi alterado nesta adaptação.
 
 Referências técnicas consultadas nesta revisão documental: [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security) para separar grants de regras por linha; [schemas declarativos](https://supabase.com/docs/guides/local-development/declarative-database-schemas) para preservar estado declarativo e geração de migrations. Esses mecanismos não selecionam a estratégia de dados específica do RPG. O índice changelog.md não pôde ser lido pela ferramenta (content-type não suportado); revalidação de mudanças por versão continua exigida antes da implementação.
+
+## Persistência implementada no RQ-005
+
+Core estruturado em sheet_private: sistemas, Templates, versões, grants, Sheets, membros e comandos concluídos. Individualidades usa initial_characters em individualidades_private com nome/XP/sete atributos/PT tipados e constraints do estado inicial. Campos ainda não escolhidos e coleções vazias são reconstruídos pelo leitor da definição imutável blank-character-v1; nenhum payload universal é armazenado. Antes de permitir edição, os novos valores exigirão modelagem e validação próprias. Composição SQL separada seleciona o módulo, preservando o Core. Invariantes e provas no [RQ-005](rq/RQ-005-create-sheet-from-template.md).
+
+## Estado corrente e revisões — RQ-006
+
+initial_characters permanece como origem imutável da criação. character_sheets contém o estado corrente estruturado, inicializado atomicamente a partir da origem na primeira edição. Leituras resolvem uma única fonte corrente e nunca somam estados divergentes. skill_entries e tabelas concretas de condições, defesas de dano, qualidades, defeitos, treinamentos, equipamento, técnicas e escolhas pertencem ao módulo. Nenhuma Sheet inteira é gravada em JSONB. O JSON de sheet_revisions é o comando validado de alteração, associado a ator/revisão/tempo e UUID idempotente; log e dados confirmam juntos. Sem aplicação de efeitos por prosa, criação de bibliotecas ou abertura de origem privada.
+
+## Recorte fechado no RQ-007
+
+O Core mantém metadados relacionais de conteúdo (sistema, tipo no namespace do módulo, proprietário, versão e proveniência) e vínculos/snapshots por Sheet. Definições coesas são JSONB limitado, com contratos Zod e validação SQL do módulo; não são estado universal de ficha. FKs garantem compatibilidade de sistema. Metadados e snapshots usam RLS forçada e RPCs autorizadas. Dados de Técnica, Qualidade e Defeito permanecem colunas tipadas específicas em individualidades_private. Ver [contrato e limites](systems/individualidades/CONTENT_CATALOGS.md). A decisão deste recorte não generaliza um schema universal para RPGs futuros.
+
+## Publicação oficial — RQ-008
+
+18 básicas são definições de content_private.items com tipo do módulo basic_ability. A mesma referência oficial mutável/versionada já usada para habilidades escolhíveis alimenta o renderer. content_private.publication_commands guarda versões anterior/publicada, definições, autor, data e comando único. Não há migração de dados das Sheets, edição de tipos gerados ou concessão automática de cargos.

@@ -1,0 +1,33 @@
+{
+  "sourceFrame": "ffbf9315-a4ea-806d-8008-dbfd1c61ed5e",
+  "date": "2026-10-28",
+  "source": "Penpot MCP live geometry/fills",
+  "paper": "#f5f1e8",
+  "accent": "#b94132",
+  "ink": "#171717",
+  "surface": "#fbfaf7",
+  "muted": "#66625c",
+  "track": "#e8e4dc",
+  "border": "#c9c2b5",
+  "body": "#38352f",
+  "font": "Roboto Condensed",
+  "wordmarkWeight": 800,
+  "sheetSize": [
+    1280,
+    1920
+  ],
+  "resources": {
+    "x": 40,
+    "y": 336,
+    "width": 384,
+    "height": 144
+  },
+  "skills": {
+    "x": 40,
+    "y": 792,
+    "width": 640,
+    "headerHeight": 32,
+    "rowHeight": 28,
+    "rows": 23
+  }
+}

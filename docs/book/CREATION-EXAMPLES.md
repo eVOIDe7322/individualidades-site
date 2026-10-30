@@ -1,5 +1,7 @@
 # Criação e exemplos
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §4.15, pp. 78–88. Esta seção combina uma sequência de criação com adaptações e exemplos de aplicação. Valores, escolhas e consequências de cada personagem-exemplo pertencem ao caso demonstrado; não são catálogo oficial de conteúdo nem parâmetros universais.
 
 ## Sequência de criação apresentada pelo livro

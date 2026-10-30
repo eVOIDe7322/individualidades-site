@@ -1,5 +1,7 @@
 # Tamanho de criaturas
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.5, p. 117. A tabela associa faixas de altura a efeitos de combate. A ocupação do espaço, passagens por aberturas e consequências físicas também ajudam a resolver efeitos. Se o porte vier de uma Individualidade, o livro orienta registrar vantagens/fraquezas na Base e aplicações nas Técnicas.
 
 ## Faixas e efeitos descritos

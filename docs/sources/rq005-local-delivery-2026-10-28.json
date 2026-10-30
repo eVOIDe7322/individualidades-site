@@ -1,0 +1,56 @@
+{
+  "rq": "RQ-005",
+  "status": "REVIEW",
+  "branch": "rq/005-create-sheet-from-template",
+  "date": "2026-10-28",
+  "check": true,
+  "nodeUnitTests": 50,
+  "webUnitTests": 8,
+  "pgTapAssertions": 93,
+  "chromiumJourneys": 5,
+  "authSmoke": 1,
+  "edgeProof": true,
+  "declarativeConverged": true,
+  "originalSourceFilesPreserved": 47,
+  "localMigrationsApplied": 3,
+  "mainLocalDataReset": false,
+  "localTemplateFixturePrepared": true,
+  "api": "http://127.0.0.1:55341",
+  "studio": "http://127.0.0.1:55343",
+  "app": "http://127.0.0.1:5173",
+  "googleEnabled": true,
+  "remoteChanges": false,
+  "commit": false,
+  "limitations": [
+    "Read-only Sheet; editing, autosave, sharing and history excluded",
+    "Captures inspected; no approved golden baseline or numeric visual tolerance",
+    "Full mobile and full accessibility audit excluded",
+    "Existing Auth entry chunk remains about 510 KB"
+  ],
+  "captures": [
+    {
+      "path": "tmp/rq005-ui/new-1024.png",
+      "sha256": "ea735b7aa156b0ffaccf3ace40280f7e25580883dc28f03a316dd18c606dcab5"
+    },
+    {
+      "path": "tmp/rq005-ui/new-1280.png",
+      "sha256": "9bc965e3297f342b3a48d750b48227215054a9853c52a5fe8de6e13e2cb7a5c9"
+    },
+    {
+      "path": "tmp/rq005-ui/new-1440.png",
+      "sha256": "b2a0cc18c7efd8c0e3e6c49f8af38039d860108f5480be05881e14b457653e2d"
+    },
+    {
+      "path": "tmp/rq005-ui/sheet-1024.png",
+      "sha256": "bf6a996d1a947b526c5939c98ea1d9f79cdc3305d14d8bebac0a0b76dd3b798c"
+    },
+    {
+      "path": "tmp/rq005-ui/sheet-1280.png",
+      "sha256": "ba1a36144c4545ea1849e1eb86e838b44150a015069c57d9835c6d83264156b8"
+    },
+    {
+      "path": "tmp/rq005-ui/sheet-1440.png",
+      "sha256": "60afe10d417c0aa66576638de56d2a3dcdfdeafef1c79d103cd086b8eb9536e4"
+    }
+  ]
+}

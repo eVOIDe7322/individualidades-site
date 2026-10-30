@@ -1,5 +1,7 @@
 # Disparos e Escudos (§7.16)
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.16, p. 127. Leitura textual e conferência visual; a página inicia §7.17 Cobertura. Comentários Penpot pertinentes foram consultados no MCP da página `04 — Experiments` (`ebd0af5f-910d-80f4-8008-d45c69a7c160`): threads 17, 165 e 166.
 
 ## Disparos

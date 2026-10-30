@@ -1,0 +1,10 @@
+{
+  "rq": "RQ-013",
+  "fixture": true,
+  "migration": "supabase/migrations/20261029231135_structured_ability_reviewed_edits.sql",
+  "pgTapAssertions": 176,
+  "threeReviewedEntriesConverted": true,
+  "idempotentReplay": true,
+  "newerIndependentEditPreserved": true,
+  "remoteChanges": false
+}

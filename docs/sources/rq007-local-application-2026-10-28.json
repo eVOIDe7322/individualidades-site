@@ -1,0 +1,18 @@
+{
+  "rq": "RQ-007",
+  "environment": "LOCAL",
+  "apiUrl": "http://127.0.0.1:55341",
+  "reset": false,
+  "remoteChanges": false,
+  "before": {
+    "users": 1,
+    "sheets": 1,
+    "vaultSecrets": 1
+  },
+  "after": {
+    "users": 1,
+    "sheets": 1,
+    "vaultSecrets": 1
+  },
+  "catalogEntries": 277
+}

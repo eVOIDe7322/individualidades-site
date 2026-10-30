@@ -101,3 +101,7 @@ SPEC-003/004/005/006/007/008/009/010/011/012/013/014/016. FONTES em `SOURCES.md`
 ## Critério de conclusão
 
 Para o subconjunto do RQ: domínio e cardinalidades rastreáveis; dicionário campo-a-fonte validado; constraints/tipos/índices justificados; decisões críticas fechadas; grants/RLS e operações privilegiadas revisados; estratégia de transação/retention/migração explícita; schema declarativo e migration equivalentes; reset LOCAL, pgTAP/RLS e types gerados aprovados. Fora disso, não marcar o domínio inteiro como concluído nem criar objetos de produção.
+
+## Recorte executável RQ-005 — 2026-10-28
+
+O [contrato de criação](../core/SHEET_CREATION_CONTRACT.md) fecha somente catálogo/eligibilidade, proveniência, estado inicial, atomicidade, idempotência e validação necessários ao [RQ-005](../rq/RQ-005-create-sheet-from-template.md). Detalhes físicos e provas locais são entregáveis de execução. As demais capacidades desta SPEC conservam seus gates. Transferência de autoria e UI de publicação não fazem parte do consumo de versão existente.

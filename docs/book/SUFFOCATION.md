@@ -1,5 +1,7 @@
 # Sufocamento (§7.13)
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.13, p. 126. A regra foi lida textualmente e conferida visualmente; a mesma página inicia §7.14 Terrenos. A busca de comentários Penpot pertinentes na página ativa `04 — Experiments` (`ebd0af5f-910d-80f4-8008-d45c69a7c160`) não encontrou threads sobre sufocamento, respiração ou fôlego.
 
 ## Regra registrada

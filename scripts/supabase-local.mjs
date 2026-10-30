@@ -39,9 +39,17 @@ export function assertLocalProjectIdentity(config, hasLinkedProject) {
 export function assertLocalApiUrl(apiUrlValue) {
   const apiUrl = new URL(apiUrlValue);
   const isLoopback = apiUrl.hostname === "127.0.0.1" || apiUrl.hostname === "localhost";
-  if (!isLoopback || apiUrl.port !== "54321") {
+  if (!isLoopback || !["54321", "55341"].includes(apiUrl.port)) {
     throw new Error(`Recusado: destino fora do Supabase local esperado (${apiUrl.origin}).`);
   }
+}
+
+export function configuredLocalApiUrl() {
+  const config = readFileSync(join(supabaseDirectory, "config.toml"), "utf8");
+  const port = config.match(/\[api\][\s\S]*?^port\s*=\s*(\d+)/m)?.[1];
+  const apiUrl = `http://127.0.0.1:${port}`;
+  assertLocalApiUrl(apiUrl);
+  return apiUrl;
 }
 
 export function assertLocalSupabaseTarget() {

@@ -1,5 +1,7 @@
 # Individualidades Glossary
 
+**Fonte atual:** [edição recebida em 2026-10-28 e limites de cobertura](CURRENT_RULESET.md). As descrições abaixo que citam Emissora/Transformação/Mutante como especializações ou Estilo de Domínio pertencem à edição histórica; o primeiro Template usa Ofensiva/Tática/Suporte e Enfoques.
+
 Scope: SYSTEM/INDIVIDUALIDADES. BOOK-IDs, páginas e termos são preservados; não são vocabulário do Core.
 
 | Termo RPG | Definição operacional inicial | Fonte |

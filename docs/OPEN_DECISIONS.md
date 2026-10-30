@@ -163,7 +163,8 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-017.
 - Possible options: Frames específicos; regras aprovadas.
 - Current recommendation: Solicitar decisão visual apenas no gate da tela.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usuário aprovou o escopo responsivo das propostas atuais: desktop principal, laptop com lista/ações adaptadas e tablet landscape com sidebar recolhida e painéis em overlay. Mobile completo fica fora deste primeiro escopo e exige decisão/frame próprio antes de implementação mobile.
+- Status: RESOLVED para o escopo visual atual; mobile completo permanece fora de escopo.
 
 ## DECISION-016 — Viewports oficiais
 
@@ -173,7 +174,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes de visual regression.
 - Possible options: Conjunto por breakpoint aprovado.
 - Current recommendation: Não usar tamanho do board como viewport automaticamente.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usuário aprovou as propostas atuais do Penpot: desktop 1440×960, laptop 1280×800 e tablet landscape 1024×768. IBM Plex Sans é a tipografia proposta para o Core; espaçamento-base de 4 px.
+- Remaining: escala de captura e tolerância de comparação serão definidas ao fechar uma baseline reproduzível.
+- Status: PARTIAL — viewports/fonte/spacing aprovados; tolerância visual pendente.
 
 ## DECISION-017 — Links e allowlist
 
@@ -232,13 +235,13 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 ## DECISION-022 — Templates e autoridade
 
 - Question: Quem pode criar rascunhos, aprovar/publicar versões do template oficial e retirar uma versão da seleção para novas fichas?
-- Context: TEMPLATE-001/002/003; ACCESS-003; SPEC-008. O sistema terá ao menos um template oficial Individualidades e o painel de administração gerenciará conteúdo oficial; aprovação visual do Penpot continua pendente por frame (DECISION-024).
+- Context: TEMPLATE-001/002/003; ACCESS-003; SPEC-008. O sistema terá ao menos um template oficial Individualidades e o painel de administração gerenciará conteúdo oficial; aprovação visual do Penpot é independente e está registrada em DECISION-024.
 - Why it matters: Só versões aprovadas podem originar fichas; autoria/publicação precisa de autoridade rastreável e não pode ser confundida com aprovação visual ou de regra.
 - When it must be decided: Antes de RQ que publique templates ou crie ficha a partir deles.
 - Possible options: (A) System Admin cria/aprova/publica; (B) papel de curadoria separado cria rascunho, admin aprova/publica; (C) autores autorizados publicam diretamente, com auditoria e rollback.
-- Original recommendation (historical): no primeiro fluxo, limitar publicação ao System Admin persistido; sem curadoria separada; versão publicada imutável e retirada só para novas criações. Frame Penpot não prova aprovação visual (DECISION-024).
-- Decision (2026-10-24): somente System Admin persistido pode criar/aprovar/publicar ou retirar versões do template oficial no fluxo inicial; não haverá papel de curadoria separado. Versões publicadas são imutáveis. Retirada impede novas criações e preserva fichas/proveniência existentes. Aprovação administrativa de conteúdo não equivale à aprovação visual do Penpot, que continua em DECISION-024.
-- Status: RESOLVED — governança inicial definida; representação/retencão física segue DECISION-036.
+- Original recommendation (historical): no primeiro fluxo, limitar publicação ao System Admin persistido; sem curadoria separada; versão publicada imutável e retirada só para novas criações. Frame Penpot não prova aprovação visual automaticamente (DECISION-024).
+- Decision (2026-10-24): somente System Admin persistido pode criar/aprovar/publicar ou retirar versões do template oficial no fluxo inicial; não haverá papel de curadoria separado. Versões publicadas são imutáveis. Retirada impede novas criações e preserva fichas/proveniência existentes. Aprovação administrativa de conteúdo permanece distinta da aprovação visual do Penpot.
+- Status: SUPERSEDED by DECISION-062 — a decisão permanece como registro histórico; governança atual de autoria e acesso por Template está em DECISION-062.
 
 ## DECISION-023 — Sessão protegida e cookie
 
@@ -258,7 +261,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-017 por frame.
 - Possible options: Promoção; registro explícito de aprovação.
 - Current recommendation: Não presumir aprovação por nome ou resolved.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): usuário aprovou os designs visuais existentes apresentados no Core Platform / App Shell e nas fichas de Individualidades, incluindo os viewports propostos em DECISION-015/016. Valores demonstrativos não viram defaults/regras. O frame 40 permanece preview não editável conforme PENPOT-185. Comentários existentes permanecem fontes de comportamento e não são resolvidos por esta aprovação.
+- Registro: Core page `ef0556d9-3493-80a9-8008-d9db5e373f65`; página fonte Individualidades `ebd0af5f-910d-80f4-8008-d45c69a7c160`. Threads de aprovação: PENPOT-196–201, além dos comentários históricos PENPOT-184/185 preservados. A aprovação não cobre estados não desenhados, mobile completo ou backend.
+- Status: RESOLVED para os designs atualmente apresentados; novos estados/capacidades exigem aceite próprio.
 
 ## DECISION-025 — Validação das referências editoriais externas
 
@@ -298,7 +303,8 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes de CALC-101/102.
 - Possible options: Arredondar no total; etapas da expressão.
 - Current recommendation: Confrontar exemplos com autor; não escolher silenciosamente.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-28): usuário confirmou arredondar sempre para baixo no sistema, somente depois de resolver a expressão completa, sem arredondar divisões intermediárias. Esta decisão vale para Individualidades; não altera o Core.
+- Status: RESOLVED.
 
 ## DECISION-029 — Campos condicionais e manuais
 
@@ -369,7 +375,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes do RQ que publica templates ou cria fichas a partir deles.
 - Possible options: Snapshot integral/materialização na ficha; referência a registro de versão imutável com retenção; combinação de referência imutável e snapshot necessário para compatibilidade.
 - Current recommendation: Preservar versão publicada de forma imutável e impedir remoção que quebre fichas existentes; escolher mecanismo físico depois do modelo de domínio e versionamento.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): Sheet referencia a TemplateVersion publicada, imutável e retida enquanto houver Sheets vinculadas. Retirada impede novas criações, mas mantém a versão disponível às fichas existentes. Snapshot/materialização adicional só se artefato indispensável não estiver coberto pela versão imutável.
+- Limite: mecanismo físico de retenção e integridade será escolhido no RQ de dados; esta decisão não prescreve tabelas/SQL.
+- Status: RESOLVED — política conceitual de proveniência/retenção definida.
 
 ## DECISION-037 — Atualização de instância de conteúdo privado
 
@@ -579,7 +587,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: Antes do RQ que persistir dados de RPG; não bloqueia adequação documental/tooling.
 - Possible options: Relacional por módulo/agregado; payload rigorosamente validado/versionado; híbrido com responsabilidade única por valor.
 - Current recommendation: Comparar com consultas e invariantes concretos do primeiro módulo; não escolher ainda.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-10-27): abordagem híbrida guiada por agregados tipados do módulo. Metadados Core, membership, proveniência e revisões são estruturados/consultáveis. Dados RPG usam relações quando integridade, consulta, ciclo de vida ou autorização exigir; JSON somente em subestruturas coesas com schema/versionamento estritos, validação server-side e fonte única por valor. JSON irrestrito da ficha inteira e schema universal de mecânicas são excluídos.
+- Limite: agregados, campos, constraints e forma física dependem de consultas/casos concretos no RQ; sem autorização de SQL por esta decisão.
+- Status: RESOLVED — estratégia arquitetural; detalhes físicos permanecem no RQ.
 
 ## DECISION-058 — Versões e compatibilidade de RpgSystem
 
@@ -610,3 +620,35 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - Possible options: Manter namespace técnico legado temporariamente; adotar novo nome aprovado em mudança rastreada.
 - Current recommendation: Usar “plataforma de fichas RPG” na descrição; preservar repo/packages/IDs/infra até decisão explícita. Não inventar marca ou renomear projeto Supabase agora.
 - Status: DECISION-REQUIRED / OPEN.
+
+## DECISION-061 — Nome da Sheet e nome da entidade do sistema
+
+- Question: No fluxo inicial, o nome genérico da Sheet inicializa também o nome da entidade Character em Individualidades?
+- Context: ADR-018; Penpot frame 30 apresenta “Nome da ficha” e PENPOT-002 define nome do personagem no domínio Individualidades.
+- Why it matters: O Core deve permanecer sem conceito Character; evitar sincronização ambígua entre nome de arquivo e nome interno.
+- Decision (2026-10-27): para Individualidades, a composição do módulo declara `sheet_type = character` e inicializa o nome do personagem com o nome enviado para a Sheet. Após criação, os campos são independentes; o Core só grava `Sheet.name`. Outros tipos são definidos pelo módulo correspondente.
+- Status: RESOLVED para Individualidades; não define nomes de outros tipos.
+
+## DECISION-062 — Autoria e acesso por Template
+
+- Question: Quem pode consultar/criar fichas de cada Template e quem pode criar ou gerir versões?
+- Context: mudança explícita do usuário em 2026-10-27; contradiz a governança anterior da DECISION-022.
+- Decision (2026-10-27): além de possuir conta ativa e acesso geral à plataforma, um usuário só pode listar/selecionar um Template quando receber concessão explícita para aquele Template. Concessão não se herda do sistema, do papel System Admin ou de outro Template. O Template possui autor designado (`author_user_id` conceitual); somente esse autor pode gerir a lista de usuários autorizados e criar/gerir versões daquele Template. Cada versão registra sua autoria. Versões publicadas permanecem imutáveis; mudança de conteúdo exige nova versão. System Admin não recebe permissão de autoria automaticamente.
+- Boundary: a regra fecha governança sem escolher tabelas, grants físicos, workflow/nome de estados ou forma de recuperação de autoria. A primeira versão precisa de autor explicitamente designado.
+- Why it matters: isolamento por Template e controle de autoria; impedir que admin ou usuário autorizado em outro Template obtenha acesso implícito.
+- Remaining: transferência/substituição do autor quando a conta é desabilitada ou perde acesso; aprovações externas ao autor, se necessárias, não foram solicitadas nem presumidas.
+- Status: RESOLVED para acesso/autoridade inicial; transferência de autoria e aprovação separada permanecem abertas.
+
+## DECISION-063 — Primeiro Template vazio de Individualidades
+
+- Context: resposta explícita do usuário em 2026-10-28 durante o fechamento do RQ-005.
+- Decision: a primeira versão oficial cria ficha em branco com XP 0, sete atributos em 1 e 25 PT recebidos; escolhas permanecem pendentes. Não copiar personagem modelo nem os exemplos de Akira.
+- Source: edição atual fornecida pelo usuário, seções 2.1–2.2 e 3.1–3.2, pp. 6 e 14; confirmação direta de produto.
+- Boundary: não distribuir atributos adicionais, escolher opções, aplicar efeitos, conceder equipamento ou executar CALCs ainda não validados. Dados não informados permanecem null; o dicionário está em [SHEET_CREATION_CONTRACT](core/SHEET_CREATION_CONTRACT.md).
+- Status: RESOLVED para o primeiro Template vazio; catálogos/edição posteriores continuam em RQs próprios.
+
+## Fechamento parcial de DECISION-021 — 2026-10-28
+
+O usuário escolheu **atualização automática** do conteúdo oficial incorporado à Sheet. O vínculo acompanha a versão corrente publicada, preservando dados operacionais da instância. Publicação administrativa e consulta de versões antigas do catálogo ainda não são fechadas por esta resposta. Conteúdo privado permanece snapshot independente; DECISION-037 não autoriza sincronizá-lo automaticamente. Contrato em docs/systems/individualidades/CONTENT_CATALOGS.md e RQ-007.
+
+O usuário também autorizou saldo negativo de PT na confirmação de treinamento para ajuste da mesa. Criar opção privada e pré-selecionar não constitui compra; confirmação idempotente registra um único gasto.

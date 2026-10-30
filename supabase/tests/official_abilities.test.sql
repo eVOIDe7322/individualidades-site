@@ -1,0 +1,15 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select no_plan();
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type='basic_ability'),18,'18 reviewed basics are persisted');
+select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid='content_private.publication_commands'::regclass),'publication receipts force RLS');
+select ok(not has_table_privilege('authenticated','content_private.items','UPDATE'),'browser cannot update catalog directly');
+select ok(not has_table_privilege('authenticated','content_private.publication_commands','INSERT'),'browser cannot forge publication actor');
+select ok(not has_table_privilege('authenticated','content_private.publication_commands','SELECT'),'browser cannot read publication receipts directly');
+select ok(not has_table_privilege('sheet_api','content_private.publication_commands','UPDATE'),'audit records cannot be rewritten by runtime');
+select ok(not has_column_privilege('sheet_api','content_private.items','owner_id','UPDATE'),'runtime cannot change content ownership');
+select ok(not has_function_privilege('anon','public.list_individualidades_official_abilities()','EXECUTE'),'anonymous users cannot list admin catalog');
+select ok(not has_function_privilege('anon','public.publish_individualidades_official_ability(uuid,integer,uuid,jsonb)','EXECUTE'),'anonymous users cannot publish');
+select ok(not has_function_privilege('service_role','public.publish_individualidades_official_ability(uuid,integer,uuid,jsonb)','EXECUTE'),'service role is not a publication endpoint');
+select * from finish();
+rollback;

@@ -1,5 +1,7 @@
 # Pontos de Sucesso
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: mapeamento textual e conferência visual de §9.4, p. 146. Não é implementação de rolagens, saldo transacional ou encerramento de sessão.
 
 Fonte primária: [Individualidades.pdf](../../references/Individualidades.pdf), §9.4, p. 146; edição/hash em [SOURCES](../SOURCES.md). Conceito BOOK-050 em [INVENTORY](INVENTORY.md). Comentário de campo Penpot: PENPOT-076 em [PENPOT_NOTES](../PENPOT_NOTES.md).

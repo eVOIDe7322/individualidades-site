@@ -1,0 +1,13 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select no_plan();
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type in ('basic_ability','ability','talent')),174,'all reviewed definitions retained');
+select is((select definition#>>'{details,activation}' from content_private.items where owner_id is null and definition->>'name'='GOLPES DE PRESSÃO'),'Passiva.','activation in admin-form field');
+select is((select definition->>'requirements' from content_private.items where owner_id is null and definition->>'name'='IMPACTO AMPLIFICADO'),'Golpes de Pressão. Enfoque: Vanguarda.','requirements and focus preserved');
+select is((select definition#>>'{details,resource}' from content_private.items where owner_id is null and definition->>'name'='TÉCNICA REFLEXA'),'2 PI da defesa + custo normal da técnica + 3 PI.','compound resource cost intact');
+select is((select definition#>>'{details,resource}' from content_private.items where owner_id is null and definition->>'name'='RESISTÊNCIA TREINADA'),'Sem custo para o bônus; 2 PI para repetir.','passive bonus and paid repetition remain separate');
+select is((select definition#>>'{details,activation}' from content_private.items where owner_id is null and definition->>'name'='AURA INTIMIDADORA'),'Ação bônus.','talent action structured');
+select is((select definition#>>'{details,resistance}' from content_private.items where owner_id is null and definition->>'name'='AURA INTIMIDADORA'),'Vontade contra CD {10 + PROF + CAR}.','talent formula remains in resistance field');
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type='basic_ability' and definition#>>'{details,activation}' is not null),18,'all basics have reviewed current-book activation');
+select * from finish();
+rollback;

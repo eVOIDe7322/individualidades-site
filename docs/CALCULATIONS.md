@@ -1,5 +1,13 @@
 # Inventário inicial de cálculos explicitamente indicados
 
+## CALC-123 — Expressões em descrições (edição atual)
+
+Extensão [RQ-012](rq/RQ-012-training-calculation-formatting.md): treinamentos usam o mesmo renderer e contexto na prévia/tabela/formulário; PT registrados permanecem valores da compra, sem recalcular ou gastar de novo ao mudar XP.
+
+Fonte: pedido explícito do usuário; critérios e limites em [RQ-010](rq/RQ-010-description-calculations.md). Entradas: sete atributos atuais, PROF e NVL. Saída: valor apresentado em cada expressão entre chaves, com piso final e tooltip expandido. Recalcular ao atualizar entradas; conservar texto original. Testes em DescriptionText.test.tsx cobrem aritmética, limites, entradas inválidas e atualização do renderer. Não altera recursos/efeitos. Implementação e evidência seguem o status do RQ; inventário histórico abaixo permanece preservado.
+
+**Atualização 2026-10-28:** os CALCs 101–121 são inventário histórico da edição anterior e conservam seus gates. Nível manual foi substituído pela decisão do usuário em IND-PROG-001 e por CALC-122, cuja tabela usa a fonte atual. Não aplicar taxonomia/páginas antigas à edição nova.
+
 Scope: SYSTEM/INDIVIDUALIDADES. Fichas CALC desta página são específicas do sistema; a política genérica de automação está nos aliases CORE-AUTOMATION-001/002. Nenhuma fórmula ou pendência foi alterada pela separação multi-RPG.
 
 CALC-001/002 são regras gerais em BUSINESS_RULES. Identificadores de cálculos individuais começam em **CALC-101** para não colidir. Todos abaixo: **DESIGN_INDICATED / NOT_IMPLEMENTATION_READY**. Comentários autorizam intenção de automação; fórmulas, exceções e fontes ainda precisam de validação detalhada. Nenhuma função implementada.
@@ -50,7 +58,7 @@ Não é inventário final exaustivo. Temporários, PI bruto, XP, dinheiro, Outro
 - Campo de saída: Bônus da tabela.
 - Momento de atualização: Mudança do nível.
 - Arredondamento: Tabela; sem arredondamento.
-- Casos-limite: Nível fora da tabela/edição inválida; não converter XP automaticamente.
+- Casos-limite históricos: nível fora da tabela/edição inválida. A restrição antiga à conversão de XP foi substituída por IND-PROG-001/CALC-122 em 2026-10-28.
 - Teste correspondente planejado: `packages/domain/src/calculations/calc-104.test.ts`, cenários de entradas/limites acima; arquivo ainda inexistente, criar só no RQ aprovado.
 - Status: DESIGN_INDICATED / NOT_IMPLEMENTATION_READY. Dependências: SPEC-003/011/017 e decisões pertinentes; fonte mecânica/regras condicionais a revisar.
 
@@ -257,3 +265,23 @@ Não é inventário final exaustivo. Temporários, PI bruto, XP, dinheiro, Outro
 - Casos-limite: Automática/Ação Independente sem desconto; sobra não transfere.
 - Teste correspondente planejado: `packages/domain/src/calculations/calc-121.test.ts`, cenários de entradas/limites acima; arquivo ainda inexistente, criar só no RQ aprovado.
 - Status: DESIGN_INDICATED / NOT_IMPLEMENTATION_READY. Dependências: SPEC-003/011/017 e decisões pertinentes; fonte mecânica/regras condicionais a revisar.
+
+## CALC-122 — Nível e proficiência por XP acumulado
+
+- Scope: SYSTEM/INDIVIDUALIDADES; fonte atual §§3.1–3.2, PDF p. 14, SHA-256 1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57.
+- Indicação explícita: pedido do usuário de nível automático; PENPOT-252 e correção em PENPOT-249. Substitui apenas a antiga indicação de nível manual.
+- Entrada: XP acumulado inteiro seguro, não negativo; sem coerção de texto ou arredondamento.
+- Saída: nível e proficiência na linha de maior limiar atingido da [tabela atual](systems/individualidades/CURRENT_RULESET.md).
+- Atualização: mudança de XP ou leitura inicial. Nível/proficiência não são fontes editáveis persistidas em paralelo.
+- Limites: XP 0 → nível 1/+2; XP acima do último limiar → nível 12/+6; negativos, frações, NaN, infinitos e inteiros inseguros são rejeitados.
+- Efeitos excluídos: não escolhe/concede opções, aplica bônus, recalcula PV/PE, altera PT ou muda Grau de Técnica.
+- Casos exigidos: cada limiar, imediatamente anterior e posterior; invariantes de monotonicidade e entradas inválidas.
+- Status: IMPLEMENTED / DOMAIN ONLY no RQ-005; tabela conferida visualmente e automação autorizada. Implementação em `packages/domain/src/systems/individualidades/progression.ts`, casos executados em `scripts/sheet-creation.test.mjs` e prova real Edge. Ainda não ligado à edição de XP na UI; demais efeitos da progressão não foram automatizados.
+
+## Execução no RQ-006 — fonte atual e arredondamento
+
+O usuário fechou DECISION-028: piso no resultado completo. O inventário histórico acima conserva sua origem, mas os seguintes recortes foram revalidados no PDF atual: CALC-101/102 (seção 2.3, PDF 8), CALC-105 (6.1, PDF 79–80), CALC-106/108/109 (7.2, PDF 82), CALC-107 (2.3, PDF 8), CALC-113/114 (fórmula de Ataque/CD, PDF 54, e PENPOT-042/044). CALC-122 já tem tabela atual conferida. Não transportar páginas da edição anterior.
+
+Implementados totais de perícia com treino booleano e Outros assinado; PV/PE com piso somente no total; aumentos permanentes preservam dano/gasto ao elevar atuais pela diferença positiva dos máximos; atuais nulos continuam não informados. Defesa passiva usa somente bônus permanentes do painel, não interpreta Outros condicional. Esquiva/Bloqueio partem das perícias correspondentes. Deslocamento aplica max(VEL,0) uma vez e piso no total conforme a decisão posterior do usuário. Ataque só recebe Proficiência quando a perícia registrada para a aplicação estiver treinada; CD usa atributo próprio. Texto de opções não executa efeitos. PT disponível é relatório do recebido menos registros manuais de gasto, não operação de compra, reembolso ou aplicação de requisitos (DECISION-042 não foi resolvida por este recorte).
+
+Testes numéricos em scripts/sheet-editing.test.mjs e testes SQL de diferenças/revisões em supabase/tests/sheet_editing.test.sql; edição/reload no navegador. Fichas com atributos ímpares são cobertas. Efeitos estruturados, penalidades de condições e alternativas internas continuam com seus próprios gates; nenhum texto livre é interpretado.

@@ -1,0 +1,10 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select no_plan();
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type='training'),18,'all training entries retained');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Identidade Secreta') like '%CD {10 + PROF + POD}%','training DC uses current owner values');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Vitalidade Exponencial') like '%{5 * NVL}%','training scales with level');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Expansão de Reserva') like '%10 + 5 × número de Expansões anteriores%','unknown purchase count is not partially calculated');
+select is((select (definition->>'cost')::integer from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Casca Grossa'),10,'catalog PT cost unchanged');
+select * from finish();
+rollback;

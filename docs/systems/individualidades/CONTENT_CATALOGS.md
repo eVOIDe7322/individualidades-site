@@ -1,0 +1,56 @@
+# Catálogos e seleção — RQ-007
+
+Scope: CROSS-CUTTING. Propriedade, vínculo de sistema, snapshots, autorização e revisão são Core; tipos, formulários e requisitos são SYSTEM/INDIVIDUALIDADES. Implementação em [RQ-007](../../rq/RQ-007-content-catalogs.md).
+
+## Fontes conferidas
+
+Edição física de 122 páginas fornecida em 28/10/2026, SHA256 `1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57`. [Dados revisados](../../sources/rq007-individualidades-catalog.json) preservam hash e página por entrada; `node scripts/build-individualidades-catalog.mjs` verifica edição, IDs, contratos e cobertura antes de gerar DML. Não usa a edição histórica de 152 páginas.
+
+| Tipo | Opções | Páginas |
+| --- | ---: | --- |
+| Variantes | 6 | 9 |
+| Personalidades e habilidade vinculada | 17 | 10–13 |
+| Talentos | 75 | 15–23 |
+| Habilidades escolhidas | 81 | 29–47 |
+| Equipamentos, suporte e munições | 44 | 105–114 |
+| Treinamentos e aquisições de desenvolvimento | 18 | 74–78 |
+
+Habilidades: 27 por especialização, das quais 18 comuns e três por enfoque. O seletor disponibiliza todas as opções do módulo. Nível, especialização, enfoque, repetição e pré-requisitos continuam metadados de referência, sem bloquear aquisição. Não há checkbox de conferência nem limite automático de escolhas. Texto não é uma linguagem executável.
+
+## Fluxo
+
+Abrir → buscar/filtrar → pré-selecionar → ler prévia/requisitos → confirmar. Pré-selecionar não grava Sheet. Criar personalizado → validar e persistir biblioteca privada → voltar ao seletor com busca preservada → confirmar aquisição separadamente. Cancelar/Esc não confirma, clique externo não fecha e foco volta ao acionador. Se a nova opção ficar fora dos filtros, a prévia informa isso.
+
+Fonte: [comentários e geometria do Penpot](../../sources/rq007-penpot-catalogs-2026-10-28.json), especialmente PENPOT-155–160/163. O rótulo histórico “Criar e usar” conflita com PENPOT-159: prevalece “Criar e voltar”. Não houve alteração nem remoção de comentários/frames.
+
+Equipamento na tabela abre seleção; quantidade, peso, estado e notas são dados da instância. Peso desconhecido permanece nulo. Não há débito automático de dinheiro. Condição é instância ativa com origem e duração; sua prosa não aplica outros efeitos.
+
+Qualidades e defeitos têm criação direta conforme PENPOT-98/122/123. Técnicas seguem identificação → parâmetros de uso → descrição → revisão manual, conforme PENPOT-108/112/118 e 126–140, nos boards `1078c1b9-eb75-8020-8008-d57150b2af51`, `1078c1b9-eb75-8020-8008-d57156a3b8cc` e `1078c1b9-eb75-8020-8008-d5715cb8f67e`. Os campos de alcance/área, atributo do efeito, alvo, pagamento, gatilho e frequência ficam separados e tipados. Revisão manual não é um calculador de construção; exemplos de personagens/Técnicas não são sementes oficiais.
+
+## Atualização e privacidade
+
+Decisão explícita de 28/10/2026: conteúdo oficial acompanha a definição corrente publicada no catálogo. O vínculo guarda identidade oficial estável; cada leitura resolve sua versão atual. Quantidade, peso ajustado, estado, notas, usos, duração e PT pagos continuam pertencendo à instância. O app reconsulta em 30 segundos quando não há alterações pendentes e ao recuperar foco; editar/sincronizar não é sobrescrito por polling.
+
+Publicação de catálogo ocorre por mudança revisada e migration com versão/proveniência. Trocar um arquivo PDF no disco não publica conteúdo automaticamente. UI administrativa de publicação e consulta de versões históricas do catálogo continuam fora deste RQ. O histórico existente registra a operação confirmada e o texto normalizado na ocasião; atualização de catálogo não fabrica uma edição por um membro da ficha.
+
+Conteúdo personalizado continua só do criador. Selecioná-lo copia definição e versão no escopo da Sheet, sem expor ID da biblioteca ou owner no DTO/histórico compartilhado. Atualizar/excluir origem não altera snapshot; nenhum JOIN à biblioteca de outro usuário é usado para renderizá-lo. Registros manuais antigos não recebem origem inventada a partir de nomes.
+
+Treinamentos: criação/prévia não gasta PT. Confirmação registra o gasto em uma revisão atômica; retry reutiliza comando e não duplica compra. O usuário autorizou saldo negativo para ajuste da mesa. Benefícios e parâmetros de Técnicas permanecem manuais.
+
+## Banco
+
+`content_private.items` tem sistema, tipo, owner, versão e proveniência relacionais; definição limitada/validada pelo módulo. `sheet_content` tem FKs de sistema/origem e snapshot privado independente. `selection_commands` guarda recibos privados de idempotência; não é endpoint de histórico compartilhado. Todos forçam RLS e negam DML direto ao browser. RPCs revalidam allowlist/conta/membership, lock e revisão antes de gravar. Usuário envia contexto, nunca owner/autor confiável.
+
+Qualidade/aplicações, Defeito/gatilho e parâmetros de Técnica são colunas do módulo. Nenhuma coluna de regra RPG foi adicionada à tabela central de Sheet. A forma híbrida deste recorte não fecha antecipadamente a estratégia de todos os sistemas futuros.
+
+## RQ-008 — publicação de habilidades
+
+Organização editorial [RQ-013](../../rq/RQ-013-structured-ability-text.md): básicas, escolhíveis e talentos usam os campos do formulário Admin, com efeito separado dos cabeçalhos de ação/custo/frequência/requisitos. Informações condicionais permanecem no efeito; não inventar campos ausentes. O [overlay principal](../../sources/rq013-structured-abilities.json) e a [revisão de três edições existentes](../../sources/rq013-reviewed-existing-edits.json) preservam proveniência. Cards exibem requisitos e parâmetros para os três tipos, por snapshot/vínculo da instância. Não foi ampliado o catálogo editável pelo endpoint administrativo nem alterado o mecanismo de autorização.
+
+Treinamentos: [RQ-012](../../rq/RQ-012-training-calculation-formatting.md) revisou 18 entradas e formatou nove em [overlay próprio](../../sources/rq012-training-formatting.json). A descrição resolvida pelo instance_id aparece na tabela e no formulário da instância, além da prévia; cálculos acompanham valores da ficha e não concedem benefícios nem alteram PT pagos. Reserva/Grau/quantidade de compras permanecem contextuais; nenhuma conversão parcial de fórmulas dependentes deles.
+
+Estado editorial posterior: [RQ-011](../../rq/RQ-011-ability-calculation-formatting.md) aplica a sintaxe de [RQ-010](../../rq/RQ-010-description-calculations.md) aos cálculos explícitos das definições oficiais e dos enfoques. Dados iniciais citados acima permanecem históricos; o [overlay atual](../../sources/rq011-ability-formatting.json) registra antes/depois e campos guardados. Atributos da Técnica escolhida, rolagens e requisitos não viram valores da ficha por inferência. Bibliotecas e snapshots privados permanecem independentes. Textos mudam de versão sem fabricar revisões de jogadores ou recibos de autoria administrativa para a migration editorial.
+
+O administrador do sistema edita habilidades básicas e escolhíveis em /admin/official-abilities. A página independe de acesso a Sheet e lista somente conteúdo oficial desses dois tipos. As 18 básicas preservam os resumos já aprovados; versões publicadas passam a alimentar a ficha e o modal de especialização. O fallback compilado atende respostas antigas sem o novo campo.
+
+Publicação valida versão esperada e definição, grava antes/depois/autor/data/comando e incrementa a versão na mesma transação. Repetir comando não duplica a publicação; conflito mantém rascunho. Básicas preservam seus níveis/especialização estruturais. Campos operacionais da ficha e snapshots privados não mudam. Reconsulta automática por foco/polling traz o conteúdo atual sem recriar a ficha. [RQ-008](../../rq/RQ-008-official-abilities.md).

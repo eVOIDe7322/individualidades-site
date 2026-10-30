@@ -102,6 +102,26 @@ for (const [level, title, page] of json('docs/sources/book-outline.json')) {
 const expectedHash = 'f43417074489ca753db471db6bac4d24d760376f524ed8ba5f65cd9acb199530';
 const hash = createHash('sha256').update(readFileSync(path.join(root,'references/Individualidades.pdf'))).digest('hex');
 if (hash !== expectedHash) fail('Reference PDF changed: update edition evidence explicitly');
+const currentBook = json('docs/sources/book-edition-2026-10-28.json');
+const currentPath = path.resolve(root, currentBook.sourcePath);
+if (!currentPath.startsWith(path.resolve(root, 'references/individualidades') + path.sep)) {
+  fail('Current book must be archived under references/individualidades');
+} else if (!existsSync(currentPath)) {
+  fail('Current book archive is missing');
+} else if (createHash('sha256').update(readFileSync(currentPath)).digest('hex') !== currentBook.sha256) {
+  fail('Current book changed: update edition evidence explicitly');
+}
+const revision = json('docs/sources/penpot-individualidades-revision-2026-10-28.json');
+if (revision.threads.length !== 18 || new Set(revision.threads.map((t) => t.seq)).size !== 18) {
+  fail('Revision comment capture must preserve 18 distinct threads');
+}
+for (const thread of revision.threads) {
+  if (!notes.includes('### PENPOT-' + thread.seq + '\n')) fail('Unmapped revision thread ' + thread.seq);
+  for (const comment of thread.comments) {
+    const quote = comment.content.split('\n').map((line) => '> ' + line).join('\n');
+    if (!notes.includes(quote)) fail('Revision comment missing/changed: ' + thread.seq);
+  }
+}
 for (let i = 1; i <= 19; i++) {
   if (!existsSync(path.join(root,'docs/spec/SPEC-' + String(i).padStart(3,'0') + '.md'))) fail('Missing SPEC ' + i);
 }
@@ -110,6 +130,6 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log('Documentation OK: ' + markdown.length + ' Markdown files; ' + definitions.size +
-    ' referenced definitions; ' + source.threads.length + ' threads preserved; ' + book.length +
-    ' book concepts across 10 chapters; PDF hash unchanged. No application tests executed.');
+    ' referenced definitions; ' + source.threads.length + ' historical and ' + revision.threads.length +
+    ' revision threads preserved; ' + book.length + ' historical book concepts; both PDF hashes checked. No application tests executed.');
 }

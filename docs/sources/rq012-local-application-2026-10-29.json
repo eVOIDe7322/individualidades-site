@@ -1,0 +1,20 @@
+{
+  "rq": "RQ-012",
+  "environment": "LOCAL",
+  "migration": "20261029034125_training_calculation_formatting.sql",
+  "trainingsReviewed": 18,
+  "formattedTrainings": 9,
+  "preservedEditedFields": 0,
+  "usersAndSheetsPreserved": true,
+  "privateLibraryAndSnapshotsPreserved": true,
+  "historicalRevisionsPreserved": true,
+  "vaultAndSystemAdminGrantsPreserved": true,
+  "reset": false,
+  "remoteChanges": false,
+  "tests": {
+    "pgTap": 168,
+    "browserJourneys": 12,
+    "node": 63,
+    "web": 45
+  }
+}

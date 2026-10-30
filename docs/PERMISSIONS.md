@@ -46,3 +46,13 @@ Não impor novas diferenças OWNER/EDITOR. “Colaboração normal” não defin
 Dados privados não recebem exceção de leitura administrativa por inferência. Admin pode administrar conteúdo oficial e contas conforme SPEC-004/009/014.
 Ficha TRASHED, restauração, leitura de histórico, convites, links e autoria após desativação exigem matriz própria. Para biblioteca privada alheia, o acesso é N para qualquer pessoa sem regra explícita; admin não recebe exceção automática. A instância na ficha segue o acesso à própria ficha e não expõe sua biblioteca de origem (CONTENT-002/003).
 Toda tabela futura privada terá grants e RLS SELECT/INSERT/UPDATE/DELETE com cenários positivos e negativos. Constraints e operações privilegiadas também devem impedir mudança indevida de user_id, membership e revisão.
+
+## RQ-008 — habilidades oficiais
+
+| Ator | Catálogo administrativo e publicação | Fichas e biblioteca privada |
+| --- | --- | --- |
+| System Admin ativo e autorizado | Consulta e publica versões de habilidades básicas/escolhíveis de Individualidades sem ter Sheet | Sem acesso implícito a fichas ou bibliotecas alheias |
+| Owner/Editor sem System Admin | Não publica conteúdo oficial | Permissões de Sheet preservadas |
+| Viewer, anônimo, cargo revogado, conta/allowlist inativa | Não publica | Regras vigentes permanecem |
+
+O servidor consulta o cargo persistido e revalida após locks. user_metadata não concede o cargo. Não há atribuição automática de System Admin nesta mudança.

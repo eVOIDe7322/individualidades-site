@@ -1,5 +1,7 @@
 # Morte de Aliado
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: mapeamento textual e conferência visual de §9.5, p. 146. Registro de regra; não implementa estado de combate.
 
 Fonte primária: [Individualidades.pdf](../../references/Individualidades.pdf), §9.5, p. 146; edição/hash em [SOURCES](../SOURCES.md). Conceito BOOK-051 em [INVENTORY](INVENTORY.md). Referência visual de PV temporários: PENPOT-028 em [PENPOT_NOTES](../PENPOT_NOTES.md).

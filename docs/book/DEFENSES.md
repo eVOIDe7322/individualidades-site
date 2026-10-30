@@ -1,5 +1,7 @@
 # Defesas: Esquiva, Bloqueio e Previsão
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.2, pp. 99–101. Este mapa descreve a escolha e resolução em sessão e separa os modificadores exibidos na ficha.
 
 ## Regra compartilhada

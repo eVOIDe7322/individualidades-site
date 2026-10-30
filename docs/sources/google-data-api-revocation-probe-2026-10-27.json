@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-27",
+  "scope": "CORE / RQ-003",
+  "target": "LOCAL Supabase only",
+  "provider": "Google",
+  "identity": "provider-issued and verified; account identifier intentionally omitted",
+  "jwt": "held in memory for the local probe; not logged or persisted",
+  "sequence": [
+    "Authenticated Data API SELECT succeeded for an owned synthetic row before revocation.",
+    "Revoked the test account's allowlist entry through the guarded local operator function.",
+    "The same JWT received an empty SELECT result after revocation.",
+    "INSERT was denied; UPDATE and DELETE changed no rows.",
+    "Restored local allowlist authorization and removed the temporary table and synthetic audit events."
+  ],
+  "checks": {
+    "googleSessionVerified": true,
+    "positiveControlBeforeRevocation": true,
+    "selectFilteredAfterRevocation": true,
+    "insertDeniedAfterRevocation": true,
+    "updateNoOpAfterRevocation": true,
+    "deleteNoOpAfterRevocation": true,
+    "authorizationRestored": true,
+    "fixtureCleanupVerified": true
+  },
+  "remainingSyntheticRows": 0,
+  "remoteProjectTouched": false
+}

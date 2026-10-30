@@ -1,0 +1,5 @@
+.calculation { display:inline-block; position:relative; font-weight:700; color:#8c3026; background:#f4e2c9; border-bottom:1px dotted currentColor; padding:0 3px; border-radius:2px; cursor:help; white-space:normal; }
+.calculation:focus-visible { outline:2px solid #8c3026; outline-offset:2px; }
+.tooltip { visibility:hidden; opacity:0; position:fixed; z-index:20; width:max-content; max-width:min(360px,70vw); box-sizing:border-box; padding:8px 10px; background:#20201e; color:#fffdf7; border:1px solid #77736c; box-shadow:0 2px 5px #0003; font:400 13px/1.5 Arial,sans-serif; white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.calculation:hover > .tooltip,.calculation:focus > .tooltip,.calculation:focus-within > .tooltip { visibility:visible; opacity:1; }
+.calculation[data-dismissed="true"] > .tooltip { visibility:hidden; opacity:0; }

@@ -102,3 +102,7 @@ Dados provenientes de fila offline usam o mesmo significado de comando e precisa
 Dependências: SPEC-004/006/007/010/012/013/014/015/018; `ARCHITECTURE.md`, `supabase/AGENTS.md`, `packages/contracts/README.md`; DECISION-007/009/012/013/017/018/023/030/035/038.
 
 Para cada RQ: fronteira da operação escolhida com justificativa; contrato Zod request/response único e versionado quando necessário; identidade/autorização/revisão/idempotência definidas; runtime/imports testados; grants/RLS/RPC/Edge revisados; tratamento de erro seguro; testes de integração e negativos. Pendências que não afetem a capacidade ficam abertas, mas nenhuma rota/endereço/tabela fictícia é introduzida nesta SPEC.
+
+## Recorte executável RQ-005 — 2026-10-28
+
+O [contrato de criação](../core/SHEET_CREATION_CONTRACT.md) fecha somente catálogo/eligibilidade, proveniência, estado inicial, atomicidade, idempotência e validação necessários ao [RQ-005](../rq/RQ-005-create-sheet-from-template.md). Detalhes físicos e provas locais são entregáveis de execução. As demais capacidades desta SPEC conservam seus gates. Transferência de autoria e UI de publicação não fazem parte do consumo de versão existente.

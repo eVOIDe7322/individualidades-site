@@ -1,5 +1,7 @@
 # Individualidades — domínio específico
 
+**Fonte atual:** [edição recebida em 2026-10-28 e limites de cobertura](CURRENT_RULESET.md). As descrições abaixo que citam Emissora/Transformação/Mutante como especializações ou Estilo de Domínio pertencem à edição histórica; o primeiro Template usa Ofensiva/Tática/Suporte e Enfoques.
+
 Scope: SYSTEM/INDIVIDUALIDADES. Mapa preservado da especificação anterior; Core definido em [DOMAIN_MODEL](../../DOMAIN_MODEL.md). Nenhuma mecânica foi alterada nesta adaptação.
 
 ## Conteúdo RPG verificado inicialmente

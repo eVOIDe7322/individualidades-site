@@ -1,5 +1,7 @@
 # Individualidades — primeiro módulo oficial
 
+**Fonte atual:** [edição recebida em 2026-10-28 e limites de cobertura](CURRENT_RULESET.md). As descrições abaixo que citam Emissora/Transformação/Mutante como especializações ou Estilo de Domínio pertencem à edição histórica; o primeiro Template usa Ofensiva/Tática/Suporte e Enfoques.
+
 Scope: SYSTEM/INDIVIDUALIDADES. Identificador conceitual estável: `individualidades`. O módulo é desenvolvido no código e não é plugin instalado pelo usuário.
 
 O módulo conhece personagem (`sheet_type = character` como classificação conceitual inicial), atributos, perícias, Talentos, Técnicas, Individualidades/Base, equipamento, condições, progressão, PI/PT/PE/PV e regras específicas. Define conteúdo, templates internos, validações, cálculos aprovados e renderer da ficha; consome as APIs públicas do Core para operações genéricas.

@@ -1,5 +1,7 @@
 # Inventário inicial por capítulo
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: PDF/hash em [SOURCES](../SOURCES.md), páginas físicas 1-based. **Mapeamento inicial, não catálogo completo.** Definições resumem conceitos; intervalos podem abranger seção ainda não lida integralmente. Cobertura por capítulo em README. Persistência é hipótese de modelagem, não schema aprovado.
 
 Classificações são candidatas. AUTOMATIC_CALCULATION só aparece quando comentário formal indica automação; mesmo assim mecânica/inputs/exceções exigem CALC validado antes de código. Fórmulas não indicadas ficam descritivas. Cada registro abaixo preserva todos os campos pedidos para continuação.

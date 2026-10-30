@@ -1,5 +1,7 @@
 # Ataque em Conjunto (§7.11)
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.11, pp. 124–125. Leitura textual e conferência visual da regra e do exemplo. A seção descreve uma manobra de combate; este mapa não implementa sua execução.
 
 ## Participantes e preparação

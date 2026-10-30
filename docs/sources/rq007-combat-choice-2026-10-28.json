@@ -1,0 +1,59 @@
+{
+  "scope": "SYSTEM/INDIVIDUALIDADES",
+  "rq": "RQ-007",
+  "date": "2026-10-28",
+  "frames": [
+    "ffbf9315-a4ea-806d-8008-dbfafd262cb2",
+    "ffbf9315-a4ea-806d-8008-dbfc01960e93"
+  ],
+  "comments": [
+    {
+      "seq": 240,
+      "boardId": "ffbf9315-a4ea-806d-8008-dbfafd262cb2",
+      "resolved": false,
+      "comments": [
+        {
+          "content": "[REVISÃO · PDF informado em 2026-10-28] Modal atualizado para selecionar a especialização de combate segundo a seção 4.2: Ofensiva, Tática ou Suporte. A escolha de Enfoque é outra decisão, feita no nível 1. Os níveis das básicas vêm do livro. Preservar a regra registrada no comentário anterior: não apagar automaticamente registros ao trocar; revisar compatibilidade com a mesa. As categorias antigas são apenas histórico no original."
+        }
+      ]
+    },
+    {
+      "seq": 241,
+      "boardId": "ffbf9315-a4ea-806d-8008-dbfc01960e93",
+      "resolved": false,
+      "comments": [
+        {
+          "content": "[REVISÃO · livro enviado em 2026-10-28] Estudo de fluxo para a escolha do enfoque principal de uma especialização. Para este exemplo, Ofensiva oferece Vanguarda, Duelista e Artilheiro. O enfoque é escolhido no nível 1; os estágios aparecem nos níveis 1, 6 e 12 e acumulam, salvo substituição expressa (seções 4.2–4.3 e seção Ofensiva, pp. 24–29). A escolha é distinta da descrição/conceito da Base. Um único componente pode receber a lista do sistema/especialização em contexto; este frame é amostra de Ofensiva, não enum global do Core."
+        }
+      ]
+    }
+  ],
+  "flow": [
+    "specialization draft",
+    "focus options for selected specialization",
+    "single atomic values save"
+  ],
+  "cancelPreservesCurrentSelection": true,
+  "removesExistingAbilities": false,
+  "databaseChanges": false,
+  "remoteChanges": false,
+  "checks": {
+    "webUnit": 17,
+    "browserJourneys": 10,
+    "typescript": true,
+    "eslint": true,
+    "docs": true,
+    "boundaries": true
+  },
+  "captures": [
+    {
+      "path": "tmp/combat-choice-ui/specialization-1440.png",
+      "sha256": "de48241fd1f02ce951086f0d404eaa7d69168bb5e731b7549cfe708f47dcb7c2"
+    },
+    {
+      "path": "tmp/combat-choice-ui/focus-ofensiva-1440.png",
+      "sha256": "0306c5bb8e5af109d1b7181346087262414acde4a21f0bdc08267ae0315509e3"
+    }
+  ],
+  "visualBaselineApproved": false
+}

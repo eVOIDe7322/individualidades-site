@@ -1,0 +1,13 @@
+{
+  "systemId": "individualidades",
+  "sourcePath": "references/individualidades/2026-10-28/Individualidades.pdf",
+  "suppliedOn": "2026-10-28",
+  "sha256": "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57",
+  "pageCount": 122,
+  "historicalSourcePath": "references/Individualidades.pdf",
+  "historicalSha256": "f43417074489ca753db471db6bac4d24d760376f524ed8ba5f65cd9acb199530",
+  "textReviewedPages": [6, 14, 15, 24, 25, 26, 27, 34, 41, 48],
+  "visuallyReviewedPages": [6, 14, 24, 25],
+  "coverage": "Initial creation, XP/level/proficiency table, combat specializations and focus progression. Other chapters and complete ability catalogs are not revalidated.",
+  "semanticRulesetVersion": null
+}

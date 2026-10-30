@@ -51,7 +51,8 @@ try {
     const match = logs.match(/RQ004_IMPORT_PROBE_PASS (\{[^\n]+\})/);
     if (match) {
       const evidence = JSON.parse(match[1]);
-      if (!evidence.coreValid || !evidence.wrongSystemRejected || !evidence.rpgFieldRejected) throw new Error("Invalid proof result");
+      if (!evidence.coreValid || !evidence.wrongSystemRejected || !evidence.rpgFieldRejected
+        || !evidence.initialStateValid || !evidence.xpProgressionValid || !evidence.forgedOwnerRejected) throw new Error("Invalid proof result");
       console.log(JSON.stringify({ runtimeImage: image, ...evidence, network: "none", publishedPorts: 0 }));
       passed = true;
       break;

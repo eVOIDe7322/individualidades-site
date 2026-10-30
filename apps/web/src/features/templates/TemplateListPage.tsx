@@ -1,0 +1,26 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useSearchParams } from "react-router";
+import { DriveShell, type WorkspaceIdentity } from "../../shared/ui/DriveShell";
+import styles from "../../shared/ui/Workspace.module.css";
+import { listAvailableTemplates } from "./api";
+
+export function TemplateListPage(identity: WorkspaceIdentity) {
+  const [params] = useSearchParams();
+  const [search, setSearch] = useState(params.get("q") ?? "");
+  const query = useQuery({ queryKey: ["templates", identity.userId], queryFn: listAvailableTemplates, retry: false });
+  const rows = query.data?.filter(t => `${t.templateName} ${t.systemName} ${t.versionLabel}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())) ?? [];
+  const latest = new Map<string, string>();
+  for (const template of query.data ?? []) if (!latest.has(template.templateId)) latest.set(template.templateId, template.templateVersionId);
+  return <DriveShell {...identity} search={search} onSearch={setSearch}>
+    <h1>Templates</h1><p className={styles["subtitle"]}>Comece uma ficha a partir de um modelo publicado.</p>
+    {query.isPending && <div role="status" aria-label="Carregando templates" className={styles["loading"]} />}
+    {query.isError && <div role="alert" className={styles["error"]}>Não foi possível carregar os templates disponíveis. <button className={styles["secondary"]} onClick={() => void query.refetch()}>Tentar novamente</button></div>}
+    {query.isSuccess && rows.length === 0 && <section className={styles["empty"]}><h2>Nenhum template disponível.</h2><p>{search ? "Tente outro nome ou sistema." : "Os templates aparecem quando seu autor libera o acesso para sua conta."}</p></section>}
+    {rows.map(t => { const current = latest.get(t.templateId) === t.templateVersionId; return <section key={t.templateVersionId} className={styles["section"]}>
+      <h2>{t.systemName} · {current ? "Versão mais recente disponível" : "Versão anterior"}</h2>
+      <div className={styles["template"]}><span className={styles["templateIcon"]} aria-hidden="true">▤</span><div><span className={styles["badge"]}>v{t.versionLabel}</span><h3>{t.templateName}</h3><p>{t.systemName}</p><Link className={styles["primary"]} to={`/sheets/new?templateVersion=${t.templateVersionId}`}>Criar ficha</Link></div></div>
+    </section>; })}
+    {rows.length > 0 && <p className={styles["hint"]}>Novas versões de template não alteram suas fichas automaticamente.</p>}
+  </DriveShell>;
+}

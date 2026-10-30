@@ -1,5 +1,7 @@
 # Mapeamento focado — criação e evolução de personagem
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: leitura textual e revisão visual das páginas físicas 8–19; varredura estrutural da extração textual das pp. 20–29. Fórmulas e tabela das pp. 8–19 foram conferidas nas páginas renderizadas. Catálogo de Talentos não foi transcrito nem revisado opção por opção.
 
 Fontes primárias: [Individualidades.pdf](../../references/Individualidades.pdf), §§2.1–2.5 e 3.1–3.4, PDF pp. 8–19; hash/edição em [SOURCES](../SOURCES.md). Conceitos BOOK-007–018 em [INVENTORY](INVENTORY.md). Comentários Penpot associados em [PENPOT_NOTES](../PENPOT_NOTES.md).

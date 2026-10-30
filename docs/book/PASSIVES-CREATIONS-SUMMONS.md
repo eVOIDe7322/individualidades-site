@@ -1,5 +1,7 @@
 # Passivas, criações e invocações
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §4.13, pp. 76–77. Este mapa registra regras de construção e limites de sessão; não implementa resolução de combate ou controle de ajudantes.
 
 ## Passivas

@@ -1,5 +1,7 @@
 # Fonte, Reserva e PI — mapeamento do livro
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: leitura textual e conferência visual de PDF pp. 60–62, §4.5. Fonte/hash da edição em [SOURCES](../SOURCES.md). O registro mecânico não aprova o sistema para executar recuperação, consumo ou conversão.
 
 ## Conceitos e fronteiras

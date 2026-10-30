@@ -1,0 +1,118 @@
+{
+  "rq": "RQ-007",
+  "date": "2026-10-28",
+  "scope": "CROSS-CUTTING",
+  "branch": "rq/007-content-catalogs",
+  "status": "REVIEW",
+  "checks": {
+    "pnpmCheck": true,
+    "nodeTests": 56,
+    "webUnitTests": 8,
+    "pgTapAssertions": 147,
+    "browserJourneys": 10,
+    "edgeProof": {
+      "passed": true,
+      "network": "none",
+      "publishedPorts": 0
+    },
+    "declarativeConverged": true,
+    "securityAdvisors": {
+      "minimumLevel": "warn",
+      "issues": 0
+    },
+    "localAppHttp": 200
+  },
+  "catalog": {
+    "entries": 277,
+    "variants": 6,
+    "personalities": 17,
+    "talents": 75,
+    "abilities": 81,
+    "equipment": 44,
+    "conditions": 36,
+    "training": 18,
+    "source": "docs/sources/rq007-individualidades-catalog.json",
+    "sha256": "9b99b5ab9f9c04c107e876290dc6c92ba30137ab0d829ab6bdf5c06a22a1252c"
+  },
+  "migrations": [
+    {
+      "path": "supabase/migrations/20261028195901_content_catalogs.sql",
+      "sha256": "53d734bc1635d606d01c2ce947bb2d0dcc2994f72ce92fc0b26f5b9b53812c06"
+    },
+    {
+      "path": "supabase/migrations/20261028200215_catalog_integrity.sql",
+      "sha256": "e43212e714a25cb22a77ffc4048114f20fffb441ea1da53dbf4e615d228a87c8"
+    },
+    {
+      "path": "supabase/migrations/20261028200358_catalog_definition_validation.sql",
+      "sha256": "7b58a4f7fc62e3080b07fd5329efc6218ebd7759cb6796240106f32e4ade7bdf"
+    },
+    {
+      "path": "supabase/migrations/20261028201228_direct_modal_fields.sql",
+      "sha256": "2ebfd07054280bef706d5ded9858f69acc39edce552dd24027d620f750cc65e0"
+    },
+    {
+      "path": "supabase/migrations/20261028201402_inventory_catalog_selection.sql",
+      "sha256": "56fdd903e425abf9042849faf1cf72a26dca1544968e52caabe448858a446011"
+    },
+    {
+      "path": "supabase/migrations/20261028201620_catalog_quantity_defaults.sql",
+      "sha256": "6b7fe16938094d03b7044490f84ef41536c13fad34211fd699a8734bfa461bd1"
+    }
+  ],
+  "captures": [
+    {
+      "path": "tmp/rq007-ui/create-equipment-1440.png",
+      "width": 1040,
+      "height": 896,
+      "sha256": "eaf4997f1de6fd9149690fd0f1e6a1a62d95b42c8c9552761c92bd51a7f809b5"
+    },
+    {
+      "path": "tmp/rq007-ui/create-quality-1440.png",
+      "width": 1040,
+      "height": 800,
+      "sha256": "7d67478875d6dcd2d1c829588b234c142b9557e6c71fa3c3d3754296a21c9a41"
+    },
+    {
+      "path": "tmp/rq007-ui/equipment-selector-1024.png",
+      "width": 992,
+      "height": 736,
+      "sha256": "7cb5f0929a51b7e832f185a2f037f11e51457f4cf3323658496ae44a478a879a"
+    },
+    {
+      "path": "tmp/rq007-ui/equipment-selector-1280.png",
+      "width": 1040,
+      "height": 768,
+      "sha256": "eb9b2c961ea6bddebb2a29e697233f4b35c389f7410f4136c0bd8269217e94a7"
+    },
+    {
+      "path": "tmp/rq007-ui/equipment-selector-1440.png",
+      "width": 1040,
+      "height": 848,
+      "sha256": "cd03fa2b2fae097977779aba5c075ac9ef4b5983a6b12ac3fa737d1219bd17a1"
+    },
+    {
+      "path": "tmp/rq007-ui/technique-step1-1440.png",
+      "width": 1040,
+      "height": 896,
+      "sha256": "2f3b23984d193b938972c3e5262034faa13ad8b0e3abff533f906412c9120df8"
+    },
+    {
+      "path": "tmp/rq007-ui/technique-step4-1440.png",
+      "width": 1040,
+      "height": 896,
+      "sha256": "6119ca38982cfc240206270416c8a4fb921ae5d50153f08e3a2b8cedc64d29fa"
+    }
+  ],
+  "visualBaselineApproved": false,
+  "localApplication": "docs/sources/rq007-local-application-2026-10-28.json",
+  "remoteChanges": false,
+  "committed": false,
+  "limits": [
+    "No automatic prose effects or Technique construction calculator",
+    "No administrative publishing UI or private library management page",
+    "Official definitions follow the published catalog; replacing a PDF does not publish it",
+    "Custom snapshots remain independent; legacy manual records are not matched by name",
+    "Build emits a non-blocking JavaScript chunk-size warning above 500 kB"
+  ]
+}

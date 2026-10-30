@@ -1,5 +1,7 @@
 # Propriedades especiais de armas e equipamentos
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: §8.7 mapeada textualmente e conferida visualmente nas páginas físicas 141–144. Inventário de propriedades do livro, não catálogo de produção nem motor de combate/equipamentos.
 
 Fonte primária: [Individualidades.pdf](../../references/Individualidades.pdf), §8.7, pp. 141–144; edição/hash em [SOURCES](../SOURCES.md). Conceito BOOK-048 em [INVENTORY](INVENTORY.md). Consultar também [SUPPORT-EQUIPMENT](SUPPORT-EQUIPMENT.md) para §§8.1–8.6, [SHOTS-AND-SHIELDS](SHOTS-AND-SHIELDS.md), [DAMAGE-TYPES](DAMAGE-TYPES.md), [MANEUVERS](MANEUVERS.md) e [ACTION-TYPES](ACTION-TYPES.md).

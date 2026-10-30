@@ -1,0 +1,17 @@
+{
+  "rq": "RQ-005",
+  "date": "2026-10-28",
+  "branch": "rq/005-create-sheet-from-template",
+  "scope": "Domain/contracts, source reconciliation and access dependency integration",
+  "checks": {
+    "pnpmCheck": { "passed": true, "nodeTests": 50, "webUnitTests": 4, "newSheetCreationTests": 20, "includes": ["docs", "AST boundaries", "lint", "typecheck", "unit", "build", "bundle scan"] },
+    "pnpmTestE2e": { "passed": true, "tests": 1, "coverage": "Auth smoke only; not Sheet creation" },
+    "pnpmTestEdge": { "passed": true, "image": "public.ecr.aws/supabase/edge-runtime:v1.77.8", "initialStateValid": true, "xpProgressionValid": true, "forgedOwnerRejected": true, "network": "none", "publishedPorts": 0, "temporaryResourcesRemoved": true },
+    "sourceFilesPreserved": 47,
+    "gitDiffCheck": { "passed": true }
+  },
+  "warnings": ["Existing Auth bundle is approximately 507 KB minified, above Vite's 500 KB warning threshold."],
+  "notCovered": ["Sheet DB schema/migrations", "Sheet RLS/grants", "Transactional creation/idempotency", "Sheet UI/renderer", "Product visual regression", "Real Google OAuth retest", "Hosted deployment"],
+  "remoteChanges": false,
+  "committed": false
+}

@@ -8,6 +8,10 @@ Status: DRAFT de schema/execução; semântica de RQ-003 fechada para implementa
 
 ## Objetivo
 
+### Execução do subconjunto RQ-003 — 2026-10-27
+
+O subconjunto CORE do RQ-003 está em implementação. As tabelas privadas, hooks Auth, grants, RPCs, operador, fluxo web e convite Edge estão descritos no [registro de execução](../core/ACCESS_READINESS.md#implementação-rq-003--registro-de-execução--2026-10-27). A SPEC completa permanece DRAFT: identidade operacional hospedada, erro de hook/timeout, integração Google com o schema final, estado DISABLED/refresh e alerta de retenção ainda requerem evidência/decisão.
+
 Especificar autenticação, provisionamento, allowlist, estados de conta e administração para o primeiro fluxo de produto.
 
 ## Regras fechadas

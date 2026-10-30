@@ -1,5 +1,7 @@
 # Falhas críticas (§7.7)
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.7, pp. 119–120. O texto foi extraído por página e a tabela conferida visualmente nas duas páginas. Esta síntese registra a estrutura normativa, não implementa resolução automática de combate.
 
 ## Regra e aplicabilidade

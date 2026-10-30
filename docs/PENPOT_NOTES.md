@@ -8,7 +8,15 @@ PENPOT-NNN identifica seqNumber N desta captura. A leitura é obrigatória antes
 
 Cobertura: 180 conversas associadas aos boards desta página. Consulta findCommentThreads em objetos das sete páginas devolveu 180 em cada; não contamos como 1.260 nem garantimos varredura independente das outras páginas (DECISION-032). Conteúdo e associação por board são a evidência efetiva.
 
+## Aprovações visuais posteriores — 2026-10-27
+
+As threads **PENPOT-200** e **PENPOT-201** foram adicionadas aos frames fonte Ficha Geral e Individualidade, respectivamente. O usuário aprovou visualmente os frames existentes em seus tamanhos documentados; os 43 e 21 comentários históricos foram preservados e continuam sendo fontes de comportamento/regra. Nenhuma mecânica ou requisito funcional foi aprovado por essa ação. Consulte a transcrição e escopo em [notas Core / PENPOT-200/201](core/PENPOT_NOTES.md).
+
 Tipos por registro são triagem inicial. CALCULATION sinaliza intenção explícita, **não fórmula executável validada**. Campos de automação têm inventário em [CALCULATIONS](CALCULATIONS.md). Pendências globais: aprovação visual, responsividade, arquivos externos citados e conciliação mecânica em [OPEN_DECISIONS](OPEN_DECISIONS.md).
+
+## Aprovação de redução de texto — 2026-10-28
+
+O usuário aprovou a revisão visual de concisão apresentada nas cópias atuais de `Ficha Geral` (`ffbf9315-a4ea-806d-8008-dbfd1c61ed5e`), `Base da Individualidade` (`ffbf9315-a4ea-806d-8008-dbfd367f5806`), `Técnicas` (`ffbf9315-a4ea-806d-8008-dbfd5ac94211`), `Evolução e equipamento` (`ffbf9315-a4ea-806d-8008-dbfd4f9bbbc9`) e `Talentos e Habilidades` (`ffbf9315-a4ea-806d-8008-dbfa41bf08f2`, `ffbf9315-a4ea-806d-8008-dbfadd6b996f`, `ffbf9315-a4ea-806d-8008-dbfae55a695a`) da página `04 — Experiments`. Foram removidas instruções repetidas e avisos de amostra duplicados, e algumas orientações foram abreviadas. Fórmulas, campos, regras, estados, affordances de edição e comentários de comportamento foram preservados. Em particular, `Nível` continua derivado de `experiência acumulada` conforme PENPOT-252; não é entrada manual. O aceite cobre a concisão visual dessas cópias; não valida mecânicas, cálculos executáveis, acessibilidade, outros viewports ou implementação.
 
 ## PENPOT-001
 
@@ -3450,3 +3458,153 @@ Comentário original:
 
 > [DEV RQ-045 | ATUAL-11] Painel compacto de seis bônus
 > Uma linha com Defesa passiva, Deslocamento, Esquiva, Bloqueio, PV máximos e PE máximos. RD específica está abaixo de Condições; PV/PE/PI temporários estão nos cards superiores. Ataque/CD e seus bônus estão na Individualidade. Ataques gerais, dano geral, margem e multiplicador crítico foram retirados daqui.
+
+### PENPOT-202 · nova thread de revisão
+
+- Frame: `RQ-045 / Sheet / Ficha geral / REVIEW · affordances editáveis 1280×1920` — `a7fff720-3585-80bf-8008-db3bc4ef0ef6`.
+- Comentário vivo, thread seqNumber 202: Nome da ficha, Campanha e Nível são entradas manuais e exibem lápis. Exemplos continuam demonstrativos; resultados derivados e escolhas mantêm seus indicadores existentes.
+- Status: REVIEW; não aprovado visualmente. Originais e comentários históricos permanecem intactos.
+
+### PENPOT-203 · nova thread de revisão
+
+- Frame: `RQ-034 / Sheet / Evolução e equipamento / REVIEW · affordances editáveis 1280×1664` — `a7fff720-3585-80bf-8008-db3bc675166f`.
+- Comentário vivo, thread seqNumber 203: Item é seleção; Quantidade, Peso, Estado e Observação são entradas manuais nas linhas preenchidas. Linhas vazias não ganham controles; peso desconhecido não aciona cálculo automático.
+- Status: REVIEW; não aprovado visualmente. Originais e comentários históricos permanecem intactos.
+
+## Revisão do livro e affordances — 2026-10-28
+
+Fonte viva consultada novamente pelo MCP; [captura das threads 235–252](sources/penpot-individualidades-revision-2026-10-28.json). As transcrições anteriores permanecem históricas. A resposta em PENPOT-249 e PENPOT-252 substituem a indicação antiga de nível manual. Aprovação visual não altera os limites funcionais registrados nos comentários.
+
+### PENPOT-235
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd1c61ed5e`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF enviado em 2026-10-28] Esta cópia atualiza o cabeçalho e a nota da Ficha Geral para Especialização de Combate + Enfoque principal. A nova progressão de Individualidades está no capítulo 4: básicas nos níveis 1,3,5,7,9,12; enfoque nos níveis 1,6,12; escolhas de especialização uma por nível 2–12 e independentes dos Talentos. A nota evita declarar aplicação automática de efeitos além do recebimento/progressão indicado pelo livro. O comentário GERAL-18 original permanece histórico; navegar preserva a escolha atual, agora Ofensiva/Vanguarda como exemplo.
+
+### PENPOT-236
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd367f5806`.
+- Estado na captura: aberto.
+
+> [REVISÃO · livro enviado em 2026-10-28] A Base descreve o poder diretamente e não recebe classificação obrigatória (seção 4.2). As referências de Especialização de Combate e Enfoque são apenas leitura do estado do personagem escolhido em Talentos e Habilidades, não atributos da Base nem seletores locais. A nomenclatura antiga Estilo de Domínio foi removida desta revisão. Comentários BASE-01/02/03 do original ficam preservados como histórico, mas as referências a Emissora/Estilo precisam ser substituídas pela nova regra.
+
+### PENPOT-237
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd5ac94211`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF enviado em 2026-10-28] O cabeçalho desta aba usa o estado Ofensiva/Vanguarda. As Técnicas pertencem à ficha e não à taxonomia antiga Emissora/Transformação/Mutante; o mesmo personagem e seus dados persistem entre abas. O comentário TECNICAS-01 sobre a lista e consulta continua aplicável.
+
+### PENPOT-238
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd4f9bbbc9`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF enviado em 2026-10-28] O cabeçalho desta aba agora usa o estado de exemplo Ofensiva/Vanguarda em vez da antiga Emissora. A aba continua compartilhando o mesmo personagem e sua progressão; conceitos de especialização e enfoque são geridos em Talentos e Habilidades. O comentário EVOLUCAO-01 original sobre o mesmo personagem continua aplicável.
+
+### PENPOT-239
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd44909b6d`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF enviado em 2026-10-28] Este estado de handoff demonstra a referência atual da ficha: Especialização de Combate Ofensiva e Enfoque principal Vanguarda. A fonte do personagem é o estado compartilhado do mesmo Sheet, não um valor independente da Base. As opções antigas de Especialização foram removidas da cópia. Padrões de lápis/seta/resultado do comentário PADROES-01 permanecem válidos.
+
+### PENPOT-240
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfafd262cb2`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF informado em 2026-10-28] Modal atualizado para selecionar a especialização de combate segundo a seção 4.2: Ofensiva, Tática ou Suporte. A escolha de Enfoque é outra decisão, feita no nível 1. Os níveis das básicas vêm do livro. Preservar a regra registrada no comentário anterior: não apagar automaticamente registros ao trocar; revisar compatibilidade com a mesa. As categorias antigas são apenas histórico no original.
+
+### PENPOT-241
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfc01960e93`.
+- Estado na captura: aberto.
+
+> [REVISÃO · livro enviado em 2026-10-28] Estudo de fluxo para a escolha do enfoque principal de uma especialização. Para este exemplo, Ofensiva oferece Vanguarda, Duelista e Artilheiro. O enfoque é escolhido no nível 1; os estágios aparecem nos níveis 1, 6 e 12 e acumulam, salvo substituição expressa (seções 4.2–4.3 e seção Ofensiva, pp. 24–29). A escolha é distinta da descrição/conceito da Base. Um único componente pode receber a lista do sistema/especialização em contexto; este frame é amostra de Ofensiva, não enum global do Core.
+
+### PENPOT-242
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfa41bf08f2`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF informado em 2026-10-28] Baseado na nova edição enviada pelo usuário (SHA-256 1806B11741FF74220BF5D222F58D9380BB2592727F3F8AD4DCCA621FB141BE57), seções 4.2–4.3. Esta cópia substitui para revisão visual as categorias Emissora/Transformação/Mutante e Estilo de Domínio. Modelo atual: especialização de combate Ofensiva/Tática/Suporte, enfoque principal escolhido no nível 1, estágios Inicial/N1, Avançado/N6 e Máximo/N12; estágios cumulativos salvo substituição expressa. Seis básicas automáticas nos níveis 1,3,5,7,9,12. A Base não recebe classificação obrigatória; Talentos são independentes. Resumos conferidos com a seção específica desta especialização. Exemplos não são defaults.
+
+### PENPOT-243
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfadd6b996f`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF informado em 2026-10-28] Cópia baseada no PDF atualizado enviado pelo usuário, SHA-256 1806B11741FF74220BF5D222F58D9380BB2592727F3F8AD4DCCA621FB141BE57; seções 4.2–4.3 e especialização indicada: Tática · Atirador. A edição atual usa especialização de combate Ofensiva/Tática/Suporte e enfoque escolhido no nível 1 (estágios Inicial/N1, Avançado/N6 e Máximo/N12, cumulativos salvo substituição expressa). Concede básicas automáticas nos níveis 1,3,5,7,9,12 e uma habilidade escolhida a cada nível 2–12. A Base descreve o poder sem classificação obrigatória; Talentos são independentes. Os resumos das básicas foram conferidos no capítulo correspondente. Exemplos não são defaults.
+
+### PENPOT-244
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfae55a695a`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF informado em 2026-10-28] Cópia baseada no PDF atualizado enviado pelo usuário, SHA-256 1806B11741FF74220BF5D222F58D9380BB2592727F3F8AD4DCCA621FB141BE57; seções 4.2–4.3 e especialização indicada: Suporte · Guardião. A edição atual usa especialização de combate Ofensiva/Tática/Suporte e enfoque escolhido no nível 1 (estágios Inicial/N1, Avançado/N6 e Máximo/N12, cumulativos salvo substituição expressa). Concede básicas automáticas nos níveis 1,3,5,7,9,12 e uma habilidade escolhida a cada nível 2–12. A Base descreve o poder sem classificação obrigatória; Talentos são independentes. Os resumos das básicas foram conferidos no capítulo correspondente. Exemplos não são defaults.
+
+### PENPOT-245
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfb1671af71`.
+- Estado na captura: aberto.
+
+> [REVISÃO · fonte enviada em 2026-10-28] Modal de catálogo baseado na seção Habilidades escolhidas e no exemplo Golpes de Pressão do livro atualizado. Por especialização, o catálogo tem 18 opções comuns e 3 por enfoque; para um enfoque selecionado, listar 21 disponíveis. Opções de enfoque exigem o enfoque principal; todas mantêm nível/requisitos e desbloqueio nos níveis 2, 6 e 10. Uma habilidade escolhida por nível 2–12, total 11. Selecionar registra, não aplica efeitos automaticamente. Nomes nas listas são amostras do livro, não catálogo completo.
+
+### PENPOT-246
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd7ba9dcd0`.
+- Estado na captura: aberto.
+
+> [REVISÃO · edição do livro enviada em 2026-10-28] Catálogo visual em contexto Tática/Atirador. Os cinco itens de amostra foram substituídos por opções de nível 2 listadas no livro. Há 18 opções comuns e 3 próprias de cada enfoque, totalizando 21 disponíveis no contexto escolhido; níveis/faixas e pré-requisitos continuam validados. A escolha do jogador é uma por nível 2–12 e não aplica efeitos automaticamente. Os nomes são amostras, não catálogo completo.
+
+### PENPOT-247
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd85d5cc39`.
+- Estado na captura: aberto.
+
+> [REVISÃO · edição do livro enviada em 2026-10-28] Catálogo visual em contexto Suporte/Guardião. Os cinco itens de amostra foram substituídos por opções de nível 2 listadas no livro. Há 18 opções comuns e 3 próprias de cada enfoque, totalizando 21 disponíveis no contexto escolhido; níveis/faixas e pré-requisitos continuam validados. A escolha é uma por nível 2–12 e não aplica efeitos automaticamente. Os nomes são amostras, não catálogo completo.
+
+### PENPOT-248
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfb2e23d405`.
+- Estado na captura: aberto.
+
+> [REVISÃO · PDF informado em 2026-10-28] A edição atual define opções comuns à especialização e opções com requisito de enfoque principal; os desbloqueios de catálogo ocorrem nos níveis 2, 6 e 10, respeitados pré-requisitos. O personagem escolhe uma habilidade por nível 2–12. O formulário abaixo é um estudo de interface, não decisão de esquema: considerar especialização e enfoque aplicável como contexto. Conteúdo personalizado permanece privado ao usuário; anexá-lo à ficha produz snapshot, sem expor a biblioteca privada. Efeitos escolhidos não se aplicam automaticamente. Fonte: seção 4.2 e Habilidades escolhidas do livro enviado.
+
+### PENPOT-249
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd1c61ed5e`.
+- Estado na captura: aberto.
+
+> [UX · Edição direta] Para quem tem permissão de editar a ficha, ✎ marca valores editáveis diretamente — incluindo nome, campanha e nível. A seta indica seleção; “=” indica resultado calculado. Em formulário ou modal, os próprios controles mostram que são editáveis, sem repetir o lápis.
+
+--- Resposta ---
+
+> [CORREÇÃO · Nível] O nível é calculado automaticamente a partir da Experiência acumulada. O lápis do nível foi substituído por “=”; o comentário anterior fica supersedido quanto à edição do nível. Nome e campanha continuam editáveis.
+
+### PENPOT-250
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd4f9bbbc9`.
+- Estado na captura: aberto.
+
+> [UX · Inventário] O item é escolhido pelo seletor (seta). Quantidade, peso, estado e observação são campos editáveis da linha e usam ✎. Peso “—” significa não informado, não zero; preserve esse estado.
+
+### PENPOT-251
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd4f9bbbc9`.
+- Estado na captura: aberto.
+
+> [UX · Histórico de treinamentos] Os registros preenchidos podem ser corrigidos pelos membros com permissão de edição. ✎ marca os campos do registro; alterações no PT gasto atualizam o saldo Disponível, que continua calculado. As linhas com “—” são placeholders até adicionar um treinamento.
+
+### PENPOT-252
+
+- Board: `ffbf9315-a4ea-806d-8008-dbfd1c61ed5e`.
+- Estado na captura: aberto.
+
+> [DECISÃO DE UX · Nível por XP] Experiência acumulada é a entrada editável; nível é resultado calculado automaticamente e somente leitura. “NÍVEL · XP” e o sinal “=” indicam essa relação nas abas da ficha. Não desenhar edição direta do nível.
+
+## Implementação dos seletores — RQ-007
+
+Fonte adicional preservada em [rq007-penpot-catalogs-2026-10-28.json](sources/rq007-penpot-catalogs-2026-10-28.json): comentários resolvidos e abertos dos seletores e criações, texto, geometria e tokens. A precedência de PENPOT-159 sobre o rótulo “Criar e usar” resulta em “Criar e voltar”. Ficha e página Core permanecem separadas; nenhum frame/comentário foi movido ou sobrescrito. [Mapa dos fluxos e exceções](systems/individualidades/CONTENT_CATALOGS.md).

@@ -17,6 +17,8 @@ Vocabulário separado por responsabilidade conforme ADR-018. O modelo é conceit
 | System Admin | Administrador da plataforma; não significa módulo RpgSystem nem ownership implícito |
 | Template | Origem de criação pertencente a exatamente um RpgSystem |
 | TemplateVersion | Versão de Template; estrutura interna definida pelo módulo e origem preservada na ficha |
+| Template author | Usuário designado que gere concessões de acesso e versões de um Template |
+| Template access grant | Concessão explícita a um usuário para consultar/usar um Template específico |
 | OfficialContent | Conteúdo governado/versionado de um sistema, com tipo definido pelo módulo |
 | CustomContent | Conteúdo privado de um usuário em um sistema; não é compartilhado por associação à ficha |
 | SheetContentSnapshot | Instância isolada de conteúdo inserida na ficha; visível conforme permissão da Sheet |

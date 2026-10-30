@@ -66,7 +66,9 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | TEMPLATE-001 | Somente templates geram fichas; ficha comum não pode ser duplicada arbitrariamente. | Produto §19 |
 | TEMPLATE-002 | Preservar system_id, template_id e template_version consistentes; o primeiro módulo possui ao menos um template oficial Individualidades. | Produto §§19–20 |
 | TEMPLATE-003 | Nova versão não atualiza fichas existentes silenciosamente; migração futura explícita. | Produto §19 |
-| TEMPLATE-004 | No fluxo inicial, somente System Admin persistido pode criar/aprovar/publicar/retirar versão oficial; publicação é imutável e retirada só impede novas criações. Aprovação visual permanece independente. | DECISION-022 (2026-10-24) |
+| TEMPLATE-004 | Somente o autor designado do Template pode gerir o acesso de usuários e criar/gerir suas versões. Versões publicadas são imutáveis; nova versão não altera fichas existentes. System Admin não herda autoria. | DECISION-062 (2026-10-27), substitui DECISION-022 |
+| CORE-TEMPLATE-006 | Usuário lista/seleciona um Template e cria Sheet a partir dele somente se tiver conta ativa, acesso geral à plataforma e concessão explícita para aquele Template; concessão não se herda do sistema nem de papel administrativo. | DECISION-062 (2026-10-27) |
+| CORE-TEMPLATE-007 | Cada Template possui autor designado. Só esse `user_id` gerencia as concessões e cria/gerencia versões do Template; cada versão registra autoria. Publicação de versão mantém imutabilidade. Transferência de autoria segue decisão futura. | DECISION-062 (2026-10-27) |
 
 ## Core — lixeira (CORE-TRASH; aliases TRASH)
 
@@ -161,6 +163,7 @@ Fonte: mudança explícita de produto, itens 1–42, em SOURCES. Estes IDs compl
 | CORE-SYSTEM-001 | Core Platform separado dos módulos de RPG; Core não importa um módulo específico. Individualidades é o primeiro módulo oficial. | Itens 1–3, 11, 16 |
 | CORE-SYSTEM-002 | Registry inicial contém metadados essenciais; renderers e validadores específicos são ligados pela composição, sem engine universal ou plugins externos. | Itens 13–15, 39 |
 | CORE-SHEET-007 | Sheet é genérica; preserva system_id/template_id/template_version do mesmo sistema e usa tipo definido pelo módulo. Character só existe como conceito específico. | Itens 4–5, 34 |
+| CORE-SHEET-008 | Para Individualidades com `sheet_type = character`, a composição inicializa o nome do personagem com o nome informado para a Sheet; após criação, os dois nomes são independentes. Outros tipos seguem inicialização definida pelo módulo. | DECISION-061 (2026-10-27) |
 | CORE-TEMPLATE-005 | Cada Template pertence a um RpgSystem; versões pertencem ao Template. Core governa origem; módulo define estrutura interna. | Itens 5–6, 29 |
 | CORE-CONTENT-006 | Conteúdo oficial tem sistema/tipo/versão; conteúdo privado tem criador/sistema/tipo. Não há enum global de todos os tipos. | Itens 7–8, 28 |
 | CORE-CONTENT-007 | Inserção exige sistema consistente e cria SheetContentSnapshot; leitura da Sheet nunca concede acesso à biblioteca privada de origem. | Itens 8–9 |
@@ -187,3 +190,26 @@ Fonte: pedido Design Architecture (itens 1–53 e instrução adicional da nova 
 | CORE-UX-010 | Login neutro, sem signup público; negação pós-auth clara sem detalhe interno de allowlist; recuperação/respostas públicas não enumeram contas. | Itens 32–33; AUTH-001/003; RQ-003 |
 | CORE-UX-011 | Desenhar Core em página separada do mesmo arquivo Penpot; preservar frames/comentários de Individualidades e registrar novos comentários Core somente nessa página. | Instrução adicional do usuário |
 | CORE-HISTORY-005 | Restaurar uma versão cria nova revisão e preserva as posteriores. Autoridade de restauração e demais políticas de snapshot exigem fechamento próprio. | Item 15; DECISION-008 |
+
+## Regras atuais de Individualidades — edição recebida em 2026-10-28
+
+| ID | Regra | Fonte |
+| --- | --- | --- |
+| IND-SPEC-001 | Especialização de combate é Ofensiva, Tática ou Suporte; não classifica a Base. Cada especialização fornece seus próprios Enfoques. | Livro atual §4.2, p. 24; PENPOT-236/240 |
+| IND-SPEC-002 | Enfoque único recebe estágios nos níveis 1/6/12; seis básicas em 1/3/5/7/9/12 e onze escolhas em 2–12. Recebimento não aplica efeitos automaticamente. | Livro atual §§3.3/4.2/4.3, pp. 15/25/48; PENPOT-242/243/244 |
+| IND-PROG-001 | Experiência acumulada é editável; nível é derivado do maior limiar de XP atingido, sem edição direta. Proficiência segue a mesma linha da tabela. | Decisão explícita do usuário; PENPOT-249/252; CALC-122 |
+| IND-DESC-001 | Expressões entre chaves em descrições calculam com atributos/PROF/NVL atuais, piso no resultado final e tooltip com sigla(valor). Texto original permanece editável; não executar efeitos. Parser restrito e critérios em RQ-010. | Pedido explícito do usuário; CALC-123; RQ-010 |
+| IND-TEMPLATE-001 | Primeiro Template oficial vazio inicia XP 0, atributos 1, 25 PT e escolhas pendentes; exemplos de personagem não são defaults. | DECISION-063 |
+
+[Fonte atual e cobertura](systems/individualidades/CURRENT_RULESET.md). Regras históricas de Emissora/Estilo permanecem evidência da edição anterior; não governam a versão atual.
+
+## Fechamento de conteúdo — 28/10/2026
+
+| ID | Regra | Fonte |
+| --- | --- | --- |
+| CORE-CONTENT-008 | Conteúdo oficial incorporado acompanha a definição corrente publicada; preservar dados operacionais da instância. Conteúdo privado permanece snapshot independente. | Decisão explícita do usuário; RQ-007; DECISION-021 parcial |
+| IND-TRAIN-008 | Confirmar treinamento pode gerar saldo de PT negativo para ajuste da mesa; criar/pré-selecionar não compra e retry não duplica gasto. | Decisão explícita do usuário; RQ-007 |
+
+| ID | Regra | Fonte |
+| --- | --- | --- |
+| IND-CONTENT-002 | A aquisição de conteúdo não é bloqueada por elegibilidade de RPG (nível, especialização, enfoque, vagas ou repetição) e não exige checkbox de conferência. Autoridade Core e integridade/privacidade continuam vigentes. | Instrução explícita posterior do usuário; RQ-007 |

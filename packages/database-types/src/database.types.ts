@@ -30,7 +30,57 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "admin_record_invitation_sent":
+{ Args: { "allowlist_id": string,"reason": string }; Returns: undefined
+                           },
+"admin_set_account_state":
+{ Args: { "reason": string,"state": string,"target_user_id": string }; Returns: undefined
+                           },
+"admin_set_email_authorization":
+{ Args: { "allowed": boolean,"email": string,"reason": string }; Returns: string
+                           },
+"create_individualidades_content":
+{ Args: { "command_id": string,"content_type": string,"definition": Json,"sheet_id": string }; Returns: Json
+                           },
+"create_sheet_from_template":
+{ Args: { "command_id": string,"name": string,"template_version_id": string }; Returns: Json
+                           },
+"current_user_access":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"current_user_is_system_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"list_available_templates":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"list_individualidades_official_abilities":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"list_my_sheets":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"publish_individualidades_official_ability":
+{ Args: { "command_id": string,"content_id": string,"definition": Json,"expected_version": number }; Returns: Json
+                           },
+"read_individualidades_catalog":
+{ Args: { "sheet_id": string }; Returns: Json
+                           },
+"read_individualidades_initial_sheet":
+{ Args: { "sheet_id": string }; Returns: Json
+                           },
+"read_individualidades_sheet":
+{ Args: { "sheet_id": string }; Returns: Json
+                           },
+"read_sheet":
+{ Args: { "sheet_id": string }; Returns: Json
+                           },
+"read_sheet_history":
+{ Args: { "sheet_id": string }; Returns: Json
+                           },
+"save_individualidades_sheet":
+{ Args: { "changes": Json,"command_id": string,"expected_revision": number,"sheet_id": string }; Returns: Json
+                           }
           }
           Enums: {
             [_ in never]: never

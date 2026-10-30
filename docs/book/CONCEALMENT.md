@@ -1,5 +1,7 @@
 # Ocultação e Alvos Não Vistos (§7.18)
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §7.18, pp. 128–129. Leitura textual e conferência visual da tabela, regra de acúmulo, ações e exemplos. Busca local nos comentários capturados (`docs/PENPOT_NOTES.md`) não encontrou nota específica; a consulta direta do MCP não foi possível neste lote porque a aba estava suspensa.
 
 ## Estado por observador e situação

@@ -36,3 +36,7 @@ OfficialContent: identidade, system_id, content_type, version e dados definidos 
 content_type é definido no namespace do sistema: Individualidades pode ter talent/technique/equipment; spell/ritual/class de outro RPG não viram enum global. Mesmo nome de tipo em dois RPGs não implica o mesmo schema. Biblioteca, seletores e APIs validam sistema de origem e destino; filtros visuais não substituem integridade/autorização no servidor.
 
 O Core aplica propriedade, governança, versões e cópia isolada. O módulo valida forma/semântica, sem ler biblioteca alheia para montar snapshot. Nenhuma Sheet de outro sistema pode receber conteúdo de Individualidades. A mesma regra vale para templates e conteúdo oficial; payloads e migrações ficam para SPEC-009/010/015/016.
+
+## Contrato vigente do RQ-007 — 2026-10-28
+
+O pedido posterior de implementar os seletores amplia os limites históricos desta página. Conteúdo oficial acompanha a versão corrente publicada, por decisão explícita do usuário; conteúdo privado continua como snapshot independente. A publicação do catálogo passa por mudança revisada, não por observação automática do PDF no disco. Ver [catálogos de Individualidades](systems/individualidades/CONTENT_CATALOGS.md) para cobertura, fronteiras, regras de seleção, persistência e limites.

@@ -1,5 +1,7 @@
 # Aprimoramentos e desenvolvimento
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §4.14, pp. 77–78. Esta seção dá o enquadramento; custos e progressões detalhados de treinamento estão em [TRAINING](TRAINING.md), §5.4–5.5, pp. 90–92.
 
 ## PT e domínio da Base

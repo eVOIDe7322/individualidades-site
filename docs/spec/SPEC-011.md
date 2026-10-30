@@ -1,5 +1,7 @@
 # SPEC-011 — Ruleset Mapping
 
+**Reconciliação 2026-10-28:** a [fonte atual](../systems/individualidades/CURRENT_RULESET.md) substitui a taxonomia antiga nos recortes novos. O primeiro estado vazio segue DECISION-063; apenas CALC-122 está liberado para derivar nível/proficiência por XP no RQ-005. Inventários abaixo são históricos quando citam páginas da edição de 152 páginas.
+
 Scope: SYSTEM/INDIVIDUALIDADES. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
 
 Individualidades.pdf e BOOK-IDs são fonte do módulo Individualidades, sem autoridade mecânica sobre Core ou outros RPGs. A cobertura anterior é preservada; nenhum catálogo extra é inventado.

@@ -1,6 +1,6 @@
 # Roadmap de alto nível
 
-Prioridade atual: [RQ-004](rq/RQ-004-multi-rpg-bootstrap.md) está tecnicamente implementado e revalidado na branch `rq/004-multi-rpg-bootstrap`, aguardando revisão. Ele adapta o bootstrap à [ADR-018](adr/ADR-018-multi-rpg-platform-architecture.md), conciliando runtime e especificação, exports Core/módulo, verificação AST e prova Edge isolada. No EPIC-ACCESS, auditoria semântica, visual Auth 10–19 (desktop 1440×960) e contrato público de erro/recuperação PENPOT-193/194 foram aprovados; [RQ-003 está READY FOR IMPLEMENTATION](rq/RQ-003-controlled-access.md). O histórico de provas abaixo permanece válido apenas nos limites registrados.
+Prioridade atual: [RQ-004](rq/RQ-004-multi-rpg-bootstrap.md) está tecnicamente implementado e revalidado na branch `rq/004-multi-rpg-bootstrap`, aguardando revisão. Ele adapta o bootstrap à [ADR-018](adr/ADR-018-multi-rpg-platform-architecture.md), conciliando runtime e especificação, exports Core/módulo, verificação AST e prova Edge isolada. No EPIC-ACCESS, [RQ-003 está READY FOR IMPLEMENTATION](rq/RQ-003-controlled-access.md). O próximo recorte de produto está registrado como [RQ-005 DRAFT](rq/RQ-005-create-sheet-from-template.md), após aprovação das decisões arquiteturais e dos designs existentes; não está pronto para implementação.
 
 Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência equivalente aos RQs externos do Penpot. Cada entrega será vertical e menor conforme SPEC; não dividir artificialmente frontend/backend.
 
@@ -10,6 +10,8 @@ Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência 
 | EPIC-ACCESS | Login restrito, allowlist, estado e bootstrap administrativo; RQ depende da conclusão técnica de SPEC-004 | Recorte inicial candidato: criar/entrar em conta autorizada, validar allowlist e estado no servidor, procedimento controlado para primeiro admin e recuperação. Não incluir gestão de fichas/membros, exclusão definitiva da conta, compartilhamento ou fila offline sem ampliar o escopo e fechar seus gates. DECISION-018/019 foram fechadas em 2026-10-24. Probes descartáveis em LOCAL cobriram parte do fluxo email/senha e a semântica one-shot de bootstrap. Google OAuth, vínculo pré-provisionado, criação autorizada e rejeição de endereço não autorizado passaram com hook/allowlist temporários. Um hook fail-closed temporário também foi invocado pelo Auth LOCAL: signup sintético com `email_verified=true` forjado recebeu HTTP 403 e não criou usuário; o predicado separado aceitou Google verificado e rejeitou falso/ausente. OAuth completo com simulador do provedor passou: controle positivo com PKCE e recusa de email não verificado, verificação ausente ou endereço fora da allowlist. Reconciliação preservou a conta e removeu senha não confirmada quando o provedor verificou o email; provedor não verificado deixou a conta intacta. Porém, conta existente fora da allowlist pulou o hook de criação. Gate de token negou sessão, mas não a associação anterior; trigger candidato antes de INSERT/UPDATE passou em oito cenários em banco isolado, incluindo falha fechada e identidade revogada. Concorrência SQL por email, timeout e captura/replay pelo pg-delta também passaram em projeto descartável. A mecânica do primeiro admin agora passou em LOCAL descartável, incluindo project ID incorreto, concessão única, revogação, recuperação e auditoria. Faltam adoção no schema definitivo, compatibilidade Google real com a barreira/mutex, UX de erro e validação final; emissão/revogação concorrente foi demonstrada via senha e OAuth/PKCE com fixture Keycloak compatível. RLS fixture confirmou que JWT ainda válido perde acesso após DISABLED ou revogação; permanecem integração das policies no schema final e aprovação visual. Evidências e limites estão em [SPEC-004](spec/SPEC-004.md). Criar RQ vertical após os gates técnicos e o recorte pertinente de SPEC-004/006 serem demonstrados. DECISION-020 só bloqueia se exclusão definitiva entrar; DECISION-030 só bloqueia se o RQ alterar comportamento offline. |
 
 ## Gate detalhado do próximo RQ candidato
+
+O próximo recorte é CROSS-CUTTING: criar Sheet a partir de Template oficial. Consulte [SHEET_CREATION_READINESS](core/SHEET_CREATION_READINESS.md) e [RQ-005](rq/RQ-005-create-sheet-from-template.md). DECISION-036/057/061 e a aprovação visual atual estão resolvidas. Gates restantes para READY: recorte do catálogo e criação em SPEC-006/008; estado inicial tipado e proveniência em SPEC-011/015; transação, idempotência e casos negativos em SPEC-016; handoff visual/aplicabilidade de acessibilidade em SPEC-017. Não criar schema nem implementar enquanto o RQ estiver DRAFT.
 
 Estado consolidado posterior: [prontidão de acesso](core/ACCESS_READINESS.md). Auditoria administrativa do recorte tem decisão de 90 dias e leitor operador autorizado (CORE-AUDIT-001); detalhe técnico e demais auditorias continuam pendentes. Penpot tem seis estados Auth adicionais aprovados somente para desktop 1440×960 (PENPOT-195); estados base e cobertura visual restante seguem pendentes. Os ensaios Google negativo/concorrente continuam sem conclusão.
 
@@ -55,3 +57,21 @@ IA paga, export/import e migração de template ficam fora dos primeiros RQs at�
 
 
 Atualização de 2026-10-27: callback Google real sem allowlist foi negado sem usuário/identidade/sessão; os dois ordenamentos de token PKCE e revogação usaram o adaptador Google real, com dois waiters observados. Fixture e volumes removidos; stack local original restaurada no volume preservado. Isso fecha o gate técnico candidato, não a adoção de schema/migration, grants, RLS integrada ou UX. [Evidência](sources/google-auth-negative-race-probe-2026-10-27.json).
+
+## Atualização RQ-005 — 2026-10-28
+
+RQ-005 READY após confirmação do primeiro Template vazio, reconciliação da edição de 122 páginas e fechamento de catálogo/autoridade, estado inicial, compatibilidade e criação atômica/idempotente. Iniciar domínio/contratos e nível por XP; integrar RQ-003 antes de banco/UI. A fonte antiga e as evidências anteriores não são reescritas.
+
+Progresso do RQ-005 nesta execução: domínio/contratos e CALC-122 entregues; dependência Auth incorporada por snapshot rastreado. Próximo trabalho é persistir e testar criação atômica, depois conectar o fluxo visual. As etapas pendentes não são bloqueios de aprovação visual.
+
+## Execução posterior — ficha interativa
+
+RQ-006 responde à solicitação explícita de fidelidade e interatividade após o primeiro fluxo de criação. Preserva a plataforma multi-RPG e as fronteiras; implementa edição manual, perícias e revisão com validação de servidor. Catálogos, efeitos condicionais, bibliotecas privadas e construção avançada mantêm gates próprios.
+
+## RQ-007 — catálogos e modais
+
+Seletores conectados a 277 opções da edição atual, criação privada com retorno ao catálogo, snapshots independentes e referência oficial atualizável estão REVIEW. Qualidade/Defeito e etapas de Técnica possuem persistência tipada. A suíte local passou; ver [RQ-007](rq/RQ-007-content-catalogs.md). Publicação administrativa, gestão completa da biblioteca e automação avançada mantêm recortes próprios.
+
+## RQ-008 — publicação administrativa
+
+Edição por System Admin das básicas/escolhíveis está REVIEW com publicação versionada, atualização em duas fichas/jogadores e testes negativos. Consulta/edição não depende de membership. Demais tipos de conteúdo, UI de versões anteriores, criação/exclusão e painel administrativo completo continuam fora do recorte. [RQ-008](rq/RQ-008-official-abilities.md).

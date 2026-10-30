@@ -1,10 +1,12 @@
 # Registro de fontes
 
+**Fonte mecânica atual de Individualidades:** [edição recebida em 2026-10-28](../references/individualidades/2026-10-28/Individualidades.pdf), 122 páginas; SHA-256 `1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57`. [Manifesto de integridade/cobertura](sources/book-edition-2026-10-28.json) e [reconciliação atual](systems/individualidades/CURRENT_RULESET.md). A edição de 152 páginas abaixo é histórica; nenhum hash, transcrição ou ID antigo foi reescrito.
+
 Captura inicial: 2026-10-23. O pedido de produto de 66 seções e o adendo “PENPOT COMMENTS” são a origem normativa das decisões aceitas; referências “Produto §N” nos documentos apontam para suas seções. BUSINESS_RULES consolida os requisitos sem transformar recomendações em decisões aceitas.
 
 | Fonte | Identificador / integridade | Cobertura |
 | --- | --- | --- |
-| Livro | references/Individualidades.pdf; 152 páginas; SHA-256 f43417074489ca753db471db6bac4d24d760376f524ed8ba5f65cd9acb199530 | Sumário completo; lotes detalhados por capítulo em docs/book/README.md, incluindo regras gerais, criação/progressão inicial, perícias e treinamentos; não equivale a catálogo integral do livro |
+| Livro histórico | references/Individualidades.pdf; 152 páginas; SHA-256 f43417074489ca753db471db6bac4d24d760376f524ed8ba5f65cd9acb199530 | Sumário completo; lotes detalhados por capítulo em docs/book/README.md, incluindo regras gerais, criação/progressão inicial, perícias e treinamentos; não equivale a catálogo integral do livro |
 | Penpot | arquivo db879e1e-2a0e-810a-8008-d4337802dd47, “Novo arquivo 2” | Inventário das 7 páginas; comentários da página de Experiments |
 | Página consultada | ebd0af5f-910d-80f4-8008-d45c69a7c160, “04 — Experiments” | 180 conversas capturadas, incluindo resolvidas |
 | Produto | Contexto fornecido pelo usuário nesta tarefa | Regras aprovadas em BUSINESS_RULES; detalhes em docs temáticos |
@@ -77,3 +79,15 @@ Foram criados 50 boards REVIEW na página CORE PLATFORM / APP SHELL, 31 componen
 
 
 Atualização de 2026-10-27: o usuário aprovou os estados Penpot 10–19 apenas em desktop 1440×960 (10–13 registrados em `docs/core/PENPOT_NOTES.md`; 14–19 em PENPOT-195), o envelope semântico de auditoria/admin do RQ-003 e o contrato comportamental CORE-AUTH-006. As aprovações posteriores a PENPOT-195 estão registradas em documentação local; nenhuma thread histórica foi alterada. Fixture local separada comprovou callback Google negativo e ambos os ordenamentos do mutex com o adaptador real. A stack original foi retomada no volume preservado; config restaurado byte a byte; nenhum dado da fixture permaneceu nela. [Evidência técnica](sources/google-auth-negative-race-probe-2026-10-27.json).
+
+## RQ-006 — inspeção e implementação da ficha
+
+[Frames e comentários inspecionados](sources/rq006-penpot-inspection-2026-10-28.json): origens atuais de Individualidades e comentários relacionados preservados, sem alterar o Penpot. A ficha foi reconstruída em HTML/inputs/tables, não como raster clicável. Os dados de referência não viram defaults. O usuário confirmou piso no fim da expressão para todo o sistema.
+
+## RQ-007 — catálogos e modais
+
+[Inspeção Penpot](sources/rq007-penpot-catalogs-2026-10-28.json), [277 definições com página/hash da edição atual](sources/rq007-individualidades-catalog.json), [integração isolada](sources/rq007-catalog-integration-2026-10-28.json), [aplicação local preservada](sources/rq007-local-application-2026-10-28.json) e [entrega](sources/rq007-delivery-2026-10-28.json). Comentários antigos e evidência do RQ-006 permanecem preservados.
+
+## RQ-008 — habilidades oficiais
+
+[18 resumos básicos preservados](sources/rq008-basic-ability-seed-2026-10-28.json), [integração isolada](sources/rq008-official-abilities-integration-2026-10-28.json), [aplicação local](sources/rq008-local-application-2026-10-28.json), [cargo local aprovado](sources/rq008-local-admin-grant-2026-10-28.json) e [entrega](sources/rq008-delivery-2026-10-28.json). Conteúdo oficial alterado recebe versão de catálogo própria; o PDF e os comentários históricos não foram reescritos.

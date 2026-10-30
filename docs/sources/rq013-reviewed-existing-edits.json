@@ -1,0 +1,381 @@
+{
+  "origin": "Existing official local edits reviewed under the user request; effect text retained. Book metadata references current PDF pp. 28,30.",
+  "items": [
+    {
+      "id": "873f689d-5ea5-4934-a5bf-5ae356ba5813",
+      "content_type": "ability",
+      "name": "ATAQUE OPORTUNO",
+      "before": {
+        "cost": null,
+        "name": "ATAQUE OPORTUNO",
+        "focus": "duelista",
+        "weight": null,
+        "details": {
+          "resource": "Uma vez por turno",
+          "activation": "Passiva."
+        },
+        "category": "ability",
+        "reference": "Individualidades · edição 28/10/2026 · p. 30",
+        "repeatable": false,
+        "description": "Enfoque: Duelista. Acrescente 1d4 de dano a um alvo atingido por um ataque da Individualidade. Mantenha o tipo de dano do ataque.",
+        "requirements": "",
+        "minimum_level": 2,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "after": {
+        "cost": null,
+        "name": "ATAQUE OPORTUNO",
+        "focus": "duelista",
+        "weight": null,
+        "details": {
+          "resource": "Sem custo adicional.",
+          "activation": "Passiva.",
+          "frequency": "Uma vez por turno."
+        },
+        "category": "ability",
+        "reference": "Individualidades · edição 28/10/2026 · p. 30",
+        "repeatable": false,
+        "description": "Acrescente 1d4 de dano a um alvo atingido por um ataque da Individualidade. Mantenha o tipo de dano do ataque.",
+        "requirements": "Enfoque: Duelista.",
+        "minimum_level": 2,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "guards": [
+        {
+          "path": [
+            "description"
+          ],
+          "before": "Enfoque: Duelista. Acrescente 1d4 de dano a um alvo atingido por um ataque da Individualidade. Mantenha o tipo de dano do ataque."
+        },
+        {
+          "path": [
+            "requirements"
+          ],
+          "before": ""
+        },
+        {
+          "path": [
+            "details",
+            "activation"
+          ],
+          "before": "Passiva."
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "range"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "duration"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": "Uma vez por turno"
+        },
+        {
+          "path": [
+            "details",
+            "resistance"
+          ],
+          "before": null
+        }
+      ],
+      "edits": [
+        {
+          "path": [
+            "description"
+          ],
+          "before": "Enfoque: Duelista. Acrescente 1d4 de dano a um alvo atingido por um ataque da Individualidade. Mantenha o tipo de dano do ataque.",
+          "after": "Acrescente 1d4 de dano a um alvo atingido por um ataque da Individualidade. Mantenha o tipo de dano do ataque."
+        },
+        {
+          "path": [
+            "requirements"
+          ],
+          "before": "",
+          "after": "Enfoque: Duelista."
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null,
+          "after": "Uma vez por turno."
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": "Uma vez por turno",
+          "after": "Sem custo adicional."
+        }
+      ]
+    },
+    {
+      "id": "7bf18a34-22e6-44b9-ab4a-9d79d7b1b2ee",
+      "content_type": "ability",
+      "name": "AJUSTE FINO",
+      "before": {
+        "cost": null,
+        "name": "AJUSTE FINO",
+        "focus": null,
+        "weight": null,
+        "details": {
+          "activation": "Passiva"
+        },
+        "category": "ability",
+        "reference": "Individualidades · edição 28/10/2026 · p. 30",
+        "repeatable": false,
+        "description": "Receba +3 em perícias para controlar aplicações delicadas da Individualidade, usando o atributo normal da tarefa. Uma vez por Cena, repita um desses testes após falhar e use o melhor. Não beneficia ataques, defesas, resistências ou CD.",
+        "requirements": "",
+        "minimum_level": 2,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "after": {
+        "cost": null,
+        "name": "AJUSTE FINO",
+        "focus": null,
+        "weight": null,
+        "details": {
+          "activation": "Passiva.",
+          "resource": "Sem custo adicional.",
+          "frequency": "Repetição dos testes: uma vez por Cena."
+        },
+        "category": "ability",
+        "reference": "Individualidades · edição 28/10/2026 · p. 30",
+        "repeatable": false,
+        "description": "Receba +3 em perícias para controlar aplicações delicadas da Individualidade, usando o atributo normal da tarefa. Uma vez por Cena, repita um desses testes após falhar e use o melhor. Não beneficia ataques, defesas, resistências ou CD.",
+        "requirements": "",
+        "minimum_level": 2,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "guards": [
+        {
+          "path": [
+            "description"
+          ],
+          "before": "Receba +3 em perícias para controlar aplicações delicadas da Individualidade, usando o atributo normal da tarefa. Uma vez por Cena, repita um desses testes após falhar e use o melhor. Não beneficia ataques, defesas, resistências ou CD."
+        },
+        {
+          "path": [
+            "requirements"
+          ],
+          "before": ""
+        },
+        {
+          "path": [
+            "details",
+            "activation"
+          ],
+          "before": "Passiva"
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "range"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "duration"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "resistance"
+          ],
+          "before": null
+        }
+      ],
+      "edits": [
+        {
+          "path": [
+            "details",
+            "activation"
+          ],
+          "before": "Passiva",
+          "after": "Passiva."
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null,
+          "after": "Repetição dos testes: uma vez por Cena."
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": null,
+          "after": "Sem custo adicional."
+        }
+      ]
+    },
+    {
+      "id": "e3085907-4e8f-4eef-a3cf-6d9d5fc161ef",
+      "content_type": "basic_ability",
+      "name": "Foco Ofensivo",
+      "before": {
+        "cost": null,
+        "name": "Foco Ofensivo",
+        "focus": null,
+        "weight": null,
+        "details": {
+          "activation": "Uma vez por turno"
+        },
+        "category": "Habilidade básica",
+        "reference": "Individualidades · edição 28/10/2026 · p. 28 · resumo aprovado do Penpot",
+        "repeatable": false,
+        "description": "+1 ataque, +1 CD ou +3 em perícia de execução.",
+        "requirements": "",
+        "minimum_level": 5,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "after": {
+        "cost": null,
+        "name": "Foco Ofensivo",
+        "focus": null,
+        "weight": null,
+        "details": {
+          "activation": "Passiva.",
+          "frequency": "Uma vez por turno.",
+          "resource": "Sem custo adicional."
+        },
+        "category": "Habilidade básica",
+        "reference": "Individualidades · edição 28/10/2026 · p. 28 · resumo aprovado do Penpot",
+        "repeatable": false,
+        "description": "+1 ataque, +1 CD ou +3 em perícia de execução.",
+        "requirements": "",
+        "minimum_level": 5,
+        "specialization": "ofensiva",
+        "default_quantity": 1
+      },
+      "guards": [
+        {
+          "path": [
+            "description"
+          ],
+          "before": "+1 ataque, +1 CD ou +3 em perícia de execução."
+        },
+        {
+          "path": [
+            "requirements"
+          ],
+          "before": ""
+        },
+        {
+          "path": [
+            "details",
+            "activation"
+          ],
+          "before": "Uma vez por turno"
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "range"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "duration"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": null
+        },
+        {
+          "path": [
+            "details",
+            "resistance"
+          ],
+          "before": null
+        }
+      ],
+      "edits": [
+        {
+          "path": [
+            "details",
+            "activation"
+          ],
+          "before": "Uma vez por turno",
+          "after": "Passiva."
+        },
+        {
+          "path": [
+            "details",
+            "frequency"
+          ],
+          "before": null,
+          "after": "Uma vez por turno."
+        },
+        {
+          "path": [
+            "details",
+            "resource"
+          ],
+          "before": null,
+          "after": "Sem custo adicional."
+        }
+      ]
+    }
+  ]
+}

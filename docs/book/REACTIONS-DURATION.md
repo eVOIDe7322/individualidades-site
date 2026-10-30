@@ -1,5 +1,7 @@
 # Reações, duração e pagamento
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: [Individualidades.pdf](../../references/Individualidades.pdf), §4.12, pp. 74–76. Este mapa registra mecânicas e evidência de cadastro; não implementa a resolução de uma sessão.
 
 ## Reações

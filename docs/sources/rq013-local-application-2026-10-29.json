@@ -1,0 +1,21 @@
+{
+  "rq": "RQ-013",
+  "environment": "LOCAL",
+  "migration": "20261029224700_structured_ability_text.sql",
+  "entriesReviewed": 174,
+  "structuredEntries": 156,
+  "preservedEditedEntries": 3,
+  "alreadyStructuredEntries": 0,
+  "usersAndSheetsPreserved": true,
+  "privateLibraryAndSnapshotsPreserved": true,
+  "historicalRevisionsPreserved": true,
+  "vaultAndSystemAdminGrantsPreserved": true,
+  "reset": false,
+  "remoteChanges": false,
+  "tests": {
+    "pgTap": 176,
+    "browserJourneys": 13,
+    "node": 66,
+    "web": 47
+  }
+}

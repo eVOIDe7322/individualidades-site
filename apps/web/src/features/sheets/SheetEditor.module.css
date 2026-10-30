@@ -1,0 +1,42 @@
+.editor { height: 100dvh; display: flex; flex-direction: column; background: white; color: #222a30; font-size: 14px; }
+.topbar { min-height: 72px; padding: 12px 24px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #d9deda; }
+.back { text-decoration: none; color: #222a30; font-size: 24px; padding: 6px; }
+.systemIcon { color: #b63d30; font-size: 28px; }
+.identity { min-width: 0; flex: 1; }
+.identity h1 { font-size: 20px; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
+.identity p { color: #626c72; font-size: 12px; margin: 5px 0 0; }
+.saved { font-size: 12px; color: #2b6550; white-space: nowrap; }
+.mode { color: #626c72; font-size: 12px; padding: 6px 10px; border: 1px solid #d9deda; border-radius: 4px; white-space: nowrap; }
+.topbar button, .toolbar button, .rail button, .panel button { background: white; border: 1px solid #d9deda; border-radius: 4px; padding: 7px 12px; color: inherit; cursor: pointer; }
+.toolbar { min-height: 44px; display: flex; align-items: center; gap: 20px; padding: 4px 24px; border-bottom: 1px solid #d9deda; }
+.toolbar > button { border-color: transparent; }
+.toolbar details { position: relative; }
+.toolbar summary { cursor: pointer; padding: 8px; }
+.toolbar details[open] { z-index: 4; }
+.toolbar details a { display: block; padding: 12px; background: white; border: 1px solid #d9deda; color: inherit; width: 240px; position: absolute; top: 38px; }
+.toolbar details a + a { top: 82px; }
+.body { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+.canvas { flex: 1; min-width: 0; overflow: auto; padding: 32px; background: #eef0ed; }
+.rail { flex: 0 0 48px; border-left: 1px solid #d9deda; padding-top: 12px; text-align: center; }
+.rail button { border: 0; font-size: 20px; padding: 8px; }
+.panel { width: 288px; overflow: auto; border-left: 1px solid #d9deda; padding: 20px; }
+.panel > div { display: flex; align-items: center; justify-content: space-between; }
+.panel h2 { font-size: 16px; margin: 0; }
+.panel button { border: 0; font-size: 22px; }
+.panel dt { color: #626c72; margin-top: 28px; font-size: 12px; }
+.panel dd { margin: 6px 0 0; overflow-wrap: anywhere; }
+.tabs { min-height: 48px; display: flex; align-items: stretch; overflow-x: auto; border-top: 1px solid #d9deda; padding-left: 24px; }
+.tabs a { display: flex; align-items: center; white-space: nowrap; padding: 0 20px; text-decoration: none; color: #626c72; border-right: 1px solid #d9deda; }
+.tabs a[aria-current="page"] { color: #315f57; background: #e6efeb; box-shadow: inset 0 -3px #315f57; }
+.tabs > span { margin-left: auto; white-space: nowrap; padding: 16px 24px; color: #626c72; font-size: 12px; }
+.unavailable { padding: 48px; background: white; }
+.unavailable a { color: #315f57; }
+.topbar :focus-visible, .toolbar :focus-visible, .rail :focus-visible, .panel :focus-visible, .tabs :focus-visible { outline: 2px solid #14766a; outline-offset: 3px; }
+.skip { position: fixed; top: -100px; left: 16px; z-index: 10; padding: 12px; background: #315f57; color: white; }
+.skip:focus { top: 8px; }
+@media (max-width: 1100px) { .canvas { padding: 20px; } .panel { width: 256px; } .tabs a { padding-inline: 16px; } }
+@media (max-width: 1050px) { .panel { position: absolute; top: 116px; bottom: 48px; right: 0; background: white; z-index: 3; box-shadow: -4px 0 12px rgb(0 0 0 / 8%); } }
+@media (max-width: 760px) { .topbar { padding: 10px; gap: 8px; flex-wrap: wrap; } .identity { min-width: 180px; } .identity h1 { font-size: 18px; } .canvas { padding: 12px; } .panel { position: absolute; top: 116px; bottom: 48px; right: 0; background: white; z-index: 3; width: min(288px,90vw); } .tabs { padding-left: 0; } .tabs > span { display: none; } }
+
+.revision { border-bottom: 1px solid #d9deda; padding: 20px 0; font-size: 13px; }
+.revision time { color: #626c72; }

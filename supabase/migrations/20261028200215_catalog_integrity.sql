@@ -1,0 +1,72 @@
+SET local check_function_bodies = off;
+
+ALTER TABLE "content_private"."sheet_content"
+  DROP CONSTRAINT "sheet_content_check";
+
+CREATE OR REPLACE FUNCTION individualidades_private.save_catalog_sheet (
+  target   uuid,
+  expected bigint,
+  command  uuid,
+  changes  jsonb
+)
+  RETURNS jsonb
+  LANGUAGE plpgsql
+  SECURITY DEFINER
+  SET search_path TO ''
+  AS $function$
+declare item content_private.items%rowtype; selection jsonb; normalized jsonb; record_data jsonb; collection text; instance uuid; actor uuid:=sheet_private.actor_id(); actor_email text; prior content_private.selection_commands%rowtype; current_state jsonb; xp bigint; level integer; result jsonb; was_replay boolean;
+begin
+ if not sheet_private.can_edit_sheet(target) or command is null or expected is null or expected<0 or jsonb_typeof(changes)<>'object' then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ select normalized_email into actor_email from app_private.account_access where user_id=actor; perform app_private.lock_email(actor_email);
+ perform 1 from sheet_private.sheets where id=target for update;
+ if not sheet_private.can_edit_sheet(target) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ select * into prior from content_private.selection_commands where sheet_id=target and command_id=command;
+ if found then if prior.author_id<>actor or prior.expected_revision<>expected or prior.request<>changes then raise exception 'Command conflict.' using errcode='23505'; end if; return individualidades_private.read_catalog_sheet(target); end if;
+ if not changes ? 'catalog' then
+  was_replay:=exists(select 1 from sheet_private.sheet_revisions where sheet_id=target and command_id=command);
+  result:=individualidades_private.save_character(target,expected,command,changes);
+  if was_replay then return individualidades_private.read_catalog_sheet(target); end if;
+  if changes ? 'removeId' then delete from content_private.sheet_content where sheet_id=target and instance_id=(changes->>'removeId')::uuid; end if;
+  if changes->'values' ? 'variant' then delete from content_private.sheet_content where sheet_id=target and content_type='variant'; end if;
+  if changes->'values' ? 'personality' then delete from content_private.sheet_content where sheet_id=target and content_type='personality'; end if;
+  return individualidades_private.read_catalog_sheet(target);
+ end if;
+ if (select revision from sheet_private.sheets where id=target)<>expected then raise exception 'Revision conflict.' using errcode='40001'; end if;
+ perform individualidades_private.validate_edit_object(changes,array['catalog']); selection:=changes->'catalog';
+ perform individualidades_private.validate_edit_object(selection,array['item_id','instance_id','requirements_confirmed','points','source','duration']);
+ if not selection ?& array['item_id','instance_id','requirements_confirmed','points','source','duration'] or selection->'requirements_confirmed'<>'true'::jsonb or jsonb_typeof(selection->'points')<>'number' or (selection->>'points')::numeric not between 0 and 2147483647 or trunc((selection->>'points')::numeric)<>(selection->>'points')::numeric or jsonb_typeof(selection->'source')<>'string' or length(selection->>'source')>1000 or jsonb_typeof(selection->'duration')<>'string' or length(selection->>'duration')>1000 then raise exception 'Invalid selection.' using errcode='22023'; end if;
+ select * into item from content_private.items where id=(selection->>'item_id')::uuid and system_id='individualidades';
+ if not found or not exists(select 1 from sheet_private.sheets where id=target and system_id=item.system_id) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ instance:=(selection->>'instance_id')::uuid;
+ if exists(select 1 from content_private.sheet_content where sheet_id=target and instance_id=instance) then raise exception 'Instance conflict.' using errcode='23505'; end if;
+ current_state:=individualidades_private.read_character(target); xp:=(current_state->'values'->>'experience')::bigint;
+ select count(*) into level from unnest(array[0,300,1200,3750,8400,18300,38400,80000,162500,325500,660000,1350000]::bigint[]) threshold where xp>=threshold;
+ if level<(item.definition->>'minimum_level')::integer or (item.definition->>'specialization' is not null and item.definition->>'specialization' is distinct from current_state->'values'->>'specialization') or (item.definition->>'focus' is not null and item.definition->>'focus' is distinct from current_state->'values'->>'focus') then raise exception 'Requirements not met.' using errcode='22023'; end if;
+ if item.content_type='ability' and jsonb_array_length(current_state->'chosen_abilities')>=greatest(0,level-1) then raise exception 'No available choice.' using errcode='22023'; end if;
+ if item.content_type='talent' and jsonb_array_length(current_state->'talents') >= 1+level+(select count(*) from unnest(array[3,7,9,11]) n where n<=level) then raise exception 'No available choice.' using errcode='22023'; end if;
+ collection:=case item.content_type when 'talent' then 'talents' when 'ability' then 'chosen_abilities' when 'equipment' then 'equipment' when 'condition' then 'conditions' when 'training' then 'training_entries' else null end;
+ if item.content_type in ('variant','personality') then
+  normalized:=jsonb_build_object('values',jsonb_build_object(item.content_type,item.definition->>'name'));
+  delete from content_private.sheet_content where sheet_id=target and content_type=item.content_type;
+ else
+  record_data:=jsonb_build_object('id',instance,'name',item.definition->>'name');
+  case item.content_type
+   when 'talent','ability' then record_data:=record_data||jsonb_build_object('description',item.definition->>'description','source',item.definition->>'reference','remaining_uses',null);
+   when 'equipment' then record_data:=record_data||jsonb_build_object('quantity',1,'weight',item.definition->'weight','status','','notes','');
+   when 'condition' then record_data:=record_data||jsonb_build_object('effect',item.definition->>'description','source',selection->>'source','duration',selection->>'duration');
+   when 'training' then record_data:=record_data||jsonb_build_object('category',item.definition->>'category','points',(selection->>'points')::integer);
+   else raise exception 'Invalid selection.' using errcode='22023';
+  end case;
+  if exists(select 1 from jsonb_array_elements(current_state->collection) r where r->>'id'=instance::text) then raise exception 'Instance conflict.' using errcode='23505'; end if;
+  normalized:=jsonb_build_object('collection',collection,'record',record_data);
+ end if;
+ result:=individualidades_private.save_character(target,expected,command,normalized);
+ insert into content_private.sheet_content(sheet_id,system_id,instance_id,content_type,official_item_id,definition_snapshot,version_snapshot) values(target,item.system_id,instance,item.content_type,case when item.owner_id is null then item.id else null end,case when item.owner_id is not null then item.definition else null end,case when item.owner_id is not null then item.version else null end);
+ insert into content_private.selection_commands values(target,command,actor,expected,changes);
+ return individualidades_private.read_catalog_sheet(target);
+end $function$;
+
+ALTER TABLE "content_private"."sheet_content"
+  ADD CONSTRAINT "sheet_content_check" CHECK ((((official_item_id IS
+    NOT NULL) AND (definition_snapshot IS NULL) AND (version_snapshot IS NULL)) OR ((official_item_id IS NULL) AND (definition_snapshot IS NOT NULL) AND (version_snapshot IS
+    NOT NULL) AND (jsonb_typeof(definition_snapshot) = 'object'::text) AND (octet_length((definition_snapshot)::text) <= 80000) AND (version_snapshot > 0))));

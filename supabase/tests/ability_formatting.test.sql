@@ -1,0 +1,11 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select no_plan();
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type in ('ability','talent','personality','basic_ability')),191,'reviewed content coverage retained');
+select is((select definition->>'description' from content_private.items where owner_id is null and definition->>'name'='IMPACTO AMPLIFICADO'),'O dado de Golpes de Pressão passa a 1d6. Uma vez por turno, ao aplicar esse dado, pode empurrar o alvo {0,5 × FOR} metros, mínimo 1,5 m; ele evita o empurrão passando em Fortitude contra CD {10 + PROF + FOR}.','official chosen effect preserves formulas and conditions after metadata is structured');
+select ok((select definition#>>'{details,ability}' from content_private.items where owner_id is null and definition->>'name'='Agressivo') like '%CD {10 + PROF + CAR}%','personality linked ability uses owner sheet values');
+select ok((select definition->>'description' from content_private.items where owner_id is null and definition->>'name'='SURTO DE ADRENALINA') like '%2d4 + {CON}%1d4 + {POD}%','dice remain literal and only known attributes are calculated');
+select is((select definition#>>'{details,resource}' from content_private.items where owner_id is null and definition->>'name'='INTERPOSIÇÃO MANIFESTADA'),'Custo normal da Técnica + 2 PI.','Technique cost is not TEC attribute');
+select is((select count(*)::integer from content_private.items where owner_id is null),295,'catalog row count unchanged');
+select * from finish();
+rollback;

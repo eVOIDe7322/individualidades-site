@@ -34,7 +34,7 @@ Todas as permissões de ficha pressupõem identidade autenticada e acesso ao app
 | Ler instância ativa de condição | negado sem associação | permitido | permitido | permitido | negado sem concessão; link válido segue grant/DECISION-017 | sem leitura automática |
 | Acrescentar/editar/encerrar instância ativa de condição | negado sem associação | permitido | permitido | negado | negado sem concessão; permissão de escrita por link ainda pendente | sem escrita automática |
 | Excluir ficha | negado sem associação | permitido conforme CHAR-002 | negado | negado | negado | conforme política administrativa futura |
-| Criar ficha a partir de template | permitido após validação server-side de `can_access_app`; cria Owner para o solicitante | não aplicável antes da criação | não aplicável antes da criação | não aplicável antes da criação | negado | somente sob ação administrativa especificada e com Owner(s) alvo explícitos; admin não recebe membership (CHAR-006) |
+| Criar ficha a partir de template | permitido após validação server-side de conta ACTIVE, `can_access_app`, concessão explícita ao Template e versão disponível/compatível; cria Owner para o solicitante | não aplicável antes da criação | não aplicável antes da criação | não aplicável antes da criação | negado | somente sob ação administrativa especificada e com Owner(s) alvo explícitos; admin não recebe membership (CHAR-006) |
 | Gerir membros/compartilhar | negado sem associação | pendente: DECISION-001–003 | não definido | negado | negado | ação administrativa ainda a especificar |
 
 “Pendente” é deliberado: permissões não previstas não são inferidas. A criação usa autorização de app porque o ator ainda não tem papel naquela ficha; só depois da criação aplicam-se papéis de membro. Template elegível e Owner(s) iniciais são definidos por TEMPLATE-004/CHAR-006; DECISION-001–003 continuam governando mudanças posteriores de membership.
@@ -53,7 +53,8 @@ Instâncias ativas de condição são dados da ficha e herdam SELECT/UPDATE do p
 | Ler biblioteca privada alheia | N | N | N | N | ? sem exceção explícita | CONTENT-002; SECURITY |
 | Ler instância de conteúdo na ficha | conforme acesso de leitura à ficha | conforme acesso de leitura à ficha | conforme acesso de leitura à ficha | conforme regra do link | só com autorização administrativa explícita | CONTENT-003; SPEC-007 |
 | Ler histórico/revisões da ficha | A | A | N | A somente quando o papel efetivo do link for Editor ou Owner; caso contrário N; elegibilidade do link continua em SPEC-007 | N sem membership ou autorização administrativa explícita | CORE-HISTORY-004; VERSION-002/003; SPEC-012 |
-| Criar conteúdo oficial/publicar template | N como privilégio de ficha | N como privilégio de ficha | N | N | permitido somente a System Admin persistido no escopo inicial | DECISION-021; TEMPLATE-004; SPEC-008/009 |
+| Criar/publicar conteúdo oficial fora do ciclo de Template | N como privilégio de ficha | N como privilégio de ficha | N | N | conforme governança do conteúdo oficial | DECISION-021; SPEC-009 |
+| Criar/gerir versões de Template | N sem autoria | N sem autoria | N sem autoria | N | N sem autoria implícita | somente autor designado do Template; DECISION-062 |
 
 `A` e `N` só devem ser usados quando suportados por regra fechada. `?` significa DECISION-REQUIRED e bloqueia a operação/capacidade correspondente; “conforme autorização explícita” não cria privilégio padrão nem esclarece elegibilidade.
 
@@ -72,3 +73,7 @@ CHAR-001–005, ACCESS-001–003, CONTENT-001–003, TRASH-001–004, SEC-001–
 ## Critério de conclusão
 
 Para cada entidade/ação do RQ alvo, nenhuma célula relevante permanece pendente; políticas e testes de acesso permitido e negado são revisáveis; operações administrativas têm autoridade explícita; link válido, sessão revogada, ficha TRASHED e snapshot privado têm casos separados. A matriz pode continuar parcial para capacidades fora do RQ, sem que `?` seja interpretado como acesso permitido.
+
+## Recorte RQ-005 fechado
+
+A matriz de catálogo e criação está em [SHEET_CREATION_CONTRACT](../core/SHEET_CREATION_CONTRACT.md). A concessão de uso é explícita mesmo para autor/System Admin; membership em uma Sheet não concede Template. Retirada/revogação de uso bloqueia criação nova, preservando o acesso já autorizado à Sheet existente. Gestão autoral, transferência e compartilhamento ficam fora do recorte.

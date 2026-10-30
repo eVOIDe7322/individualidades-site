@@ -1,0 +1,8 @@
+.options { flex:1; min-height:0; overflow:auto; padding:32px; display:flex; flex-direction:column; gap:24px; }
+.option { display:grid; grid-template-columns:minmax(0,1fr) 256px; gap:24px; align-items:center; background:#fbfaf7; min-height:152px; padding:20px 24px; }
+.option span { color:#66625c; font:700 13px/17px "Roboto Condensed",Arial,sans-serif; }
+.option h3 { font:700 28px/37px "Roboto Condensed",Arial,sans-serif; margin:12px 0; }.option p { margin:0; color:#38352f; font:16px/1.5 Arial,sans-serif; }
+.option button { min-height:48px; padding:12px; border:1px solid #171717; background:#171717; color:#fbfaf7; font:700 16px/22px "Roboto Condensed",Arial,sans-serif; }
+.footer { flex-shrink:0; border-top:1px solid #c9c2b5; padding:20px 32px; display:flex; align-items:center; gap:24px; }.footer p { margin:0; color:#38352f; font:16px/1.5 Arial,sans-serif; }
+.footer button { flex-shrink:0; min-height:44px; padding:8px 16px; border:1px solid #c9c2b5; background:#fbfaf7; color:#171717; font:700 14px "Roboto Condensed",Arial,sans-serif; }
+@media(max-width:700px) { .options { padding:20px; gap:16px; }.option { grid-template-columns:1fr; gap:16px; }.footer { padding:16px 20px; align-items:flex-start; }.footer p { font-size:14px; } }

@@ -1,5 +1,7 @@
 # Sumário do livro
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Fonte: outline PDF extraído do arquivo de 152 páginas, conferido com o sumário visível nas páginas PDF 2–3. Página física 1-based; não inferir numeração impressa. Seções secundárias vêm dos bookmarks. Bookmark vazio na página 12 omitido da apresentação, preservado na evidência JSON.
 
 | Nível | Seção/título | Página PDF inicial |

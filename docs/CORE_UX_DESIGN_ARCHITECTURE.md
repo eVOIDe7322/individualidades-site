@@ -2,13 +2,15 @@
 
 Atualização posterior em 2026-10-26: a [revisão de prontidão de acesso](core/ACCESS_READINESS.md) acrescentou seis boards Auth (14–19), aprovados pelo usuário somente para desktop 1440×960 em PENPOT-195, e PENPOT-193/194. O Core passa a 56 boards; contagens abaixo e inventário original descrevem a primeira entrega de 50. A aprovação não se estende aos estados base, outros viewports, acessibilidade ou comportamento/backend. [Evidência adicional](sources/access-design-readiness-2026-10-26.json).
 
-Scope: CROSS-CUTTING. Direção de UX fornecida explicitamente pelo usuário em 2026-10-26 (itens 1–53 e instrução adicional de nova página). Estado visual: REVIEW; não é aceite de implementação ou baseline pixel-perfect.
+Scope: CROSS-CUTTING. Direção de UX fornecida explicitamente pelo usuário em 2026-10-26 (itens 1–53 e instrução adicional de nova página). As propostas visuais existentes foram aprovadas em 2026-10-27 conforme DECISION-024; o aceite não equivale a implementação ou baseline pixel-perfect.
 
 ## 1. Current Penpot State
 
 Inspeção MCP antes de editar: arquivo Novo arquivo 2, db879e1e-2a0e-810a-8008-d4337802dd47, revisão 249. Sete páginas: Sandbox, Foundations, Components, Page Templates, Experiments, Approved Pages e Assets. Contagens: 84 boards de nível superior (1 Foundations, 2 Components, 9 Page Templates e 72 Experiments), 32 componentes locais, zero cores/typographies/tokens registrados na biblioteca pela API. Approved Pages estava vazia. Não havia design de login ou shell geral.
 
 A intervenção foi aditiva na nova página [CORE PLATFORM / APP SHELL](https://design.penpot.app/#/workspace?team-id=8af72ccb-2daf-802c-8008-d373475639b9&file-id=db879e1e-2a0e-810a-8008-d4337802dd47&page-id=ef0556d9-3493-80a9-8008-d9db5e373f65&layout=layers), no mesmo arquivo. Nenhum frame/comentário existente foi movido, apagado, renomeado ou redesenhado. [Inventário e verificações](sources/core-platform-design-architecture-2026-10-26.json).
+
+Atualização de aprovação em 2026-10-27: além dos frames 30/31, foram marcados como aprovados visualmente os frames 40 (preview, não editável) e 54, e as fichas fonte Ficha Geral/Individualidade. Os designs foram preservados; somente nomes de estado foram atualizados, quatro novas threads foram abertas (PENPOT-198–201) e duas respostas foram acrescentadas às threads existentes (PENPOT-196/197). Comentários de comportamento/regra continuam abertos e preservados.
 
 ## 2. Existing Individualidades Design
 

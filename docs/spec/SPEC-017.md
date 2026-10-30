@@ -4,7 +4,7 @@ Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/A
 
 Penpot legado é RPG System Individualidades / Sheet UI Character Sheet. A nova página CORE PLATFORM / APP SHELL tem 50 boards REVIEW, incluindo login/recuperação, conforme autorização explícita do usuário para criar design. [Design Architecture](../CORE_UX_DESIGN_ARCHITECTURE.md) documenta propostas e limites. Componentes específicos não se tornam shared/ui por semelhança visual; proposta desenhada não é baseline aprovada.
 
-Status: DRAFT — especificação parcial; não autoriza implementação visual final.
+Status: DRAFT — propostas visuais atuais de Core e Individualidades foram aprovadas em 2026-10-27 (DECISION-024); handoff de tokens, acessibilidade validada e referência determinística ainda não estão concluídos.
 
 ## Objetivo
 
@@ -55,9 +55,9 @@ O estado precisa ser registrado por capacidade/frame, não extrapolado para a p�
 
 ## Pendências e dependências
 
-- DECISION-015: responsividade de fichas e modais.
-- DECISION-016: viewports oficiais, fontes, densidade e tolerância visual.
-- DECISION-024: aprovação por frame; a página Approved Pages estava vazia na captura anterior.
+- DECISION-015: resolvida para desktop/laptop/tablet landscape; mobile completo fica fora do escopo visual atual.
+- DECISION-016: viewports/fonte/espaçamento aprovados; escala/tolerância de baseline pendentes.
+- DECISION-024: resolvida para designs atualmente apresentados; novos estados/capacidades exigem aceite próprio.
 - DECISION-025: validação/versionamento das referências editoriais externas.
 - DECISION-029: efeitos condicionais/manuais relacionados a automação.
 - DECISION-032: cobertura de comentários por página via API do plugin.
@@ -67,3 +67,7 @@ Estas decisões bloqueiam somente as capacidades visuais/automáticas a que se a
 ## Critério de conclusão
 
 Para cada capacidade incluída no RQ: frames/estados e comentários relevantes rastreados; tokens e assets aprovados ou explicitamente não aplicáveis; responsividade/viewports decididos; conflito/pendência que afeta comportamento resolvido; referência visual e aceite reproduzíveis. Não declarar SPEC inteira concluída enquanto houver capacidades de UI ainda sem decisão visual. O bootstrap documental permanece válido com esta SPEC em DRAFT.
+
+## Aceite posterior da concisão da ficha — 2026-10-28
+
+Registrado em [PENPOT_NOTES](../PENPOT_NOTES.md) para as cópias atuais. Aprovação visual deixa de ser gate desse material, sem transformar exemplos em defaults, raster em renderer ou dispensar testes de acessibilidade/integração do RQ-005.

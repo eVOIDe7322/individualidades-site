@@ -1,5 +1,7 @@
 # Equipe de suporte
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: mapeamento textual e conferência visual de §§8.1–8.6, pp. 130–140. Este documento não representa catálogo de produção aprovado nem especificação de transação financeira.
 
 Fonte primária: [Individualidades.pdf](../../references/Individualidades.pdf), §8.1, p. 130; edição e hash em [SOURCES](../SOURCES.md). Conceito relacionado: BOOK-046 em [INVENTORY](INVENTORY.md).

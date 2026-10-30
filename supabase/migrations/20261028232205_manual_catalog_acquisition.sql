@@ -1,0 +1,61 @@
+SET local check_function_bodies = off;
+
+CREATE OR REPLACE FUNCTION individualidades_private.save_catalog_sheet (
+  target   uuid,
+  expected bigint,
+  command  uuid,
+  changes  jsonb
+)
+  RETURNS jsonb
+  LANGUAGE plpgsql
+  SECURITY DEFINER
+  SET search_path TO ''
+  AS $function$
+declare item content_private.items%rowtype; selection jsonb; normalized jsonb; record_data jsonb; collection text; instance uuid; actor uuid:=sheet_private.actor_id(); actor_email text; prior content_private.selection_commands%rowtype; current_state jsonb; result jsonb; was_replay boolean;
+begin
+ if not sheet_private.can_edit_sheet(target) or command is null or expected is null or expected<0 or jsonb_typeof(changes)<>'object' then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ select normalized_email into actor_email from app_private.account_access where user_id=actor; perform app_private.lock_email(actor_email);
+ perform 1 from sheet_private.sheets where id=target for update;
+ if not sheet_private.can_edit_sheet(target) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ select * into prior from content_private.selection_commands where sheet_id=target and command_id=command;
+ if found then if prior.author_id<>actor or prior.expected_revision<>expected or prior.request<>changes then raise exception 'Command conflict.' using errcode='23505'; end if; return individualidades_private.read_catalog_sheet(target); end if;
+ if not changes ? 'catalog' then
+  was_replay:=exists(select 1 from sheet_private.sheet_revisions where sheet_id=target and command_id=command);
+  result:=individualidades_private.save_character(target,expected,command,changes);
+  if was_replay then return individualidades_private.read_catalog_sheet(target); end if;
+  if changes ? 'removeId' then delete from content_private.sheet_content where sheet_id=target and instance_id=(changes->>'removeId')::uuid; end if;
+  if changes->'values' ? 'variant' then delete from content_private.sheet_content where sheet_id=target and content_type='variant'; end if;
+  if changes->'values' ? 'personality' then delete from content_private.sheet_content where sheet_id=target and content_type='personality'; end if;
+  return individualidades_private.read_catalog_sheet(target);
+ end if;
+ if (select revision from sheet_private.sheets where id=target)<>expected then raise exception 'Revision conflict.' using errcode='40001'; end if;
+ perform individualidades_private.validate_edit_object(changes,array['catalog']); selection:=changes->'catalog';
+ perform individualidades_private.validate_edit_object(selection,array['item_id','instance_id','requirements_confirmed','points','source','duration']);
+ if not selection ?& array['item_id','instance_id','points','source','duration'] or (selection ? 'requirements_confirmed' and jsonb_typeof(selection->'requirements_confirmed')<>'boolean') or jsonb_typeof(selection->'points')<>'number' or (selection->>'points')::numeric not between 0 and 2147483647 or trunc((selection->>'points')::numeric)<>(selection->>'points')::numeric or jsonb_typeof(selection->'source')<>'string' or length(selection->>'source')>1000 or jsonb_typeof(selection->'duration')<>'string' or length(selection->>'duration')>1000 then raise exception 'Invalid selection.' using errcode='22023'; end if;
+ select * into item from content_private.items where id=(selection->>'item_id')::uuid and system_id='individualidades';
+ if not found or not exists(select 1 from sheet_private.sheets where id=target and system_id=item.system_id) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ instance:=(selection->>'instance_id')::uuid;
+ if exists(select 1 from content_private.sheet_content where sheet_id=target and instance_id=instance and content_type<>item.content_type) then raise exception 'Instance conflict.' using errcode='23505'; end if;
+ current_state:=individualidades_private.read_character(target);
+ collection:=case item.content_type when 'talent' then 'talents' when 'ability' then 'chosen_abilities' when 'equipment' then 'equipment' when 'condition' then 'conditions' when 'training' then 'training_entries' else null end;
+ if item.content_type in ('variant','personality') then
+  normalized:=jsonb_build_object('values',jsonb_build_object(item.content_type,item.definition->>'name'));
+  delete from content_private.sheet_content where sheet_id=target and content_type=item.content_type;
+ else
+  record_data:=jsonb_build_object('id',instance,'name',item.definition->>'name');
+  case item.content_type
+   when 'talent','ability' then record_data:=record_data||jsonb_build_object('description',item.definition->>'description','source',item.definition->>'reference','remaining_uses',null);
+   when 'equipment' then record_data:=record_data||jsonb_build_object('quantity',coalesce((item.definition->>'default_quantity')::integer,1),'weight',item.definition->'weight','status',coalesce(item.definition->'details'->>'state',''),'notes','');
+   when 'condition' then record_data:=record_data||jsonb_build_object('effect',item.definition->>'description','source',selection->>'source','duration',selection->>'duration');
+   when 'training' then record_data:=record_data||jsonb_build_object('category',item.definition->>'category','points',(selection->>'points')::integer);
+   else raise exception 'Invalid selection.' using errcode='22023';
+  end case;
+  if item.content_type='equipment' then select record_data||(r-'id'-'name') into record_data from jsonb_array_elements(current_state->collection) r where r->>'id'=instance::text; if record_data is null then record_data:=jsonb_build_object('id',instance,'name',item.definition->>'name','quantity',coalesce((item.definition->>'default_quantity')::integer,1),'weight',item.definition->'weight','status',coalesce(item.definition->'details'->>'state',''),'notes',''); end if; end if;
+  normalized:=jsonb_build_object('collection',collection,'record',record_data);
+ end if;
+ result:=individualidades_private.save_character(target,expected,command,normalized);
+ delete from content_private.sheet_content where sheet_id=target and instance_id=instance;
+ insert into content_private.sheet_content(sheet_id,system_id,instance_id,content_type,official_item_id,definition_snapshot,version_snapshot) values(target,item.system_id,instance,item.content_type,case when item.owner_id is null then item.id else null end,case when item.owner_id is not null then item.definition else null end,case when item.owner_id is not null then item.version else null end);
+ insert into content_private.selection_commands values(target,command,actor,expected,changes);
+ return individualidades_private.read_catalog_sheet(target);
+end $function$;

@@ -1,0 +1,59 @@
+{
+  "rq": "RQ-008",
+  "scope": "CROSS-CUTTING",
+  "status": "REVIEW",
+  "branch": "rq/008-official-abilities",
+  "checks": {
+    "nodeTests": 58,
+    "webTests": 19,
+    "pgTapAssertions": 157,
+    "browserJourneys": 11,
+    "typescript": true,
+    "eslint": true,
+    "build": true,
+    "boundaries": true,
+    "declarativeConverged": true,
+    "securityFindings": 0,
+    "edge": {
+      "runtimeImage": "public.ecr.aws/supabase/edge-runtime:v1.77.8",
+      "definition": {
+        "id": "individualidades",
+        "name": "Individualidades"
+      },
+      "coreValid": true,
+      "wrongSystemRejected": true,
+      "rpgFieldRejected": true,
+      "initialStateValid": true,
+      "xpProgressionValid": true,
+      "forgedOwnerRejected": true,
+      "network": "none",
+      "publishedPorts": 0
+    }
+  },
+  "officialAbilities": {
+    "basic": 18,
+    "chosen": 81,
+    "total": 99
+  },
+  "captures": [
+    {
+      "path": "tmp/rq008-ui/official-ability-editor.png",
+      "sha256": "37e0a439107b8213df1da9169c3223ac789a17f84b5f72b7ea1fed670e4b5684"
+    },
+    {
+      "path": "tmp/rq008-ui/player-updated-ability.png",
+      "sha256": "765a3f58810600f0388c6a7b368990a094bdf26d7db5e34bc93720f9585f4353"
+    }
+  ],
+  "visualBaselineApproved": false,
+  "localApplication": "docs/sources/rq008-local-application-2026-10-28.json",
+  "approvedLocalRoleGrant": "docs/sources/rq008-local-admin-grant-2026-10-28.json",
+  "remoteChanges": false,
+  "committed": false,
+  "limits": [
+    "Only basic/chosen abilities; no publication UI for talents/equipment/templates",
+    "Published text does not execute RPG effects",
+    "Private snapshots and legacy manual records remain independent",
+    "Updates arrive through focus/30-second refresh when no local edits are pending"
+  ]
+}

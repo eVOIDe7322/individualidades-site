@@ -1,0 +1,23 @@
+{
+  "rq": "RQ-011",
+  "environment": "LOCAL",
+  "migration": "20261029002759_ability_calculation_formatting.sql",
+  "reviewedEntries": 218,
+  "formattedCatalogEntries": 64,
+  "formattedFocusStages": 7,
+  "preservedEditedFields": 0,
+  "usersPreserved": true,
+  "sheetsPreserved": true,
+  "privateLibraryPreserved": true,
+  "snapshotsPreserved": true,
+  "historicalRevisionsPreserved": true,
+  "systemAdminGrantsPreserved": true,
+  "vaultPreserved": true,
+  "reset": false,
+  "remoteChanges": false,
+  "tests": {
+    "pgTap": 163,
+    "browserJourneys": 11,
+    "editorial": 3
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "environment": "LOCAL",
+  "userApproved": true,
+  "approvedTargetMatched": true,
+  "systemAdminGranted": true,
+  "effectiveAccessVerified": true,
+  "operatorFunctionUsed": true,
+  "remoteChanges": false
+}

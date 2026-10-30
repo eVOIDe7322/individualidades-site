@@ -1,5 +1,7 @@
 # Mapeamento focado — perícias
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: extração textual e conferência visual das páginas físicas 96–97 (seção 6.1), cruzadas com os comentários PENPOT-010–013. O lote cobre §6.1 e não certifica o capítulo 6 para implementação.
 
 Fonte primária: [Individualidades.pdf](../../references/Individualidades.pdf), seção 6.1, pp. 96–97; edição/hash em [SOURCES](../SOURCES.md). Conceito de catálogo em BOOK-039 ([INVENTORY](INVENTORY.md)). Comportamento de interface nos comentários [PENPOT-010–013](../PENPOT_NOTES.md).

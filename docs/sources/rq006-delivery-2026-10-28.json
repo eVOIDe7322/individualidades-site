@@ -1,0 +1,65 @@
+{
+  "rq": "RQ-006",
+  "date": "2026-10-28",
+  "branch": "rq/006-sheet-editing",
+  "status": "REVIEW",
+  "checks": {
+    "pnpmCheck": true,
+    "nodeUnitTests": 54,
+    "webUnitTests": 8,
+    "pgTapAssertions": 132,
+    "browserTests": 9,
+    "authSmoke": 1,
+    "edgeProof": true,
+    "declarativeConverged": true,
+    "localSecurityAdvisors": {
+      "minimumLevel": "warn",
+      "issues": 0
+    }
+  },
+  "source": {
+    "penpot": "docs/sources/rq006-penpot-inspection-2026-10-28.json",
+    "sourcePageForAttack": 54,
+    "referenceFrame": "ffbf9315-a4ea-806d-8008-dbfd1c61ed5e"
+  },
+  "captures": [
+    {
+      "path": "tmp/rq006-ui/base-1280.png",
+      "sha256": "8480a95eb5df3cf79f4b65e997e7f4e328c0f6c3779f9b64cd4fedd01e0c9ed6"
+    },
+    {
+      "path": "tmp/rq006-ui/general-1280.png",
+      "sha256": "f125ddae9845281b612b076312c3facc38b26b351b4e929c721df6bef65ba02f"
+    },
+    {
+      "path": "tmp/rq006-ui/options-1280.png",
+      "sha256": "f4ee251386507b68abce7cf2cbc14ab4697af6e5da4bee00a682a0e36d8f6ea7"
+    },
+    {
+      "path": "tmp/rq006-ui/progression-1280.png",
+      "sha256": "ea825f97fcea6162f7c3461a4cefabe1c73756cd39bb03b16449b32f5fd925f9"
+    },
+    {
+      "path": "tmp/rq006-ui/techniques-1280.png",
+      "sha256": "73bf957e3f4d70f8b8ece7fcac7741d36bacbfc0df6c0fd9f01150abf4b764e8"
+    }
+  ],
+  "originalCodeSnapshotPreserved": 47,
+  "mainLocalDataReset": false,
+  "remoteChanges": false,
+  "commit": false,
+  "limits": [
+    "No approved golden baseline or pixel tolerance; captured layout inspected against Penpot",
+    "Manual records belong only to this Sheet; complete official catalogs and private-library authoring are separate",
+    "Conditional effect execution and advanced Technique construction are not inferred from prose",
+    "No offline persistence or revision restoration promised"
+  ],
+  "skillsGeometryRelativeToSheet": {
+    "x": 40,
+    "y": 792,
+    "width": 640,
+    "height": 676
+  },
+  "visualTokens": "docs/sources/rq006-visual-tokens-2026-10-28.json",
+  "localMigrationsApplied": 3
+}

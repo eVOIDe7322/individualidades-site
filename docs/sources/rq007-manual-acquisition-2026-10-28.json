@@ -1,0 +1,31 @@
+{
+  "rq": "RQ-007",
+  "scope": "SYSTEM/INDIVIDUALIDADES",
+  "environment": "LOCAL",
+  "migration": "20261028232205_manual_catalog_acquisition.sql",
+  "before": {
+    "users": 1,
+    "sheets": 1,
+    "vault": 1
+  },
+  "after": {
+    "users": 1,
+    "sheets": 1,
+    "vault": 1
+  },
+  "reset": false,
+  "remoteChanges": false,
+  "checks": {
+    "pgTap": 147,
+    "browserJourneys": 10,
+    "contractTests": 2,
+    "typescript": true,
+    "eslint": true,
+    "declarativeConverged": true,
+    "localSecurityFindings": 0
+  },
+  "acquisitionGates": false,
+  "acknowledgementCheckbox": false,
+  "legacyAcknowledgementOptional": true,
+  "authorizationUnchanged": true
+}

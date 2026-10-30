@@ -1,5 +1,7 @@
 # Mapeamento focado — Tipos, progressão e Emissora
 
+> **Edição histórica (152 páginas, SHA f4341707…b199530).** Este mapeamento permanece preservado como evidência anterior. A fonte atual recebida em 2026-10-28 tem 122 páginas; consulte [reconciliação e cobertura atuais](../systems/individualidades/CURRENT_RULESET.md) antes de usar páginas, taxonomia ou regras deste documento na implementação.
+
 Status: leitura textual e conferência visual de PDF pp. 30–56 (início de §4.2, Emissora, Transformação, Mutante e Estilos de Domínio). Fonte/hash da edição em [SOURCES](../SOURCES.md).
 
 ## Tipos e fronteira conceitual (§§4.1–4.2, pp. 30–31)
