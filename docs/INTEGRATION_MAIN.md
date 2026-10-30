@@ -1,4 +1,4 @@
-# Integração dos ajustes em main — 2026-10-29
+# Integração dos ajustes em main — 2026-10-29/30
 
 Scope: CROSS-CUTTING. Autorização explícita do usuário: reunir todos os ajustes realizados e levá-los à branch main. Integração local; não autoriza push, deploy ou alteração de projeto Supabase remoto.
 
@@ -12,8 +12,25 @@ Scope: CROSS-CUTTING. Autorização explícita do usuário: reunir todos os ajus
 
 ## Preservação
 
-Os arquivos de acesso já incorporados por snapshot em RQ-005 foram comparados com o checkout original. Alterações posteriores da ficha prevalecem sobre versões anteriores do mesmo arquivo; mudanças documentais independentes são conciliadas. A configuração OAuth local pendente da worktree main é preservada e conferida contra a configuração atual. Credenciais .env, caches, logs e artefatos temporários não são versionados.
+Os arquivos de acesso já incorporados por snapshot em RQ-005 foram comparados com o checkout original. Alterações posteriores da ficha prevalecem sobre versões anteriores do mesmo arquivo; mudanças documentais independentes são conciliadas. A configuração OAuth local pendente da worktree main foi preservada no stash `fd724d86e3eabfa6b0b1e1932228aa1978cb603f`, identificado como `main-local-oauth-before-platform-integration-2026-10-30`. A configuração atual já contém Auth/Google habilitados e referências às mesmas variáveis de ambiente; não é necessário reaplicar a configuração antiga de portas. Credenciais .env, caches, logs e artefatos temporários não são versionados.
+
+## Histórico consolidado
+
+- `d5b6ba5`: snapshot completo de acesso controlado e operação local do checkout original.
+- `5efa126`: snapshot completo da plataforma, ficha, catálogos, textos estruturados e documentação atual.
+- `98d66d5`: conciliação do histórico de acesso com as alterações posteriores da ficha.
+- `e667d73`: incorporação do histórico da especificação multi-RPG, preservando decisões posteriores e removendo entradas duplicadas de scripts no package.json.
+
+Todas as branches existentes são ancestrais do resultado consolidado. A atualização de main usa fast-forward após os checks; o checkout principal passa a usar main, enquanto as worktrees de desenvolvimento permanecem preservadas.
 
 ## Validação e resultado
 
-Integração em andamento. Registrar commits e checks finais antes do fast-forward de main. As evidências individuais dos RQs permanecem históricas; integração não promove critérios pendentes a DONE nem cria baseline visual aprovada.
+Em fixture isolada, passaram o replay das migrations, 176 asserções pgTAP, cenários de autorização/concorrência/Data API e 13 jornadas Chromium. A fixture foi removida e a stack local original preservada. [Evidência de integração](sources/main-integration-validation-2026-10-29.json).
+
+A prova Edge executou no runtime isolado `v1.77.8`, sem rede ou portas publicadas: contratos Core/módulo, estado inicial, progressão XP e rejeição de proprietário forjado passaram. A varredura de 419 arquivos elegíveis não encontrou padrões de credenciais reais.
+
+As etapas de `pnpm check` passaram: documentação, fronteiras AST, lint, tipos, 47 testes web, 66 testes Node, build e varredura do bundle. O build mantém o aviso não bloqueante de chunk acima de 500 kB.
+
+Na primeira execução de `pnpm run ci`, o smoke passou, mas quatro jornadas dependentes da fixture também foram selecionadas pela configuração padrão e falharam pela ausência deliberada da fixture. A seleção foi corrigida em playwright.config.ts: o comando padrão mantém o smoke (1 teste), enquanto playwright.rq005.config.ts mantém as 13 jornadas isoladas, já aprovadas na execução acima. Ambas as listagens foram conferidas; `pnpm test:e2e` passou após a correção. A suíte de produto não foi executada contra dados reais.
+
+As evidências individuais dos RQs permanecem históricas; integração não promove critérios pendentes a DONE nem cria baseline visual aprovada. Nenhum reset da base de uso, push ou deploy faz parte desta integração. O servidor local foi iniciado e GET /login retornou HTTP 200 em http://127.0.0.1:5173.

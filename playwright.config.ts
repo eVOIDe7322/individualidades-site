@@ -2,7 +2,15 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testIgnore: ["**/sheet-creation.spec.ts", "**/sheet-editing.spec.ts"],
+  // These journeys require the guarded local fixture and its dedicated config.
+  testIgnore: [
+    "**/sheet-creation.spec.ts",
+    "**/sheet-editing.spec.ts",
+    "**/sheet-catalogs.spec.ts",
+    "**/official-abilities.spec.ts",
+    "**/training-formulas.spec.ts",
+    "**/structured-abilities.spec.ts",
+  ],
   fullyParallel: true,
   reporter: "list",
   use: { baseURL: "http://127.0.0.1:4173", trace: "retain-on-failure" },

@@ -1,0 +1,42 @@
+{
+  "rq": "RQ-003–013 / MAIN INTEGRATION",
+  "catalogEntries": 277,
+  "basicAbilities": 18,
+  "date": "2026-10-29",
+  "fixtureProject": "rq005-sheet-test",
+  "fixtureApi": "http://127.0.0.1:55321",
+  "pgTapAssertions": 176,
+  "browserTests": 13,
+  "checks": [
+    "migration replay and 176 pgTAP assertions",
+    "catalog uses explicit per-user Template grants",
+    "eight simultaneous HTTP retries create one Sheet and one Owner",
+    "persisted structured state matches the compiled strict module initializer",
+    "cross-user, anonymous, service-role and direct-schema access are denied",
+    "a reused key with different content is rejected",
+    "grant revocation committing first prevents creation after a real lock wait",
+    "creation committing first preserves the authorized Sheet after revocation",
+    "an existing JWT loses metadata and module access while the account is disabled",
+    "RQ007 catalog ownership, snapshots, live official references, requirements, revocation, concurrent purchase and negative PT",
+    "RQ008 System Admin publication and two-player live updates",
+    "13 browser journeys pass against the real local API"
+  ],
+  "viewports": [
+    [
+      1440,
+      960
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1024,
+      768
+    ]
+  ],
+  "screenshots": "tmp/rq005-ui",
+  "generatedTypes": true,
+  "realUserData": false,
+  "remoteChanges": false
+}

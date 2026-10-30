@@ -144,8 +144,9 @@ try {
   mkdirSync(join(root, "docs/sources"), { recursive: true });
   const trainingRun = process.env["RQ012_EVIDENCE"] === "1";
   const structuredRun = process.env["RQ013_EVIDENCE"] === "1";
-  const evidenceFile = structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
-  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 277, basicAbilities: 18, date: structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: [[1440,960],[1280,800],[1024,768]], screenshots: structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
+  const mainRun = process.env["MAIN_INTEGRATION_EVIDENCE"] === "1";
+  const evidenceFile = mainRun ? "main-integration-validation-2026-10-29.json" : structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
+  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: mainRun ? "RQ-003–013 / MAIN INTEGRATION" : structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 277, basicAbilities: 18, date: mainRun || structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: [[1440,960],[1280,800],[1024,768]], screenshots: structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
   console.log("Sheet creation/editing integration passed. No credentials were written to the evidence.");
 } catch (error) { console.error(error instanceof Error ? error.message : "Fixture failed"); process.exitCode = 1; }
 finally {
