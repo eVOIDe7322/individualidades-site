@@ -40,6 +40,7 @@ Criar ficha é capacidade de usuário autorizado com template, não privilégio 
 | Definição privada de condição / outro usuário | N | N | N | N |
 | Histórico / membro | ? | Gerado por operação autorizada | ? | Retenção/política |
 | Allowlist / não admin | N para listar outros | N | N | N |
+| Diretório de acesso / System Admin ativo | A, somente projeção mínima do estado de autorização/conta/convite | N | N | N |
 | Conteúdo oficial / não admin | Política catálogo pendente | N | N | N |
 
 Dados privados não recebem exceção de leitura administrativa por inferência. Admin pode administrar conteúdo oficial e contas conforme SPEC-004/009/014.

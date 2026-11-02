@@ -13,6 +13,7 @@ export default defineConfig({
     "**/technique-modifications.spec.ts",
     "**/technique-editor.spec.ts",
     "**/sheet-sharing.spec.ts",
+    "**/admin-invitations.spec.ts",
   ],
   fullyParallel: true,
   reporter: "list",

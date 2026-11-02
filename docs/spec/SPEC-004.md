@@ -2,6 +2,10 @@
 
 Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
 
+## Diretório administrativo de acesso — 2026-11-01
+
+Por solicitação explícita, System Admin ativo pode consultar a lista de emails autorizados e seu estado geral de autorização/conta/convite por uma API server-side. A consulta não concede acesso a ficha e não expõe auditoria administrativa, motivos, metadata completa de Auth ou identidades fora da allowlist. Usuários sem cargo administrativo persistido não podem enumerar esse diretório. Ver [CORE-ACCESS-007](../BUSINESS_RULES.md) e [RQ-023](../rq/RQ-023-platform-access-directory.md).
+
 Auth, allowlist, conta e administração são Core. Nenhum módulo cria autenticação ou bypass próprios; integração multi-RPG não reabre decisões de acesso fechadas nem conclui gates pendentes.
 
 Status: DRAFT de schema/execução; semântica de RQ-003 fechada para implementação. Em 2026-10-27, o usuário aprovou CORE-AUDIT-001 para o recorte, o contrato CORE-AUTH-006 e o visual Auth 10–19 somente em desktop 1440×960. Probes LOCAL demonstraram provisionamento/OAuth, reconciliação, barreira pré-associação, concorrência SQL, emissão e refresh com revogação, Data API CRUD, RPC invoker e Edge consultando autorização atual com JWT ainda válido, além de captura/replay declarativos do desenho candidato. O controle positivo e negativo do adaptador Google real e os dois ordenamentos de concorrência passaram em fixture descartável com a barreira/mutex candidata. Adoção do schema/grants e validação dos handlers finais com JWT Google são critérios da execução do RQ; não se tratam como prova já aprovada. [Evidência de 2026-10-27](../sources/google-auth-negative-race-probe-2026-10-27.json).

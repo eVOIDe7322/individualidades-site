@@ -214,6 +214,35 @@ as $$
   );
 $$;
 
+create function public.admin_list_authorized_emails()
+returns table (
+  email text,
+  authorization_active boolean,
+  has_active_account boolean,
+  has_disabled_account boolean,
+  authorized_at timestamptz
+)
+language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if auth.uid() is null or not public.current_user_is_system_admin() then
+    raise exception 'Access is unavailable.' using errcode = '42501';
+  end if;
+
+  return query
+    select
+      a.normalized_email,
+      a.is_active,
+      coalesce(bool_or(aa.account_state = 'ACTIVE' and aa.can_access_app), false),
+      coalesce(bool_or(aa.account_state = 'DISABLED' or not aa.can_access_app), false),
+      a.created_at
+    from app_private.authorized_emails a
+    left join app_private.account_access aa on aa.normalized_email = a.normalized_email
+    group by a.id, a.normalized_email, a.is_active, a.created_at
+    order by a.normalized_email;
+end;
+$$;
+
 create function public.admin_set_email_authorization(email text, allowed boolean, reason text)
 returns uuid language plpgsql volatile security definer set search_path = ''
 as $$
@@ -444,11 +473,13 @@ revoke all on all functions in schema app_private from public, anon, authenticat
 revoke all on table app_private.access_audit_alert_state from public, anon, authenticated, service_role, access_operator;
 revoke all on function public.current_user_access() from public, anon, service_role;
 revoke all on function public.current_user_is_system_admin() from public, anon, service_role;
+revoke all on function public.admin_list_authorized_emails() from public, anon, service_role;
 revoke all on function public.admin_set_email_authorization(text,boolean,text) from public, anon, service_role;
 revoke all on function public.admin_set_account_state(uuid,text,text) from public, anon, service_role;
 revoke all on function public.admin_record_invitation_sent(uuid,text) from public, anon, service_role;
 grant execute on function public.current_user_access() to authenticated;
 grant execute on function public.current_user_is_system_admin() to authenticated;
+grant execute on function public.admin_list_authorized_emails() to authenticated;
 grant execute on function public.admin_set_email_authorization(text,boolean,text) to authenticated;
 grant execute on function public.admin_set_account_state(uuid,text,text) to authenticated;
 grant execute on function public.admin_record_invitation_sent(uuid,text) to authenticated;

@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "typecheck": "pnpm --recursive --if-present typecheck",
     "test": "pnpm test:unit",
-    "test:unit": "pnpm --recursive --if-present test:unit && node --test scripts/supabase-local.test.mjs scripts/architecture-boundaries.test.mjs scripts/sheet-creation.test.mjs scripts/sheet-editing.test.mjs scripts/catalog-contracts.test.mjs scripts/official-abilities-contracts.test.mjs scripts/ability-formatting.test.mjs scripts/training-formatting.test.mjs scripts/structured-abilities.test.mjs scripts/technique-modifications.test.mjs scripts/technique-editor.test.mjs",
+    "test:unit": "pnpm --recursive --if-present test:unit && node --test scripts/supabase-local.test.mjs scripts/architecture-boundaries.test.mjs scripts/sheet-creation.test.mjs scripts/sheet-editing.test.mjs scripts/catalog-contracts.test.mjs scripts/official-abilities-contracts.test.mjs scripts/ability-formatting.test.mjs scripts/training-formatting.test.mjs scripts/structured-abilities.test.mjs scripts/technique-modifications.test.mjs scripts/technique-editor.test.mjs scripts/test-rq023-edge.test.mjs",
     "test:e2e": "node scripts/test-e2e.mjs",
     "test:edge": "node scripts/test-edge-imports.mjs",
     "test:rq003:auth": "node scripts/test-rq003-auth-local.mjs",
@@ -34,7 +34,9 @@
     "test:rq008": "node scripts/test-rq005-sheets-local.mjs",
     "test:rq015": "node scripts/test-rq015-techniques-local.mjs",
     "test:rq014": "node scripts/test-rq014-techniques-local.mjs",
-    "test:rq022": "node scripts/test-rq022-sheet-members-local.mjs"
+    "test:rq022": "node scripts/test-rq022-sheet-members-local.mjs",
+    "test:rq023": "node scripts/test-rq023-platform-access-local.mjs",
+    "test:rq023:edge": "node --test scripts/test-rq023-edge.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

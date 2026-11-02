@@ -6,7 +6,7 @@ Direção visual e UX: [Core Platform / App Shell](docs/CORE_UX_DESIGN_ARCHITECT
 
 Plataforma web multi-RPG, inicialmente com suporte oficial a Individualidades, para criar fichas a partir de templates versionados de cada sistema, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
 
-**Estado atual: implementação local multi-RPG, com recortes RQ-003 a RQ-022 em diferentes estados de revisão.** Acesso controlado, criação por Template, edição persistida, catálogos, módulos de Individualidades e capacidades Core seguem os estados e evidências do [índice de RQs](docs/rq/README.md); não trate a numeração como aceite global. Requisitos hospedados de acesso continuam em [ACCESS_READINESS](docs/core/ACCESS_READINESS.md). As seções de progresso abaixo conservam o histórico da implementação. Integração em main não constitui deploy.
+**Estado atual: implementação local multi-RPG, com recortes RQ-003 a RQ-023 em diferentes estados de revisão.** Acesso controlado, criação por Template, edição persistida, catálogos, módulos de Individualidades e capacidades Core seguem os estados e evidências do [índice de RQs](docs/rq/README.md); não trate a numeração como aceite global. Requisitos hospedados de acesso continuam em [ACCESS_READINESS](docs/core/ACCESS_READINESS.md). As seções de progresso abaixo conservam o histórico da implementação. Integração em main não constitui deploy.
 
 ## Executar o app atual
 
@@ -16,6 +16,8 @@ Com Docker Desktop em execução e as dependências instaladas, execute na raiz 
 pnpm db:start
 pnpm dev:local
 ```
+
+`pnpm dev:local` também inicia o runtime local de Edge Functions necessário para convites e outras ações administrativas.
 
 Abra http://127.0.0.1:5173/login. A configuração atual usa Supabase LOCAL na porta 55341; credenciais Google permanecem no .env ignorado pelo Git. Se usar uma worktree sem .env, forneça o arquivo do checkout original ao iniciar o Supabase, conforme o registro de ambiente abaixo. Não execute reset para iniciar o app. Integração e limites em [INTEGRATION_MAIN](docs/INTEGRATION_MAIN.md).
 

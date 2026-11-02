@@ -127,6 +127,39 @@ async function invite(session, email) {
   });
 }
 
+async function findInviteToken(email) {
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    try {
+      const listResponse = await fetch("http://127.0.0.1:55344/api/v1/messages");
+      if (listResponse.ok) {
+        const list = await listResponse.json();
+        const message = (list.messages ?? []).find(item => {
+          const recipients = Array.isArray(item.To) ? item.To : [item.To];
+          return recipients.some(recipient => recipient?.Address?.toLowerCase() === email.toLowerCase());
+        });
+        if (message?.ID) {
+          const detailResponse = await fetch(`http://127.0.0.1:55344/api/v1/message/${encodeURIComponent(message.ID)}`);
+          if (detailResponse.ok) {
+            const detail = await detailResponse.json();
+            const body = `${detail.Text ?? ""}\n${detail.HTML ?? ""}`.replaceAll("&amp;", "&");
+            for (const match of body.matchAll(/https?:\/\/[^\s<>"']+/g)) {
+              try {
+                const link = new URL(match[0]);
+                const token = link.searchParams.get("token");
+                if (link.hostname === "127.0.0.1" && link.port === "55341" && link.pathname === "/auth/v1/verify"
+                  && link.searchParams.get("type") === "invite" && token) return token;
+              } catch { /* Ignore non-URL text in the email. */ }
+            }
+          }
+        }
+      }
+    } catch { /* Mailpit may need a moment to receive the local message. */ }
+    await delay(250);
+  }
+  throw new Error("LOCAL invitation email was not available for synthetic confirmation.");
+}
+
 async function withEmailAdvisoryLock(email, operation) {
   const lockProcess = spawn("docker", [
     "exec", "-i", "supabase_db_individualidades-site",
@@ -239,6 +272,17 @@ try {
   const inviteResponse = await invite(adminSession.session, emails.invited);
   assert.equal(inviteResponse.status, 202, "persisted admin can invite an allowlisted email");
   assert.equal((await userByEmail(emails.invited)).length, 1, "successful invite creates one Auth user");
+  const invitedClient = createClient(localKeys.apiUrl, localKeys.anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const inviteToken = await findInviteToken(emails.invited);
+  const confirmation = await invitedClient.auth.verifyOtp({ token_hash: inviteToken, type: "invite" });
+  assert.ifError(confirmation.error);
+  assert.ok(confirmation.data.session, "the invitee confirms the local invitation and receives a session");
+  assert.ok(confirmation.data.user?.email_confirmed_at, "the invitee email is confirmed");
+  const invitedAccess = await invitedClient.rpc("current_user_access");
+  assert.ifError(invitedAccess.error);
+  assert.equal(invitedAccess.data, true, "the confirmed invitee passes current allowlist access");
   const repeatedInvite = await invite(adminSession.session, emails.invited);
   assert.ok([202, 409].includes(repeatedInvite.status), "repeated invite is safely accepted or rejected");
   assert.equal((await userByEmail(emails.invited)).length, 1, "repeated invite never creates a duplicate account");
@@ -289,7 +333,7 @@ try {
   });
   console.log(JSON.stringify({
     result: "PASS",
-    checks: ["public-signup-denied", "before-user-created-hook-timeout-fail-closed", "custom-access-token-hook-timeout-fail-closed", "admin-and-non-admin-boundary", "invite-idempotency", "existing-account-not-duplicated", "stale-admin-jwt-rejected", "disabled-account-stale-jwt-and-refresh-denied", "invitation-audit"],
+    checks: ["public-signup-denied", "before-user-created-hook-timeout-fail-closed", "custom-access-token-hook-timeout-fail-closed", "admin-and-non-admin-boundary", "invitation-email-confirmation-and-access", "invite-idempotency", "existing-account-not-duplicated", "stale-admin-jwt-rejected", "disabled-account-stale-jwt-and-refresh-denied", "invitation-audit"],
     target: "local",
   }));
 } catch (error) {

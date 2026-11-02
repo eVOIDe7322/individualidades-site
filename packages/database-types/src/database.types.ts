@@ -30,7 +30,12 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            "admin_record_invitation_sent":
+            "admin_list_authorized_emails":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "authorization_active": boolean,"authorized_at": string,"email": string,"has_active_account": boolean,"has_disabled_account": boolean
+            }[]
+                           },
+"admin_record_invitation_sent":
 { Args: { "allowlist_id": string,"reason": string }; Returns: undefined
                            },
 "admin_set_account_state":

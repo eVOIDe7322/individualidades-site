@@ -5,6 +5,7 @@ import { getSupabaseClient, useAuthState } from "../features/authentication";
 import { SheetEditor, SheetListPage, clearPendingCreation, type SheetRendererDefinition } from "../features/sheets";
 import { NewSheetPage, TemplateListPage } from "../features/templates";
 import { IndividualidadesSheet, individualidadesSheetPages, OfficialAbilitiesPage } from "../features/systems/individualidades";
+import { UserInvitationsPage } from "../features/admin";
 
 const renderers: Readonly<Record<string, SheetRendererDefinition>> = {
   individualidades: {
@@ -31,12 +32,24 @@ export function WorkspaceRoutes() {
       clearPendingCreation(userId, sessionStorage);
     } catch { setSignOutError(true); }
   }
-  const identity = { userId, userLabel: session.user.email ?? "Conta", onSignOut: () => { void signOut(); }, isSystemAdmin: admin.isSuccess && admin.data === true, adminLoading: admin.isPending };
+  async function switchAccount() {
+    try {
+      const result = await getSupabaseClient()?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback`, scopes: "openid email profile", queryParams: { prompt: "select_account" } } });
+      if (result?.error) setSignOutError(true);
+    } catch { setSignOutError(true); }
+  }
+  const metadata = session.user.user_metadata;
+  const email = session.user.email ?? "Conta";
+  const userName = [metadata["full_name"], metadata["name"]].find(value => typeof value === "string" && value.trim()) as string | undefined;
+  const userPicture = [metadata["avatar_url"], metadata["picture"]].find(value => typeof value === "string" && value.trim()) as string | undefined;
+  const isGoogleAccount = session.user.app_metadata["provider"] === "google";
+  const identity = { userId, userLabel: email, ...(userName ? { userName } : {}), ...(userPicture ? { userPicture } : {}), isGoogleAccount, onSignOut: () => { void signOut(); }, onSwitchAccount: () => { void switchAccount(); }, isSystemAdmin: admin.isSuccess && admin.data === true, adminLoading: admin.isPending };
   return <>{signOutError && <p role="alert">Não foi possível sair. Tente novamente.</p>}<Routes key={userId}>
     <Route path="/" element={<SheetListPage {...identity} />} />
     <Route path="/sheets" element={<SheetListPage {...identity} />} />
     <Route path="/templates" element={<TemplateListPage {...identity} />} />
     <Route path="/admin/official-abilities" element={<OfficialAbilitiesPage {...identity} />} />
+    <Route path="/admin/users/invitations" element={<UserInvitationsPage {...identity} />} />
     <Route path="/sheets/new" element={<NewSheetPage {...identity} />} />
     <Route path="/sheets/:sheetId" element={<SheetEditor {...identity} renderers={renderers} />} />
     <Route path="*" element={<Navigate to="/" replace />} />

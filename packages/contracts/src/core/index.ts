@@ -15,3 +15,5 @@ export type { AvailableTemplateVersion, SheetSummary } from "./sheets.ts";
 export { sheetHistorySchema } from "./sheets.ts";
 export { sheetMemberRoleSchema, sheetMemberSchema, sheetMembersSchema, manageSheetMemberCommandSchema } from "./sheets.ts";
 export type { SheetMember, ManageSheetMemberCommand } from "./sheets.ts";
+export { platformAccessEntrySchema, platformAccessListSchema } from "./platform-access.ts";
+export type { PlatformAccessEntry } from "./platform-access.ts";

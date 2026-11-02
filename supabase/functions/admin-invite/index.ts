@@ -65,7 +65,34 @@ Deno.serve(async (request) => {
   const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
     redirectTo: `${siteUrl}/auth/callback`,
   });
-  if (inviteError) return response(request, 409, { error: "Não foi possível concluir a operação." });
+  if (inviteError) {
+    let existingUser: { email?: string | null; email_confirmed_at?: string | null; invited_at?: string | null } | null = null;
+    for (let page = 1; page <= 100; page += 1) {
+      const { data: usersData, error: usersError } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+      if (usersError) return response(request, 409, { error: "Não foi possível concluir a operação." });
+      existingUser = usersData.users.find(user => user.email?.trim().toLowerCase() === email) ?? null;
+      if (existingUser || usersData.users.length < 1000) break;
+      if (page === 100) return response(request, 409, { error: "Não foi possível concluir a operação." });
+    }
+
+    if (existingUser?.invited_at && !existingUser.email_confirmed_at) {
+      return response(request, 409, { status: "invitation_pending" });
+    }
+
+    if (existingUser?.email_confirmed_at) {
+      const { data: accessRows, error: accessError } = await caller.rpc("admin_list_authorized_emails");
+      if (accessError || !Array.isArray(accessRows)) return response(request, 409, { error: "Não foi possível concluir a operação." });
+      const accessRow = accessRows.find((row: { email?: string }) => row.email === email) as {
+        has_active_account?: boolean;
+        has_disabled_account?: boolean;
+      } | undefined;
+      if (accessRow?.has_active_account) return response(request, 409, { status: "already_registered" });
+      if (accessRow?.has_disabled_account) return response(request, 409, { status: "account_disabled" });
+      return response(request, 409, { status: "account_setup_required" });
+    }
+
+    return response(request, 409, { error: "Não foi possível concluir a operação." });
+  }
 
   const { error: auditError } = await caller.rpc("admin_record_invitation_sent", {
     allowlist_id: allowlistId,

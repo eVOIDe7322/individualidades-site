@@ -25,6 +25,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | ACCESS-004 | Registrar consumo pago por usuário; integração de IA fora da fase inicial. | Produto §12 |
 | ACCESS-005 | Allowlist revogada bloqueia novas sessões e operações protegidas consultam autorização/estado atuais; JWT válido isoladamente não autoriza operação. Falha de verificação falha fechada. | DECISION-018 (2026-10-24) |
 | ACCESS-006 | Nenhuma conta ganha administração por ordem de cadastro; primeiro admin e recuperação são concedidos por procedimento controlado de operador, dirigido a user_id e auditável. | DECISION-019 (2026-10-24) |
+| CORE-ACCESS-007 | System Admin ativo pode consultar no servidor o diretório de emails autorizados e estado geral da autorização/conta/convite. Esse diretório não concede acesso a fichas e não inclui eventos/motivos de auditoria. | Pedido explícito do usuário, 2026-11-01; RQ-023 |
 
 ## Core — auditoria administrativa do acesso
 

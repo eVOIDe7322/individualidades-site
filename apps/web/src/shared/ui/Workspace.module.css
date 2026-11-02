@@ -3,7 +3,23 @@
 .brand { flex: 0 0 224px; color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
 .brand span { font-size: 27px; color: var(--action); }
 .search { width: min(680px, 60vw); height: 40px; border: 1px solid transparent; border-radius: 6px; padding: 0 16px; background: #eef0ed; }
-.avatar { margin-left: auto; background: var(--selected); color: var(--action); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; flex-shrink: 0; }
+.avatar { background: var(--selected); color: var(--action); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; flex-shrink: 0; }
+.profileMenu { position: relative; margin-left: auto; }
+.profileTrigger { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; list-style: none; }
+.profileTrigger::-webkit-details-marker { display: none; }
+.profileTrigger:hover, .profileMenu[open] .profileTrigger { background: #eef0ed; }
+.profileTrigger:focus-visible, .profileActions button:focus-visible, .profileActions a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.avatarImage, .profileAvatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.profileIdentity .profileAvatar { width: 48px; height: 48px; margin: 0 auto 8px; }
+.profileIdentity .avatar { margin: 0 auto 8px; }
+.profilePopover { position: absolute; z-index: 30; top: 48px; right: 0; width: min(340px, calc(100vw - 24px)); padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px rgb(25 35 30 / 16%); }
+.profileIdentity { display: grid; justify-items: center; gap: 4px; padding: 16px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+.profileIdentity strong, .profileIdentity > span:not(.avatar) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profileIdentity strong { font-size: 14px; }
+.profileIdentity > span:not(.avatar) { color: var(--muted); font-size: 13px; }
+.profileActions { display: grid; gap: 2px; padding: 8px 0 0; }
+.profileActions a, .profileActions button { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); font: inherit; text-decoration: none; text-align: left; cursor: pointer; }
+.profileActions a:hover, .profileActions button:hover { background: #f5f4f0; }
 .menuButton { display: none; border: 0; background: transparent; font-size: 22px; padding: 8px; }
 .navigationDialog { display: none; border: 0; margin: 0; height: 100dvh; max-height: 100dvh; }
 .navigationDialog[open] { display: block; position: fixed; inset: 0 auto 0 0; z-index: 20; }

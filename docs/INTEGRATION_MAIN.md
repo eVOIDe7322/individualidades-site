@@ -14,6 +14,14 @@ Scope: CROSS-CUTTING. Autorização explícita do usuário: reunir todos os ajus
 
 Os arquivos de acesso já incorporados por snapshot em RQ-005 foram comparados com o checkout original. Alterações posteriores da ficha prevalecem sobre versões anteriores do mesmo arquivo; mudanças documentais independentes são conciliadas. A configuração OAuth local pendente da worktree main foi preservada no stash `fd724d86e3eabfa6b0b1e1932228aa1978cb603f`, identificado como `main-local-oauth-before-platform-integration-2026-10-30`. A configuração atual já contém Auth/Google habilitados e referências às mesmas variáveis de ambiente; não é necessário reaplicar a configuração antiga de portas. Credenciais .env, caches, logs e artefatos temporários não são versionados.
 
+## RQ-023 — Diretório de acesso à plataforma (2026-11-02)
+
+O diretório administrativo de acessos autorizados e estados de convite/conta foi integrado localmente em `main`. O escopo cobre UI Admin, contrato Core, RPC restrita, Edge Function, documentação e testes; não executa operação hospedada, push ou deploy.
+
+Na integração, passaram `pnpm run ci` (docs, fronteiras, lint, tipos, 63 testes web, 84 testes Node, build, varredura e smoke E2E) e, após registrar a suíte RQ-023 no conjunto unitário, `pnpm test:unit` (63 testes web e 89 testes Node). `pnpm test:rq023:edge` passou 5 cenários de autorização e falha fechada. A suíte local `pnpm test:rq023` havia passado previamente em 2026-11-02, conforme evidência registrada no RQ; não foi repetida nesta integração para evitar alterar a stack Supabase local principal.
+
+A tentativa de replay em fixture isolada não concluiu porque a inicialização do banco terminou inesperadamente; a fixture foi parada e limpa. Portanto, este passe não afirma replay isolado de migration/RLS. Nenhum dado da stack local principal foi alterado.
+
 ## Histórico consolidado
 
 - `d5b6ba5`: snapshot completo de acesso controlado e operação local do checkout original.
