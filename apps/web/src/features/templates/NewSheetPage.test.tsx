@@ -8,7 +8,7 @@ import { NewSheetPage } from "./NewSheetPage";
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock("../authentication", () => ({ getSupabaseClient: () => ({ rpc }) }));
 const userId = "10000000-0000-4000-8000-000000000001";
-const version = { templateVersionId: "30000000-0000-4000-8000-000000000001", templateId: "20000000-0000-4000-8000-000000000001", systemId: "individualidades", systemName: "Individualidades", templateName: "Ficha em branco", versionLabel: "1", publishedAt: "2026-10-28T10:00:00+00:00" };
+const version = { templateVersionId: "30000000-0000-4000-8000-000000000001", templateId: "20000000-0000-4000-8000-000000000001", systemId: "individualidades", systemName: "Individualidades", templateName: "Ficha em branco", versionLabel: "1", publishedAt: "2026-10-28T10:00:00+00:00", isCurrent: true };
 const result = { sheetId: "50000000-0000-4000-8000-000000000001", templateId: version.templateId, templateVersionId: version.templateVersionId, systemId: version.systemId, name: "Nome de teste" };
 const storageKey = `fichas:pending-creation:${userId}`;
 

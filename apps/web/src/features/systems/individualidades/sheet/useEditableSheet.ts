@@ -4,7 +4,7 @@ import { individualidadesEditableSheetSchema, individualidadesSheetChangeSchema,
 import { getSupabaseClient } from "../../../authentication";
 
 export type SaveStatus = "saved" | "dirty" | "saving" | "error" | "conflict";
-export function useEditableSheet(sheetId: string, userId: string, onStatus: (status: SaveStatus) => void) {
+export function useEditableSheet(sheetId: string, userId: string, onStatus: (status: SaveStatus) => void, previewData?: IndividualidadesEditableSheet) {
   const cache = useQueryClient();
   const key = ["individualidades-editable", userId, sheetId];
   const revision = useRef(0);
@@ -20,7 +20,7 @@ export function useEditableSheet(sheetId: string, userId: string, onStatus: (sta
     if (previous && (dirty.current || pending.current || state.revision < revision.current)) return previous;
     revision.current = state.revision;
     return state;
-  }, retry: false, refetchOnWindowFocus: () => !pending.current && !dirty.current, refetchInterval: () => pending.current || dirty.current ? false : 30000 });
+  }, enabled: !previewData, ...(previewData ? { initialData: previewData, staleTime: Infinity } : {}), retry: false, refetchOnWindowFocus: () => !pending.current && !dirty.current, refetchInterval: () => pending.current || dirty.current ? false : 30000 });
   const saving = useRef(false);
   const markDirty = () => { dirty.current = true; onStatus("dirty"); };
   const markClean = () => { if (!pending.current) { dirty.current = false; setError(null); onStatus("saved"); } };
@@ -50,6 +50,7 @@ export function useEditableSheet(sheetId: string, userId: string, onStatus: (sta
   }, [cache, sheetId, userId, onStatus]);
 
   async function save(change: IndividualidadesSheetChange) {
+    if (previewData) return false;
     if (pending.current || saving.current) return false;
     const parsed = individualidadesSheetChangeSchema.safeParse(change);
     if (!parsed.success) { setError("error"); onStatus("error"); return false; }

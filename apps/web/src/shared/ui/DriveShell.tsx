@@ -41,6 +41,7 @@ export function DriveShell({ children, search, onSearch, onSearchSubmit, userLab
       <NavLink to="/sheets" end>Minhas fichas</NavLink>
       <button disabled>Compartilhadas comigo</button>
       <NavLink to="/templates">Templates</NavLink>
+      <NavLink to="/templates/manage">Templates que gerencio</NavLink>
       <button disabled>Minha biblioteca</button>
       <button disabled>Recentes</button>
       <button disabled>Favoritas</button>

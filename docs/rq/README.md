@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-024 — Acesso autoral e versionamento de Templates](RQ-024-template-access-versioning.md): CROSS-CUTTING; grants por Template e ciclo de versões imutáveis. REVIEW em worktree/branch isoladas; fixture local, 206 pgTAP e jornada Chromium aprovadas; conteúdo copiado sem edição.
+
 [RQ-022 — Gestão de membros da ficha](RQ-022-sheet-members.md): CORE; Owner gere memberships Editor/Leitor de contas ativas existentes. Links e Owners permanecem fora do recorte.
 
 [RQ-018 — PI máximo base e bônus automáticos](RQ-018-individuality-pi-maximum-source.md): SYSTEM/INDIVIDUALIDADES; PI Máximo em Técnicas soma a Base e Expansão de Reserva oficial vinculada.

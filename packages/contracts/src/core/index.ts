@@ -15,5 +15,7 @@ export type { AvailableTemplateVersion, SheetSummary } from "./sheets.ts";
 export { sheetHistorySchema } from "./sheets.ts";
 export { sheetMemberRoleSchema, sheetMemberSchema, sheetMembersSchema, manageSheetMemberCommandSchema } from "./sheets.ts";
 export type { SheetMember, ManageSheetMemberCommand } from "./sheets.ts";
+export { managedTemplateSchema, managedTemplatesSchema, templateGrantSchema, templateGrantsSchema, templateVersionSchema, templateVersionsSchema, manageTemplateGrantResultSchema, createTemplateDraftResultSchema, publishTemplateDraftResultSchema, templateAuthorRecoveryCandidateSchema, templateAuthorRecoveryCandidatesSchema } from "./template-management.ts";
+export type { ManagedTemplate, TemplateGrant, TemplateVersion, TemplateAuthorRecoveryCandidate } from "./template-management.ts";
 export { platformAccessEntrySchema, platformAccessListSchema } from "./platform-access.ts";
 export type { PlatformAccessEntry } from "./platform-access.ts";

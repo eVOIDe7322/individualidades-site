@@ -28,8 +28,8 @@ const bonuses = [["bonus_passive_defense", "DEFESA PASSIVA"], ["bonus_movement",
 const signed = (n: number) => `${n >= 0 ? "+" : ""}${n}`;
 type Values = IndividualidadesEditableSheet["values"];
 
-export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSaveStatus }: { sheetId: string; pageId: string; userId: string; canEdit: boolean; onSaveStatus: (status: SaveStatus) => void }) {
-  const sheet = useEditableSheet(sheetId, userId, onSaveStatus);
+export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSaveStatus, previewData }: { sheetId: string; pageId: string; userId: string; canEdit: boolean; onSaveStatus: (status: SaveStatus) => void; previewData?: IndividualidadesEditableSheet }) {
+  const sheet = useEditableSheet(sheetId, userId, onSaveStatus, previewData);
   const [editor, setEditor] = useState<{ collection: Collection; record?: Record<string, unknown> } | null>(null);
   const [damageTypeSelector, setDamageTypeSelector] = useState(false);
   const [catalogInstance, setCatalogInstance] = useState<string | null>(null);

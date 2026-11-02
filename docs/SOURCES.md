@@ -95,3 +95,7 @@ Atualização de 2026-10-27: o usuário aprovou os estados Penpot 10–19 apenas
 ## RQ-015 — Editor MD-02
 
 [Livro online com revisão preservada](sources/rq015-technique-book.json), página MD-02 e comentários PENPOT-262–267 conforme PENPOT_NOTES. As fontes anteriores não foram substituídas. A decisão explícita do usuário mantém piso universal final. Implementação e limites no [RQ-015](rq/RQ-015-technique-editor.md).
+
+## RQ-024 — gestão de acesso e versões de Template
+
+[Evidência de validação](sources/rq024-template-management-validation.json): fixture Supabase LOCAL descartável, 206 asserções pgTAP, APIs/RPCs e uma jornada Chromium em 1440×960; inclui grant por email exato, cópia idempotente, publicação sequencial, seleção explícita da versão atual, auditoria e recuperação de autoria preservando autoria histórica. Sem dados reais nem alteração remota; fixture removida e stack local original preservada. O design Penpot foi aprovado somente para desktop 1440×960; responsividade, acessibilidade interativa e baseline visual não foram afirmadas.

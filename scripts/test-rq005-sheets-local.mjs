@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { createIndividualidadesInitialSheet, individualidadesRulesetSourceHash } from "../packages/domain/src/systems/individualidades/index.ts";
 import { individualidadesInitialSheetStateSchema } from "../packages/contracts/src/systems/individualidades/index.ts";
-import { createSheetResultSchema } from "../packages/contracts/src/core/index.ts";
+import { availableTemplatesSchema, createSheetResultSchema, templateVersionsSchema } from "../packages/contracts/src/core/index.ts";
 import { fixtureApi, fixtureCli, fixtureCredentials, fixtureProject, fixtureSql, prepareFixture, root } from "./rq005-local-fixture.mjs";
 
 const require = createRequire(join(root, "apps/web/package.json"));
@@ -85,8 +85,43 @@ try {
     values(${sql(versionId)},${sql(templateId)},'individualidades',${sql(a.id)},'1','blank-character-v1',1,${sql(individualidadesRulesetSourceHash)},now());
     insert into sheet_private.template_grants values(${sql(templateId)},${sql(a.id)});`);
   const catalog = await a.client.rpc("list_available_templates"); assert.ifError(catalog.error); assert.equal(catalog.data.length, 1);
+  assert.equal(availableTemplatesSchema.parse(catalog.data)[0]?.isCurrent, false);
   const privateCatalog = await b.client.rpc("list_available_templates"); assert.ifError(privateCatalog.error); assert.deepEqual(privateCatalog.data, []);
   pass("catalog uses explicit per-user Template grants");
+  const managed = await a.client.rpc("list_managed_templates"); assert.ifError(managed.error); assert.equal(managed.data.length, 1); assert.equal(managed.data[0].templateId, templateId);
+  const unselectedVersions = await a.client.rpc("list_template_versions", { template_id: templateId }); assert.ifError(unselectedVersions.error);
+  assert.equal(templateVersionsSchema.parse(unselectedVersions.data)[0]?.isCurrent, false);
+  assert.equal((await b.client.rpc("list_template_grants", { template_id: templateId })).error?.code, "42501");
+  const grantReason = "RQ024 autoriza participante";
+  const addedGrant = await a.client.rpc("manage_template_grant", { template_id: templateId, operation: "ADD", target_email: b.email, target_user_id: null, reason: grantReason });
+  assert.ifError(addedGrant.error); assert.deepEqual(addedGrant.data, { completed: true, changed: true });
+  const repeatGrant = await a.client.rpc("manage_template_grant", { template_id: templateId, operation: "ADD", target_email: b.email, target_user_id: null, reason: grantReason });
+  assert.ifError(repeatGrant.error); assert.deepEqual(repeatGrant.data, { completed: true, changed: false });
+  const unknownGrant = await a.client.rpc("manage_template_grant", { template_id: templateId, operation: "ADD", target_email: `unknown-${suffix}@example.test`, target_user_id: null, reason: grantReason });
+  assert.ifError(unknownGrant.error); assert.deepEqual(unknownGrant.data, { completed: false });
+  const grants = await a.client.rpc("list_template_grants", { template_id: templateId }); assert.ifError(grants.error);
+  assert.ok(grants.data.some(row => row.userId === b.id && row.email === b.email && row.eligible));
+  const grantAudit = fixtureSql(`select count(*) from app_private.access_audit_events where operation='template_grant_added' and target_ref=${sql(b.id)} and context_ref=${sql(templateId)} and reason=${sql(grantReason)} and expires_at>now()`);
+  assert.equal(grantAudit, "1");
+  const draftCommandId = crypto.randomUUID();
+  const draft = await a.client.rpc("create_template_draft", { template_id: templateId, source_version_id: versionId, command_id: draftCommandId }); assert.ifError(draft.error);
+  assert.equal(draft.data.status, "DRAFT");
+  const draftRetry = await a.client.rpc("create_template_draft", { template_id: templateId, source_version_id: versionId, command_id: draftCommandId }); assert.ifError(draftRetry.error); assert.equal(draftRetry.data.versionId, draft.data.versionId);
+  assert.equal(fixtureSql(`select (source.definition_key=draft.definition_key and source.format_version=draft.format_version and source.source_hash=draft.source_hash)::text from sheet_private.template_versions source join sheet_private.template_versions draft on draft.source_version_id=source.id where draft.id=${sql(draft.data.versionId)}`), "true");
+  const draftVersion = await a.client.rpc("list_template_versions", { template_id: templateId }); assert.ifError(draftVersion.error);
+  assert.equal(draftVersion.data.find(row => row.versionId === draft.data.versionId).sourceVersionId, versionId);
+  const publication = await a.client.rpc("publish_template_draft", { template_id: templateId, version_id: draft.data.versionId }); assert.ifError(publication.error);
+  assert.equal(publication.data.versionLabel, "2");
+  const publicationRetry = await a.client.rpc("publish_template_draft", { template_id: templateId, version_id: draft.data.versionId }); assert.ifError(publicationRetry.error); assert.equal(publicationRetry.data.versionLabel, publication.data.versionLabel);
+  assert.ifError((await a.client.rpc("set_current_template_version", { template_id: templateId, version_id: draft.data.versionId })).error);
+  const grantedCatalog = await b.client.rpc("list_available_templates"); assert.ifError(grantedCatalog.error);
+  assert.equal(grantedCatalog.data.length, 2); assert.equal(grantedCatalog.data.filter(row => row.isCurrent).length, 1);
+  assert.equal((await b.client.rpc("create_template_draft", { template_id: templateId, source_version_id: versionId, command_id: crypto.randomUUID() })).error?.code, "42501");
+  const removedGrant = await a.client.rpc("manage_template_grant", { template_id: templateId, operation: "REMOVE", target_email: null, target_user_id: b.id, reason: "RQ024 remove acesso" });
+  assert.ifError(removedGrant.error); assert.deepEqual(removedGrant.data, { completed: true, changed: true });
+  assert.deepEqual((await b.client.rpc("list_available_templates")).data, []);
+  assert.equal(fixtureSql(`select count(*) from app_private.access_audit_events where operation in ('template_grant_added','template_grant_removed') and context_ref=${sql(templateId)} and target_ref=${sql(b.id)} and expires_at>now()`), "2");
+  pass("RQ024 exact-email grants, non-enumerable/rate-limited lookup, idempotent immutable copy, serialized numeric publication, explicit current version and audit");
   const command = { command_id: crypto.randomUUID(), template_version_id: versionId, name: "  Fixture HTTP  " };
   const results = await Promise.all(Array.from({ length: 8 }, () => a.client.rpc("create_sheet_from_template", command)));
   for (const r of results) assert.ifError(r.error);
@@ -151,9 +186,21 @@ try {
   await testTechniqueModifications({ owner: a, other: b, versionId });
   pass("RQ014 catalog, persistence/retry, legacy preservation, live official references, budget and private snapshot denial cases");
   await runBrowser({ ...process.env, RQ008_ADMIN_EMAIL:publisher.email, RQ008_ADMIN_PASSWORD:publisher.password, RQ008_PLAYER_SHEET_ID:official.sheetId, RQ005_E2E: "1", VITE_SUPABASE_URL: fixtureApi, VITE_SUPABASE_PUBLISHABLE_KEY: keys.anonKey,
-    RQ005_TEST_EMAIL: a.email, RQ005_TEST_PASSWORD: a.password, RQ005_OTHER_EMAIL: b.email, RQ005_OTHER_PASSWORD: b.password, RQ005_PRIVATE_SHEET_ID: result.sheetId, RQ006_VIEW_SHEET_ID: viewSheet.data.sheetId });
+    RQ005_TEST_EMAIL: a.email, RQ005_TEST_PASSWORD: a.password, RQ005_OTHER_EMAIL: b.email, RQ005_OTHER_PASSWORD: b.password, RQ005_PRIVATE_SHEET_ID: result.sheetId, RQ006_VIEW_SHEET_ID: viewSheet.data.sheetId,
+    RQ024_TARGET_EMAIL: b.email, RQ024_TEMPLATE_ID: templateId });
   if (!process.env["RQ014_BROWSER_GREP"]) assert.equal(fixtureSql("select count(*) from sheet_private.sheets where name='Ficha com resposta perdida'"), "1");
   const browserReport = JSON.parse(readFileSync(join(root,"tmp/rq006-playwright.json"),"utf8")); const browserTests = browserReport.stats.expected; assert.equal(browserReport.stats.unexpected,0); pass(browserTests + " browser journeys pass against the real local API");
+  const recoveryAdmin = await account("template-recovery-admin");
+  fixtureSql(`select app_private.operator_set_system_admin(${sql(recoveryAdmin.id)},true,'RQ024 local fixture','individualidades-site',${sql('GRANT SYSTEM ADMIN TO '+recoveryAdmin.id)});`);
+  assert.equal((await recoveryAdmin.client.rpc("list_template_author_recovery_candidates")).data.length, 0);
+  fixtureSql(`begin; select set_config('app.access_audit_reason','RQ024 disable template author fixture',true); update app_private.account_access set account_state='DISABLED' where user_id=${sql(a.id)}; commit;`);
+  const candidates = await recoveryAdmin.client.rpc("list_template_author_recovery_candidates"); assert.ifError(candidates.error); assert.equal(candidates.data.length, 1); assert.equal(candidates.data[0].templateId, templateId);
+  assert.ifError((await recoveryAdmin.client.rpc("recover_template_author", { template_id: templateId, target_email: b.email, reason: "RQ024 recuperação autor" })).error);
+  assert.ifError((await recoveryAdmin.client.rpc("recover_template_author", { template_id: templateId, target_email: b.email, reason: "RQ024 recuperação autor" })).error);
+  assert.equal(fixtureSql(`select author_user_id from sheet_private.templates where id=${sql(templateId)}`), b.id);
+  assert.equal(fixtureSql(`select author_user_id from sheet_private.template_versions where id=${sql(versionId)}`), a.id);
+  assert.equal(fixtureSql(`select count(*) from app_private.access_audit_events where operation='template_author_recovered' and actor_kind='SYSTEM_ADMIN' and target_ref=${sql(b.id)} and context_ref=${sql(templateId)} and reason='RQ024 recuperação autor'`), "1");
+  pass("RQ024 explicit audited author recovery preserves historical version author");
   const types = fixtureCli(["gen", "types", "typescript", "--local"]);
   writeFileSync(join(root, "packages/database-types/src/database.types.ts"), "// GENERATED FILE — DO NOT EDIT MANUALLY.\n" + types);
   mkdirSync(join(root, "docs/sources"), { recursive: true });
@@ -163,8 +210,9 @@ try {
   const editorRun = process.env["RQ015_EVIDENCE"] === "1";
   const techniqueRun = process.env["RQ014_EVIDENCE"] === "1";
   const membersRun = process.env["RQ022_EVIDENCE"] === "1";
-  const evidenceFile = membersRun ? "rq022-sheet-members-validation.json" : editorRun ? "rq015-technique-editor-validation.json" : techniqueRun ? "rq014-technique-modifications-validation.json" : mainRun ? "main-integration-validation-2026-10-29.json" : structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
-  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: membersRun ? "RQ-022" : editorRun ? "RQ-015" : techniqueRun ? "RQ-014" : mainRun ? "RQ-003–013 / MAIN INTEGRATION" : structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 301, basicAbilities: 18, date: membersRun || editorRun || techniqueRun ? new Date().toISOString().slice(0,10) : mainRun || structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: editorRun ? [[1440,960],[1280,800],[1024,768],[768,1024]] : [[1440,960],[1280,800],[1024,768]], screenshots: editorRun ? "tmp/rq015-ui" : techniqueRun ? "tmp/rq014-ui" : structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", browserFilter: process.env["RQ014_BROWSER_GREP"] ?? null, generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
+  const templateRun = process.env["RQ024_EVIDENCE"] === "1";
+  const evidenceFile = templateRun ? "rq024-template-management-validation.json" : membersRun ? "rq022-sheet-members-validation.json" : editorRun ? "rq015-technique-editor-validation.json" : techniqueRun ? "rq014-technique-modifications-validation.json" : mainRun ? "main-integration-validation-2026-10-29.json" : structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
+  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: templateRun ? "RQ-024" : membersRun ? "RQ-022" : editorRun ? "RQ-015" : techniqueRun ? "RQ-014" : mainRun ? "RQ-003–013 / MAIN INTEGRATION" : structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 301, basicAbilities: 18, date: templateRun || membersRun || editorRun || techniqueRun ? new Date().toISOString().slice(0,10) : mainRun || structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: templateRun ? [[1440,960]] : editorRun ? [[1440,960],[1280,800],[1024,768],[768,1024]] : [[1440,960],[1280,800],[1024,768]], screenshots: templateRun ? "tmp/rq024-ui" : editorRun ? "tmp/rq015-ui" : techniqueRun ? "tmp/rq014-ui" : structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", browserFilter: process.env["RQ014_BROWSER_GREP"] ?? null, generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
   console.log("Sheet creation/editing integration passed. No credentials were written to the evidence.");
 } catch (error) { console.error(error instanceof Error ? error.message : "Fixture failed"); process.exitCode = 1; }
 finally {

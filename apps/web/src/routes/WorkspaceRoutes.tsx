@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Navigate, Route, Routes } from "react-router";
 import { getSupabaseClient, useAuthState } from "../features/authentication";
 import { SheetEditor, SheetListPage, clearPendingCreation, type SheetRendererDefinition } from "../features/sheets";
-import { NewSheetPage, TemplateListPage } from "../features/templates";
-import { IndividualidadesSheet, individualidadesSheetPages, OfficialAbilitiesPage } from "../features/systems/individualidades";
+import { NewSheetPage, TemplateListPage, TemplateManagementPage, TemplatePreviewPage, type TemplatePreviewRendererDefinition } from "../features/templates";
+import { createIndividualidadesTemplatePreview, IndividualidadesSheet, individualidadesSheetPages, OfficialAbilitiesPage } from "../features/systems/individualidades";
 import { UserInvitationsPage } from "../features/admin";
 
 const renderers: Readonly<Record<string, SheetRendererDefinition>> = {
@@ -12,6 +12,20 @@ const renderers: Readonly<Record<string, SheetRendererDefinition>> = {
     pages: individualidadesSheetPages,
     editable: true,
     render: (sheet, pageId, userId, onSaveStatus) => <IndividualidadesSheet sheetId={sheet.sheetId} pageId={pageId} userId={userId} canEdit={sheet.memberRole !== "VIEWER"} onSaveStatus={onSaveStatus} />,
+  },
+};
+
+const templatePreviewRenderers: Readonly<Record<string, TemplatePreviewRendererDefinition>> = {
+  individualidades: {
+    pages: individualidadesSheetPages,
+    render: (template, pageId, userId) => <IndividualidadesSheet
+      sheetId={`template-preview-${template.templateVersionId}`}
+      pageId={pageId}
+      userId={userId}
+      canEdit={false}
+      onSaveStatus={() => undefined}
+      previewData={createIndividualidadesTemplatePreview()}
+    />,
   },
 };
 
@@ -48,6 +62,8 @@ export function WorkspaceRoutes() {
     <Route path="/" element={<SheetListPage {...identity} />} />
     <Route path="/sheets" element={<SheetListPage {...identity} />} />
     <Route path="/templates" element={<TemplateListPage {...identity} />} />
+    <Route path="/templates/preview/:templateVersionId" element={<TemplatePreviewPage {...identity} renderers={templatePreviewRenderers} />} />
+    <Route path="/templates/manage" element={<TemplateManagementPage {...identity} />} />
     <Route path="/admin/official-abilities" element={<OfficialAbilitiesPage {...identity} />} />
     <Route path="/admin/users/invitations" element={<UserInvitationsPage {...identity} />} />
     <Route path="/sheets/new" element={<NewSheetPage {...identity} />} />

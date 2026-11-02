@@ -52,7 +52,7 @@ reset role;
 select is((select count(*)::integer from sheet_private.sheets),1,'denied and replayed requests create no extra Sheets');
 select is((select count(*)::integer from sheet_private.sheet_members),1,'admin and template author gain no extra membership');
 select throws_ok($q$update sheet_private.template_versions set definition_key='changed' where id='30000000-0000-4000-8000-000000000001'$q$,'23514',null,'published contents are immutable');
-select throws_ok($q$delete from sheet_private.template_versions where id='30000000-0000-4000-8000-000000000001'$q$,'23503',null,'referenced version cannot be removed');
+select throws_ok($q$delete from sheet_private.template_versions where id='30000000-0000-4000-8000-000000000001'$q$,'23514',null,'published version cannot be removed even before a Sheet references it');
 select throws_ok($q$insert into sheet_private.sheets(system_id,template_id,template_version_id,name,created_by) values('fixture-other','20000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','Cross system','10000000-0000-4000-8000-000000000001')$q$,'23503',null,'composite provenance FK rejects cross-system Sheet');
 
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',true);

@@ -2,7 +2,7 @@
 
 Scope: CROSS-CUTTING. Metadados e autorização de Sheet pertencem ao Core; dados de RPG pertencem ao respectivo módulo. system_id identifica escopo de domínio e nunca concede acesso. ADR-018 não escolhe a estratégia física.
 
-Status: **DRAFT; nenhum esquema de produto está aprovado ou implementado.** DECISION-057 seleciona a estratégia arquitetural híbrida, mas campos, tabelas, colunas, tipos, constraints, políticas e migrations continuam dependentes de RQ.
+Status: **modelo conceitual geral em DRAFT.** A branch isolada do RQ-024 implementa e valida um recorte físico para grants e ciclo de versões de Template; isso não aprova o modelo físico de outras capacidades. DECISION-057 seleciona a estratégia arquitetural híbrida, mas seus demais campos, tabelas, colunas, tipos, constraints, políticas e migrations continuam dependentes de RQ.
 
 ## Ordem de modelagem
 
@@ -34,7 +34,7 @@ Não criar uma tabela por formulário, aba, tipo de conteúdo ou frame. Também 
 | Individualidades | Identificação apresentada (nome/campanha) | Campos de texto compartilhados entre abas | Editáveis conforme PENPOT-001/002; sem catálogo/comportamento adicional inferido | SPEC-005/017 |
 | Individualidades | Valores de personagem (nível/atributos e demais campos) | Dados estruturados/manuais ou derivados conforme especificação | Sete atributos; valor exibido e significado conforme livro; automação só com CALC aprovado | SPEC-003/011/017; CALC individual |
 | Individualidades | Overrides de fórmulas por ficha | Conjunto limitado de expressões tipadas no estado versionado do módulo | Apenas chaves registradas de saídas numéricas; Owner/Editor altera pelo RPC revisionado; Viewer recebe somente valores calculados; padrão do módulo permanece restaurável | RQ-016; CALC-129 |
-| Template | Template oficial + versão | Definição governada, autor e concessões por usuário; proveniência imutável a garantir | Somente template origina ficha; ficha preserva versão; publicação não migra ficha antiga silenciosamente | DECISION-036/062; SPEC-008/012 |
+| Template | Template oficial + versão | Definição governada, autor designado, grants por usuário e versões imutáveis | RQ-024: múltiplos drafts com origem explícita e cópia inalterada; número inteiro sequencial atribuído na publicação; todas as versões publicadas e não retiradas permanecem elegíveis; versão atual é explícita; retirada terminal; Sheets existentes preservam sua versão | DECISION-036/062/068–073; SPEC-008/012; RQ-024 |
 | Conteúdo | Definição oficial | Catálogo administrado/versionado por sistema | Estrutura específica do módulo; em Individualidades derivada do livro e validada por categoria; exemplo não vira registro oficial | DECISION-021/022/024/025; SPEC-009/011/012 |
 | Conteúdo | Definição privada | Biblioteca exclusiva do criador (`owner_id`/`user_id`) | RLS impede outro usuário de listar/ler/alterar; não conceder exceção admin implícita | SPEC-006/010/014/SECURITY |
 | Conteúdo | Instância/snapshot na ficha | Dados independentes associados à ficha | Membros veem instância conforme permissão; não atravessar para biblioteca privada; origem não propaga silenciosamente | DECISION-037 se atualização explícita; SPEC-010/012/015 |
@@ -132,6 +132,12 @@ Quando os gates de domínio/permissão/versionamento estiverem fechados para um 
 ## Relações multi-RPG obrigatórias
 
 RpgSystem 1:N Template; Template 1:N TemplateVersion; Template tem autor designado e concessões explícitas por user_id; uma Sheet referencia uma versão do Template do mesmo sistema. Sheet preserva system_id, template_id e template_version. OfficialContent pertence a um sistema; CustomContent pertence simultaneamente ao criador e a um sistema. SheetContentSnapshot pertence à Sheet e ao mesmo sistema. SheetRevision e SheetSnapshot pertencem à Sheet e preservam autoria/tempo/contexto de interpretação. Relações e cardinalidades físicas seguem pendentes no RQ.
+
+### Recorte físico do RQ-024 — Template
+
+Na branch `rq/024-template-access-versioning`, o modelo declarativo relaciona `Template` a `TemplateVersion` e a grants por `user_id`. O Template mantém um ponteiro explícito para a versão atual. Versões preservam autoria, rótulo de publicação, origem opcional e proveniência do payload (`definition_key`, `format_version`, `source_hash`). Um draft referencia a publicação copiada e uma chave de comando idempotente; sua definição é copiada sem edição neste RQ. O rótulo sequencial é alocado na publicação serializada, e retirada não apaga a versão nem invalida Sheets existentes. Grants só apontam para contas existentes; autorização ativa é revalidada na operação.
+
+O recorte físico está restrito ao RQ-024 e à sua migration declarativa; não define um editor nem o formato universal de payload. Os eventos de concessão/revogação e recuperação de autoria registram apenas mutações concluídas, com ator confiável, alvo opaco, Template de contexto, motivo sem email, resultado e expiração em 90 dias. Leitura é reservada ao operador autorizado, conforme CORE-AUDIT-001. Ver RQ-024 para grants, RLS, serialização, idempotência e limites de validação.
 
 Metadados candidatos de Sheet são id, system_id, template_id, template_version, name, status e tempos de criação/alteração. Não são nomes/tipos SQL aprovados. Nome de exibição pode ser genérico; nível/campanha/sete atributos/PI/PT não são colunas do Core. O módulo define sheet_type e o conteúdo interno. Relações/constraints devem impedir vínculo cruzado de sistema, inclusive update de linha nova, cópia de snapshot e consulta por identificador forjado. Formato de IDs, imutabilidade física e constraints serão definidos no RQ de dados.
 

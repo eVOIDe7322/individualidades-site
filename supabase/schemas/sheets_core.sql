@@ -41,15 +41,24 @@ create index templates_author_idx on sheet_private.templates(author_user_id);
 create table sheet_private.template_versions (
   id uuid primary key default gen_random_uuid(),
   template_id uuid not null, system_id text not null, author_user_id uuid not null,
-  version_label text not null check(version_label<>''),
+  version_label text check(version_label is null or version_label<>''),
+  source_version_id uuid,
+  draft_command_id uuid,
   definition_key text not null, format_version integer not null check(format_version>0),
   source_hash text not null check(source_hash ~ '^[a-f0-9]{64}$'),
-  published_at timestamptz, retired_at timestamptz,
+  created_at timestamptz not null default now(), published_at timestamptz, retired_at timestamptz,
   foreign key(template_id,system_id) references sheet_private.templates(id,system_id),
-  foreign key(template_id,author_user_id) references sheet_private.templates(id,author_user_id),
-  check(retired_at is null or (published_at is not null and retired_at>=published_at)),
-  unique(template_id,version_label), unique(id,template_id,system_id)
+  foreign key(source_version_id,template_id) references sheet_private.template_versions(id,template_id) deferrable initially immediate,
+  check((published_at is null and version_label is null and retired_at is null) or
+    (published_at is not null and version_label is not null and (retired_at is null or retired_at>=published_at))),
+  check(published_at is not null or (source_version_id is not null and draft_command_id is not null)),
+  unique(template_id,version_label), unique(id,template_id), unique(id,template_id,system_id), unique(template_id,id)
 );
+create unique index template_draft_command_unique on sheet_private.template_versions(template_id,author_user_id,draft_command_id) where draft_command_id is not null;
+alter table sheet_private.templates add column current_version_id uuid;
+alter table sheet_private.templates add constraint templates_current_version_fk
+  foreign key(id,current_version_id) references sheet_private.template_versions(template_id,id)
+  deferrable initially immediate;
 create table sheet_private.template_grants (
   template_id uuid not null references sheet_private.templates(id),
   user_id uuid not null references auth.users(id),

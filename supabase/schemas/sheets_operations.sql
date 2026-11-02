@@ -72,8 +72,8 @@ as $$ begin
   if not public.current_user_access() then raise exception 'Resource unavailable.' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(item order by system_name,template_name,published_at desc,id) from (
     select v.id,v.published_at,r.name system_name,t.name template_name,
-      jsonb_build_object('templateVersionId',v.id,'templateId',t.id,'systemId',r.id,'systemName',r.name,
-        'templateName',t.name,'versionLabel',v.version_label,'publishedAt',v.published_at) item
+        jsonb_build_object('templateVersionId',v.id,'templateId',t.id,'systemId',r.id,'systemName',r.name,
+          'templateName',t.name,'versionLabel',v.version_label,'publishedAt',v.published_at,'isCurrent',coalesce(t.current_version_id=v.id,false)) item
     from sheet_private.template_grants g join sheet_private.templates t on t.id=g.template_id
     join sheet_private.template_versions v on v.template_id=t.id join sheet_private.rpg_systems r on r.id=t.system_id
     where g.user_id=sheet_private.actor_id() and v.published_at is not null and v.retired_at is null

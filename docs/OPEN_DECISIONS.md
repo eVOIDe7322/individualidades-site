@@ -144,6 +144,7 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - Current recommendation: Preservar mínimos de exclusão já aceitos.
 - Scope note (2026-10-26): a decisão do produto de permitir que Owner/Editor leiam o histórico de alterações da ficha, semelhante ao histórico do Google Sheets, foi registrada em SPEC-006/012. Ela não define eventos/detalhes de auditoria administrativa e de segurança, retenção desses logs ou acesso de operadores; esta DECISION continua aberta.
 - Decision for RQ-003 (2026-10-26; refinada e aprovada em 2026-10-27): usuário escolheu 90 dias, somente operador autorizado e eventos mínimos de mudanças de allowlist, convites, estado da conta e concessões administrativas; refinou o envelope para mutações concluídas, com identificador, instante UTC do servidor, operação, ator confiável, referência opaca do alvo, motivo obrigatório e resultado; sem credenciais/tokens/cookies/URL OAuth/payload integral/estado integral. Mudança e evento confirmatório são atômicos quando ambos persistidos no mesmo banco; limpeza de expirados ocorre por processo confiável; leitura é por operador externo autenticado, sem DML pelo browser; operações de acesso ficam com System Admin persistido. **Status parcial: RESOLVED para RQ-003; OPEN para histórico de fichas, outros eventos, logs de infraestrutura e política operacional geral.** O mecanismo físico de credencial, grants, scheduler e integração de serviços externos são escolhas técnicas da execução, sob esses limites. Ver [recorte](core/ACCESS_READINESS.md).
+- Decisão para RQ-024 (2026-11-02): concessão/revogação de uso de Template e recuperação administrativa de autoria usam o mesmo envelope aprovado: somente mutação concluída; ator, alvo opaco, operação, instante UTC, motivo obrigatório e resultado; sem email, credenciais ou payload de conteúdo; atomicidade no mesmo banco; retenção de 90 dias; leitura somente por operador externo autorizado e sem DML pelo browser. Este fechamento vale para RQ-024 e não encerra a auditoria geral.
 - Status: DECISION-REQUIRED / OPEN.
 
 ## DECISION-014 — Exportação/importação
@@ -637,8 +638,9 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - Decision (2026-10-27): além de possuir conta ativa e acesso geral à plataforma, um usuário só pode listar/selecionar um Template quando receber concessão explícita para aquele Template. Concessão não se herda do sistema, do papel System Admin ou de outro Template. O Template possui autor designado (`author_user_id` conceitual); somente esse autor pode gerir a lista de usuários autorizados e criar/gerir versões daquele Template. Cada versão registra sua autoria. Versões publicadas permanecem imutáveis; mudança de conteúdo exige nova versão. System Admin não recebe permissão de autoria automaticamente.
 - Boundary: a regra fecha governança sem escolher tabelas, grants físicos, workflow/nome de estados ou forma de recuperação de autoria. A primeira versão precisa de autor explicitamente designado.
 - Why it matters: isolamento por Template e controle de autoria; impedir que admin ou usuário autorizado em outro Template obtenha acesso implícito.
-- Remaining: transferência/substituição do autor quando a conta é desabilitada ou perde acesso; aprovações externas ao autor, se necessárias, não foram solicitadas nem presumidas.
-- Status: RESOLVED para acesso/autoridade inicial; transferência de autoria e aprovação separada permanecem abertas.
+- Decision (2026-11-02): se o autor se tornar inelegível, a autoria não é transferida automaticamente. A gestão fica suspensa até uma operação explícita e auditada de recuperação por System Admin autorizado. A recuperação muda somente a designação de autoria; o System Admin não ganha acesso à biblioteca privada nem passa a administrar conteúdo pelo papel administrativo.
+- Boundary: não é exigida aprovação editorial externa. A recuperação precisa preservar autoria histórica das versões e registrar ator, alvo, momento e motivo conforme o contrato de auditoria aplicável.
+- Status: RESOLVED para governança e contingência de autoria.
 
 ## DECISION-063 — Primeiro Template vazio de Individualidades
 
@@ -681,3 +683,51 @@ Fonte: Livro atual §4.13; confirmação do usuário. RQ-020 registra aplicaçã
 Scope: SYSTEM/INDIVIDUALIDADES. Decisão explícita do usuário em 2026-11-01: incluir Permanente entre as durações selecionáveis de uma Técnica. O seletor e a ficha armazenam/exibem o valor, sem inferir comportamento de encerramento, custo, ativação ou pagamento ausentes no Livro atual.
 
 Status: RESOLVED para a opção de registro; sem ampliar a mecânica do Livro.
+
+## DECISION-068 — Origem do conteúdo de uma nova versão de Template
+
+Scope: CORE/CROSS-CUTTING; SPEC-008. Ao criar uma versão, o conteúdo inicial deve ser copiado de uma versão publicada escolhida pelo autor, copiado da versão mais recente elegível, ou iniciado vazio? A publicação anterior permanece imutável em qualquer opção.
+
+Decision (2026-11-02): o autor escolhe uma versão publicada para copiar como base de um rascunho independente. Nenhuma edição do rascunho altera a versão-base ou Sheets existentes.
+
+Status: RESOLVED.
+
+## DECISION-069 — Identificador/rotulagem de TemplateVersion
+
+Scope: CORE/CROSS-CUTTING; SPEC-008/012. Quem atribui o rótulo visível e qual formato/ordenação deve ser usado? O ID interno e a autoria continuam confiáveis no servidor; o rótulo não pode substituir o identificador imutável.
+
+Decision (2026-11-02): o sistema atribui por Template um inteiro sequencial (`1`, `2`, `3`...) na publicação. Rascunhos aparecem como “Rascunho” sem rótulo publicado; ordenação numérica; rótulos publicados não são reutilizados após retirada. SemVer está fora deste recorte.
+
+Status: RESOLVED.
+
+## DECISION-070 — Elegibilidade e busca do destinatário de grant de Template
+
+Scope: CORE; SPEC-008/014/016. Um autor pode conceder a conta desativada/revogada ou não provisionada? Como localizar um `user_id` sem revelar se emails arbitrários existem?
+
+Decision (2026-11-02): somente conta existente, ativa e autorizada à plataforma pode receber grant. O autor informa email completo; não há autocomplete/diretório. Resposta é indistinguível para conta inexistente, inativa ou não autorizada. O serviço revalida a elegibilidade no momento da mutação e limita consultas; a auditoria registra apenas mutações concluídas, conforme CORE-AUDIT-001. Grant não convida, provisiona ou ativa conta.
+
+Status: RESOLVED.
+
+## DECISION-071 — Elegibilidade e disponibilidade de versões publicadas
+
+- Scope: CORE/CROSS-CUTTING; SPEC-008.
+- Decision (2026-11-02): todas as versões publicadas e não retiradas podem originar novas Sheets; o autor designado escolhe explicitamente qual versão mostra o estado “Atual”; retirada é terminal e não pode ser desfeita nem republicada.
+- Context: DECISION-036 exige preservar a proveniência de Sheets existentes; DECISION-069 define rótulo sequencial e não reutilizável.
+- Why it matters: determina a seleção de versão na criação e evita que “Atual” seja inferido pelo maior rótulo ou que retirada altere referências existentes.
+- Status: RESOLVED.
+
+## DECISION-072 — Quantidade de rascunhos simultâneos por Template
+
+- Scope: CORE/CROSS-CUTTING; SPEC-008.
+- Decision (2026-11-02): o autor pode manter vários rascunhos simultâneos por Template; cada rascunho tem ID próprio e publica de forma serializada para receber o próximo rótulo sequencial.
+- Context: DECISION-068 define cópia-base independente; DECISION-069 atribui rótulo apenas na publicação.
+- Why it matters: afeta descoberta/abandono de rascunhos, colisões de edição e concorrência da publicação.
+- Status: RESOLVED. Estratégia concreta de concorrência e detecção de edição perdida é critério técnico do RQ.
+
+## DECISION-073 — Edição do conteúdo do rascunho de Template
+
+- Scope: CROSS-CUTTING/SYSTEM; RQ-024.
+- Decision (2026-11-02): RQ-024 limita-se a grants e ciclo de versões. Um rascunho recebe uma cópia inalterada da definição publicada escolhida; não haverá editor do payload nesta entrega. A edição tipada fica para um RQ posterior de cada sistema, sem builder universal.
+- Context: o Core governa autoria e proveniência, enquanto cada módulo conhece sua definição e validação de conteúdo.
+- Why it matters: não criar um contrato de edição genérico antes da fronteira de conteúdo estar definida por sistema.
+- Status: RESOLVED.

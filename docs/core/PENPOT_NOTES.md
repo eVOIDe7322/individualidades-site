@@ -163,6 +163,34 @@ Em resposta explícita de 2026-10-27, o usuário aprovou visualmente os boards b
 
 > Aprovação visual registrada em 2026-10-27 após confirmação ampla do usuário. O aceite é visual para o frame existente; comentários originais permanecem fontes formais de comportamento e regra. Não altera mecânicas nem aprova implementação de campos sem RQ.
 
-## Atualização de autoria por Template — 2026-10-27
+## PENPOT-268
 
-DECISION-062 é a regra normativa: usuários recebem concessão individual por Template, e somente o autor designado cria/gerencia versões e concede/remove acessos. Frame Core 54 e PENPOT-199 permanecem preservados como desenho anterior. Uma cópia de autoria e o modal de concessão seguem pendentes de criação no Penpot. Não atribuir número PENPOT a comentários que não existem.
+- Board: `55 / Admin / Template / Acesso por autor / PROPOSTA · desktop 1440×960` — `a9771f47-0614-800d-8008-e264484b3fed`.
+- Estado: visual aprovado pelo usuário em 2026-11-02 somente para desktop 1440×960; comportamento segue SPEC-008/DECISION-062.
+
+> Esta tela gerencia uma concessão binária de uso vinculada a um Template. Somente o autor designado do Template administra concessões; System Admin não recebe autoria implícita. Remover concessão bloqueia novas criações, sem revogar membership de Sheets existentes.
+
+## PENPOT-269
+
+- Board: `57 / Dialog / Conceder acesso ao Template / PROPOSTA · desktop 1440×960` — `a9771f47-0614-800d-8008-e26489d23d02`.
+- Estado: visual aprovado pelo usuário em 2026-11-02 somente para desktop 1440×960; comportamento segue SPEC-008/DECISION-070.
+
+> Autor informa email completo e concede uso somente deste Template a uma conta existente, ativa e autorizada. O fluxo não convida a pessoa para a plataforma. Resultado neutro para conta inexistente, inativa ou não autorizada, conforme DECISION-070.
+
+## PENPOT-270
+
+- Board: `56 / Admin / Template / Versões do autor / PROPOSTA · desktop 1440×960` — `a9771f47-0614-800d-8008-e26448b25133`.
+- Estado: visual aprovado pelo usuário em 2026-11-02 somente para desktop 1440×960; ciclo segue SPEC-008/DECISION-062/069/071.
+
+> Versões publicadas são imutáveis. Somente o autor do Template cria e gerencia versões. Todas as publicadas e não retiradas podem criar Sheets; “Atual” é escolha explícita do autor; retirada é terminal. O editor de conteúdo fica sob responsabilidade do módulo RPG, sem builder universal nem aprovação externa presumida.
+
+## PENPOT-271
+
+- Board: `58 / Dialog / Preparar nova versão / PROPOSTA · desktop 1440×960` — `a9771f47-0614-800d-8008-e2648a021965`.
+- Estado: visual aprovado pelo usuário em 2026-11-02 somente para desktop 1440×960; decisões de origem/rótulo seguem DECISION-068/069.
+
+> Autor escolhe uma versão publicada para copiar a um rascunho independente. Vários rascunhos com IDs próprios podem coexistir. O sistema atribui inteiro sequencial por Template na publicação; rascunho mostra “Rascunho”.
+
+## Atualização de autoria por Template — 2026-11-02
+
+DECISION-062/068–072 e o envelope de auditoria de CORE-AUDIT-001 fecham autoria, grants e ciclo de versão. Os boards 55–58 da página `CORE PLATFORM / APP SHELL` foram aprovados pelo usuário em 2026-11-02 somente para desktop 1440×960. Boards 31/54 e PENPOT-197/199 continuam preservados com seus limites originais. As threads Penpot 268–271 não foram editadas nesta sessão porque o plugin não forneceu página ativa; as decisões e o aceite estão registrados aqui, sem inventar número novo de comentário. Ver [SPEC-008](../spec/SPEC-008.md).

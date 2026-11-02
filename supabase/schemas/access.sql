@@ -35,10 +35,11 @@ create index account_access_email_idx on app_private.account_access (normalized_
 create table app_private.access_audit_events (
   id uuid primary key default gen_random_uuid(),
   occurred_at timestamptz not null default now(),
-  operation text not null check (operation in ('allowlist_added','allowlist_revoked','account_disabled','account_activated','system_admin_granted','system_admin_revoked','invitation_sent')),
-  actor_kind text not null check (actor_kind in ('SYSTEM_ADMIN','AUTH_OPERATOR')),
+  operation text not null check (operation in ('allowlist_added','allowlist_revoked','account_disabled','account_activated','system_admin_granted','system_admin_revoked','invitation_sent','template_grant_added','template_grant_removed','template_author_recovered')),
+  actor_kind text not null check (actor_kind in ('SYSTEM_ADMIN','AUTH_OPERATOR','TEMPLATE_AUTHOR')),
   actor_ref text not null,
   target_ref uuid not null,
+  context_ref uuid,
   reason text not null check (length(btrim(reason)) > 0),
   result text not null default 'completed' check (result = 'completed'),
   expires_at timestamptz not null default (now() + interval '90 days')
@@ -121,6 +122,28 @@ create trigger authorized_emails_audit after insert or update on app_private.aut
 for each row execute function app_private.audit_access_mutation();
 create trigger account_access_audit after insert or update on app_private.account_access
 for each row execute function app_private.audit_access_mutation();
+
+create function app_private.record_template_audit(event_operation text, target_user uuid, template_context uuid, event_reason text)
+returns void language plpgsql volatile security definer set search_path = ''
+as $$
+declare actor uuid := auth.uid(); actor_kind_value text;
+begin
+  if actor is null or not public.current_user_access() or target_user is null or template_context is null
+    or event_operation not in ('template_grant_added','template_grant_removed','template_author_recovered')
+    or event_reason is null or length(btrim(event_reason))=0 or length(event_reason)>500
+    or event_reason ~* '[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}' then
+    raise exception 'Resource unavailable.' using errcode='42501';
+  end if;
+  actor_kind_value := case when event_operation='template_author_recovered' then 'SYSTEM_ADMIN' else 'TEMPLATE_AUTHOR' end;
+  if actor_kind_value='SYSTEM_ADMIN' and not public.current_user_is_system_admin() then
+    raise exception 'Resource unavailable.' using errcode='42501';
+  end if;
+  insert into app_private.access_audit_events(operation,actor_kind,actor_ref,target_ref,context_ref,reason,result,expires_at)
+  values(event_operation,actor_kind_value,actor::text,target_user,template_context,btrim(event_reason),'completed',now()+interval '90 days');
+end;
+$$;
+revoke all on function app_private.record_template_audit(text,uuid,uuid,text) from public,anon,authenticated,service_role,access_operator;
+grant execute on function app_private.record_template_audit(text,uuid,uuid,text) to sheet_api;
 
 create function app_private.provision_account_access()
 returns trigger language plpgsql security definer set search_path = ''

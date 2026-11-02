@@ -23,7 +23,7 @@ export type CreateSheetResult = z.infer<typeof createSheetResultSchema>;
 export const availableTemplateVersionSchema = z.object({
   templateVersionId: z.string().uuid(), templateId: z.string().uuid(),
   systemId: z.string().min(1), systemName: z.string().min(1), templateName: z.string().min(1),
-  versionLabel: z.string().min(1), publishedAt: z.string().datetime({ offset: true }),
+  versionLabel: z.string().min(1), publishedAt: z.string().datetime({ offset: true }), isCurrent: z.boolean(),
 }).strict();
 export const sheetSummarySchema = createSheetResultSchema.extend({
   systemName: z.string().min(1), templateName: z.string().min(1), versionLabel: z.string().min(1),

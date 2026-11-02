@@ -50,6 +50,9 @@ export type Database = {
 "create_sheet_from_template":
 { Args: { "command_id": string,"name": string,"template_version_id": string }; Returns: Json
                            },
+"create_template_draft":
+{ Args: { "command_id": string,"source_version_id": string,"template_id": string }; Returns: Json
+                           },
 "current_user_access":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -62,17 +65,35 @@ export type Database = {
 "list_individualidades_official_abilities":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"list_managed_templates":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "list_my_sheets":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "list_sheet_members":
 { Args: { "target_sheet": string }; Returns: Json
                            },
+"list_template_author_recovery_candidates":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"list_template_grants":
+{ Args: { "template_id": string }; Returns: Json
+                           },
+"list_template_versions":
+{ Args: { "template_id": string }; Returns: Json
+                           },
 "manage_sheet_member":
 { Args: { "operation": string,"target_email": string,"target_role": string,"target_sheet": string,"target_user_id": string }; Returns: undefined
                            },
+"manage_template_grant":
+{ Args: { "operation": string,"reason": string,"target_email": string,"target_user_id": string,"template_id": string }; Returns: Json
+                           },
 "publish_individualidades_official_ability":
 { Args: { "command_id": string,"content_id": string,"definition": Json,"expected_version": number }; Returns: Json
+                           },
+"publish_template_draft":
+{ Args: { "template_id": string,"version_id": string }; Returns: Json
                            },
 "read_individualidades_catalog":
 { Args: { "sheet_id": string }; Returns: Json
@@ -89,8 +110,17 @@ export type Database = {
 "read_sheet_history":
 { Args: { "sheet_id": string }; Returns: Json
                            },
+"recover_template_author":
+{ Args: { "reason": string,"target_email": string,"template_id": string }; Returns: undefined
+                           },
+"retire_template_version":
+{ Args: { "template_id": string,"version_id": string }; Returns: undefined
+                           },
 "save_individualidades_sheet":
 { Args: { "changes": Json,"command_id": string,"expected_revision": number,"sheet_id": string }; Returns: Json
+                           },
+"set_current_template_version":
+{ Args: { "template_id": string,"version_id": string }; Returns: undefined
                            }
           }
           Enums: {

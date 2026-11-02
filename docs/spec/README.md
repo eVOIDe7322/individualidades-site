@@ -10,6 +10,7 @@ Todas as SPECs permanecem em **DRAFT** em nível geral; maturidade parcial de um
 - SPEC-011 mapeia capítulos 1–10 por lotes, com limites de cobertura e fontes em [book/README](../book/README.md). Isso não valida todo item de catálogo nem fecha automação mecânica para qualquer RQ.
 - SPEC-015 contém mapa conceitual de dados e identificadores/relações; modelo físico, tabelas e políticas continuam fora de escopo até o RQ afetado fechar gates.
 - SPEC-016 define critérios de seleção de fronteiras, sem endpoints de produto. As propostas visuais atuais de Core e Individualidades estão aprovadas em DECISION-024; SPEC-017 ainda precisa de handoff de tokens, acessibilidade e referência determinística. SPEC-018/019 são critérios planejados, não suites ou pipeline executáveis neste worktree.
+- Próxima capacidade preparada: gestão autoral de grants e versões de Template em [SPEC-008](SPEC-008.md). DECISION-062/068–072 foram fechadas; o usuário aprovou visualmente os frames 55–58 somente para desktop 1440×960. RQ-024 está READY FOR IMPLEMENTATION; executar em branch/worktree própria, sem usar a branch RQ-015 ativa.
 - EPIC-ACCESS é a próxima capacidade candidata, não um RQ READY: DECISION-018/019 foram resolvidas; permanecem evidências técnicas locais e o recorte pertinente de SPEC-004/006. SPEC-004 registra probes parciais de email/senha e bootstrap de primeiro admin; OAuth, recuperação/revogação administrativa, verificação de operador/projeto e controles de sessão/estado seguem pendentes. [ROADMAP](../ROADMAP.md#gate-detalhado-do-próximo-rq-candidato).
 
 Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 → 006 → 007/009/010 → 012 → 013/014 → 015 → 016; 017 e 018 amadurecem junto às capacidades; 019 fecha reprodução/deploy. Implementação só exige subconjunto suficientemente fechado da capacidade, não todas as páginas do livro.
@@ -23,7 +24,7 @@ Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 
 | [SPEC-005](SPEC-005.md) | Sheets | SPEC-003; entrada de SPEC-008 | Criação, edição, lixeira/restauração/exclusão têm invariantes sem owner único. |
 | [SPEC-006](SPEC-006.md) | Permissions | SPEC-004/005 | Nenhum ? nas células da capacidade a implementar; cenários negativos definidos. |
 | [SPEC-007](SPEC-007.md) | Sharing | SPEC-006 | Senha/expiração/confiança/revogação e relação com allowlist especificadas. |
-| [SPEC-008](SPEC-008.md) | Templates | SPEC-003/005 | Criar somente de versão selecionada; versão nova não altera ficha antiga. |
+| [SPEC-008](SPEC-008.md) | Templates | SPEC-003/005 | Criação por versão autorizada; grants individuais e autoria exclusiva; publicação imutável e retirada preservando fichas existentes. |
 | [SPEC-009](SPEC-009.md) | Official Content | SPEC-003/011 | Itens implementados têm fonte e política de versão; exemplos não viram catálogo. |
 | [SPEC-010](SPEC-010.md) | Custom Content | SPEC-006/009 | Membro vê snapshot sem acessar origem privada; edição não propaga. |
 | [SPEC-011](SPEC-011.md) | Ruleset Mapping | SPEC-001; iterativa com SPEC-002/003 | Capítulos do RQ lidos e fontes/classificações revisadas; cobertura explícita. |

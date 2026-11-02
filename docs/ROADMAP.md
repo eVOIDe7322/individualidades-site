@@ -4,7 +4,7 @@
 
 `main` contém os recortes locais RQ-003 a RQ-023. Consulte o [índice de RQs](rq/README.md) para o estado e as evidências de cada recorte; integração local não representa validação hospedada ou deploy. RQ-014 a RQ-022 foram integrados no commit `82cb3a9`; o RQ-023 foi integrado separadamente nesta sequência.
 
-**Próximo passo:** este roadmap ainda não seleciona outro RQ funcional. Fechar as revisões pendentes no índice e escolher o próximo recorte a partir das SPECs e decisões abertas. Se a meta for disponibilizar o serviço hospedado, seguir os gates ainda abertos em [ACCESS_READINESS](core/ACCESS_READINESS.md), sem presumir que os testes locais os substituem.
+**Em revisão, na branch isolada `rq/024-template-access-versioning`:** gestão autoral de acesso e versões de Template, conforme [SPEC-008](spec/SPEC-008.md) e [RQ-024](rq/RQ-024-template-access-versioning.md). Fixture LOCAL descartável passou em 206 asserções pgTAP, integração RPC/API, uma jornada Chromium e recuperação auditada; veja [evidência](sources/rq024-template-management-validation.json). DECISION-062/068–073, envelope de auditoria e aceite visual desktop 1440×960 estão fechados. Este recorte copia payloads sem edição; editores serão RQs próprios por sistema. Compartilhamento por link permanece em DECISION-017/SPEC-007; serviço hospedado segue os gates de [ACCESS_READINESS](core/ACCESS_READINESS.md). Nada foi integrado em `main`.
 
 Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência equivalente aos RQs externos do Penpot. Cada entrega será vertical e menor conforme SPEC; não dividir artificialmente frontend/backend.
 
