@@ -4,7 +4,7 @@ Scope: CROSS-CUTTING. Esta entrega implementa grants e ciclo de versões no Core
 
 ## Status
 
-REVIEW — implementação e validação LOCAL concluídas em 2026-11-02 na branch `rq/024-template-access-versioning`, em worktree isolada. Esta worktree parte do estado `main` em 8959e7c e inclui os documentos de SPEC aprovados; sem alterações em `main`. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
+REVIEW — commit `7a4d654` integrado localmente em `main` em 2026-11-02 a partir da branch isolada `rq/024-template-access-versioning-clean`. A validação focada passou; a bateria Chromium ampla registrou cinco falhas em jornadas fora do escopo, descritas abaixo. Sem deploy ou validação hospedada. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
 
 ## Context
 
