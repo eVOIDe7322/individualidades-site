@@ -1,0 +1,26 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {techniqueSpaces,techniqueRange,techniqueReadout,individualityCombat} from '../packages/domain/src/systems/individualidades/index.ts';
+import {techniqueConstructionSchema,individualidadesCatalogItemSchema} from '../packages/contracts/src/systems/individualidades/index.ts';
+import {modificationIntents} from '../apps/web/src/features/systems/individualidades/sheet/modificationIntents.ts';
+const values={FOR:3,VEL:3,INT:3,CAR:3,CON:3,TEC:3,POD:3,PROF:2,NVL:3};
+const empty={forms:[],precision:null,effect:'',action:'',trigger:'',timing:'',duration:'',target:''};
+const modification=(name='Alcance ampliado',cost=1)=>({id:crypto.randomUUID(),catalog_id:crypto.randomUUID(),origin:'OFFICIAL',version:1,name,description:'Efeito do livro.',category:cost===1?'Menor':cost===2?'Maior':'Excepcional',cost,quality_id:null,discount:0,quality_reason:'',config:{...empty}});
+const construction=mods=>({version:1,extras:[],modifications:mods});
+test('G0 Instinctive Manifestation has no construction Spaces instead of an unknown grade',()=>{
+ assert.deepEqual(techniqueSpaces('G0',null,[]),{total:0,used:0,free:0});
+ assert.deepEqual(techniqueSpaces('G0',construction([]),[]),{total:0,used:0,free:0});
+ assert.equal(techniqueSpaces('G0',construction([modification()]),[]).free,-1);
+ assert.equal(techniqueSpaces('',null,[]).total,null);
+});
+test('every one of the 24 book modifications belongs to exactly one visible intention',()=>{
+ const names=JSON.parse(readFileSync('docs/sources/rq014-modification-catalog.json','utf8')).items.map(i=>i.definition.name);
+ const mapped=modificationIntents.flatMap(i=>i.names);
+ assert.deepEqual([...mapped].sort(),[...names].sort());
+ assert.equal(new Set(mapped).size,24);
+});
+test('24 existing references have one known class/cost and current-book provenance',()=>{const catalog=JSON.parse(readFileSync('docs/sources/rq014-modification-catalog.json','utf8'));assert.equal(catalog.items.length,24);assert.equal(catalog.currentEditionDescriptionsVerified,24);for(const {source_page,...item}of catalog.items){assert.ok([57,58,59].includes(source_page));assert.ok(individualidadesCatalogItemSchema.safeParse(item).success);assert.equal(item.definition.cost,({Menor:1,Maior:2,Excepcional:3})[item.definition.category]);}});
+test('reach doubles the existing evaluated range once, never its original or area',()=>{assert.equal(techniqueRange('9 m',true,values).value,'18 m');assert.equal(techniqueRange('{9 + 1.5 * POD} m',true,values).value,'26 m');assert.equal(techniqueRange('9 m',false,values).value,'9 m');const record={range:'9 m',area:'Cone 6 m',action:'Padrão',duration:'Instantânea',targets:'Um alvo',construction:construction([modification()])};assert.equal(techniqueReadout(record,values,{attack:5,dc:15}).area,'Cone 6 m');assert.equal(record.range,'9 m');for(let i=0;i<4;i++)assert.equal(techniqueReadout(record,values,{attack:5,dc:15}).range,'18 m');});
+test('text, unknown expressions and embedded prose stay editable without invented distance',()=>{for(const value of ['Pessoal','Toque','até {OUTRO} m','9 m, ignorando cobertura','{1/0} m']){const r=techniqueRange(value,true,values);assert.equal(r.value,value);assert.ok(r.pending);}});
+test('spaces use final cost, explicit quality and recorded extras; removal is reversible',()=>{const q={id:crypto.randomUUID(),grade:'Q4'};const m={...modification('Área',2),quality_id:q.id,discount:2,quality_reason:'Qualidade diretamente relacionada.'};assert.deepEqual(techniqueSpaces('G3',construction([m]),[q]),{total:3,used:0,free:3});assert.equal(techniqueSpaces('G3',construction([m]),[]).used,2);assert.equal(techniqueSpaces('G3',construction([{...m,name:'Automática',cost:3}]),[q]).used,3);assert.equal(techniqueSpaces('G1',{...construction([modification('Área',2)]),extras:[{spaces:1}]},[]).free,0);assert.deepEqual(techniqueSpaces('G3',construction([]),[]),{total:3,used:0,free:3});});
+test('Precision affects only the chosen result from the shared combat calculation',()=>{const c=individualityCombat({attack_attribute:'power',dc_attribute:'intelligence',attack_bonus:1,dc_bonus:2},{power:3,intelligence:4},true,2);assert.deepEqual(c,{attackBase:5,dcBase:16,attack:6,dc:18});const m=modification('Precisão');const r={range:'9 m',area:null,action:'Padrão',duration:null,targets:null,construction:construction([{...m,config:{...empty,precision:'attack'}}])};assert.equal(techniqueReadout(r,values,c).attack,8);assert.equal(techniqueReadout(r,values,c).dc,18);r.construction.modifications[0].config.precision='dc';assert.equal(techniqueReadout(r,values,c).attack,6);assert.equal(techniqueReadout(r,values,c).dc,19);});
+test('no origin spoofing, arbitrary costs, unknown fields, private library IDs or duplicate book benefit',()=>{const m=modification();for(const changed of [{...m,cost:9},{...m,origin:'CUSTOM'},{...m,bonus:10},{...m,discount:1}])assert.equal(techniqueConstructionSchema.safeParse(construction([changed])).success,false);assert.equal(techniqueConstructionSchema.safeParse(construction([m,{...m,id:crypto.randomUUID()}])).success,false);assert.equal(techniqueConstructionSchema.safeParse(construction([{...m,origin:'CUSTOM',catalog_id:null}])).success,true);});

@@ -1,0 +1,12 @@
+{
+  "rq": "RQ-015",
+  "date": "2026-11-01T00:19:30.402Z",
+  "localOnly": true,
+  "reset": false,
+  "usersSheetsTechniquesContentVaultPreserved": true,
+  "migrations": [
+    "20261031180952_technique_editor.sql",
+    "20261031234916_technique_extreme_consequence.sql"
+  ],
+  "runtimeCreatePrivilege": false
+}

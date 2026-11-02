@@ -45,7 +45,7 @@ O fluxo é conceitual: senha/link expirado, erro de elegibilidade ou link revoga
 
 ### Concessão individual (membership)
 
-Criar/aceitar/remover membro, mudar papel ou sair da ficha são operações próprias. A autorização para cada uma permanece pendente em DECISION-001/002/003; convite, notificação, aceite e descoberta de conta não estão aprovados por esta SPEC.
+Para Sheet ACTIVE, RQ-022 fecha parcialmente a concessão por membership: Owner pode adicionar conta existente ativa/autorizada como Editor/Leitor, mudar entre esses papéis e remover não-Owner. Gestão/saída de Owner continua em DECISION-001/002. Convite, notificação, aceite e descoberta de conta não estão aprovados. A autoridade para criar/alterar/revogar links permanece em DECISION-003/017.
 
 ## Matriz de decisões
 
@@ -53,7 +53,8 @@ Criar/aceitar/remover membro, mudar papel ou sair da ficha são operações pró
 | --- | --- | --- |
 | Link permite anônimo ou exige identidade/autorização allowlist? | DECISION-REQUIRED | DECISION-017; antes de endpoint/RQ |
 | Link concede leitura ou outros papéis/capacidades? | DECISION-REQUIRED | DECISION-017; antes de endpoint/RQ |
-| Quem cria, altera, revoga link e gerencia membership? | DECISION-REQUIRED | DECISION-003 e matriz SPEC-006 |
+| Quem cria, altera, revoga link? | DECISION-REQUIRED | DECISION-003/017; matriz SPEC-006 |
+| Quem gere membership Owner/Editor/Viewer? | Parcial: Owner gere só Editor/Viewer em RQ-022; Owner não pode ser alterado | DECISION-001/002 restantes; CORE-SHARE-005 |
 | O que acontece com links/sessões ao entrar na lixeira e ao restaurar? | DECISION-REQUIRED | DECISION-005; antes de RQ de lixeira/links |
 | O que acontece com sessão/link ao emissor ficar DISABLED ou perder allowlist? | DECISION-REQUIRED | DECISION-018/020; SPEC-004/014 |
 | Senha alterada invalida sessões existentes? | DECISION-REQUIRED | DECISION-035; antes de RQ de senha/sessão |

@@ -1,0 +1,132 @@
+{
+  "source_hash": "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57",
+  "reviewed": 18,
+  "patches": [
+    {
+      "id": "6ac17b7d-06c2-41f8-abb0-ccbf7b0c7f9a",
+      "name": "Destrutivo",
+      "source_page": 77,
+      "before": "Seus ataques corpo a corpo causam o dobro de dano a estruturas. Custo em PT: 20 Pré-requisitos: Força ou Velocidade 6",
+      "after": "Seus ataques corpo a corpo causam o dobro de dano contra estruturas."
+    },
+    {
+      "id": "8e4fbec1-10fd-4d76-a219-dbe4ae4fce49",
+      "name": "Especialista em Resgate",
+      "source_page": 77,
+      "before": "• Como ação bônus, faça Investigação com vantagem para encontrar sinais de vítimas a até {9 + 1,5 × INT} metros. • Ao resgatar um civil de um perigo real, receba 1d8 para acrescentar a um teste de perícia, exceto Luta, até o fim da Cena. Declare o uso antes de rolar. Você pode manter apenas um dado desse benefício disponível por vez. Após gastá-lo, outro resgate pode conceder um novo dado. Custo em PT: 20 Pré-requisitos: Inteligência e Técnica: 5",
+      "after": "Como ação bônus, use Investigação com vantagem para encontrar sinais de vítimas a até {9 + 1.5 * INT} m. Ao resgatar um civil de um perigo real, receba 1d8 para acrescentar a um teste de perícia, exceto Luta. Guarde no máximo um dado desse benefício; depois de usá-lo, um novo resgate pode conceder outro."
+    },
+    {
+      "id": "83fc4a61-a2a7-468a-a773-45876edddaff",
+      "name": "Especialista Aquático",
+      "source_page": 77,
+      "before": "• Prenda a respiração por um número de minutos igual a {CON}. • Seu deslocamento de natação se torna igual ao deslocamento normal. • Não receba a desvantagem causada por estar na água. Custo em PT: 30 Pré-requisitos: Constituição e Técnica: 5",
+      "after": "Prenda a respiração por {CON} minutos. Seu deslocamento de natação é igual ao deslocamento normal e você não sofre a desvantagem causada por estar na água."
+    },
+    {
+      "id": "c8a04648-c87a-4640-a995-57e98da6ed9a",
+      "name": "Treino de Coordenação",
+      "source_page": 77,
+      "before": "Você e outro personagem com este treinamento recebem +2 no acerto e no dano enquanto ambos estiverem dentro da distância de coordenação um do outro: {6 + 1,5 × INT} metros, calculada para cada participante. O treinamento não exige parceiro fixo. Ter vários participantes próximos não acumula o bônus. Custo em PT: 15 por Pré-requisitos: Técnica 6 personagem",
+      "after": "Você e outro personagem com este Treinamento recebem +2 no acerto e no dano enquanto estiverem a até {6 + 1.5 * INT} m um do outro. Calcule a distância para cada participante. O bônus não acumula com vários parceiros."
+    },
+    {
+      "id": "32a7acf6-0985-4147-accb-d9f5e248fac5",
+      "name": "Concentrado",
+      "source_page": 77,
+      "before": "Recebe +2 para resistir a efeitos que quebrem sua concentração. Custo em PT: 10 Pré-requisitos: Constituição 5",
+      "after": "Receba +2 nos testes para resistir a efeitos que interrompam sua concentração."
+    },
+    {
+      "id": "ab64af4b-cfe5-489d-a413-2a9a91cc0014",
+      "name": "Saltador",
+      "source_page": 77,
+      "before": "Some 1,5 metro à distância máxima de salto: use {3 + 1,5 × FOR} metros, antes de outros bônus. Acrobacia resolve obstáculos e aterrissagens; desconte o salto da movimentação que estiver usando. Custo em PT: 15 Pré-requisitos: Velocidade: 4",
+      "after": "Sua distância máxima de salto aumenta em 1,5 m. Use {3 + 1.5 * FOR} m como referência antes de outros bônus. Desconte o salto do movimento usado; Acrobacia resolve obstáculos e aterrissagens."
+    },
+    {
+      "id": "6a24a601-3305-44b7-a3aa-23808c031b1b",
+      "name": "Mobilidade Avançada",
+      "source_page": 77,
+      "before": "Escolha: base de 12 metros; ignorar a redução por terreno difícil; escalada igual ao deslocamento normal; ou, como ação bônus e por 4 Estamina, +{1,5 × VEL} metros neste turno. Siga os limites da seção 2.3. Repita para escolher outra opção. Custo em PT: 15 Pré-requisitos: Velocidade e Constituição: 4",
+      "after": "A cada aquisição, escolha uma opção: deslocamento base de 12 m; ignorar a redução por terreno difícil; escalar com seu deslocamento normal; ou, como ação bônus e gastando 4 PE, mover-se mais {1.5 * VEL} m neste turno. Você pode adquirir outras opções em compras separadas. Respeite os limites de movimento da seção 2.3."
+    },
+    {
+      "id": "e7ee779e-64e4-4e4b-a243-38be81359a27",
+      "name": "Pouso Controlado",
+      "source_page": 78,
+      "before": "Passe em Acrobacia contra CD 20 para reduzir à metade o dano de queda ou arremesso. Custo em PT: 25 Pré-requisitos: Técnica 4 e Treinado em Acrobacia",
+      "after": "Ao passar em Acrobacia contra CD 20, reduza à metade o dano de uma queda ou de um arremesso."
+    },
+    {
+      "id": "3c06d859-4201-45e4-a4b4-59722f6eb63d",
+      "name": "Perseverança",
+      "source_page": 78,
+      "before": "Uma vez por Descanso Longo, ao chegar a 0 PV, permaneça com 1 PV em vez de cair. Recupere o uso ao concluir um Descanso Longo de 8 horas. Custo em PT: 25 Pré-requisitos: Constituição: 6",
+      "after": "Uma vez por Descanso Longo, quando seus PV chegarem a 0, permaneça com 1 PV. Recupere este uso ao concluir um Descanso Longo de 8 horas."
+    },
+    {
+      "id": "88d51171-bfe5-4795-ab50-838c41eaa68c",
+      "name": "Casca Grossa",
+      "source_page": 78,
+      "before": "Ao adquirir o treinamento, receba PV adicionais iguais a {CON × 2}. Esse bônus acompanha aumentos de Constituição. Custo em PT: 10 Pré-requisitos: Constituição: 5",
+      "after": "Seus PV máximos aumentam em {CON * 2}. O total acompanha automaticamente seu valor atual de Constituição."
+    },
+    {
+      "id": "291a8d66-c333-4d92-ad90-3b459d32264d",
+      "name": "Vitalidade Exponencial",
+      "source_page": 78,
+      "before": "Receba PV adicionais iguais a {5 * NVL}. Custo em PT: 10 Pré-requisitos: Constituição: 5",
+      "after": "Seus PV máximos aumentam em {5 * NVL}. O total acompanha automaticamente seu nível atual."
+    },
+    {
+      "id": "2b700acc-5fde-4d9b-a7f6-05c625814d05",
+      "name": "Pensamento Rápido",
+      "source_page": 78,
+      "before": "Antes da iniciativa, escolha uma criatura a até {9 + 1,5 × INT} metros que possa ouvir você e apresente um plano com objetivo e ações concretas. Até o fim da Cena, ela recebe +2 nos testes de d20 diretamente ligados à execução desse plano. O benefício termina antes se o plano for concluído, abandonado ou se tornar impossível. Escolha uma criatura por combate. O bônus não acrescenta dano nem recuperação de recursos. Custo em PT: 12 Pré-requisitos: Técnica e Inteligência: 5",
+      "after": "Antes da iniciativa, escolha uma criatura que possa ouvir você e apresente um plano com objetivo e ações concretas. Até o fim da Cena, ela recebe +2 nos testes de d20 diretamente ligados à execução do plano. O efeito termina antes se o plano for concluído, abandonado ou se tornar impossível. Escolha uma criatura por combate; o bônus não aumenta dano nem recupera recursos. Alcance: {9 + 1.5 * INT} m."
+    },
+    {
+      "id": "132613d9-94d7-4b92-a2cf-e72e2d49b8c9",
+      "name": "Identidade Secreta",
+      "source_page": 78,
+      "before": "Uma vez por Descanso Longo, enquanto usar seu traje, seu primeiro ataque que acertar exige Fortitude do alvo contra CD {10 + PROF + POD}. Falha: o ataque causa +50% de dano, seguindo o acúmulo da seção 7.12. Sucesso: o ataque causa seu dano normal. O uso é gasto mesmo se o alvo passar na resistência. Sem o traje, você sofre -1 nos ataques e defesas. Custo em PT: 20 Pré-requisitos: Poder: 7 e um traje que possua uma máscara que tampe metade do seu rosto.",
+      "after": "Uma vez por Descanso Longo, enquanto usa seu traje, seu primeiro ataque que acertar exige Fortitude do alvo contra CD {10 + PROF + POD}. Se o alvo falhar, o ataque causa +50% de dano conforme a regra de acúmulo; se passar, sofre o dano normal. O uso é gasto mesmo com sucesso. Sem o traje, você sofre −1 nos ataques e nas defesas."
+    },
+    {
+      "id": "6dd020df-b7f7-424a-ab8b-43118330efa9",
+      "name": "Segundas intenções",
+      "source_page": 78,
+      "before": "Enquanto usar seu traje, receba +2 nos testes de interação social. Custo em PT: 10 Pré-requisitos: Carisma: 5",
+      "after": "Enquanto usa seu traje, receba +2 nos testes de interação social."
+    },
+    {
+      "id": "fefd2c28-952c-49cb-a06e-161b588372b0",
+      "name": "Melhorar Atributo",
+      "source_page": 74,
+      "before": "20 PT: +1 em um atributo. Máximo 5 no nível 1 e 10 nos níveis seguintes. No máximo um aumento de atributo comprado por nível. Atualize o atributo manualmente após registrar a compra.",
+      "after": "Escolha um atributo e aumente-o permanentemente em +1. O bônus é aplicado automaticamente à ficha e aos cálculos. Respeite o limite de atributo do seu nível e o limite de um aumento comprado por nível."
+    },
+    {
+      "id": "081e161d-e6db-44f9-a307-bc246c72f087",
+      "name": "Aprender Técnica",
+      "source_page": 74,
+      "before": "G1: 10 PT; G2: 15; G3: 20; G4: 30; G5: 40. Manifestação Instintiva única G0: 0 PT. Exige compatibilidade com a Base e requisitos registrados.",
+      "after": "Registre uma nova Técnica compatível com sua Base. O custo em PT depende do Grau: G1 10, G2 15, G3 20, G4 30 e G5 40. Uma Manifestação Instintiva única G0 custa 0 PT."
+    },
+    {
+      "id": "d28d1d18-8227-4784-a724-10269e20367b",
+      "name": "Aprimorar Técnica",
+      "source_page": 75,
+      "before": "G1: 5 PT; G2: 10; G3: 15; G4: 20; G5: 30. Classifique a mudança aprendida. Repetições no mesmo aspecto aumentam em +1 o Grau mínimo, até G5. Eficiência começa em G2. Não compra novamente os Espaços-base.",
+      "after": "Registre na Técnica o aspecto desenvolvido. Custo em PT: G1 5, G2 10, G3 15, G4 20 ou G5 30. Repetir o mesmo aspecto aumenta em 1 o Grau mínimo, até G5. Eficiência começa em G2. Esta melhoria não concede novamente os Espaços-base."
+    },
+    {
+      "id": "cc3fe8ad-ac94-4680-a8d9-abc09ac250f0",
+      "name": "Expansão de Reserva",
+      "source_page": 76,
+      "before": "Cada compra acrescenta +2 PI Máximo. Próxima compra: 10 + 5 × número de Expansões anteriores em PT. Máximo de compras: Reserva + 1. Registre uma única sequência; não altera Base, Fonte ou Grau de Reserva.",
+      "after": "Cada aquisição aumenta automaticamente o PI Máximo em +2. O custo em PT da próxima compra é 10 + 5 por Expansão anterior. O limite total é Reserva + 1 compras. Registre as aquisições em uma única sequência; elas não alteram a Base, a Fonte nem o Grau de Reserva."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { sheetNameSchema } from "../../core/index.ts";
 
-export const individualidadesContentTypeSchema = z.enum(["variant", "personality", "talent", "ability", "equipment", "condition", "training"]);
+export const individualidadesContentTypeSchema = z.enum(["variant", "personality", "talent", "ability", "equipment", "condition", "training", "modification"]);
 export const individualidadesContentDefinitionSchema = z.object({
   name: sheetNameSchema,
   repeatable: z.boolean(),
@@ -23,10 +23,12 @@ export const individualidadesCatalogItemSchema = z.object({
 }).strict();
 export const individualidadesContentSnapshotSchema = z.object({
   instance_id: z.string().uuid(), content_type: individualidadesContentTypeSchema,
+  catalog_item_id: z.string().uuid().nullable().optional(),
   origin: z.enum(["OFFICIAL", "CUSTOM"]), version: z.number().int().positive(), definition: individualidadesContentDefinitionSchema,
 }).strict();
 export const individualidadesCatalogSelectionSchema = z.object({ catalog: z.object({
   item_id: z.string().uuid(), instance_id: z.string().uuid(), requirements_confirmed: z.boolean().optional(),
+  attribute_increase: z.enum(["strength","speed","intelligence","charisma","constitution","technique","power"]).optional(),
   points: z.number().int().min(0).max(2147483647), source: z.string().max(1000), duration: z.string().max(1000),
 }).strict() }).strict();
 export type IndividualidadesContentType = z.infer<typeof individualidadesContentTypeSchema>;

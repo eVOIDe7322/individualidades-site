@@ -1,0 +1,51 @@
+{
+  "rq": "RQ-015",
+  "catalogEntries": 301,
+  "basicAbilities": 18,
+  "date": "2026-11-02",
+  "fixtureProject": "rq005-sheet-test",
+  "fixtureApi": "http://127.0.0.1:55321",
+  "pgTapAssertions": 206,
+  "browserTests": 1,
+  "checks": [
+    "migration replay and 206 pgTAP assertions",
+    "local security advisors report no warn/error findings",
+    "catalog uses explicit per-user Template grants",
+    "eight simultaneous HTTP retries create one Sheet and one Owner",
+    "persisted structured state matches the compiled strict module initializer",
+    "RQ022 Owner shares with Editor/Viewer and Editor/Viewer cannot manage membership",
+    "cross-user, anonymous, service-role and direct-schema access are denied",
+    "a reused key with different content is rejected",
+    "grant revocation committing first prevents creation after a real lock wait",
+    "creation committing first preserves the authorized Sheet after revocation",
+    "an existing JWT loses metadata and module access while the account is disabled",
+    "RQ007 catalog ownership, snapshots, live official references, requirements, revocation, concurrent purchase and negative PT",
+    "RQ008 System Admin publication and two-player live updates",
+    "RQ015 typed configuration persistence, legacy compatibility, revision/retry and access guards",
+    "RQ014 catalog, persistence/retry, legacy preservation, live official references, budget and private snapshot denial cases",
+    "1 browser journeys pass against the real local API"
+  ],
+  "viewports": [
+    [
+      1440,
+      960
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ]
+  ],
+  "screenshots": "tmp/rq015-ui",
+  "browserFilter": "MD02",
+  "generatedTypes": true,
+  "realUserData": false,
+  "remoteChanges": false
+}

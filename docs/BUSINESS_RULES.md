@@ -45,10 +45,11 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | --- | --- | --- |
 | CHAR-001 | Ficha pode ter múltiplos OWNERs; usar relação de membros, sem owner único implícito. | Produto §15 |
 | CHAR-002 | OWNER edita e pode excluir; EDITOR edita e não exclui; VIEWER só visualiza. | Produto §16 |
-| CHAR-003 | Não inventar outras diferenças OWNER/EDITOR; autoridade de compartilhar/gerir membros está pendente. | Produto §16 |
+| CHAR-003 | Não inventar outras diferenças OWNER/EDITOR fora de decisões específicas. No recorte RQ-022, Owner gere memberships Editor/Viewer; links permanecem pendentes. | Produto §16; CORE-SHARE-005 |
 | CHAR-004 | Admin pode executar operações administrativas especificadas sem tornar-se OWNER. | Produto §16 |
 | CHAR-005 | Não há arquivamento. Estados da ficha: ACTIVE e TRASHED. | Produto §21 |
 | CHAR-006 | Criação normal atribui OWNER ao usuário solicitante; criação administrativa em nome de terceiro exige Owner(s) alvo explícitos e não torna o admin membro automaticamente. | DECISION-034 (2026-10-24) |
+| CORE-SHARE-005 | No recorte RQ-022, somente Owner de Sheet ACTIVE pode listar membros e adicionar/remover/trocar papel de contas ativas e autorizadas entre EDITOR e VIEWER. Owner não pode gerir Owner nem o próprio vínculo; convites, links e demais autoridades permanecem separados. | Fechamento parcial de DECISION-003 no RQ-022 (2026-11-01) |
 
 ## Core — compartilhamento (CORE-SHARE; aliases SHARE)
 
@@ -149,7 +150,8 @@ Estas regras indicam intenção explícita de UX/automação, com validação me
 | UX-004 | Criar opção privada não equivale a adquirir, comprar, usar ou pagar recurso. | PENPOT-070, 089, 104, 159 |
 | UX-005 | Condições/RD são listas por registro; exemplos visuais não limitam quantidade. | PENPOT-019, 164–169, 176–178 |
 | UX-006 | Básicas/Estilo têm automáticos aplicáveis por nível, escolhas internas e gatilhos; não automatizar outros textos livres. | PENPOT-035, 050, 053, 058 |
-| UX-007 | PI máximo bruto manual; disponível desconta reserva uma vez; temporários ficam separados. | PENPOT-007, 036, 078–080, 170–179 |
+| UX-007 | PI máximo base é informado na Montagem da Base; bônus oficiais tipados de Treinamentos podem ser aplicados automaticamente; PI máximo em jogo desconta reserva uma vez; temporários ficam separados. | Livro atual §2.3 p. 8, §5.5 p. 76; RQ-018; PENPOT-007, 036, 078–080, 170–179 |
+| UX-009 | Melhorar Atributo aplica +1 ao atributo escolhido; Casca Grossa e Vitalidade Exponencial atualizam PV máximos; bônus reconhecidos por vínculo oficial e recalculados com CON/NVL atuais. | Livro atual pp. 8, 74, 78; RQ-019 |
 | UX-008 | Grau informado pelo jogador; quatro etapas compartilham rascunho e validam capacidade antes de salvar. | PENPOT-081, 082, 095, 106, 141–154 |
 
 Não criar testes que cristalizem mecânica pendente. Regras SEC-001 em diante estão exclusivamente em [SECURITY](SECURITY.md); cálculos individuais estão em [CALCULATIONS](CALCULATIONS.md).
@@ -213,3 +215,27 @@ Fonte: pedido Design Architecture (itens 1–53 e instrução adicional da nova 
 | ID | Regra | Fonte |
 | --- | --- | --- |
 | IND-CONTENT-002 | A aquisição de conteúdo não é bloqueada por elegibilidade de RPG (nível, especialização, enfoque, vagas ou repetição) e não exige checkbox de conferência. Autoridade Core e integridade/privacidade continuam vigentes. | Instrução explícita posterior do usuário; RQ-007 |
+
+## Modificações de Técnica — MD-01
+
+| ID | Regra | Fonte |
+| --- | --- | --- |
+| IND-MOD-001 | Criação compacta e rascunho único; catálogo de 24 referências por intenção; detalhes e campos contextuais. Custos de classe, orçamento com origem e desconto explícito; nenhuma transação de PT/PI. Alcance original e área separados; Ataque/CD compartilhados. | Pedido explícito; PENPOT-253–261; CALC-124/125; RQ-014 |
+
+## IND-TECH-002 — Editor MD-02
+
+Scope: SYSTEM/INDIVIDUALIDADES. Fonte: pedido explícito de implementação, PENPOT-262–267 e livro online preservado em [RQ015 book](sources/rq015-technique-book.json). Um editor, Arquétipos abertos como referências e seletores claros; benefício depende da aplicação. Modificações, Limitações, Aprimoramentos e Qualidades mantêm papéis distintos. Qualidade precisa de vínculo e justificativa; não conceder o mesmo benefício duas vezes. Reusar Ataque/CD da ficha. Não debitar PT/PI/PV/PE na criação nem executar texto. Configuração versão 1 contém apenas entradas tipadas do módulo; resultado deriva dos atributos atuais. Rascunho e registros antigos são preservados. Calcular apenas CALC-126–128; desconhecido fica pendente ou manual com origem.
+
+O usuário reafirmou o piso universal final em 31/10/2026, inclusive RD de Reforço e distâncias. Essa decisão explícita supera os exemplos com arredondamento diferente da MD-02/livro, sem reescrever a fonte histórica.
+
+## IND-PI-002 — Compromissos de PI das Técnicas
+
+Scope: SYSTEM/INDIVIDUALIDADES. Técnicas não Passivas pagas por Reserva comprometem o custo Básico quando o jogador as ativa no toggle. Passiva em modo Reserva compromete automaticamente o custo Básico em PI Reservado. Passiva Natural/Livre e modos por gatilho não entram nesse total. PI Reservado total soma o ajuste manual existente, as Técnicas reservadas ativas e Passivas em Reserva. PI Máximo em Jogo e o máximo PI na Ficha Geral descontam PI Reservado total. Resultados pendentes não subcontam. O cálculo de custo usa as saídas existentes em CALC-128 e pode receber override por ficha.
+
+Fonte: confirmação explícita do usuário em 2026-11-01; livro atual §4.13 e RQ-020.
+
+## IND-TECH-003 — Registro de duração Permanente
+
+Scope: SYSTEM/INDIVIDUALIDADES. A ficha de Técnica pode registrar `duration_kind = permanent`, exibido como “Permanente”. Essa escolha não altera automaticamente pagamento, manutenção, encerramento ou outras regras. A edição atual do Livro do Jogador não define essa categoria; a opção existe por solicitação explícita do usuário e não amplia as regras mecânicas.
+
+Fonte: pedido explícito em 2026-11-01; RQ-021.

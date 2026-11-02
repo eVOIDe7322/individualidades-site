@@ -2,6 +2,9 @@ import { z } from "zod";
 import { individualidadesCatalogSelectionSchema, individualidadesContentSnapshotSchema } from "./catalog.ts";
 import { individualidadesOfficialAbilitySchema } from "./official-abilities.ts";
 import { sheetNameSchema } from "../../core/index.ts";
+import { techniqueConstructionSchema } from "./technique-construction.ts";
+import { techniqueConfigurationSchema } from "./technique-configuration.ts";
+import { individualidadesCalculationFormulasSchema } from "./calculation-formulas.ts";
 
 export const individualidadesEditableValuesSchema = z.object({
   character_name: sheetNameSchema,
@@ -79,6 +82,7 @@ export const training_entriesRecordSchema = z.object({ id: z.string().uuid(),
   name: sheetNameSchema,
   category: z.string().max(1000).nullable(),
   points: z.number().int().min(0).max(2147483647),
+  attribute_increase: z.enum(["strength","speed","intelligence","charisma","constitution","technique","power"]).nullable().default(null),
 }).strict();
 export const equipmentRecordSchema = z.object({ id: z.string().uuid(),
   name: sheetNameSchema,
@@ -88,6 +92,8 @@ export const equipmentRecordSchema = z.object({ id: z.string().uuid(),
   notes: z.string().max(20000).nullable(),
 }).strict();
 export const techniquesRecordSchema = z.object({ id: z.string().uuid(),
+  configuration: techniqueConfigurationSchema.nullable().default(null),
+  construction: techniqueConstructionSchema.nullable().default(null),
   archetype: z.string().max(20000).nullable().default(null),
   effect_attribute: z.string().max(20000).nullable().default(null),
   area: z.string().max(20000).nullable().default(null),
@@ -125,6 +131,7 @@ export const individualidadesSheetChangeSchema = z.union([
  individualidadesCatalogSelectionSchema,
  z.object({ values: individualidadesEditableValuesSchema.partial().refine(v=>Object.keys(v).length>0) }).strict(),
  z.object({ skill: individualidadesSkillEntrySchema }).strict(),
+ z.object({ calculation_formulas: individualidadesCalculationFormulasSchema }).strict(),
  z.object({ collection: z.literal("conditions"), record: conditionsRecordSchema }).strict(),
  z.object({ collection: z.literal("conditions"), removeId: z.string().uuid() }).strict(),
  z.object({ collection: z.literal("damage_defenses"), record: damage_defensesRecordSchema }).strict(),
@@ -145,6 +152,7 @@ export const individualidadesSheetChangeSchema = z.union([
  z.object({ collection: z.literal("chosen_abilities"), removeId: z.string().uuid() }).strict(),
 ]);
 export const individualidadesEditableSheetSchema = z.object({ revision: z.number().int().min(0), values: individualidadesEditableValuesSchema, skills: z.array(individualidadesSkillEntrySchema),
+ calculation_formulas: individualidadesCalculationFormulasSchema.default([]),
  content: z.array(individualidadesContentSnapshotSchema).default([]),
  basic_abilities: z.array(individualidadesOfficialAbilitySchema).default([]),
  conditions: z.array(conditionsRecordSchema),

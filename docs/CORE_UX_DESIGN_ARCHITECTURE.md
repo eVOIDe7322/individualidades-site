@@ -50,7 +50,7 @@ Criação: sistema disponível → template publicado/versão elegível → nome
 
 ## 6. Drive Shell Structure
 
-Cabeçalho compacto com identificação descritiva da plataforma (marca ainda aberta), busca global e avatar. Sidebar 224 px na proposta desktop; conteúdo com listas densas e cards só para acesso rápido/previews. Lista: nome, sistema, modificado e proprietários (plural). Tabela tem seleção/foco/hover; menu contextual mantém ações conforme papel. Grid usa mesma semântica e não esconde sistema ou estado de save.
+Cabeçalho compacto com identificação descritiva da plataforma (marca ainda aberta), busca global e menu de conta ancorado no avatar. O menu mostra nome/email e foto fornecidos pela identidade autenticada quando disponíveis, permite gerenciar a Conta Google, trocar de conta usando o seletor Google e sair. A foto/metadata servem apenas à apresentação; não decidem autorização. Sidebar 224 px na proposta desktop; conteúdo com listas densas e cards só para acesso rápido/previews. Lista: nome, sistema, modificado e proprietários (plural). Tabela tem seleção/foco/hover; menu contextual mantém ações conforme papel. Grid usa mesma semântica e não esconde sistema ou estado de save.
 
 ## 7. Editor Shell Structure
 

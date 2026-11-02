@@ -34,3 +34,17 @@ export const sheetListSchema = z.array(sheetSummarySchema);
 export type AvailableTemplateVersion = z.infer<typeof availableTemplateVersionSchema>;
 export type SheetSummary = z.infer<typeof sheetSummarySchema>;
 export const sheetHistorySchema = z.array(z.object({ revision: z.number().int(), author_id: z.string().uuid(), occurred_at: z.string().datetime({ offset: true }), change_data: z.record(z.string(), z.unknown()) }).strict());
+
+export const sheetMemberRoleSchema = z.enum(["OWNER", "EDITOR", "VIEWER"]);
+export const sheetMemberSchema = z.object({
+  userId: z.string().uuid(),
+  email: z.string().email(),
+  role: sheetMemberRoleSchema,
+}).strict();
+export const sheetMembersSchema = z.array(sheetMemberSchema);
+export const manageSheetMemberCommandSchema = z.discriminatedUnion("operation", [
+  z.object({ sheetId: z.string().uuid(), operation: z.literal("UPSERT"), email: z.string().trim().email().max(320), role: z.enum(["EDITOR", "VIEWER"]) }).strict(),
+  z.object({ sheetId: z.string().uuid(), operation: z.literal("REMOVE"), userId: z.string().uuid() }).strict(),
+]);
+export type SheetMember = z.infer<typeof sheetMemberSchema>;
+export type ManageSheetMemberCommand = z.infer<typeof manageSheetMemberCommandSchema>;

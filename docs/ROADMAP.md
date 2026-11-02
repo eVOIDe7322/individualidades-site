@@ -41,6 +41,8 @@ Atualização complementar de 2026-10-26: o controle positivo do adaptador Googl
 | EPIC-OPTIONS | Talentos, especialização, Estilos e habilidades | Catálogos verificados, escolhas/requisitos e escopo de automáticos fechados |
 | EPIC-TECHNIQUES | Registro em etapas e orçamento de construção | Domínio Técnica validado, limites e fórmulas aprovados; não usar exemplos como regras |
 | EPIC-SHARING | Membros/links protegidos e revogação | SPEC-006/007 e decisões de anônimo/cookies/lixeira |
+
+RQ-022 implementa o primeiro recorte de EPIC-SHARING: Owner gere membership de Editor/Leitor em contas existentes. Convite administrativo para acesso à plataforma fica no RQ-003; ele não cria membership em fichas. Links públicos/convites de compartilhamento e operações de gestão de Owner continuam sujeitos às decisões abertas.
 | EPIC-HISTORY | Histórico, restauração, lixeira e exclusão | SPEC-005/012/014; auditoria/retenção/permissões fechadas |
 | EPIC-RELEASE | Hardening visual/segurança e produção | SPEC-018/019, hosting por ADR, checks reproduzíveis e rollback |
 

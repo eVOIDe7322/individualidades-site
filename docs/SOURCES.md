@@ -91,3 +91,7 @@ Atualização de 2026-10-27: o usuário aprovou os estados Penpot 10–19 apenas
 ## RQ-008 — habilidades oficiais
 
 [18 resumos básicos preservados](sources/rq008-basic-ability-seed-2026-10-28.json), [integração isolada](sources/rq008-official-abilities-integration-2026-10-28.json), [aplicação local](sources/rq008-local-application-2026-10-28.json), [cargo local aprovado](sources/rq008-local-admin-grant-2026-10-28.json) e [entrega](sources/rq008-delivery-2026-10-28.json). Conteúdo oficial alterado recebe versão de catálogo própria; o PDF e os comentários históricos não foram reescritos.
+
+## RQ-015 — Editor MD-02
+
+[Livro online com revisão preservada](sources/rq015-technique-book.json), página MD-02 e comentários PENPOT-262–267 conforme PENPOT_NOTES. As fontes anteriores não foram substituídas. A decisão explícita do usuário mantém piso universal final. Implementação e limites no [RQ-015](rq/RQ-015-technique-editor.md).

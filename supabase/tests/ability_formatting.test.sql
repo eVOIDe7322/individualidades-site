@@ -6,6 +6,6 @@ select is((select definition->>'description' from content_private.items where ow
 select ok((select definition#>>'{details,ability}' from content_private.items where owner_id is null and definition->>'name'='Agressivo') like '%CD {10 + PROF + CAR}%','personality linked ability uses owner sheet values');
 select ok((select definition->>'description' from content_private.items where owner_id is null and definition->>'name'='SURTO DE ADRENALINA') like '%2d4 + {CON}%1d4 + {POD}%','dice remain literal and only known attributes are calculated');
 select is((select definition#>>'{details,resource}' from content_private.items where owner_id is null and definition->>'name'='INTERPOSIÇÃO MANIFESTADA'),'Custo normal da Técnica + 2 PI.','Technique cost is not TEC attribute');
-select is((select count(*)::integer from content_private.items where owner_id is null),295,'catalog row count unchanged');
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type<>'modification'),295,'prior catalog row count unchanged');
 select * from finish();
 rollback;

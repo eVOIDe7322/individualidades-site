@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
-select is((select count(*)::integer from content_private.items where content_type<>'basic_ability'),277,'reviewed current book catalog loaded');
+select is((select count(*)::integer from content_private.items where content_type<>'basic_ability'),301,'reviewed current book catalog loaded');
 select ok(not exists(select 1 from content_private.items where not individualidades_private.validate_content(content_type,definition)),'every definition validates at the module boundary');
 select ok((select bool_and(relrowsecurity and relforcerowsecurity) from pg_class where oid in ('content_private.items'::regclass,'content_private.sheet_content'::regclass,'content_private.selection_commands'::regclass)),'all content tables force RLS');
 select ok(not has_schema_privilege('sheet_api','content_private','CREATE'),'runtime role cannot create content objects');

@@ -8,7 +8,7 @@ export async function testCatalogs({ owner, other, versionId }) {
   const sheetId = create.data.sheetId;
   const read = async client => { const result = await client.rpc("read_individualidades_sheet", { sheet_id: sheetId }); assert.ifError(result.error); return individualidadesEditableSheetSchema.parse(result.data); };
   const catalog = await owner.client.rpc("read_individualidades_catalog", { sheet_id: sheetId }); assert.ifError(catalog.error);
-  const items = catalog.data.map(item => individualidadesCatalogItemSchema.parse(item)); assert.equal(items.length,277);
+  const items = catalog.data.map(item => individualidadesCatalogItemSchema.parse(item)); assert.equal(items.length,301);
   const kind = type => items.filter(item => item.content_type === type);
   assert.equal(kind("talent").length,75); assert.equal(kind("ability").length,81);
   for (const specialization of ["ofensiva","tatica","suporte"]) { const abilities = kind("ability").filter(item => item.definition.specialization === specialization); assert.equal(abilities.length,27); assert.equal(abilities.filter(item => item.definition.focus === null).length,18); }
@@ -25,7 +25,7 @@ export async function testCatalogs({ owner, other, versionId }) {
   async function save(changes) { const response = await owner.client.rpc("save_individualidades_sheet", { sheet_id: sheetId, expected_revision: revision, command_id: crypto.randomUUID(), changes }); assert.ifError(response.error); const result = individualidadesEditableSheetSchema.parse(response.data); revision = result.revision; return result; }
   await save(selection(custom.data));
   fixtureSql(`insert into sheet_private.sheet_members values(${sql(sheetId)},${sql(other.id)},'VIEWER');`);
-  const otherCatalog = await other.client.rpc("read_individualidades_catalog", { sheet_id: sheetId }); assert.ifError(otherCatalog.error); assert.equal(otherCatalog.data.length,277);
+  const otherCatalog = await other.client.rpc("read_individualidades_catalog", { sheet_id: sheetId }); assert.ifError(otherCatalog.error); assert.equal(otherCatalog.data.length,301);
   const snapshot = await read(other.client); assert.equal(snapshot.equipment[0].name,base.name); assert.equal(snapshot.content[0].origin,"CUSTOM");
   assert.ok(!JSON.stringify(snapshot).includes(customCommand),"private origin ID is absent from Sheet DTO");
   assert.ok(!JSON.stringify((await owner.client.rpc("read_sheet_history",{sheet_id:sheetId})).data).includes(customCommand),"private library ID is absent from shared history");
@@ -67,5 +67,5 @@ export async function testCatalogs({ owner, other, versionId }) {
   assert.equal((await owner.client.rpc("create_individualidades_content",{...request,command_id:crypto.randomUUID()})).error?.code,"42501");
   assert.equal((await owner.client.rpc("save_individualidades_sheet",purchase)).error?.code,"42501","revocation also denies a previously successful purchase replay");
   fixtureSql(`begin; select set_config('app.access_audit_reason','RQ007 restore fixture',true); update app_private.account_access set account_state='ACTIVE' where user_id=${sql(owner.id)}; commit;`);
-  console.log("PASS RQ007: 277 definitions; private ownership/snapshot; official updates; preserved instance data; manual acquisition; six concurrent training confirmations; negative PT; Viewer denial");
+  console.log("PASS RQ007: 301 definitions; private ownership/snapshot; official updates; preserved instance data; manual acquisition; six concurrent training confirmations; negative PT; Viewer denial");
 }

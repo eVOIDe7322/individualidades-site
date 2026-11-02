@@ -1,4 +1,4 @@
-export { createSheet, readSheet, listSheets } from "./api";
+export { createSheet, readSheet, listSheets, listSheetMembers, manageSheetMember } from "./api";
 export { SheetListPage } from "./SheetListPage";
 export { readPendingCreation, savePendingCreation, clearPendingCreation } from "./pending";
 export { SheetEditor } from "./SheetEditor";

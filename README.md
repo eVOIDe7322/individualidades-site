@@ -6,7 +6,7 @@ Direção visual e UX: [Core Platform / App Shell](docs/CORE_UX_DESIGN_ARCHITECT
 
 Plataforma web multi-RPG, inicialmente com suporte oficial a Individualidades, para criar fichas a partir de templates versionados de cada sistema, editar, armazenar, compartilhar, manter histórico e restaurar fichas da lixeira. Acesso restrito por allowlist.
 
-**Estado atual: implementação local multi-RPG, RQ-003 a RQ-013.** Acesso controlado, criação por Template, edição persistida, perícias, histórico, catálogos, publicação administrativa de habilidades e cálculos nas descrições estão implementados e validados em LOCAL. O [índice de RQs](docs/rq/README.md) registra os recortes e suas evidências; requisitos hospedados de acesso continuam em [ACCESS_READINESS](docs/core/ACCESS_READINESS.md). As seções de progresso abaixo conservam o histórico da implementação. Integração em main não constitui deploy.
+**Estado atual: implementação local multi-RPG, com recortes RQ-003 a RQ-022 em diferentes estados de revisão.** Acesso controlado, criação por Template, edição persistida, catálogos, módulos de Individualidades e capacidades Core seguem os estados e evidências do [índice de RQs](docs/rq/README.md); não trate a numeração como aceite global. Requisitos hospedados de acesso continuam em [ACCESS_READINESS](docs/core/ACCESS_READINESS.md). As seções de progresso abaixo conservam o histórico da implementação. Integração em main não constitui deploy.
 
 ## Executar o app atual
 

@@ -12,9 +12,10 @@ export async function testTrainingFormatting({owner,versionId}) {
  const preserved=fixtureSql(`begin; update content_private.items set definition=jsonb_set(definition,'{description}',to_jsonb('Independent edit'::text)) where id=${quote(patch.id)}; ${migration} select json_build_object('preserved',(select definition->>'description'='Independent edit' from content_private.items where id=${quote(patch.id)})); rollback;`);
  assert.match(preserved,/"preserved"\s*:\s*true/);
  const created=await owner.client.rpc('create_sheet_from_template',{command_id:crypto.randomUUID(),template_version_id:versionId,name:'RQ012 training formulas'});assert.ifError(created.error);
+ const currentDescription=fixtureSql(`select definition->>'description' from content_private.items where id=${quote(patch.id)};`);
  const saved=await owner.client.rpc('save_individualidades_sheet',{sheet_id:created.data.sheetId,expected_revision:0,command_id:crypto.randomUUID(),changes:{catalog:{item_id:patch.id,instance_id:crypto.randomUUID(),points:10,source:'',duration:''}}});assert.ifError(saved.error);
  assert.equal(saved.data.training_entries[0].points,10);
- assert.equal(saved.data.content.find(i=>i.content_type==='training').definition.description,patch.edits[0].after);
+ assert.equal(saved.data.content.find(i=>i.content_type==='training').definition.description,currentDescription,'acquisition uses the current official catalog definition');
  const updated=await owner.client.rpc('save_individualidades_sheet',{sheet_id:created.data.sheetId,expected_revision:saved.data.revision,command_id:crypto.randomUUID(),changes:{values:{experience:1200}}});assert.ifError(updated.error);
  assert.equal(updated.data.training_entries[0].points,10,'XP does not change recorded PT');
  console.log('PASS RQ012: training migration replay, admin-edit guard, formula acquisition and recorded PT preserved');

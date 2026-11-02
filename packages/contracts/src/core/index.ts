@@ -13,3 +13,5 @@ export type { CreateSheetCommand, CreateSheetResult } from "./sheets.ts";
 export { availableTemplateVersionSchema, availableTemplatesSchema, sheetSummarySchema, sheetListSchema } from "./sheets.ts";
 export type { AvailableTemplateVersion, SheetSummary } from "./sheets.ts";
 export { sheetHistorySchema } from "./sheets.ts";
+export { sheetMemberRoleSchema, sheetMemberSchema, sheetMembersSchema, manageSheetMemberCommandSchema } from "./sheets.ts";
+export type { SheetMember, ManageSheetMemberCommand } from "./sheets.ts";

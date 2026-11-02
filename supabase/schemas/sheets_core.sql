@@ -156,4 +156,13 @@ as $$ select public.current_user_access() and exists(
 ); $$;
 alter function sheet_private.can_read_sheet(uuid) owner to sheet_api;
 revoke all on function sheet_private.can_read_sheet(uuid) from public, anon, authenticated, service_role;
+create function sheet_private.can_manage_sheet_members(target uuid)
+returns boolean language sql stable security definer set search_path=''
+as $$ select target is not null and public.current_user_access() and exists(
+  select 1 from sheet_private.sheet_members m join sheet_private.sheets s on s.id=m.sheet_id
+  where m.sheet_id=target and m.user_id=(select sheet_private.actor_id()) and m.role='OWNER' and s.status='ACTIVE'
+); $$;
+alter function sheet_private.can_manage_sheet_members(uuid) owner to sheet_api;
+revoke all on function sheet_private.can_manage_sheet_members(uuid) from public, anon, authenticated, service_role;
+grant execute on function sheet_private.can_manage_sheet_members(uuid) to sheet_api;
 revoke create on schema sheet_private from sheet_api;

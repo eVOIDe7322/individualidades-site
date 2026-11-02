@@ -60,6 +60,12 @@ export type Database = {
 "list_my_sheets":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"list_sheet_members":
+{ Args: { "target_sheet": string }; Returns: Json
+                           },
+"manage_sheet_member":
+{ Args: { "operation": string,"target_email": string,"target_role": string,"target_sheet": string,"target_user_id": string }; Returns: undefined
+                           },
 "publish_individualidades_official_ability":
 { Args: { "command_id": string,"content_id": string,"definition": Json,"expected_version": number }; Returns: Json
                            },

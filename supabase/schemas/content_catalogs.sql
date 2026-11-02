@@ -48,7 +48,7 @@ grant select,insert on content_private.selection_commands to sheet_api;
 create function individualidades_private.validate_content(kind text, value jsonb) returns boolean language plpgsql immutable set search_path='' as $$
 declare k text; v jsonb;
 begin
- if kind not in ('variant','personality','talent','ability','equipment','condition','training','basic_ability') or value is null or jsonb_typeof(value)<>'object' or octet_length(value::text)>80000 then return false; end if;
+ if kind not in ('variant','personality','talent','ability','equipment','condition','training','basic_ability','modification') or value is null or jsonb_typeof(value)<>'object' or octet_length(value::text)>80000 then return false; end if;
  if (select count(*) from jsonb_object_keys(value)) not between 12 and 13 or not value ?& array['name','repeatable','description','category','requirements','reference','minimum_level','specialization','focus','weight','cost','details'] then return false; end if;
  -- Twelve required fields. No unknown properties accepted.
  for k,v in select * from jsonb_each(value) loop
@@ -66,6 +66,7 @@ begin
   else return false;
   end if;
  end loop;
+ if kind='modification' and (value->>'category' not in ('Menor','Maior','Excepcional') or value->'cost'<>to_jsonb(case value->>'category' when 'Menor' then 1 when 'Maior' then 2 when 'Excepcional' then 3 end)) then return false; end if;
  return length(btrim(value->>'name'))>0 and value->>'name'=sheet_private.normalize_sheet_name(value->>'name') and sheet_private.name_length_utf16(value->>'name')<=160 and length(btrim(value->>'description'))>0;
 exception when others then return false;
 end $$;
@@ -99,7 +100,7 @@ begin
   definition:=binding.resolved_definition; kind:=binding.content_type;
   collection:=case kind when 'talent' then 'talents' when 'ability' then 'chosen_abilities' when 'equipment' then 'equipment' when 'condition' then 'conditions' when 'training' then 'training_entries' else null end;
   if collection is not null and not exists(select 1 from jsonb_array_elements(result->collection) r where r->>'id'=binding.instance_id::text) then continue; end if;
-  result:=jsonb_set(result,'{content}',(result->'content')||jsonb_build_array(jsonb_build_object('instance_id',binding.instance_id,'content_type',kind,'origin',case when binding.official_item_id is null then 'CUSTOM' else 'OFFICIAL' end,'version',binding.resolved_version,'definition',definition)));
+  result:=jsonb_set(result,'{content}',(result->'content')||jsonb_build_array(jsonb_build_object('instance_id',binding.instance_id,'content_type',kind,'catalog_item_id',binding.official_item_id,'origin',case when binding.official_item_id is null then 'CUSTOM' else 'OFFICIAL' end,'version',binding.resolved_version,'definition',definition)));
   if binding.official_item_id is null then continue; end if;
   if kind in ('variant','personality') then result:=jsonb_set(result,array['values',kind],definition->'name');
   else
@@ -107,6 +108,16 @@ begin
    result:=jsonb_set(result,array[collection],records);
   end if;
  end loop;
+ -- Official nested references follow the same current catalog; CUSTOM is an independent snapshot.
+ result:=jsonb_set(result,'{techniques}',coalesce((
+  select jsonb_agg(case when t->'construction' is null or t->'construction'='null'::jsonb then t else
+   jsonb_set(t,'{construction,modifications}',coalesce((
+    select jsonb_agg(case when i.id is null then m else m||jsonb_build_object('name',i.definition->>'name','description',i.definition->>'description','category',i.definition->>'category','cost',i.definition->'cost','version',i.version) end order by ord)
+    from jsonb_array_elements(t#>'{construction,modifications}') with ordinality ms(m,ord)
+    left join content_private.items i on i.id=(m->>'catalog_id')::uuid and i.system_id='individualidades' and i.content_type='modification' and i.owner_id is null and m->>'origin'='OFFICIAL'
+   ),'[]'::jsonb)) end order by seq)
+  from jsonb_array_elements(result->'techniques') with ordinality ts(t,seq)
+ ),'[]'::jsonb));
  return result;
 end $$;
 
@@ -130,10 +141,13 @@ begin
  end if;
  if (select revision from sheet_private.sheets where id=target)<>expected then raise exception 'Revision conflict.' using errcode='40001'; end if;
  perform individualidades_private.validate_edit_object(changes,array['catalog']); selection:=changes->'catalog';
- perform individualidades_private.validate_edit_object(selection,array['item_id','instance_id','requirements_confirmed','points','source','duration']);
+ perform individualidades_private.validate_edit_object(selection,array['item_id','instance_id','requirements_confirmed','points','source','duration','attribute_increase']);
  if not selection ?& array['item_id','instance_id','points','source','duration'] or (selection ? 'requirements_confirmed' and jsonb_typeof(selection->'requirements_confirmed')<>'boolean') or jsonb_typeof(selection->'points')<>'number' or (selection->>'points')::numeric not between 0 and 2147483647 or trunc((selection->>'points')::numeric)<>(selection->>'points')::numeric or jsonb_typeof(selection->'source')<>'string' or length(selection->>'source')>1000 or jsonb_typeof(selection->'duration')<>'string' or length(selection->>'duration')>1000 then raise exception 'Invalid selection.' using errcode='22023'; end if;
  select * into item from content_private.items where id=(selection->>'item_id')::uuid and system_id='individualidades';
  if not found or not exists(select 1 from sheet_private.sheets where id=target and system_id=item.system_id) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+ if item.id='fefd2c28-952c-49cb-a06e-161b588372b0' then
+  if jsonb_typeof(selection->'attribute_increase')<>'string' or selection->>'attribute_increase' not in ('strength','speed','intelligence','charisma','constitution','technique','power') then raise exception 'Choose an attribute for this training.' using errcode='22023'; end if;
+ elsif selection ? 'attribute_increase' then raise exception 'Invalid selection.' using errcode='22023'; end if;
  instance:=(selection->>'instance_id')::uuid;
  if exists(select 1 from content_private.sheet_content where sheet_id=target and instance_id=instance and content_type<>item.content_type) then raise exception 'Instance conflict.' using errcode='23505'; end if;
  current_state:=individualidades_private.read_character(target);
@@ -147,15 +161,15 @@ begin
    when 'talent','ability' then record_data:=record_data||jsonb_build_object('description',item.definition->>'description','source',item.definition->>'reference','remaining_uses',null);
    when 'equipment' then record_data:=record_data||jsonb_build_object('quantity',coalesce((item.definition->>'default_quantity')::integer,1),'weight',item.definition->'weight','status',coalesce(item.definition->'details'->>'state',''),'notes','');
    when 'condition' then record_data:=record_data||jsonb_build_object('effect',item.definition->>'description','source',selection->>'source','duration',selection->>'duration');
-   when 'training' then record_data:=record_data||jsonb_build_object('category',item.definition->>'category','points',(selection->>'points')::integer);
+   when 'training' then record_data:=record_data||jsonb_build_object('category',item.definition->>'category','points',(selection->>'points')::integer,'attribute_increase',selection->'attribute_increase');
    else raise exception 'Invalid selection.' using errcode='22023';
   end case;
   if item.content_type='equipment' then select record_data||(r-'id'-'name') into record_data from jsonb_array_elements(current_state->collection) r where r->>'id'=instance::text; if record_data is null then record_data:=jsonb_build_object('id',instance,'name',item.definition->>'name','quantity',coalesce((item.definition->>'default_quantity')::integer,1),'weight',item.definition->'weight','status',coalesce(item.definition->'details'->>'state',''),'notes',''); end if; end if;
   normalized:=jsonb_build_object('collection',collection,'record',record_data);
  end if;
- result:=individualidades_private.save_character(target,expected,command,normalized);
  delete from content_private.sheet_content where sheet_id=target and instance_id=instance;
  insert into content_private.sheet_content(sheet_id,system_id,instance_id,content_type,official_item_id,definition_snapshot,version_snapshot) values(target,item.system_id,instance,item.content_type,case when item.owner_id is null then item.id else null end,case when item.owner_id is not null then item.definition else null end,case when item.owner_id is not null then item.version else null end);
+ result:=individualidades_private.save_character(target,expected,command,normalized);
  insert into content_private.selection_commands values(target,command,actor,expected,changes);
  return individualidades_private.read_catalog_sheet(target);
 end $$;
@@ -173,3 +187,31 @@ create function public.create_individualidades_content(sheet_id uuid,command_id 
 revoke all on function public.read_individualidades_catalog(uuid),public.create_individualidades_content(uuid,uuid,text,jsonb) from public,anon,service_role;
 grant execute on function public.read_individualidades_catalog(uuid),public.create_individualidades_content(uuid,uuid,text,jsonb) to authenticated;
 revoke create on schema content_private,individualidades_private from sheet_api;
+
+-- Same role/RLS boundary as save_character; no new callable public operation.
+grant create on schema individualidades_private to sheet_api;
+create function individualidades_private.validate_technique_sources(target uuid,value jsonb,grade text) returns boolean language plpgsql stable set search_path='' as $$
+declare m jsonb; d jsonb; q text; cap integer; total integer; used integer:=0;
+begin
+ if value is null or value='null'::jsonb then return true; end if;
+ if not individualidades_private.validate_technique_construction(value) or grade !~ '^G[1-5]$' then return false; end if;
+ total:=substring(grade from 2)::integer+coalesce((select sum((e->>'spaces')::integer) from jsonb_array_elements(value->'extras') e),0);
+ for m in select * from jsonb_array_elements(value->'modifications') loop
+  if m->>'origin'='OFFICIAL' then
+   select definition into d from content_private.items where id=(m->>'catalog_id')::uuid and owner_id is null and system_id='individualidades' and content_type='modification';
+   if not found or d->'cost'<>m->'cost' or d->'category'<>m->'category' or d->'name'<>m->'name' then return false; end if;
+  end if;
+  if (m->>'discount')::integer>0 then
+   select x.grade into q from individualidades_private.qualities x where x.sheet_id=target and x.id=(m->>'quality_id')::uuid;
+   if not found or q !~ '^Q[1-5]$' then return false; end if;
+   cap:=ceil(substring(q from 2)::numeric/2);
+   if (m->>'discount')::integer>cap or (m->>'origin'='OFFICIAL' and m->>'name' in ('Automática','Ação Independente')) then return false; end if;
+  end if;
+  used:=used+(m->>'cost')::integer-(m->>'discount')::integer;
+ end loop;
+ return used<=total;
+exception when others then return false;
+end $$;
+alter function individualidades_private.validate_technique_sources(uuid,jsonb,text) owner to sheet_api;
+revoke all on function individualidades_private.validate_technique_sources(uuid,jsonb,text) from public,anon,authenticated,service_role;
+revoke create on schema individualidades_private from sheet_api;

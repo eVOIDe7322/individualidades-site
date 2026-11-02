@@ -1,0 +1,44 @@
+{
+  "scope": "CORE",
+  "date": "2026-11-01",
+  "target": "local-only",
+  "evidence": [
+    {
+      "command": "pnpm test:rq003:auth",
+      "result": "PASS",
+      "checks": [
+        "admin-only invitation",
+        "local invitation email captured in Mailpit",
+        "invitee confirms the email token and receives an authorized session"
+      ],
+      "cleanup": "synthetic users, allowlist entries, and invitation audit rows removed"
+    },
+    {
+      "command": "node scripts/test-rq022-sheet-members-local.mjs",
+      "result": "PASS",
+      "checks": [
+        "synthetic invitee confirms locally and Owner adds Editor, changes role to Viewer, and removes that same member",
+        "invitation screen denies non-admin and submits email/reason for System Admin",
+        "System Admin without Sheet membership cannot manage members",
+        "unlinked user and unavailable Sheet are denied",
+        "Editor cannot list or mutate Sheet membership",
+        "Viewer cannot list or mutate Sheet membership",
+        "Editor and Viewer do not see the Share control",
+        "removed member loses Sheet access",
+        "revoked allowlist denies stale session and re-add",
+        "Owner cannot change or remove own membership",
+        "concurrent upserts, role changes, and removals preserve membership integrity"
+      ],
+      "fixture": "rq005-sheet-test",
+      "cleanup": "isolated Supabase fixture removed; local use database preserved"
+    },
+    {
+      "command": "pnpm test:rq005",
+      "result": "FAIL_UNRELATED_ASSERTION",
+      "detail": "training_formatting.test.sql assertion 4: unknown purchase count is not partially calculated",
+      "cleanup": "isolated Supabase fixture removed; local use database preserved"
+    }
+  ],
+  "remoteChanges": false,
+  "realUserData": false
+}

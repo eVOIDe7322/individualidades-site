@@ -1,0 +1,2 @@
+.dialog { box-sizing:border-box; min-width:0; min-height:0; margin:auto; padding:0; }
+.dialog[open] { display:flex; flex-direction:column; overflow:hidden; }

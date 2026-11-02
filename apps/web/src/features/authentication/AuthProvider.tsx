@@ -44,7 +44,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (current) setState({ configured: true, loading: false, session: null, accessAllowed: false });
         return;
       }
-      if (current) setState((previous) => ({ ...previous, configured: true, loading: true, session }));
+      if (current) setState((previous) => {
+        const sameAuthorizedUser = previous.session?.user.id === identity && previous.accessAllowed;
+        return {
+          ...previous,
+          configured: true,
+          // A token refresh for the current user must not unmount the workspace.
+          // Keep it mounted while access is revalidated so open editors and dialogs survive focus changes.
+          loading: !sameAuthorizedUser,
+          session,
+        };
+      });
       const { data, error } = await client.rpc("current_user_access");
       if (current && sequence === checkSequence) {
         if (error || data !== true) queryClient.clear();

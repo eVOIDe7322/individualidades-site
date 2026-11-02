@@ -1,0 +1,35 @@
+.overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgb(24 31 34 / 38%); }
+.dialog { width: min(560px, 100%); max-height: min(760px, 90dvh); overflow: auto; background: #fff; color: #222a30; border: 1px solid #d9deda; border-radius: 8px; box-shadow: 0 16px 48px rgb(0 0 0 / 22%); }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid #d9deda; }
+.header h2 { margin: 0; font-size: 20px; font-weight: 550; }
+.header p, .hint { margin: 7px 0 0; color: #626c72; font-size: 13px; }
+.header button { border: 0; background: transparent; font-size: 24px; color: #626c72; cursor: pointer; }
+.addForm { padding: 20px 24px; }
+.addForm label { display: block; margin-bottom: 8px; font-weight: 550; }
+.addControls { display: flex; gap: 8px; }
+.addControls input, .addControls select, .memberActions select { min-height: 40px; border: 1px solid #aeb7b1; border-radius: 4px; background: white; color: #222a30; padding: 0 10px; font: inherit; }
+.addControls input { flex: 1; min-width: 0; }
+.addControls button, .footer button { min-height: 40px; border: 1px solid #315f57; border-radius: 4px; padding: 0 16px; background: #315f57; color: white; font: inherit; cursor: pointer; }
+.addControls button:disabled { opacity: .6; cursor: wait; }
+.hint { font-size: 12px; }
+.error { margin: 8px 24px; padding: 10px 12px; border-left: 3px solid #a63e36; background: #fbeeeb; color: #842f29; font-size: 13px; }
+.listHeading { display: flex; align-items: center; gap: 8px; padding: 8px 24px 4px; }
+.listHeading h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.listHeading span { color: #626c72; font-size: 12px; }
+.members { list-style: none; margin: 0; padding: 4px 24px 12px; }
+.members li { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e6e9e6; }
+.memberIdentity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.memberIdentity > span:last-child { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.memberIdentity strong { font-size: 13px; font-weight: 500; }
+.memberIdentity small { color: #626c72; font-size: 12px; }
+.avatar { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #e6efeb; color: #315f57; font-weight: 600; }
+.ownerRole { color: #626c72; font-size: 12px; }
+.memberActions { display: flex; align-items: center; gap: 8px; }
+.memberActions select { min-height: 34px; max-width: 116px; font-size: 12px; }
+.remove, .confirm button { border: 0; background: transparent; color: #626c72; padding: 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.confirm { display: flex; align-items: center; gap: 2px; }
+.confirm button:first-child { color: #a3332d; font-weight: 600; }
+.state { padding: 24px; color: #626c72; }
+.footer { display: flex; justify-content: flex-end; padding: 16px 24px 20px; }
+.dialog :focus-visible { outline: 2px solid #14766a; outline-offset: 2px; }
+@media (max-width: 520px) { .overlay { padding: 8px; place-items: end center; } .dialog { max-height: 92dvh; border-radius: 8px 8px 4px 4px; } .header, .addForm { padding-inline: 16px; } .members { padding-inline: 16px; } .listHeading { padding-inline: 16px; } .addControls { flex-wrap: wrap; } .addControls input { flex-basis: 100%; } .members li { align-items: flex-start; padding-block: 10px; } .memberActions { flex-direction: column; align-items: flex-end; } }

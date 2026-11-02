@@ -49,7 +49,7 @@ Cada etapa precisa falhar fechada: versão ausente, inelegível, não aprovada o
 - DECISION-024: resolvida para os designs atualmente apresentados; novos estados/capacidades requerem aceite.
 - Definir em SPEC/RQ os estados de disponibilidade/retirada sem apagar proveniência.
 - DECISION-036: política conceitual resolvida; integridade referencial e retenção física serão critérios do RQ de dados.
-- Gestão posterior de Owners/membros segue DECISION-001/002/003; autoria inicial está fechada em CHAR-006.
+- Gestão de Editor/Viewer por Owner de Sheet ACTIVE segue CORE-SHARE-005/RQ-022; gestão/saída posterior de Owners e autoridade sobre links seguem DECISION-001/002/017. Autoria inicial está fechada em CHAR-006.
 - Migração de versão permanece fora do primeiro fluxo e requer SPEC/RQ explícito.
 
 ## Proposta de governança para revisão

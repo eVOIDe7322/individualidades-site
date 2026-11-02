@@ -1,0 +1,4673 @@
+{
+  "document_url": "https://docs.google.com/document/d/1dlksPELU_jLOraaXJsN6SCX-Dnq8m_69vn1ME77WdAo",
+  "revisionId": "AHj4eMT9IIrzNrx06NwVKBPr0Z-STfQIh0V-UueyJEI_FtJDBcW1DVGaqVe4My0tIjAVDOv0h7W3nAXukcZbslYhD9_I5Dt08Ubostj7Uw0",
+  "date": "2026-10-31",
+  "scope": "SYSTEM/INDIVIDUALIDADES",
+  "roundingOverride": "User explicitly retained universal final floor",
+  "paragraphs": [
+    {
+      "text": "4.4 CONSTRUINDO A BASE",
+      "startIndex": 95142,
+      "endIndex": 95164,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "A Base descreve o que sua Individualidade consegue fazer por natureza. Ela reúne Conceito, Limites Fundamentais, Qualidades e Defeitos.",
+      "startIndex": 95165,
+      "endIndex": 95300,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Primeiro explique sua ideia. Depois, use as regras para classificar suas propriedades e registrar seu funcionamento.",
+      "startIndex": 95301,
+      "endIndex": 95417,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Mudanças de forma: se o poder altera o corpo ou sua configuração, defina na criação quais mudanças custam PE e quanto cada uma gasta. Inclua o retorno à forma anterior. Quando não houver gasto, registre 0 PE.",
+      "startIndex": 95418,
+      "endIndex": 95626,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Esse esforço é separado dos custos de PI para ativar, manter ou usar a aplicação. O funcionamento deve estar descrito na Base.",
+      "startIndex": 95627,
+      "endIndex": 95753,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A Base fica fixa após a criação. Treinamento, PT, Técnicas, Passivas e Aprimoramentos desenvolvem o que já existe nela.",
+      "startIndex": 95754,
+      "endIndex": 95873,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Esses avanços não acrescentam novas propriedades estruturais, não removem Limites Fundamentais e não reduzem o Grau original dos Defeitos. Alterações excepcionais serão tratadas no Livro do Mestre.",
+      "startIndex": 95874,
+      "endIndex": 96071,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "CONCEITO E LIMITES FUNDAMENTAIS",
+      "startIndex": 96072,
+      "endIndex": 96103,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Escreva o que o poder faz, como se manifesta e quais fronteiras ajudam a resolver dúvidas. Limites Fundamentais não têm Grau, custo ou retorno em Potencial. Não registre como Limite tudo aquilo que simplesmente está fora do conceito.",
+      "startIndex": 96104,
+      "endIndex": 96337,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Característica",
+      "startIndex": 96342,
+      "endIndex": 96356,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Classificação",
+      "startIndex": 96358,
+      "endIndex": 96371,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Está fora do conceito",
+      "startIndex": 96374,
+      "endIndex": 96395,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não precisa ser registrada",
+      "startIndex": 96397,
+      "endIndex": 96423,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Delimita uma capacidade central",
+      "startIndex": 96426,
+      "endIndex": 96457,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Limite Fundamental",
+      "startIndex": 96459,
+      "endIndex": 96477,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Prejudica uma capacidade que existe",
+      "startIndex": 96480,
+      "endIndex": 96515,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Defeito",
+      "startIndex": 96517,
+      "endIndex": 96524,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O poder apenas não é excepcional",
+      "startIndex": 96527,
+      "endIndex": 96559,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ausência de Qualidade",
+      "startIndex": 96561,
+      "endIndex": 96582,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: controlar fogo não exige registrar que você não controla água. Controlar apenas fogo existente, sem criá-lo, pode ser um Limite Fundamental. Queimar as próprias mãos durante a manipulação pode ser um Defeito. A mesma característica não concede vantagens em vários subsistemas.",
+      "startIndex": 96585,
+      "endIndex": 96870,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "QUALIDADES",
+      "startIndex": 96881,
+      "endIndex": 96891,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Qualidades são vantagens estruturais identificáveis. Uma Qualidade alta pode existir desde o nível 1: ela representa potencial, e as aplicações sofisticadas ainda precisam ser aprendidas. Classifique diretamente pelo contexto.",
+      "startIndex": 96892,
+      "endIndex": 97118,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 97123,
+      "endIndex": 97127,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Critério",
+      "startIndex": 97129,
+      "endIndex": 97137,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Potencial",
+      "startIndex": 97139,
+      "endIndex": 97148,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q1 · Pequena",
+      "startIndex": 97151,
+      "endIndex": 97163,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Vantagem perceptível, estreita e pouco decisiva.",
+      "startIndex": 97165,
+      "endIndex": 97213,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 1",
+      "startIndex": 97215,
+      "endIndex": 97222,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q2 · Relevante",
+      "startIndex": 97225,
+      "endIndex": 97239,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Benefício importante em situações recorrentes.",
+      "startIndex": 97241,
+      "endIndex": 97287,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 2",
+      "startIndex": 97289,
+      "endIndex": 97296,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q3 · Forte",
+      "startIndex": 97299,
+      "endIndex": 97309,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Propriedade marcante em várias aplicações relacionadas.",
+      "startIndex": 97311,
+      "endIndex": 97366,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 3",
+      "startIndex": 97368,
+      "endIndex": 97375,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q4 · Muito Forte",
+      "startIndex": 97378,
+      "endIndex": 97394,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Vantagem muito forte, abrangente ou confiável.",
+      "startIndex": 97396,
+      "endIndex": 97442,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 4",
+      "startIndex": 97444,
+      "endIndex": 97451,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q5 · Definidora",
+      "startIndex": 97454,
+      "endIndex": 97469,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Propriedade central da excepcionalidade do poder.",
+      "startIndex": 97471,
+      "endIndex": 97520,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 5",
+      "startIndex": 97522,
+      "endIndex": 97529,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Precisão, alcance natural, seletividade, tolerância, sentidos, anatomia funcional, versatilidade, manipulação delicada e criação durável são exemplos de propriedades que podem ser avaliadas.",
+      "startIndex": 97532,
+      "endIndex": 97722,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Evite descrições vagas como “é muito poderosa”. Diga qual é a vantagem. A capacidade central pertence ao Conceito; a Qualidade descreve o que ela tem de estruturalmente vantajoso.",
+      "startIndex": 97723,
+      "endIndex": 97902,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "QUALIDADES E TÉCNICAS",
+      "startIndex": 97903,
+      "endIndex": 97924,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Na criação da Base, descreva a vantagem natural de cada Qualidade e as aplicações que ela favorece.",
+      "startIndex": 97925,
+      "endIndex": 98024,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Em uma Técnica compatível, essa Qualidade pode reduzir o custo em Espaços de uma Modificação diretamente relacionada, conforme a tabela. Você já pagou a Qualidade com Potencial; não precisa comprá-la novamente.",
+      "startIndex": 98025,
+      "endIndex": 98235,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Qualidade relacionada",
+      "startIndex": 98239,
+      "endIndex": 98260,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Desconto em uma Modificação",
+      "startIndex": 98262,
+      "endIndex": 98289,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q1 ou Q2",
+      "startIndex": 98292,
+      "endIndex": 98300,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 Espaço",
+      "startIndex": 98302,
+      "endIndex": 98310,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q3 ou Q4",
+      "startIndex": 98313,
+      "endIndex": 98321,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2 Espaços",
+      "startIndex": 98323,
+      "endIndex": 98332,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q5",
+      "startIndex": 98335,
+      "endIndex": 98337,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3 Espaços",
+      "startIndex": 98339,
+      "endIndex": 98348,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O desconto vale apenas para a Modificação relacionada. Não transfira a parte que sobrar para outro aspecto.",
+      "startIndex": 98350,
+      "endIndex": 98457,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Qualidades não pagam ativação Automática nem Ação Independente. Também não geram ações, PI ou um segundo benefício por uma vantagem energética já precificada.",
+      "startIndex": 98458,
+      "endIndex": 98616,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O Grau também representa amplitude e confiabilidade da propriedade: Q1 estreita não favorece automaticamente todos os usos que uma Q4 abrangente favoreceria. Propriedades estruturais continuam relevantes na ficção. Defeitos e Limites Fundamentais não liberam Espaços: sua função já foi considerada na Base.",
+      "startIndex": 98617,
+      "endIndex": 98923,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: uma Modificação Maior custa 2 Espaços. Uma Qualidade Q3 diretamente relacionada pode reduzir esse custo a 0. Isso facilita a construção da Técnica, mas não dispensa seu aprendizado, custo de PI ou requisitos.",
+      "startIndex": 98924,
+      "endIndex": 99141,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "DEFEITOS",
+      "startIndex": 99142,
+      "endIndex": 99150,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 99155,
+      "endIndex": 99159,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Prejuízo real",
+      "startIndex": 99161,
+      "endIndex": 99174,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Potencial",
+      "startIndex": 99176,
+      "endIndex": 99185,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D1 · Incômodo",
+      "startIndex": 99188,
+      "endIndex": 99201,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exige cuidado ou causa inconveniente perceptível.",
+      "startIndex": 99203,
+      "endIndex": 99252,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 1",
+      "startIndex": 99254,
+      "endIndex": 99261,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D2 · Restritivo",
+      "startIndex": 99264,
+      "endIndex": 99279,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Restringe uma escolha importante e recorrente.",
+      "startIndex": 99281,
+      "endIndex": 99327,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 2",
+      "startIndex": 99329,
+      "endIndex": 99336,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D3 · Comprometedor",
+      "startIndex": 99339,
+      "endIndex": 99357,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Compromete o desempenho ou exige preparação relevante.",
+      "startIndex": 99359,
+      "endIndex": 99413,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 3",
+      "startIndex": 99415,
+      "endIndex": 99422,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D4 · Severo",
+      "startIndex": 99425,
+      "endIndex": 99436,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Impede capacidade central ou expõe a grande risco.",
+      "startIndex": 99438,
+      "endIndex": 99488,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 4",
+      "startIndex": 99490,
+      "endIndex": 99497,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D5 · Crítico",
+      "startIndex": 99500,
+      "endIndex": 99512,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Pode inviabilizar o uso ou causar consequência crítica.",
+      "startIndex": 99514,
+      "endIndex": 99569,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 5",
+      "startIndex": 99571,
+      "endIndex": 99578,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Um Defeito só concede Potencial se puder prejudicar decisões ou o funcionamento da Individualidade durante a campanha. Registre quando ele acontece e sua consequência concreta.",
+      "startIndex": 99581,
+      "endIndex": 99757,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dor, dano corporal, instabilidade, ambiente, preparação, emoções e recursos consumidos são exemplos, não categorias obrigatórias. Detalhes estéticos e dificuldades artificiais não concedem Potencial.",
+      "startIndex": 99758,
+      "endIndex": 99957,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Registre dois Defeitos separados apenas se cada um puder prejudicar o personagem sem depender do outro. Aquecimento que causa dor e depois falha por sobreaquecimento normalmente é um único Defeito com estágios.",
+      "startIndex": 99958,
+      "endIndex": 100168,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se uma Qualidade cancelar completamente uma fraqueza, essa fraqueza não concede Potencial.",
+      "startIndex": 100169,
+      "endIndex": 100259,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "POTENCIAL E SALDO",
+      "startIndex": 100260,
+      "endIndex": 100277,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Potencial é o orçamento de criação da Individualidade. Você começa com 5 pontos. Qualidades custam pontos iguais ao seu Grau; Defeitos reais devolvem pontos iguais ao seu Grau.",
+      "startIndex": 100278,
+      "endIndex": 100454,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva, Recuperação e Conversão Corporal também usam esse orçamento. Esses ajustes são feitos apenas na criação. Potencial, PI e PT são coisas diferentes.",
+      "startIndex": 100455,
+      "endIndex": 100610,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Saldo é o Potencial que sobra:",
+      "startIndex": 100611,
+      "endIndex": 100641,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Saldo = 5 + pontos dos Defeitos − gastos de criação.",
+      "startIndex": 100642,
+      "endIndex": 100694,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Nos gastos, inclua Qualidades e escolhas energéticas. Conte cada custo ou ganho uma única vez. O Saldo precisa ser pelo menos 0.",
+      "startIndex": 100695,
+      "endIndex": 100823,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Cada ponto de Saldo acrescenta +1 PI Máximo, até o limite de +5 PI. Se uma combinação for muito forte, considere isso no Grau das próprias Qualidades.",
+      "startIndex": 100824,
+      "endIndex": 100974,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.5 FONTE, RESERVA E PI",
+      "startIndex": 100975,
+      "endIndex": 100998,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Fonte é de onde vem a energia. Reserva é quanto você consegue armazenar. PI é o recurso usado para pagar as manifestações.",
+      "startIndex": 100999,
+      "endIndex": 101121,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Estamina (PE) representa esforço físico e é independente de PI. Ela não determina seu PI Máximo.",
+      "startIndex": 101122,
+      "endIndex": 101218,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "FONTE E RECUPERAÇÃO",
+      "startIndex": 101219,
+      "endIndex": 101238,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Descreva o que permite recuperar PI: alimentação, eletricidade absorvida, luz ou outra condição coerente com o poder.",
+      "startIndex": 101239,
+      "endIndex": 101356,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Registre a Recuperação e a taxa de Conversão Corporal, ou a ausência de conversão, pelas regras abaixo. Acesso não recebe um valor numérico.",
+      "startIndex": 101357,
+      "endIndex": 101497,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Tipo",
+      "startIndex": 101502,
+      "endIndex": 101506,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Com a Fonte disponível",
+      "startIndex": 101508,
+      "endIndex": 101530,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 101532,
+      "endIndex": 101536,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custo",
+      "startIndex": 101538,
+      "endIndex": 101543,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Extremamente Lenta",
+      "startIndex": 101546,
+      "endIndex": 101564,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "50% no Descanso Longo",
+      "startIndex": 101566,
+      "endIndex": 101587,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D4",
+      "startIndex": 101589,
+      "endIndex": 101591,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 4 de Potencial",
+      "startIndex": 101593,
+      "endIndex": 101613,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Lenta",
+      "startIndex": 101616,
+      "endIndex": 101621,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "100% no Descanso Longo",
+      "startIndex": 101623,
+      "endIndex": 101645,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D2",
+      "startIndex": 101647,
+      "endIndex": 101649,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 2 de Potencial",
+      "startIndex": 101651,
+      "endIndex": 101671,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Normal · padrão",
+      "startIndex": 101674,
+      "endIndex": 101689,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "50% no Curto; 100% no Longo",
+      "startIndex": 101691,
+      "endIndex": 101718,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão",
+      "startIndex": 101720,
+      "endIndex": 101726,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Sem custo",
+      "startIndex": 101728,
+      "endIndex": 101737,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Rápida",
+      "startIndex": 101740,
+      "endIndex": 101746,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "100% no Curto ou Longo",
+      "startIndex": 101748,
+      "endIndex": 101770,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q2",
+      "startIndex": 101772,
+      "endIndex": 101774,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 2 de Potencial",
+      "startIndex": 101776,
+      "endIndex": 101796,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condicional",
+      "startIndex": 101799,
+      "endIndex": 101810,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição, quantidade, tempo e recurso consumido registrados",
+      "startIndex": 101812,
+      "endIndex": 101871,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q3 - Q5",
+      "startIndex": 101873,
+      "endIndex": 101880,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 3-5 de Potencial",
+      "startIndex": 101882,
+      "endIndex": 101904,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Recuperação Normal é o padrão e não custa Potencial. Rápida é Q2 e custa 2 Potencial; seu único benefício é recuperar PI mais depressa, sem desconto em Modificações.",
+      "startIndex": 101907,
+      "endIndex": 102072,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Extremamente Lenta devolve 4 Potencial; Lenta devolve 2. Condicional custa de 3 a 5 Potencial, conforme a tabela.",
+      "startIndex": 102073,
+      "endIndex": 102186,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Conte cada gasto ou ganho uma única vez no Saldo. Não receba pontos novamente pela mesma restrição.",
+      "startIndex": 102187,
+      "endIndex": 102286,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Recuperação Condicional: registre a condição, a quantidade recuperada, o tempo e o recurso consumido.",
+      "startIndex": 102287,
+      "endIndex": 102388,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: consumir uma carga elétrica disponível com Ação Padrão recupera 4 PI e esgota a carga. Se a condição não consumir um recurso, registre o tempo necessário. Isso não cria recuperação universal por rodada.",
+      "startIndex": 102389,
+      "endIndex": 102600,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Calcule a porcentagem sobre seu PI Máximo e arredonde para baixo. Quando tiver direito à recuperação, receba no mínimo 1 PI, sem ultrapassar a capacidade livre.",
+      "startIndex": 102601,
+      "endIndex": 102761,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Descanso Curto dura 4 horas; Longo, 8 horas. Trocar de turno ou de cômodo, ou conversar brevemente, não cria outro descanso nem outra Cena.",
+      "startIndex": 102762,
+      "endIndex": 102901,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Sem a Fonte, você não recupera PI por ela. Os PI armazenados continuam disponíveis, e seu PI Máximo não diminui.",
+      "startIndex": 102902,
+      "endIndex": 103014,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Fontes múltiplas precisam fazer sentido para o poder e alimentam uma única reserva. Use a melhor recuperação disponível; não some taxas. Se dois componentes forem obrigatórios juntos, trate-os como uma Fonte composta.",
+      "startIndex": 103015,
+      "endIndex": 103232,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "RESERVA",
+      "startIndex": 103233,
+      "endIndex": 103240,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva",
+      "startIndex": 103245,
+      "endIndex": 103252,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI Base",
+      "startIndex": 103254,
+      "endIndex": 103261,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 103263,
+      "endIndex": 103267,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custo",
+      "startIndex": 103269,
+      "endIndex": 103274,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "0",
+      "startIndex": 103277,
+      "endIndex": 103278,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4",
+      "startIndex": 103280,
+      "endIndex": 103281,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D2",
+      "startIndex": 103283,
+      "endIndex": 103285,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 2 de Potencial",
+      "startIndex": 103287,
+      "endIndex": 103307,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1",
+      "startIndex": 103310,
+      "endIndex": 103311,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "6",
+      "startIndex": 103313,
+      "endIndex": 103314,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D1",
+      "startIndex": 103316,
+      "endIndex": 103318,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 1 de Potencial",
+      "startIndex": 103320,
+      "endIndex": 103340,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2 · padrão",
+      "startIndex": 103343,
+      "endIndex": 103353,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "8",
+      "startIndex": 103355,
+      "endIndex": 103356,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão",
+      "startIndex": 103358,
+      "endIndex": 103364,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Sem custo",
+      "startIndex": 103366,
+      "endIndex": 103375,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3",
+      "startIndex": 103378,
+      "endIndex": 103379,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "10",
+      "startIndex": 103381,
+      "endIndex": 103383,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q1",
+      "startIndex": 103385,
+      "endIndex": 103387,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 1 de Potencial",
+      "startIndex": 103389,
+      "endIndex": 103409,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4",
+      "startIndex": 103412,
+      "endIndex": 103413,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "13",
+      "startIndex": 103415,
+      "endIndex": 103417,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q2",
+      "startIndex": 103419,
+      "endIndex": 103421,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 2 de Potencial",
+      "startIndex": 103423,
+      "endIndex": 103443,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5",
+      "startIndex": 103446,
+      "endIndex": 103447,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "16",
+      "startIndex": 103449,
+      "endIndex": 103451,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q3",
+      "startIndex": 103453,
+      "endIndex": 103455,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 3 de Potencial",
+      "startIndex": 103457,
+      "endIndex": 103477,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva 2 é o padrão: fornece 8 PI Base e não custa Potencial.",
+      "startIndex": 103480,
+      "endIndex": 103542,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva 3, 4 ou 5 custa, respectivamente, 1, 2 ou 3 Potencial. Pague apenas a opção escolhida: Reserva 4 custa 2 pontos no total.",
+      "startIndex": 103543,
+      "endIndex": 103672,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva 0 é D2 e devolve 2 Potencial. Reserva 1 é D1 e devolve 1 Potencial. Registre esse ganho uma única vez no Saldo.",
+      "startIndex": 103673,
+      "endIndex": 103792,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI Máximo = PI Base + bônus do Saldo (máximo +5) + Expansões de Reserva + modificadores expressos.",
+      "startIndex": 103793,
+      "endIndex": 103891,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI Disponível Máximo = PI Máximo − PI Reservado.",
+      "startIndex": 103892,
+      "endIndex": 103940,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI atual é a energia livre para gastar. PI Reservado é a energia comprometida com efeitos mantidos.",
+      "startIndex": 103941,
+      "endIndex": 104040,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: você começa com 5 Potencial e não escolhe outras vantagens nem Defeitos. Reserva 4 custa 2; sobram 3 de Saldo. Some os 13 PI Base da Reserva aos +3 do Saldo: seu PI Máximo é 16.",
+      "startIndex": 104041,
+      "endIndex": 104227,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O Potencial é gasto apenas na criação. Os PI ficam armazenados entre Cenas e descansos, até serem gastos ou alterados por uma regra.",
+      "startIndex": 104228,
+      "endIndex": 104360,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "CONVERSÃO CORPORAL",
+      "startIndex": 104361,
+      "endIndex": 104379,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Uma vez por rodada, use uma Ação Livre para gastar 1 PE positivo e disponível e recuperar PI pela taxa da tabela. Não exige teste.",
+      "startIndex": 104380,
+      "endIndex": 104510,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Escolha uma opção na criação e conte seu custo ou ganho uma vez no Saldo. A opção padrão não custa Potencial.",
+      "startIndex": 104511,
+      "endIndex": 104620,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 104625,
+      "endIndex": 104629,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Conversão",
+      "startIndex": 104631,
+      "endIndex": 104640,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Potencial na criação",
+      "startIndex": 104642,
+      "endIndex": 104662,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "D1",
+      "startIndex": 104665,
+      "endIndex": 104667,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "0 PI · sem conversão",
+      "startIndex": 104669,
+      "endIndex": 104689,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ganha 1 Potencial",
+      "startIndex": 104691,
+      "endIndex": 104708,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão",
+      "startIndex": 104711,
+      "endIndex": 104717,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 1 PI",
+      "startIndex": 104719,
+      "endIndex": 104730,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Sem custo",
+      "startIndex": 104732,
+      "endIndex": 104741,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q1",
+      "startIndex": 104744,
+      "endIndex": 104746,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 2 PI",
+      "startIndex": 104748,
+      "endIndex": 104759,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 1 Potencial",
+      "startIndex": 104761,
+      "endIndex": 104778,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q2",
+      "startIndex": 104781,
+      "endIndex": 104783,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 3 PI",
+      "startIndex": 104785,
+      "endIndex": 104796,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 2 Potencial",
+      "startIndex": 104798,
+      "endIndex": 104815,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q3",
+      "startIndex": 104818,
+      "endIndex": 104820,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 4 PI",
+      "startIndex": 104822,
+      "endIndex": 104833,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 3 Potencial",
+      "startIndex": 104835,
+      "endIndex": 104852,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q4",
+      "startIndex": 104855,
+      "endIndex": 104857,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 5 PI",
+      "startIndex": 104859,
+      "endIndex": 104870,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 4 Potencial",
+      "startIndex": 104872,
+      "endIndex": 104889,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Q5",
+      "startIndex": 104892,
+      "endIndex": 104894,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1 PE → 6 PI",
+      "startIndex": 104896,
+      "endIndex": 104907,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custa 5 Potencial",
+      "startIndex": 104909,
+      "endIndex": 104926,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O limite de conversão vale para o personagem, mesmo com várias Fontes. Você pode converter sem ter o combustível normal disponível.",
+      "startIndex": 104929,
+      "endIndex": 105060,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Recupere apenas o que couber após descontar PI Reservado; o excesso é perdido. Não há conversão universal de PI para PE nem penalidade adicional automática.",
+      "startIndex": 105061,
+      "endIndex": 105217,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A conversão exige gastar PE de verdade. Uma dispensa de custo ou um recurso declarado ilimitado não gera PI por conversão.",
+      "startIndex": 105218,
+      "endIndex": 105340,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Consequências específicas do esforço pertencem aos Defeitos. Para descansos e exaustão, consulte a seção 7.10.",
+      "startIndex": 105341,
+      "endIndex": 105451,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.6 MANIFESTAÇÃO INSTINTIVA E TRIVIAL",
+      "startIndex": 105452,
+      "endIndex": 105489,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Toda Individualidade tem uma única Manifestação Instintiva: Grau 0 (G0), sem custo de aprendizado (0 PT). Ela reúne os usos diretos e naturais do poder, como uma descarga elementar, um endurecimento simples ou o movimento básico de um material controlado.",
+      "startIndex": 105490,
+      "endIndex": 105745,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Quando produzir um efeito de jogo, use o Arquétipo correspondente e pague as ações e os custos normais. Não gastar PT para aprender não significa usar sem gastar PI.",
+      "startIndex": 105746,
+      "endIndex": 105911,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma aplicação que exige treino específico, combinação, precisão incomum ou uso sofisticado do potencial é uma Técnica aprendida.",
+      "startIndex": 105912,
+      "endIndex": 106040,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Improvisar um uso instintivo não concede gratuitamente as Modificações que precisariam ser aprendidas.",
+      "startIndex": 106041,
+      "endIndex": 106143,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Manifestação Trivial é um uso sem efeito de jogo relevante. Normalmente custa 0 PI: uma pequena faísca, um brilho, uma demonstração visual ou uma quantidade desprezível de matéria.",
+      "startIndex": 106144,
+      "endIndex": 106324,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ela não concede dano, cura, RD, bônus em testes nem controle de combate gratuito.",
+      "startIndex": 106325,
+      "endIndex": 106406,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Características naturais do corpo não exigem a compra de uma Passiva apenas para existir. Um ataque comum com garras ou outro membro usa o dano e as ações já registrados para esse golpe. Se você ampliar esse efeito com uma manifestação ativa, pague PI.",
+      "startIndex": 106407,
+      "endIndex": 106659,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Instintiva indica quanto domínio o uso exige. Trivial indica se ele produz um efeito de jogo relevante.",
+      "startIndex": 106660,
+      "endIndex": 106763,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.7 TÉCNICAS, GRAU E AQUISIÇÃO",
+      "startIndex": 106764,
+      "endIndex": 106794,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Técnicas são aplicações aprendidas da Base. O Grau indica a dificuldade de aprendizado, o custo em PT e os Espaços-base disponíveis: G1 tem 1; G2, 2; G3, 3; G4, 4; G5, 5.",
+      "startIndex": 106795,
+      "endIndex": 106965,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O Grau não aumenta dano, alcance ou duração diretamente. Uma Técnica simples pode ser usada em Intensidade Extrema; uma Técnica sofisticada pode ter um efeito moderado.",
+      "startIndex": 106966,
+      "endIndex": 107134,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 107139,
+      "endIndex": 107143,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Referência",
+      "startIndex": 107145,
+      "endIndex": 107155,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PT",
+      "startIndex": 107157,
+      "endIndex": 107159,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Espaços-base",
+      "startIndex": 107161,
+      "endIndex": 107173,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "0",
+      "startIndex": 107176,
+      "endIndex": 107177,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Manifestação Instintiva única",
+      "startIndex": 107179,
+      "endIndex": 107208,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "0",
+      "startIndex": 107210,
+      "endIndex": 107211,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "—",
+      "startIndex": 107213,
+      "endIndex": 107214,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1",
+      "startIndex": 107217,
+      "endIndex": 107218,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Básica",
+      "startIndex": 107220,
+      "endIndex": 107226,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "10",
+      "startIndex": 107228,
+      "endIndex": 107230,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1",
+      "startIndex": 107232,
+      "endIndex": 107233,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2",
+      "startIndex": 107236,
+      "endIndex": 107237,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Desenvolvida",
+      "startIndex": 107239,
+      "endIndex": 107251,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "15",
+      "startIndex": 107253,
+      "endIndex": 107255,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2",
+      "startIndex": 107257,
+      "endIndex": 107258,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3",
+      "startIndex": 107261,
+      "endIndex": 107262,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Avançada",
+      "startIndex": 107264,
+      "endIndex": 107272,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "20",
+      "startIndex": 107274,
+      "endIndex": 107276,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3",
+      "startIndex": 107278,
+      "endIndex": 107279,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4",
+      "startIndex": 107282,
+      "endIndex": 107283,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Especializada",
+      "startIndex": 107285,
+      "endIndex": 107298,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "30",
+      "startIndex": 107300,
+      "endIndex": 107302,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4",
+      "startIndex": 107304,
+      "endIndex": 107305,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5",
+      "startIndex": 107308,
+      "endIndex": 107309,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Suprema",
+      "startIndex": 107311,
+      "endIndex": 107318,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "40",
+      "startIndex": 107320,
+      "endIndex": 107322,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5",
+      "startIndex": 107324,
+      "endIndex": 107325,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Descreva o efeito, escolha um Arquétipo e registre um atributo coerente. Depois, personalize a Técnica com Modificações e Limitações.",
+      "startIndex": 107328,
+      "endIndex": 107461,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se ela reforçar uma arma ou um golpe desarmado, registre qual ataque será usado: dano final = dano normal da arma ou golpe + metade dos dados de dano da Técnica. Siga a seção 4.8.",
+      "startIndex": 107462,
+      "endIndex": 107641,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O Mestre define o Grau e os requisitos de nível e Técnica pelos critérios do Livro do Mestre, seção 1.3. Quando cumprir os requisitos, pague os PT para aprender.",
+      "startIndex": 107642,
+      "endIndex": 107803,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "FICHA DA TÉCNICA",
+      "startIndex": 107804,
+      "endIndex": 107820,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Na ficha da Técnica, registre: Nome; Arquétipo; Grau e requisitos; Atributo; Ativação; Alcance/Área; Alvo; Efeito-base; Modificações; Limitações; Duração; Pagamento; Consequência Extrema; Descrição.",
+      "startIndex": 107821,
+      "endIndex": 108019,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Para Técnicas reativas ou automáticas, inclua Gatilho, Momento e Frequência. Deixe o ataque e a CD já calculados. As contas usadas pelo Mestre para conferir o equilíbrio não precisam ficar na ficha.",
+      "startIndex": 108020,
+      "endIndex": 108218,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Durante a sessão: declare a Técnica, a Intensidade, o alvo e a ação. Pague PI, faça a rolagem e aplique o efeito.",
+      "startIndex": 108219,
+      "endIndex": 108332,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Recalcule os valores fora da execução, quando atributos, Proficiência ou treinamento mudarem. Você não precisa criar seis versões da ficha nem refazer a construção da Técnica em combate.",
+      "startIndex": 108333,
+      "endIndex": 108519,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.8 ARQUÉTIPOS",
+      "startIndex": 108520,
+      "endIndex": 108534,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Arquétipos são modelos de ação, resolução e efeito. As propriedades descritas em cada modelo já estão incluídas nele.",
+      "startIndex": 108535,
+      "endIndex": 108652,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Os Espaços-base pertencem à Técnica e dependem do seu Grau (seção 4.7). Para misturar efeitos, escolha uma função principal e pague os benefícios adicionais; você não recebe dois modelos completos pelo preço de um.",
+      "startIndex": 108653,
+      "endIndex": 108867,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "DADOS E MAESTRIA",
+      "startIndex": 108868,
+      "endIndex": 108884,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Atributo",
+      "startIndex": 108889,
+      "endIndex": 108897,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dado de Potência (DP)",
+      "startIndex": 108899,
+      "endIndex": 108920,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1–2",
+      "startIndex": 108923,
+      "endIndex": 108926,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "d4",
+      "startIndex": 108928,
+      "endIndex": 108930,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3–4",
+      "startIndex": 108933,
+      "endIndex": 108936,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "d6",
+      "startIndex": 108938,
+      "endIndex": 108940,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5–6",
+      "startIndex": 108943,
+      "endIndex": 108946,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "d8",
+      "startIndex": 108948,
+      "endIndex": 108950,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "7–8",
+      "startIndex": 108953,
+      "endIndex": 108956,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "d10",
+      "startIndex": 108958,
+      "endIndex": 108961,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "9–10",
+      "startIndex": 108964,
+      "endIndex": 108968,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "d12",
+      "startIndex": 108970,
+      "endIndex": 108973,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Proficiência",
+      "startIndex": 108980,
+      "endIndex": 108992,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dados de Maestria",
+      "startIndex": 108994,
+      "endIndex": 109011,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+2 ou +3",
+      "startIndex": 109014,
+      "endIndex": 109022,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "0",
+      "startIndex": 109024,
+      "endIndex": 109025,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+4 ou +5",
+      "startIndex": 109028,
+      "endIndex": 109036,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+1",
+      "startIndex": 109038,
+      "endIndex": 109040,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+6",
+      "startIndex": 109043,
+      "endIndex": 109045,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+2",
+      "startIndex": 109047,
+      "endIndex": 109049,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "DP significa Dado de Potência. Seu tamanho depende do atributo escolhido, conforme a tabela. Some os dados de Maestria aos dados-base antes de aplicar Intensidade ou dividir golpes.",
+      "startIndex": 109052,
+      "endIndex": 109233,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A RD recebe +1 por Dado de Maestria. Outros valores fixos só recebem Maestria quando isso estiver indicado. Na criação comum, você não troca Maestria por outras propriedades.",
+      "startIndex": 109234,
+      "endIndex": 109408,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ataque = 1d20 + atributo + Proficiência, quando a perícia usada permitir, + bônus.",
+      "startIndex": 109409,
+      "endIndex": 109491,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "CD = 10 + Proficiência + atributo.",
+      "startIndex": 109492,
+      "endIndex": 109526,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Escolha um atributo coerente com cada aplicação: Força para projeção física; Velocidade para mobilidade; Inteligência para análise; Carisma para influência; Constituição para proteção corporal; Técnica para controle fino; Poder para emissão.",
+      "startIndex": 109527,
+      "endIndex": 109768,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Defina esse atributo na criação, com aprovação do Mestre. Ele não pode ser trocado a cada uso pelo maior valor da ficha. Aplicações diferentes podem usar atributos diferentes quando suas funções justificarem. Tarefas de perícia continuam usando a perícia normal.",
+      "startIndex": 109769,
+      "endIndex": 110031,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "OFENSIVA E CONTROLE",
+      "startIndex": 110032,
+      "endIndex": 110051,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Arquétipo",
+      "startIndex": 110056,
+      "endIndex": 110065,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Referência Básica",
+      "startIndex": 110067,
+      "endIndex": 110084,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Disparo",
+      "startIndex": 110087,
+      "endIndex": 110094,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; um alvo; ataque; 3DP + Maestria de dano; instantâneo; alcance à distância.",
+      "startIndex": 110096,
+      "endIndex": 110178,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Golpe Potencializado",
+      "startIndex": 110181,
+      "endIndex": 110201,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; um alvo; ataque corporal; referência de 3DP + Maestria. Ao reforçar arma ou golpe desarmado, some seu dano normal à metade dos dados da Técnica, conforme abaixo; alcance do golpe.",
+      "startIndex": 110203,
+      "endIndex": 110390,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Área",
+      "startIndex": 110393,
+      "endIndex": 110397,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; criaturas na área; resistência; 75% dos dados do ataque direto equivalente (referência 3DP + Maestria), após Intensidade, arredondados para baixo, mínimo 1 dado. Sucesso reduz o dano à metade; raio, linha ou cone registrados.",
+      "startIndex": 110399,
+      "endIndex": 110632,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Controle",
+      "startIndex": 110635,
+      "endIndex": 110643,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; um alvo; resistência; empurra ou puxa até 2 × atributo metros; instantâneo, sem dano. Registre a direção possível e a resistência. O percurso segue Movimento Forçado, na seção 7.4.",
+      "startIndex": 110645,
+      "endIndex": 110833,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Técnicas com arma ou golpe: registre o ataque específico que participa da Técnica.",
+      "startIndex": 110836,
+      "endIndex": 110918,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Calcule os dados técnicos com Maestria, Modificações e Intensidade. Divida a quantidade de dados por 2 e arredonde para baixo, com mínimo de 1 dado quando houver dano.",
+      "startIndex": 110919,
+      "endIndex": 111086,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Some o dano normal da arma ou golpe e seus modificadores uma única vez. Essa parcela não é multiplicada pela Intensidade. Some bônus externos depois, sem repetir benefícios.",
+      "startIndex": 111087,
+      "endIndex": 111260,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A arma ou o golpe precisa participar do ataque. Apenas empunhar uma arma não acrescenta seu dano a uma emissão independente.",
+      "startIndex": 111261,
+      "endIndex": 111385,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: uma espada de 1d8 + Força com Técnica de 3d8 Básicos causa 1d8 + Força + 1d8. Potencializada, a parcela técnica passa a 4d8 ÷ 2 = 2d8; Extrema, a 6d8 ÷ 2 = 3d8. Registre as três expressões na ficha. Críticos seguem a seção 7.6; tipos de dano e reduções continuam valendo para cada parcela.",
+      "startIndex": 111386,
+      "endIndex": 111684,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Um ataque que erra não causa dano.",
+      "startIndex": 111685,
+      "endIndex": 111719,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Técnicas ofensivas resolvidas por resistência, contra um alvo ou uma área, usam 75% dos dados de um ataque direto equivalente. A referência é 3DP + Maestria e Modificações, após a Intensidade. Arredonde para baixo, com mínimo de 1 dado, e registre o total na ficha.",
+      "startIndex": 111720,
+      "endIndex": 111985,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se o alvo passar na resistência, recebe metade do dano rolado. Esses efeitos não geram críticos de ataque.",
+      "startIndex": 111986,
+      "endIndex": 112092,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se a Técnica também somar o dano normal de uma arma ou golpe, use a regra de 50% dos dados técnicos; não aplique também os 75%. Emissões puras com teste de ataque usam os dados integrais.",
+      "startIndex": 112093,
+      "endIndex": 112280,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Em efeitos de Controle, um sucesso na resistência evita o controle. Colisão e queda seguem suas próprias regras, sem dano adicional automático.",
+      "startIndex": 112281,
+      "endIndex": 112424,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PROTEÇÃO, SUPORTE E RECUPERAÇÃO",
+      "startIndex": 112425,
+      "endIndex": 112456,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Arquétipo",
+      "startIndex": 112461,
+      "endIndex": 112470,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Referência Básica",
+      "startIndex": 112472,
+      "endIndex": 112489,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Barreira",
+      "startIndex": 112492,
+      "endIndex": 112500,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; posição ao alcance; 4DP + Maestria em PV rolados ao criar; RD 0. Persiste até destruição ou fim da Cena, salvo duração diferente registrada.",
+      "startIndex": 112502,
+      "endIndex": 112650,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reforço",
+      "startIndex": 112653,
+      "endIndex": 112660,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Bônus; pessoal ou toque; RD contra um ataque recebido até o início do seu próximo turno. Base = atributo da Técnica / 2 arredondado para cima + Maestria. A ativação por Bônus já está incluída no Arquétipo. Defesa contínua usa Passiva de Reserva. Acúmulo: seção 7.12.",
+      "startIndex": 112662,
+      "endIndex": 112928,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Suporte",
+      "startIndex": 112931,
+      "endIndex": 112938,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Bônus; um aliado ao alcance; +3 em uma rolagem definida pela Técnica, realizada até o início do seu próximo turno. Beneficiar mais rolagens exige Modificação apropriada. A ativação por Bônus já está incluída no Arquétipo.",
+      "startIndex": 112940,
+      "endIndex": 113161,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Mobilidade",
+      "startIndex": 113164,
+      "endIndex": 113174,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; pessoal; percurso de 3 × atributo metros em uma modalidade da Base. Instantâneo; respeita terreno e seção 2.3.",
+      "startIndex": 113176,
+      "endIndex": 113294,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Cura",
+      "startIndex": 113297,
+      "endIndex": 113301,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; toque; recupera 2DP + Maestria PV; instantânea, sem teste em um alvo voluntário. Não recupera PE ou PI.",
+      "startIndex": 113303,
+      "endIndex": 113414,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Barreira recebe o dano antes do protegido quando sua posição e forma permitem interceptar o ataque. O excesso passa ao protegido. Não aplique a mesma RD duas vezes.",
+      "startIndex": 113417,
+      "endIndex": 113585,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Destruir a Barreira encerra a proteção. Recriá-la ou restaurar seus PV exige um novo efeito e um novo pagamento.",
+      "startIndex": 113586,
+      "endIndex": 113698,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reforço e outras fontes de RD seguem a seção 7.12. A mesma proteção não soma consigo mesma.",
+      "startIndex": 113699,
+      "endIndex": 113790,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Regeneração recupera metade dos dados de uma Cura equivalente, arredondando para baixo, com mínimo de 1DP. Registre o intervalo e gaste PI a cada recuperação; apenas reservar PI não paga curas repetidas.",
+      "startIndex": 113791,
+      "endIndex": 113994,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Para remover uma condição compatível com a Base, use a Modificação da severidade correspondente. Cura não remove qualquer condição automaticamente.",
+      "startIndex": 113995,
+      "endIndex": 114142,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "CRIAÇÕES E RESPOSTAS",
+      "startIndex": 114143,
+      "endIndex": 114163,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Arquétipo",
+      "startIndex": 114168,
+      "endIndex": 114177,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Referência Básica",
+      "startIndex": 114179,
+      "endIndex": 114196,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Criação",
+      "startIndex": 114199,
+      "endIndex": 114206,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; posição ao alcance; objeto compatível com a Base. Estrutura destrutível usa 4DP + Maestria PV, RD 0. Dano, controle e utilidades adicionais seguem o modelo do resultado.",
+      "startIndex": 114208,
+      "endIndex": 114385,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Invocação/Extensão",
+      "startIndex": 114388,
+      "endIndex": 114406,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão; posição ao alcance; manifestação usa as ações do usuário e tem 4DP + Maestria PV se destrutível. Um ataque simples comandado usa 3DP + Maestria e paga Consumo normal.",
+      "startIndex": 114408,
+      "endIndex": 114582,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reação",
+      "startIndex": 114585,
+      "endIndex": 114591,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Reação; um gatilho hostil percebido; 1/rodada. Ataque de resposta usa 2DP + Maestria e seu alcance normal. Proteção usa metade do equivalente ativo, mínimo 1, salvo Modificação financiada para o efeito completo.",
+      "startIndex": 114593,
+      "endIndex": 114808,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Passiva",
+      "startIndex": 114811,
+      "endIndex": 114818,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Livre, Reserva ou por gatilho. Efeitos relevantes de Reserva usam metade do equivalente ativo, mínimo 1 quando aplicável. Anatomia inerente conserva seu funcionamento registrado.",
+      "startIndex": 114820,
+      "endIndex": 114998,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A criação não copia as reservas de energia, Técnicas completas ou toda a ficha do usuário. Registre apenas as funções existentes da Base e aplicações aprendidas. Invocações seguem a seção 4.13. O Arquétipo Reação já inclui a resposta 1/rodada; não cobre outra Modificação de Reação por essa mesma propriedade.",
+      "startIndex": 115001,
+      "endIndex": 115310,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "ALCANCE E ÁREA",
+      "startIndex": 115311,
+      "endIndex": 115325,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Forma",
+      "startIndex": 115330,
+      "endIndex": 115335,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Metros",
+      "startIndex": 115337,
+      "endIndex": 115343,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "À distância",
+      "startIndex": 115346,
+      "endIndex": 115357,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "9 + 1,5 × atributo",
+      "startIndex": 115359,
+      "endIndex": 115377,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Corporal ampliado",
+      "startIndex": 115380,
+      "endIndex": 115397,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1,5 + 0,5 × atributo",
+      "startIndex": 115399,
+      "endIndex": 115419,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Raio",
+      "startIndex": 115422,
+      "endIndex": 115426,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3 + 0,5 × atributo",
+      "startIndex": 115428,
+      "endIndex": 115446,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Linha ou cone",
+      "startIndex": 115449,
+      "endIndex": 115462,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "6 + 0,5 × atributo",
+      "startIndex": 115464,
+      "endIndex": 115482,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Pessoal e toque mantêm seus significados. Golpes comuns usam seu alcance corporal normal; ampliar o membro exige a Base correspondente. Calcule distâncias uma vez, conforme a seção 2.2. Registre alcance até o centro e dimensão da área separadamente. Áreas afetam ocupantes, sem cobrar um alvo adicional por ocupante.",
+      "startIndex": 115485,
+      "endIndex": 115801,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.9 MODIFICAÇÕES",
+      "startIndex": 115802,
+      "endIndex": 115818,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Modificações personalizam o Arquétipo. Uma Menor ocupa 1 Espaço; uma Maior, 2; uma Excepcional, 3. A Técnica tem Espaços-base iguais ao seu Grau, de 1 a 5.",
+      "startIndex": 115819,
+      "endIndex": 115974,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Limitações reais e Aprimoramentos específicos podem acrescentar Espaços. Qualidades compatíveis podem reduzir o custo de uma Modificação.",
+      "startIndex": 115975,
+      "endIndex": 116112,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Espaços são usados para montar a Técnica, não são gastos durante a sessão. Espaços que sobrarem não viram dados, PI nem PT.",
+      "startIndex": 116113,
+      "endIndex": 116236,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Menor · 1 Espaço",
+      "startIndex": 116241,
+      "endIndex": 116257,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Efeito registrado",
+      "startIndex": 116259,
+      "endIndex": 116276,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Alcance ampliado",
+      "startIndex": 116279,
+      "endIndex": 116295,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dobra o alcance original calculado, sem ampliar a área. Respeita percepção e obstáculos.",
+      "startIndex": 116297,
+      "endIndex": 116385,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Precisão",
+      "startIndex": 116388,
+      "endIndex": 116396,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+2 nos testes de ataque ou +1 na CD da Técnica, escolhidos na criação; vale para sua execução inteira.",
+      "startIndex": 116398,
+      "endIndex": 116500,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Empurrão pequeno",
+      "startIndex": 116503,
+      "endIndex": 116519,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Empurra ou puxa um alvo até 0,75 × atributo metros, mínimo 1,5 m, além do efeito principal; exige resistência quando hostil.",
+      "startIndex": 116521,
+      "endIndex": 116645,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Duração curta",
+      "startIndex": 116648,
+      "endIndex": 116661,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Um benefício de uma rolagem fica disponível por 1 minuto e pode beneficiar duas rolagens distintas; não soma consigo mesmo.",
+      "startIndex": 116663,
+      "endIndex": 116786,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Alvo adicional limitado",
+      "startIndex": 116789,
+      "endIndex": 116812,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Afeta um segundo alvo diferente com metade da potência, mínimo 1 dado ou +1 de benefício; o alvo principal conserva a potência integral. Paga uma ativação.",
+      "startIndex": 116814,
+      "endIndex": 116969,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Movimento breve",
+      "startIndex": 116972,
+      "endIndex": 116987,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Acrescenta percurso de 0,75 × atributo metros, mínimo 1,5 m, antes ou depois do efeito. Integra a ativação; não concede ação nem crédito para tarefas.",
+      "startIndex": 116989,
+      "endIndex": 117139,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição Fraca",
+      "startIndex": 117142,
+      "endIndex": 117156,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Aplica uma condição de pequeno impacto até o fim do segundo turno do alvo; resistência ao aplicar. Registre condição e duração.",
+      "startIndex": 117158,
+      "endIndex": 117285,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reação Repetível",
+      "startIndex": 117288,
+      "endIndex": 117304,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Pode responder a novos gatilhos na rodada, pagando cada uso e Reação. A partir do segundo uso, reduza seu custo em 1 PI, respeitando os pisos de Eficiência.",
+      "startIndex": 117306,
+      "endIndex": 117462,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Rajada",
+      "startIndex": 117465,
+      "endIndex": 117471,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Acrescenta +1DP técnico antes da Intensidade e divide o total entre até 3 golpes, mínimo 1 dado por golpe. Mesmo alvo ou alvos diferentes; bônus externos não se repetem.",
+      "startIndex": 117473,
+      "endIndex": 117642,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Maior · 2 Espaços",
+      "startIndex": 117649,
+      "endIndex": 117666,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Efeito registrado",
+      "startIndex": 117668,
+      "endIndex": 117685,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Potência aumentada",
+      "startIndex": 117688,
+      "endIndex": 117706,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "+2DP no efeito-base rolado, antes da Intensidade e das reduções de dados por arma ou resistência. Não aumenta valores fixos.",
+      "startIndex": 117708,
+      "endIndex": 117832,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Área",
+      "startIndex": 117835,
+      "endIndex": 117839,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Converte efeito individual em área básica. Registre duas formas compatíveis (raio, linha ou cone) e escolha uma por uso; pode excluir criaturas em quantidade igual à Proficiência. Dano e resistência seguem 4.8.",
+      "startIndex": 117841,
+      "endIndex": 118051,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição relevante",
+      "startIndex": 118054,
+      "endIndex": 118072,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Aplica uma condição Média ou Forte sem incapacitar nem conceder crítico automático, ou duas Fracas compatíveis. Dura até o fim do segundo turno do alvo; resistência inicial única contra o conjunto.",
+      "startIndex": 118074,
+      "endIndex": 118271,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reação",
+      "startIndex": 118274,
+      "endIndex": 118280,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Permite executar em Reação ou na ação original. Registre gatilho e momento antes ou depois dele; usa a potência normal do Arquétipo escolhido. 1/rodada, salvo Repetível; paga PI e Reação.",
+      "startIndex": 118282,
+      "endIndex": 118469,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ação Bônus",
+      "startIndex": 118472,
+      "endIndex": 118482,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Permite ativar por Bônus ou pela ação original. Inclui sacar a arma ou foco necessário que esteja acessível, sem gastar metros; não concede outra ação bônus.",
+      "startIndex": 118484,
+      "endIndex": 118641,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Proteção de aliado",
+      "startIndex": 118644,
+      "endIndex": 118662,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Aplica proteção pessoal a um aliado ao alcance e permite interceptar com percurso de até 1,5 × atributo metros, respeitando deslocamento normal, caminho e limite de uma interceptação por rodada.",
+      "startIndex": 118664,
+      "endIndex": 118858,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Duração significativa",
+      "startIndex": 118861,
+      "endIndex": 118882,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Suporte beneficia todas as rolagens de um tipo por 3 rodadas. Proteção limitada a um ataque pode valer contra ataques durante esse prazo. Manter depois exige novo pagamento registrado; não repete dano, cura ou reparo.",
+      "startIndex": 118884,
+      "endIndex": 119101,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perfuração",
+      "startIndex": 119104,
+      "endIndex": 119114,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ignora RD igual a 3 + Bônus de Proficiência por alvo afetado e por uso, mesmo em rajada. Não ignora resistência, Barreira ou imunidade.",
+      "startIndex": 119116,
+      "endIndex": 119251,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Mobilidade adicional",
+      "startIndex": 119254,
+      "endIndex": 119274,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Acrescenta 3 × atributo metros ao percurso principal de Mobilidade ou Controle, antes da Intensidade; exige modalidade e caminho compatíveis.",
+      "startIndex": 119276,
+      "endIndex": 119417,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Excepcional · 3 Espaços",
+      "startIndex": 119424,
+      "endIndex": 119447,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Efeito registrado",
+      "startIndex": 119449,
+      "endIndex": 119466,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição Excepcional",
+      "startIndex": 119469,
+      "endIndex": 119489,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Pode incapacitar, retirar ações principais ou permitir críticos automáticos. Exige Extrema e resistência inicial; dura até o fim do segundo turno do alvo, com nova resistência ao fim do primeiro para encerrar.",
+      "startIndex": 119491,
+      "endIndex": 119700,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Automática",
+      "startIndex": 119703,
+      "endIndex": 119713,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dispensa ação; registre até dois gatilhos alternativos, novos e independentes. Pode escolher ativar quando ocorrer um deles, 1/rodada; paga PI normalmente, sem exigir Reação.",
+      "startIndex": 119715,
+      "endIndex": 119889,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grande área",
+      "startIndex": 119892,
+      "endIndex": 119903,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Triplica a dimensão original da área (raio ou comprimento), sem ampliar o alcance até seu centro. Seletividade depende das propriedades da Técnica.",
+      "startIndex": 119905,
+      "endIndex": 120052,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Controle amplo",
+      "startIndex": 120055,
+      "endIndex": 120069,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Permite agarrão remoto ou manipulação forte sobre até dois alvos ao alcance, sem dividir a distância de controle. Cada alvo resiste e pode escapar; manutenção não causa dano ou novo deslocamento gratuito.",
+      "startIndex": 120071,
+      "endIndex": 120275,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ação Independente",
+      "startIndex": 120278,
+      "endIndex": 120295,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A manifestação recebe uma ação registrada por rodada com potência integral do modelo equivalente. Compartilhada entre ajudantes; cada resultado paga PI. Não concede turno completo nem novas reservas.",
+      "startIndex": 120297,
+      "endIndex": 120496,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Versatilidade elevada",
+      "startIndex": 120499,
+      "endIndex": 120520,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Registra três formas de resultado relacionadas e permite escolher uma por ativação. Cada forma tem parâmetros próprios e cabe na mesma Base; não executa três efeitos pelo preço de um.",
+      "startIndex": 120522,
+      "endIndex": 120705,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Os exemplos são referências abertas. Na criação, você não pode comprar repetidamente o mesmo aumento numérico nem dividir um benefício em nomes diferentes para repeti-lo.",
+      "startIndex": 120708,
+      "endIndex": 120878,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Avalie o efeito sensorial, a seletividade ou a forma personalizada pelo resultado completo. Não cobre novamente uma propriedade já incluída no Arquétipo. Melhorias permanentes posteriores usam Aprimoramentos.",
+      "startIndex": 120879,
+      "endIndex": 121087,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Bônus equivalentes de Técnicas mantidas não somam consigo mesmos. Aumentar a duração não repete resultados instantâneos.",
+      "startIndex": 121088,
+      "endIndex": 121208,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condições Fracas e relevantes duram até o fim do segundo turno do alvo. Use um prazo menor se a própria condição terminar por outro evento.",
+      "startIndex": 121209,
+      "endIndex": 121348,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condições Excepcionais exigem Intensidade Extrema. O alvo pode repetir a resistência ao fim do primeiro turno para encerrá-las antes do fim do segundo.",
+      "startIndex": 121349,
+      "endIndex": 121500,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Para prolongar uma condição, use Modificação ou Aprimoramento e permita nova resistência ao fim de cada turno. Reaplicar a mesma condição não a acumula nem retira essas tentativas.",
+      "startIndex": 121501,
+      "endIndex": 121681,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dano + condição: em Ataque, acertar causa dano e permite ao alvo resistir à condição. Em resistência, falha causa dano e condição; sucesso causa metade e evita a condição. A condição exige Base compatível e resistência apropriada, nunca somente uma descrição estética.",
+      "startIndex": 121682,
+      "endIndex": 121950,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "As Qualidades são definidas na criação da Base e podem reduzir o custo de Modificações compatíveis. Consulte a tabela e os critérios em Qualidades e Técnicas, seção 4.4. Registre o custo final na ficha da Técnica.",
+      "startIndex": 121951,
+      "endIndex": 122164,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.10 LIMITAÇÕES DE TÉCNICA",
+      "startIndex": 122165,
+      "endIndex": 122191,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Limitação de Técnica é uma dificuldade adicional às que já existem na Base. Se trouxer um prejuízo real, ela concede Espaços: Leve, +1; Relevante, +2; Severa, +3.",
+      "startIndex": 122192,
+      "endIndex": 122358,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Registre a dificuldade e seu impacto. Requisitos equivalentes ou que fazem parte da mesma cadeia de causas são avaliados juntos.",
+      "startIndex": 122359,
+      "endIndex": 122487,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Limitação",
+      "startIndex": 122492,
+      "endIndex": 122501,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Leve · +1",
+      "startIndex": 122503,
+      "endIndex": 122512,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Relevante · +2",
+      "startIndex": 122514,
+      "endIndex": 122528,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Severa · +3",
+      "startIndex": 122530,
+      "endIndex": 122541,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Recarga",
+      "startIndex": 122544,
+      "endIndex": 122551,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não usa no turno seguinte.",
+      "startIndex": 122553,
+      "endIndex": 122579,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não usa nos 2–3 turnos seguintes.",
+      "startIndex": 122581,
+      "endIndex": 122614,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma vez por Cena.",
+      "startIndex": 122616,
+      "endIndex": 122633,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Preparação",
+      "startIndex": 122636,
+      "endIndex": 122646,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Bônus anterior ao uso.",
+      "startIndex": 122648,
+      "endIndex": 122670,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Padrão anterior ao uso.",
+      "startIndex": 122672,
+      "endIndex": 122695,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma rodada inteira, exposta e interrompível.",
+      "startIndex": 122697,
+      "endIndex": 122741,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Imobilidade",
+      "startIndex": 122744,
+      "endIndex": 122755,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não move após a ativação nesse turno.",
+      "startIndex": 122757,
+      "endIndex": 122794,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não se desloca enquanto mantém o efeito.",
+      "startIndex": 122796,
+      "endIndex": 122836,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Fica preso a uma posição exposta durante preparação e manutenção.",
+      "startIndex": 122838,
+      "endIndex": 122903,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Membro ocupado",
+      "startIndex": 122906,
+      "endIndex": 122920,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma mão que poderia ser usada fica ocupada.",
+      "startIndex": 122922,
+      "endIndex": 122965,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ocupa ambas as mãos e impede tarefas importantes.",
+      "startIndex": 122967,
+      "endIndex": 123016,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Postura impede ataques e manobras corporais durante manutenção.",
+      "startIndex": 123018,
+      "endIndex": 123081,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Concentração",
+      "startIndex": 123084,
+      "endIndex": 123096,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dano exige Fortitude para manter.",
+      "startIndex": 123098,
+      "endIndex": 123131,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Manutenção também ocupa a Bônus a cada turno.",
+      "startIndex": 123133,
+      "endIndex": 123178,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Manutenção ocupa a Padrão a cada turno e pode ser interrompida.",
+      "startIndex": 123180,
+      "endIndex": 123243,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Autodano",
+      "startIndex": 123246,
+      "endIndex": 123254,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perde 5% dos PV máximos por uso.",
+      "startIndex": 123256,
+      "endIndex": 123288,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perde 10%.",
+      "startIndex": 123290,
+      "endIndex": 123300,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perde 20%.",
+      "startIndex": 123302,
+      "endIndex": 123312,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PE adicional",
+      "startIndex": 123315,
+      "endIndex": 123327,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga 1 PE disponível por uso.",
+      "startIndex": 123329,
+      "endIndex": 123358,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga 2 PE.",
+      "startIndex": 123360,
+      "endIndex": 123370,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga 4 PE.",
+      "startIndex": 123372,
+      "endIndex": 123382,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI adicional",
+      "startIndex": 123385,
+      "endIndex": 123397,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga +1 PI em cada uso.",
+      "startIndex": 123399,
+      "endIndex": 123422,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga +2 PI.",
+      "startIndex": 123424,
+      "endIndex": 123435,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Paga +4 PI.",
+      "startIndex": 123437,
+      "endIndex": 123448,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ambiente",
+      "startIndex": 123451,
+      "endIndex": 123459,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição obtida com esforço real.",
+      "startIndex": 123461,
+      "endIndex": 123494,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exige ambiente restrito na campanha.",
+      "startIndex": 123496,
+      "endIndex": 123532,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exige condição rara, porém pertinente e esperável.",
+      "startIndex": 123534,
+      "endIndex": 123584,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condição pessoal",
+      "startIndex": 123587,
+      "endIndex": 123603,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Estado inconveniente verificável.",
+      "startIndex": 123605,
+      "endIndex": 123638,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Estado que compromete opções importantes.",
+      "startIndex": 123640,
+      "endIndex": 123681,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Estado crítico ou perda de uma opção central.",
+      "startIndex": 123683,
+      "endIndex": 123728,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Restrição de alvo",
+      "startIndex": 123731,
+      "endIndex": 123748,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grupo limitado presente na campanha.",
+      "startIndex": 123750,
+      "endIndex": 123786,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Alvo precisa estar em estado específico difícil de provocar.",
+      "startIndex": 123788,
+      "endIndex": 123848,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Alvo raro e relevante para a campanha.",
+      "startIndex": 123850,
+      "endIndex": 123888,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exposição defensiva",
+      "startIndex": 123891,
+      "endIndex": 123910,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "−2 em uma defesa até próximo turno.",
+      "startIndex": 123912,
+      "endIndex": 123947,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "−2 em todas as defesas até próximo turno.",
+      "startIndex": 123949,
+      "endIndex": 123990,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não pode usar Reações defensivas até próximo turno.",
+      "startIndex": 123992,
+      "endIndex": 124043,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perda de capacidade",
+      "startIndex": 124046,
+      "endIndex": 124065,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Perde opção secundária por uma rodada.",
+      "startIndex": 124067,
+      "endIndex": 124105,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Técnica importante fica indisponível por 3 rodadas.",
+      "startIndex": 124107,
+      "endIndex": 124162,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Capacidade central de uso fica indisponível até fim da Cena.",
+      "startIndex": 124164,
+      "endIndex": 124224,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "As referências de ambiente, estado pessoal e alvo exigem uma descrição concreta antes da aprovação. O Mestre pode reclassificar se o requisito não prejudicar o uso. Recarga não ajuda uma Técnica que normalmente só teria utilidade uma vez; ocupar uma mão que nunca seria usada não concede benefício automático.",
+      "startIndex": 124227,
+      "endIndex": 124536,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Autodano: calcule o valor na ficha, com mínimo de 1 PV. Ele é inevitável e não pode ser reduzido por RD, resistência ou Barreira.",
+      "startIndex": 124537,
+      "endIndex": 124666,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custos adicionais de PE e PI precisam ser pagos de verdade. Se uma redução ou dispensa tornar esse custo irrelevante, revise a Limitação.",
+      "startIndex": 124667,
+      "endIndex": 124804,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A consequência obrigatória da Intensidade Extrema não concede Espaços.",
+      "startIndex": 124805,
+      "endIndex": 124875,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Concentração: ao sofrer dano, faça Fortitude contra CD 10 + (dano recebido ÷ 5), arredondando para baixo. Se falhar, o efeito concentrado termina.",
+      "startIndex": 124876,
+      "endIndex": 125022,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Preparação e ativação são etapas diferentes. Não use a mesma Ação Completa ou o mesmo gasto para receber Espaços por duas Limitações.",
+      "startIndex": 125023,
+      "endIndex": 125156,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Mais Limitações reais podem financiar mais propriedades distintas, sem transformar uma Técnica em potência ilimitada. Alterações numéricas repetidas exigem Aprimoramento. A auditoria compara dano, área, duração e ações ao resultado equivalente, considerando as Limitações em conjunto. Rejeite requisitos falsos em vez de exigir mais cálculos do jogador.",
+      "startIndex": 125157,
+      "endIndex": 125510,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.11 INTENSIDADE",
+      "startIndex": 125511,
+      "endIndex": 125527,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Modo",
+      "startIndex": 125532,
+      "endIndex": 125536,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Custo",
+      "startIndex": 125538,
+      "endIndex": 125543,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Benefício principal",
+      "startIndex": 125545,
+      "endIndex": 125564,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Básica",
+      "startIndex": 125567,
+      "endIndex": 125573,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2 PI",
+      "startIndex": 125575,
+      "endIndex": 125579,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Valor normal",
+      "startIndex": 125581,
+      "endIndex": 125593,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Potencializada",
+      "startIndex": 125596,
+      "endIndex": 125610,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4 PI",
+      "startIndex": 125612,
+      "endIndex": 125616,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Valor + metade",
+      "startIndex": 125618,
+      "endIndex": 125632,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Extrema",
+      "startIndex": 125635,
+      "endIndex": 125642,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "8 PI + consequência",
+      "startIndex": 125644,
+      "endIndex": 125663,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Dobro",
+      "startIndex": 125665,
+      "endIndex": 125670,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A Intensidade aumenta o benefício numérico principal da Técnica: dados de dano, cura ou Barreira; RD; bônus de Suporte; ou distância de Mobilidade e Controle.",
+      "startIndex": 125673,
+      "endIndex": 125831,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Multiplique a quantidade de dados antes de rolar e arredonde frações para baixo. Alcance, área, CD, acerto, ações e severidade das condições não aumentam automaticamente.",
+      "startIndex": 125832,
+      "endIndex": 126002,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Para calcular o efeito, siga esta ordem:",
+      "startIndex": 126003,
+      "endIndex": 126043,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Some os dados do Arquétipo, da Maestria e das Modificações. Depois, aplique a Intensidade.",
+      "startIndex": 126044,
+      "endIndex": 126134,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se o dano for resolvido por resistência, use 75% dos dados (seção 4.8). Se houver dano normal de arma ou golpe, use metade dos dados técnicos e some o dano desse ataque uma vez. Não aplique as duas reduções juntas.",
+      "startIndex": 126135,
+      "endIndex": 126349,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Arredonde para baixo, com mínimo de 1 dado. Some bônus externos por último, uma vez por uso. Rajadas dividem o total sem repetir o dano da arma nem os bônus.",
+      "startIndex": 126350,
+      "endIndex": 126507,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: Disparo com 3d6 Básico usa 4d6 Potencializado ou 6d6 Extremo. Com Maestria +1DP, a referência vira 4d6, e os modos dão 4d6, 6d6 e 8d6. Um +1d4 externo é somado uma vez ao resultado do uso, não multiplicado pela Intensidade.",
+      "startIndex": 126508,
+      "endIndex": 126740,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Se a função principal não admite escala numérica, registre o que os modos permitem, usando o modelo equivalente. Uma condição não muda de severidade por escolher Intensidade maior. Um efeito Excepcional pode exigir Extrema sem criar outra ficha. Opções que não mudam o efeito podem ser executadas em Básica quando não houver requisito contrário.",
+      "startIndex": 126741,
+      "endIndex": 127086,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Extrema leva a aplicação ao limite da própria Base. Antes de usar, registre uma consequência concreta: perder mais 3 PE, deixar a Técnica indisponível até o fim do próximo turno ou sofrer outro prejuízo equivalente.",
+      "startIndex": 127087,
+      "endIndex": 127302,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "A consequência continua valendo mesmo com redução ou dispensa do custo de PI. Ela não permite ultrapassar Limites Fundamentais nem concede Espaços.",
+      "startIndex": 127303,
+      "endIndex": 127450,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.12 REAÇÕES, DURAÇÃO E PAGAMENTO",
+      "startIndex": 127451,
+      "endIndex": 127484,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "REAÇÕES",
+      "startIndex": 127485,
+      "endIndex": 127492,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Registre Reações gastas, gatilho hostil percebido, momento e frequência. Exemplos de momento: antes do ataque; após o acerto e antes do dano; após sofrer dano; após uma ação hostil. Interromper não desfaz eventos já resolvidos.",
+      "startIndex": 127493,
+      "endIndex": 127720,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O personagem possui metade do Bônus de Proficiência em Reações por rodada, arredondada para baixo, mais benefícios expressos. Defesas, ações preparadas e Técnicas compartilham esse total. Frequência 1/rodada limita aquela Técnica; não elimina outras Reações.",
+      "startIndex": 127721,
+      "endIndex": 127979,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Repetível permite novo uso com novo gatilho, PI e Reações suficientes. A partir do segundo uso da mesma Técnica na rodada, aplica seu desconto de 1 PI, respeitando os pisos de Eficiência. Gatilhos produzidos pela própria ativação ou por cadeia equivalente não geram repetição. Automática dispensa ação, mas não custo, frequência ou evento independente.",
+      "startIndex": 127980,
+      "endIndex": 128332,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Técnica pode exigir 2 ou 3 Reações quando o personagem puder pagá-las. Essa dedicação é avaliada como Limitação real da ativação, não como criação de Reações novas. Contra-ataques previstos na seção 7.2 continuam integrando a mesma defesa.",
+      "startIndex": 128333,
+      "endIndex": 128576,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "MÚLTIPLOS GOLPES",
+      "startIndex": 128577,
+      "endIndex": 128593,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Rajada é uma Modificação Menor de 1 Espaço. Ela soma +1DP técnico antes da Intensidade e das reduções por arma ou resistência.",
+      "startIndex": 128594,
+      "endIndex": 128720,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Divida o total final entre até 3 golpes, com mínimo de 1 dado por golpe. Se usar arma ou golpe, some seu dano normal uma única vez ao total antes de dividir. Distribua também os modificadores fixos, sem repeti-los.",
+      "startIndex": 128721,
+      "endIndex": 128935,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Antes de rolar, declare os alvos e a divisão. Os golpes podem atingir o mesmo alvo ou alvos diferentes ao alcance. Cada golpe tem seu ataque e sua defesa; um crítico afeta apenas os dados daquele golpe.",
+      "startIndex": 128936,
+      "endIndex": 129138,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Bônus externos e condições entram uma vez por uso, em um golpe escolhido previamente. Aplicar a condição em todos os golpes exige Modificação Excepcional e validação. Uma aplicação simultânea não agrava gratuitamente uma condição. Efeitos uma vez por turno continuam uma vez por turno.",
+      "startIndex": 129139,
+      "endIndex": 129424,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "DURAÇÃO",
+      "startIndex": 129425,
+      "endIndex": 129432,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Registre quanto o efeito dura e como termina.",
+      "startIndex": 129433,
+      "endIndex": 129478,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Instantânea: resolve uma vez. Duradoura: deixa um resultado, sem repeti-lo gratuitamente. Sustentada: permanece com PI Reservado ou a manutenção indicada. Concentrada: pode terminar quando o usuário sofre dano.",
+      "startIndex": 129479,
+      "endIndex": 129689,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condições longas permitem nova resistência ao fim de cada turno.",
+      "startIndex": 129690,
+      "endIndex": 129754,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "FORMAS DE PAGAMENTO",
+      "startIndex": 129755,
+      "endIndex": 129774,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Forma",
+      "startIndex": 129779,
+      "endIndex": 129784,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Funcionamento",
+      "startIndex": 129786,
+      "endIndex": 129799,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Consumo",
+      "startIndex": 129802,
+      "endIndex": 129809,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Desconte PI antes de resolver. Falha não devolve o custo.",
+      "startIndex": 129811,
+      "endIndex": 129868,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva",
+      "startIndex": 129871,
+      "endIndex": 129878,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Comprometa PI enquanto o efeito permanece. Reduz a capacidade livre.",
+      "startIndex": 129880,
+      "endIndex": 129948,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Consumo Contínuo",
+      "startIndex": 129951,
+      "endIndex": 129967,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Repita o gasto no intervalo registrado, quando produz novos resultados.",
+      "startIndex": 129969,
+      "endIndex": 130040,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva é adequada para armadura mantida, sentidos ou uma forma. Ataques repetidos, restauração de PV e renovação de Barreira produzem resultados novos e normalmente consomem PI a cada execução. Uma manutenção não compra os pagamentos das Técnicas usadas por ela.",
+      "startIndex": 130043,
+      "endIndex": 130306,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Exemplo: 12 PI livres; reservar 2 deixa 10 livres e 2 reservados. Consumir 4 deixa 6 livres. Ao encerrar a Reserva, os 2 comprometidos voltam a ficar disponíveis: 8 livres. Os 4 consumidos permanecem gastos. Liberar Reserva não é recuperação.",
+      "startIndex": 130307,
+      "endIndex": 130549,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PI livre não fica negativo. Se não puder pagar manutenção, resolva o encerramento registrado. Conversão e recuperação respeitam PI Disponível Máximo. Mudar Intensidade de um efeito reservado exige encerrá-lo e reativá-lo; não reinicia PV perdidos nem ações já usadas.",
+      "startIndex": 130550,
+      "endIndex": 130817,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.13 PASSIVAS, CRIAÇÕES E INVOCAÇÕES",
+      "startIndex": 130818,
+      "endIndex": 130854,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "PASSIVAS",
+      "startIndex": 130855,
+      "endIndex": 130863,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Funcionamento",
+      "startIndex": 130868,
+      "endIndex": 130881,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Referência",
+      "startIndex": 130883,
+      "endIndex": 130893,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Natural/Livre",
+      "startIndex": 130896,
+      "endIndex": 130909,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Anatomia inerente ou benefício pequeno sem custo contínuo; não concede gratuitamente uma Técnica ativa completa.",
+      "startIndex": 130911,
+      "endIndex": 131023,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva",
+      "startIndex": 131026,
+      "endIndex": 131033,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Benefício relevante com PI comprometido; metade do equivalente ativo, arredondada para baixo, mínimo 1.",
+      "startIndex": 131035,
+      "endIndex": 131138,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Condicional",
+      "startIndex": 131141,
+      "endIndex": 131152,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Gatilho registrado; consome ou reserva PI conforme o resultado.",
+      "startIndex": 131154,
+      "endIndex": 131217,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reativa",
+      "startIndex": 131220,
+      "endIndex": 131227,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Usa Reações e compartilha sua quantidade disponível.",
+      "startIndex": 131229,
+      "endIndex": 131281,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Automática",
+      "startIndex": 131284,
+      "endIndex": 131294,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Não usa ação nem Reação; Modificação Excepcional, até dois gatilhos alternativos independentes e uma ativação por rodada.",
+      "startIndex": 131296,
+      "endIndex": 131417,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Passivas são Técnicas normais e usam os mesmos PT e Aprimoramentos. Não compre novamente como Passiva um membro, sentido ou característica que já existe na Base. Registre suas funções naturais; vantagens excepcionais continuam classificadas em Qualidades. Proteção ou benefício aprendido relevante usa o pagamento correspondente.",
+      "startIndex": 131420,
+      "endIndex": 131749,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "AJUDANTES E AÇÕES",
+      "startIndex": 131750,
+      "endIndex": 131767,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Clones, criaturas e extensões usam suas ações por padrão. Ter mais corpos, membros ou ajudantes não concede automaticamente turno, ação padrão, ação bônus, Reação ou movimento independente.",
+      "startIndex": 131768,
+      "endIndex": 131957,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Registre quem executa cada ação, de onde é medido seu alcance e até onde você consegue controlar a manifestação.",
+      "startIndex": 131958,
+      "endIndex": 132070,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Ação Independente ocupa 3 Espaços e oferece uma única ação registrada por rodada para a manifestação inteira. Se houver vários ajudantes, distribua essa ação entre eles. Cada resultado ativo paga Consumo ou Consumo Contínuo no intervalo registrado; manter a criatura pode exigir Reserva separada.",
+      "startIndex": 132071,
+      "endIndex": 132367,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma ação independente usa a potência integral do modelo equivalente; aplique normalmente Intensidade, reduções por arma ou resistência e pagamentos. Melhorar sua potência ou função exige o Aprimoramento correspondente, sem comprar novamente esse benefício. Ajudantes não criam outros ajudantes, copiam reservas ou reiniciam ações ao serem desfeitos e recriados.",
+      "startIndex": 132368,
+      "endIndex": 132729,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Estruturas começam com RD 0 e PV do modelo de Barreira. Reforçar, reparar ou acrescentar ataques exige o resultado correspondente, sem cobrar duas vezes o mesmo efeito. A geometria física, obstáculos e destruição continuam relevantes.",
+      "startIndex": 132730,
+      "endIndex": 132964,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.14 APRIMORAMENTOS E DESENVOLVIMENTO",
+      "startIndex": 132965,
+      "endIndex": 133002,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "PT compra domínio da Base existente. Comece com 25 PT e receba +10 a cada nível posterior: 135 PT regulares até o nível 12. Técnica não gera PT. Atributos custam 20 PT por +1, no máximo uma compra por nível.",
+      "startIndex": 133003,
+      "endIndex": 133210,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Um Aprimoramento melhora apenas o que foi aprendido: pode adicionar ou melhorar uma Modificação, ampliar alcance, facilitar ativação, aumentar o efeito-base ou reduzir uma Limitação.",
+      "startIndex": 133211,
+      "endIndex": 133393,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Consulte a seção 5.4 para custos, melhorias repetidas no mesmo aspecto e Eficiência. Registre o novo resultado na ficha; não é preciso reconstruir a Técnica inteira.",
+      "startIndex": 133394,
+      "endIndex": 133559,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Uma Limitação que financiava uma propriedade não pode simplesmente ser apagada deixando o benefício gratuito. O Aprimoramento precisa desenvolver essa compensação: acrescente capacidade de personalização ou substitua-a por compromisso apropriado. O Mestre avalia o resultado completo e registra o novo valor.",
+      "startIndex": 133560,
+      "endIndex": 133868,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Treino pode ajudar a controlar um Defeito, mas não reduz seu Grau, não recalcula o Saldo e não elimina sua importância em todas as situações normais.",
+      "startIndex": 133869,
+      "endIndex": 134018,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Expansão de Reserva aumenta apenas PI Máximo, pela seção 5.5. Ela não altera a Fonte, a Base nem o Grau de Reserva.",
+      "startIndex": 134019,
+      "endIndex": 134134,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4.15 CRIAÇÃO E EXEMPLOS",
+      "startIndex": 134135,
+      "endIndex": 134158,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "CRIANDO A INDIVIDUALIDADE",
+      "startIndex": 134159,
+      "endIndex": 134184,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "1. Descreva o Conceito. Se o poder permitir mudanças de forma ou configuração, registre se elas custam PE e o valor de cada mudança, conforme a seção 4.4.",
+      "startIndex": 134185,
+      "endIndex": 134339,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2. Registre Limites Fundamentais. ",
+      "startIndex": 134340,
+      "endIndex": 134374,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3. Escolha Qualidades e Defeitos, começando com 5 Potencial. ",
+      "startIndex": 134375,
+      "endIndex": 134436,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4. Descreva Fonte, Recuperação e Conversão Corporal. ",
+      "startIndex": 134437,
+      "endIndex": 134490,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5. Escolha a Reserva. ",
+      "startIndex": 134491,
+      "endIndex": 134513,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "6. Calcule o Saldo após todos os gastos e ganhos de criação, contando cada custo uma vez. ",
+      "startIndex": 134514,
+      "endIndex": 134604,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "7. Some PI Base, bônus do Saldo e modificadores para obter PI Máximo. ",
+      "startIndex": 134605,
+      "endIndex": 134675,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "8. Reúna os usos Instintivos e Triviais. ",
+      "startIndex": 134676,
+      "endIndex": 134717,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "9. Escolha especialização e enfoque, receba suas habilidades e use os 25 PT.",
+      "startIndex": 134718,
+      "endIndex": 134794,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "DESCARGA EXPLOSIVA",
+      "startIndex": 134795,
+      "endIndex": 134813,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Conceito: produzir e detonar substância corporal. Limites: a manifestação parte do corpo e não detona objetos arbitrários. ",
+      "startIndex": 134814,
+      "endIndex": 134937,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Qualidades: compressão Q2 e direcionamento Q2.",
+      "startIndex": 134938,
+      "endIndex": 134984,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Defeitos: recuo D2 e sobreaquecimento D1, somente se prejudicarem independentemente, com gatilhos e consequências registrados. Saldo = 5 + 3 − 4 = 4.",
+      "startIndex": 134985,
+      "endIndex": 135134,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Reserva 2 dá 8 PI; PI Máximo 12. Fonte fisiológica, Recuperação Normal, Conversão padrão. Curto recupera 6 PI; Longo, os faltantes; conversão 1 PE → 1 PI. Exemplo no nível 3: Tática, enfoque Atirador, Poder 4, Proficiência +3, DP d6, sem Maestria.",
+      "startIndex": 135135,
+      "endIndex": 135382,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Disparo Concentrado G2, 15 PT; requer Técnica 3 e nível 1. Padrão, um alvo, 3d6 Básicos. Modificações: alcance dobrado e Precisão +2. Ataque +11: Poder 4 + Proficiência 3 + Modificação 2 + Fundamentos Táticos 1 + Atirador 1 (no uso escolhido). Alcance 30 m. Potencializado: 4 PI/4d6. Extremo: 8 PI/6d6 e perda de 3 PE.",
+      "startIndex": 135383,
+      "endIndex": 135701,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5.4 APRIMORAMENTOS DE TÉCNICAS",
+      "startIndex": 150957,
+      "endIndex": 150987,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_2",
+      "isListItem": false
+    },
+    {
+      "text": "Para aprimorar uma Técnica, avalie apenas a mudança que será aprendida: melhorar ou acrescentar uma Modificação, ampliar alcance, duração ou efeito-base, mudar a ativação ou reduzir uma Limitação.",
+      "startIndex": 150988,
+      "endIndex": 151184,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Os Espaços-base do Grau já estão incluídos na Técnica (seção 4.7). Não pague por eles novamente.",
+      "startIndex": 151185,
+      "endIndex": 151281,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Adicionar um Espaço permanente além dessa capacidade exige Aprimoramento de Grau mínimo 2. Novas melhorias nesse mesmo aspecto seguem a progressão abaixo.",
+      "startIndex": 151282,
+      "endIndex": 151436,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Grau",
+      "startIndex": 151441,
+      "endIndex": 151445,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "PT",
+      "startIndex": 151447,
+      "endIndex": 151449,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "1",
+      "startIndex": 151452,
+      "endIndex": 151453,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5",
+      "startIndex": 151455,
+      "endIndex": 151456,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "2",
+      "startIndex": 151459,
+      "endIndex": 151460,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "10",
+      "startIndex": 151462,
+      "endIndex": 151464,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "3",
+      "startIndex": 151467,
+      "endIndex": 151468,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "15",
+      "startIndex": 151470,
+      "endIndex": 151472,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "4",
+      "startIndex": 151475,
+      "endIndex": 151476,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "20",
+      "startIndex": 151478,
+      "endIndex": 151480,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "5",
+      "startIndex": 151483,
+      "endIndex": 151484,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "30",
+      "startIndex": 151486,
+      "endIndex": 151488,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "O Mestre define o Grau do Aprimoramento pela dificuldade da mudança. Quando precisar, consulte o Livro do Mestre, seção 1.3.",
+      "startIndex": 151491,
+      "endIndex": 151615,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Esse Grau vale para a melhoria: ele não muda automaticamente o Grau da Técnica nem concede outra vez seus Espaços-base. Registre os efeitos e requisitos finais.",
+      "startIndex": 151616,
+      "endIndex": 151776,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "Mudanças de Complexidade, Refinamento ou Exploração respeitam os limites de Técnica e nível. Um novo Espaço paga a propriedade registrada. O resultado precisa continuar dentro da Base.",
+      "startIndex": 151777,
+      "endIndex": 151961,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    },
+    {
+      "text": "MELHORIAS NO MESMO ASPECTO",
+      "startIndex": 151962,
+      "endIndex": 151988,
+      "tabId": "t.0",
+      "namedStyleType": "HEADING_3",
+      "isListItem": false
+    },
+    {
+      "text": "Cada Aprimoramento anterior no mesmo aspecto da mesma Técnica aumenta em +1 o Grau mínimo da próxima melhoria, até G5.",
+      "startIndex": 151989,
+      "endIndex": 152107,
+      "tabId": "t.0",
+      "namedStyleType": "NORMAL_TEXT",
+      "isListItem": false
+    }
+  ]
+}

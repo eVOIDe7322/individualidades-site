@@ -8,8 +8,8 @@ Status: matriz **parcial**; não implementar RLS complexa antes de fechar SPEC-0
 
 | Papel | SELECT | INSERT ficha | UPDATE conteúdo | DELETE lógico/permanente | Gerir membros/links |
 | --- | --- | --- | --- | --- | --- |
-| OWNER | A | Apenas via template autorizado | A | A | ? |
-| EDITOR | A | Apenas via template autorizado | A | N | ? |
+| OWNER | A | Apenas via template autorizado | A | A | A para membership Editor/Viewer de conta ativa (RQ-022); Owner e links continuam pendentes |
+| EDITOR | A | Apenas via template autorizado | A | N | N neste recorte; autoridade sobre links pendente |
 | VIEWER | A | Apenas via template autorizado | N | N | N |
 | Sessão de link/anônimo | ? | N | ? | N | N |
 | System Admin sem membership | ? | ? | ? | A no painel conforme política | ? |
@@ -24,8 +24,7 @@ Para ficha ACTIVE, a leitura/edição/exclusão das células definidas por CHAR-
 - Uma definição de condição customizada na biblioteca privada segue as permissões do criador, não as da ficha. Inserir essa definição em ficha compartilhada gera uma instância/snapshot no escopo da ficha; o membro não obtém acesso à biblioteca de origem (CONTENT-002/003; COND-001).
 - Definições oficiais seguem a política geral de catálogo oficial; a leitura por usuário não admin continua pendente em SPEC-009. Não inferir que o usuário possa editar/publicar a definição por poder aplicar uma instância.
 
-Criar ficha é capacidade de usuário autorizado com template, não privilégio derivado do papel numa outra ficha. Papéis iniciais/convite e proteção do último owner ainda pendentes.
-Não impor novas diferenças OWNER/EDITOR. “Colaboração normal” não define quem remove owner ou muda permissões.
+Criar ficha é capacidade de usuário autorizado com template, não privilégio derivado do papel numa outra ficha. Membership inicial vem do fluxo de criação; convite ainda não existe. RQ-022 permite somente ao Owner gerir memberships Editor/Viewer de contas ativas. Gestão/saída de Owner e compartilhamento por link continuam pendentes (DECISION-001/002/017).
 
 ## Entidades privadas
 

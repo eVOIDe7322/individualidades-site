@@ -1,0 +1,60 @@
+{
+  "rq": "RQ-015",
+  "scope": "SYSTEM/INDIVIDUALIDADES",
+  "status": "REVIEW",
+  "branch": "rq/015-technique-editor",
+  "date": "2026-11-01T00:20:06.791Z",
+  "checks": {
+    "pnpmCheck": true,
+    "webUnitTests": 63,
+    "nodeTests": 84,
+    "pgTapAssertions": 206,
+    "browserJourneys": 15,
+    "generatedTypes": true,
+    "securityAdvisors": 0,
+    "declarativeConvergence": true,
+    "diffWhitespace": true
+  },
+  "localApplication": "rq015-local-application.json",
+  "source": "rq015-technique-book.json",
+  "rounding": "Universal floor at completed expression, explicitly retained by user",
+  "visual": {
+    "page": "53019619-e2ed-8031-8008-dff5b6d1f6a6",
+    "comments": [
+      262,
+      263,
+      264,
+      265,
+      266,
+      267
+    ],
+    "screenshots": "tmp/rq015-ui",
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "newApprovedBaseline": false
+  },
+  "manualRules": [
+    "Normal weapon/strike damage has no structured registry; record expression with provenance",
+    "Additional PI combined with Efficiency: DECISION-065; record costs with provenance",
+    "Contextual Base properties, conditions, external bonuses and session execution are not parsed or debited"
+  ],
+  "productionChanges": false,
+  "commit": false,
+  "push": false
+}

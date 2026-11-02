@@ -4,6 +4,7 @@ import { resolvedBasicAbilities } from "./resolvedBasicAbilities";
 import { combatSpecializations, combatFocusChoices, combatLabels, type CombatSpecialization, type CombatFocus } from "./combatChoices";
 import styles from "./CatalogDialog.module.css";
 import choices from "./CombatChoiceDialog.module.css";
+import { ModalDialog } from "../../../../shared/ui/ModalDialog";
 
 export function CombatChoiceDialog({ initialStep, specialization, basics = [], busy, onClose, onSave, onRetry }: {
   initialStep: "specialization" | "focus";
@@ -14,15 +15,12 @@ export function CombatChoiceDialog({ initialStep, specialization, basics = [], b
   onSave: (change: IndividualidadesSheetChange) => Promise<boolean>;
   onRetry: () => Promise<boolean>;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const returnFocus = useRef(document.activeElement as HTMLElement | null);
   const [selected, setSelected] = useState(specialization);
   const [step, setStep] = useState(initialStep === "focus" && specialization ? "focus" : "specialization");
   const [submitting, setSubmitting] = useState(false);
   const [failed, setFailed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const disabled = busy || submitting || failed;
-  useEffect(() => { const element = dialog.current; element?.showModal(); return () => { element?.close(); queueMicrotask(() => returnFocus.current?.focus()); }; }, []);
   useEffect(() => { heading.current?.focus(); }, [step]);
   async function choose(focus: CombatFocus) {
     if (!selected || disabled || !combatFocusChoices[selected].some(option => option.id === focus)) return;
@@ -36,7 +34,7 @@ export function CombatChoiceDialog({ initialStep, specialization, basics = [], b
     try { if (await onRetry()) onClose(); }
     finally { setSubmitting(false); }
   }
-  return <dialog ref={dialog} className={styles["dialog"]} data-mode="compact" aria-labelledby="combat-choice-title" onCancel={event => { event.preventDefault(); if (!submitting) onClose(); }}>
+  return <ModalDialog size="large" className={styles["dialog"]} mode="compact" labelledBy="combat-choice-title" dismissible={!submitting} onRequestClose={onClose}>
     <header className={styles["header"]}><span>{step === "focus" && selected ? `${combatLabels[selected].toLocaleUpperCase("pt-BR")} / PROGRESSÃO` : "FICHA / PROGRESSÃO DE COMBATE"}</span><h2 ref={heading} tabIndex={-1} id="combat-choice-title">{step === "specialization" ? "ESCOLHER ESPECIALIZAÇÃO" : "ESCOLHER ENFOQUE PRINCIPAL"}</h2><button type="button" aria-label="Fechar seleção de combate" disabled={submitting} onClick={onClose}>×</button></header>
     <div className={choices["options"]}>
       {step === "specialization" ? combatSpecializations.map(id => <section key={id} className={choices["option"]}>
@@ -52,5 +50,5 @@ export function CombatChoiceDialog({ initialStep, specialization, basics = [], b
       {step === "focus" && <button type="button" disabled={disabled} onClick={() => setStep("specialization")}>← VOLTAR</button>}
       <p>{step === "specialization" ? "Depois, escolha o enfoque principal. As duas escolhas serão salvas ao concluir." : "Escolha um enfoque no nível 1. Seus estágios chegam nos níveis 6 e 12 e se acumulam, salvo substituição expressa."} Trocar escolhas mantém habilidades e talentos registrados; revise a compatibilidade com a mesa.</p>
     </footer>
-  </dialog>;
+  </ModalDialog>;
 }

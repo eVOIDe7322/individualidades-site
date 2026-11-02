@@ -40,7 +40,8 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-006/007.
 - Possible options: Owner; owner/editor; permissão separada.
 - Current recommendation: Matriz por ação; sem diferença nova silenciosa.
-- Status: DECISION-REQUIRED / OPEN.
+- Decisão parcial (2026-11-01, RQ-022): Owner de Sheet ACTIVE pode gerir Editor/Viewer de conta já ativa e allowlisted; Editor não gere membership neste recorte. Não pode alterar Owner nem o próprio vínculo. Links, convite/aceite, allowlist versus link e autoridade de gestão de links permanecem abertos em SPEC-007/DECISION-017.
+- Status: PARTIALLY RESOLVED; restante DECISION-REQUIRED / OPEN.
 
 ## DECISION-004 — Lixeira e membros
 
@@ -652,3 +653,31 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 O usuário escolheu **atualização automática** do conteúdo oficial incorporado à Sheet. O vínculo acompanha a versão corrente publicada, preservando dados operacionais da instância. Publicação administrativa e consulta de versões antigas do catálogo ainda não são fechadas por esta resposta. Conteúdo privado permanece snapshot independente; DECISION-037 não autoriza sincronizá-lo automaticamente. Contrato em docs/systems/individualidades/CONTENT_CATALOGS.md e RQ-007.
 
 O usuário também autorizou saldo negativo de PT na confirmação de treinamento para ajuste da mesa. Criar opção privada e pré-selecionar não constitui compra; confirmação idempotente registra um único gasto.
+
+## DECISION-064 — Automação limitada das Modificações
+
+Scope: SYSTEM/INDIVIDUALIDADES. Status: DECISION-REQUIRED para automações futuras; não bloqueia o editor manual autorizado em RQ-014.
+
+A implementação anterior não contém cálculo estruturado de potência/DP, dimensões por Arquétipo, mobilidade/interceptação, condições ou classificação de Limitações/Aprimoramentos. Esses efeitos conservam registros editáveis e indicação contextual do cálculo ausente. Não extrair efeitos da prosa, conceder bônus livres ou debitar PT. Alcance usa apenas valor numérico ou avaliador já existente; Pessoal/Toque e texto não interpretável continuam manuais. Ataque/CD reutilizam as mesmas saídas da Individualidade. A seleção explícita de Precisão determina apenas +2 no Ataque ou +1 na CD.
+
+Fora desta execução: resolução de ações/reações, condições, dano e Intensidade; validação humana de relação de Qualidade; cálculo de capacidade concedida pela mesa. Fonte: pedido explícito e comentários MD-01 em PENPOT-253–261; livro atual §4.9 pp.57–59.
+
+## Atualização de DECISION-064 — MD-02
+
+RQ-015 fecha o recorte de referências e apresentação calculada autorizado na MD-02 (CALC-126–128). Não fecha executor de combate, interpretação da Base/prosa, condições, ataques normais estruturados, bônus externos ou capacidades particulares. Universal final floor reafirmado explicitamente pelo usuário em 31/10/2026: não usar ceil da RD nem preservar frações de metro.
+
+## DECISION-065 — Ordem de PI adicional com Eficiência
+
+Scope: SYSTEM/INDIVIDUALIDADES. Status: DECISION-REQUIRED. O texto consultado define adicionais e pisos de Eficiência, mas a ordem dessa combinação não está fechada na especificação. RQ-015 exige registrar os três custos manualmente com origem quando coexistem; sem fórmula inventada. Trabalho independente segue. Também permanece manual a expressão de dano normal de arma/golpe: o inventário atual não tem essa fonte estruturada. Nenhuma dedução pelo nome ou descrição de equipamento.
+
+## DECISION-066 — Compromissos de PI das Técnicas
+
+Scope: SYSTEM/INDIVIDUALIDADES. Decisão explícita do usuário em 2026-11-01: Técnicas não Passivas com pagamento Reserva têm toggle ativo/inativo e, quando ativas, somam seu custo Básico a PI Reservado; Passiva em modo Reserva soma automaticamente seu custo Básico a PI Reservado. O PI Máximo em Jogo desconta o total de PI Reservado. O ajuste manual de PI Reservado existente permanece e integra o total. Custos são os derivados/ajustados pelo cálculo existente; nenhum custo novo é criado.
+
+Fonte: Livro atual §4.13; confirmação do usuário. RQ-020 registra aplicação e limites. Status: RESOLVED.
+
+## DECISION-067 — Registro de duração Permanente
+
+Scope: SYSTEM/INDIVIDUALIDADES. Decisão explícita do usuário em 2026-11-01: incluir Permanente entre as durações selecionáveis de uma Técnica. O seletor e a ficha armazenam/exibem o valor, sem inferir comportamento de encerramento, custo, ativação ou pagamento ausentes no Livro atual.
+
+Status: RESOLVED para a opção de registro; sem ampliar a mecânica do Livro.

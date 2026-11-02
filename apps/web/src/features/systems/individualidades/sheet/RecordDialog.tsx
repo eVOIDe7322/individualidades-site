@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { individualidadesSheetChangeSchema, type IndividualidadesEditableSheet, type IndividualidadesSheetChange } from "@individualidades/contracts/systems/individualidades";
 import styles from "./CatalogDialog.module.css";
 import { TrainingDescription } from "./TrainingDescription";
+import { ModalDialog } from "../../../../shared/ui/ModalDialog";
+import { individualidadesImproveAttributeTrainingId } from "@individualidades/domain/systems/individualidades";
 
-export type Collection = Exclude<keyof IndividualidadesEditableSheet, "revision" | "values" | "skills" | "content" | "basic_abilities">;
+export type Collection = Exclude<keyof IndividualidadesEditableSheet, "revision" | "values" | "skills" | "content" | "basic_abilities" | "calculation_formulas">;
 type Field = { key: string; label: string; type?: "number" | "checkbox" | "textarea"; nullable?: boolean };
 const name: Field = { key: "name", label: "Nome" };
 const description: Field = { key: "description", label: "Descrição", type: "textarea" };
@@ -21,35 +23,40 @@ export const recordForms: Record<Collection, { title: string; fields: Field[] }>
   talents: { title: "talento", fields: [name, description, reference, uses] },
   chosen_abilities: { title: "habilidade", fields: [name, description, reference, uses] },
 };
-export function RecordDialog({ collection, record, official = false, content = [], busy, onClose, onSave }: { collection: Collection; record?: Record<string, unknown>; official?: boolean; content?: IndividualidadesEditableSheet["content"]; busy: boolean; onClose: () => void; onSave: (change: IndividualidadesSheetChange) => Promise<boolean> }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const returnFocus = useRef(document.activeElement as HTMLElement | null);
+export function RecordDialog({ collection, record, official = false, content = [], busy, onClose, onSave, onDelete }: { collection: Collection; record?: Record<string, unknown>; official?: boolean; content?: IndividualidadesEditableSheet["content"]; busy: boolean; onClose: () => void; onSave: (change: IndividualidadesSheetChange) => Promise<boolean>; onDelete?: () => Promise<boolean> }) {
   const config = recordForms[collection];
+  const automaticAttributeTraining = collection === "training_entries" && Boolean(record && content.some(item => item.instance_id === record["id"] && item.catalog_item_id === individualidadesImproveAttributeTrainingId));
   const [draft, setDraft] = useState<Record<string, unknown>>(() => record ?? Object.fromEntries([["id", crypto.randomUUID()], ...config.fields.map(f => [f.key, f.type === "checkbox" ? false : f.type === "number" ? f.nullable ? null : f.key === "quantity" ? 1 : 0 : ""])]));
   const [invalid, setInvalid] = useState(false);
-  const [step, setStep] = useState(0);
-  const wizard = collection === "techniques";
-  const steps = ["IDENTIFICAÇÃO", "PARÂMETROS DE USO", "DESCRIÇÃO", "REVISÃO"];
-  const groups = [["name", "grade", "archetype", "action", "range", "area", "targets", "effect_attribute", "requirements"], ["duration", "closure", "payment", "cost", "recharge", "trigger", "timing", "resistance"], ["description"], ["construction_review"]];
-  useEffect(() => { const element = dialog.current; element?.showModal(); return () => { element?.close(); queueMicrotask(() => returnFocus.current?.focus()); }; }, []);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (wizard && step < 3) { setStep(previous => previous + 1); return; }
     const result = individualidadesSheetChangeSchema.safeParse({ collection, record: draft });
     if (!result.success) { setInvalid(true); return; }
     setInvalid(false); if (await onSave(result.data)) onClose();
   }
-  return <dialog ref={dialog} data-mode={collection === "qualities" || collection === "defects" ? "compact" : "create"} className={styles["dialog"]} aria-labelledby="record-title" onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
-    <form onSubmit={event => void submit(event)}><header className={styles["header"]}><span>INDIVIDUALIDADES / {record ? "REGISTRO DA FICHA" : "CRIAÇÃO"}{wizard ? ` / ${step + 1} DE 4` : ""}</span><h2 id="record-title">{record ? "Editar" : "Criar"} {config.title}{wizard ? ` · ${steps[step]}` : ""}</h2><button type="button" aria-label="Fechar formulário" disabled={busy} onClick={onClose}>×</button></header>
+  const defense = collection === "damage_defenses";
+  const compact = collection === "qualities" || collection === "defects" || defense;
+  return <ModalDialog size={compact ? "compact" : "standard"} mode={compact ? "compact" : "create"} className={styles["dialog"]} labelledBy="record-title" dismissible={!busy} onRequestClose={onClose}>
+    <form onSubmit={event => void submit(event)}><header className={styles["header"]}><span>INDIVIDUALIDADES / {record ? "REGISTRO DA FICHA" : "CRIAÇÃO"}</span><h2 id="record-title">{record ? "Editar" : "Criar"} {config.title}</h2><button type="button" aria-label="Fechar formulário" disabled={busy} onClick={onClose}>×</button></header>
       {official && <p className={styles["intro"]}>Definição oficial atualizada pelo catálogo. Ajuste aqui os dados desta instância.</p>}
       {collection === "training_entries" && record && <div className={styles["intro"]}><TrainingDescription instanceId={String(record["id"])} content={content} /></div>}
-      {wizard && step === 3 && <div className={styles["intro"]}><h3>{String(draft["name"])}</h3><p>{String(draft["grade"])} · {String(draft["archetype"])} · {String(draft["action"])}</p><p>{String(draft["description"])}</p><p>Confira a construção e os Espaços com a mesa, conforme a seção 4.7. Este registro não aplica efeitos nem gasta PT ou PI.</p></div>}
-      <fieldset className={styles["form"]} disabled={busy}>{config.fields.filter(f => !wizard || groups[step]?.includes(f.key)).map(f => {
-        const required = !f.nullable && (["name", "context"].includes(f.key) || ["qualities", "defects"].includes(collection) && ["grade", "description", ...(collection === "defects" ? ["trigger"] : [])].includes(f.key) || wizard && ["grade", "archetype", "action", "range", "targets", "description"].includes(f.key));
+      {automaticAttributeTraining && <label>Atributo que recebe +1<select required value={String(draft["attribute_increase"] ?? "")} onChange={e => setDraft(d => ({ ...d, attribute_increase: e.target.value || null }))}><option value="">Selecionar atributo…</option>{[["strength","Força"],["speed","Velocidade"],["intelligence","Inteligência"],["charisma","Carisma"],["constitution","Constituição"],["technique","Técnica"],["power","Poder"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select><small>O bônus é aplicado automaticamente aos totais e cálculos da ficha.</small></label>}
+      {defense ? <fieldset className={styles["defenseEditor"]} disabled={busy}>
+        <div className={styles["defenseIntro"]}><span>DEFESA DA FICHA</span><h3>Proteção por tipo de dano</h3><p>Registre como esta ficha reage a um tipo de dano ou situação específica.</p></div>
+        <label className={styles["defenseContext"]}>Tipo de dano ou contexto<input autoFocus required value={String(draft["context"] ?? "")} maxLength={160} placeholder="Ex.: Fogo, queda, veneno" onChange={e => setDraft(d => ({ ...d, context: e.target.value }))}/></label>
+        <label className={styles["defenseRd"]}>Redução de dano (RD)<span className={styles["defenseInput"]}><input type="number" min={0} step={1} value={String(draft["rd"] ?? 0)} onChange={e => setDraft(d => ({ ...d, rd: e.target.value === "" ? 0 : Number(e.target.value) }))}/><small>pontos</small></span></label>
+        <div className={styles["defenseOptions"]}>
+          <label className={styles["defenseOption"]}><input type="checkbox" checked={draft["resistant"] === true} onChange={e => setDraft(d => ({ ...d, resistant: e.target.checked }))}/><span><strong>Resistência</strong><small>Marque se a ficha possui resistência a este dano ou contexto.</small></span><b aria-hidden="true">✓</b></label>
+          <label className={styles["defenseOption"]}><input type="checkbox" checked={draft["immune"] === true} onChange={e => setDraft(d => ({ ...d, immune: e.target.checked }))}/><span><strong>Imunidade</strong><small>Marque se a ficha é imune a este dano ou contexto.</small></span><b aria-hidden="true">✓</b></label>
+        </div>
+      </fieldset> : <fieldset className={styles["form"]} disabled={busy}>{config.fields.map(f => {
+        const required = !f.nullable && (["name", "context"].includes(f.key) || ["qualities", "defects"].includes(collection) && ["grade", "description", ...(collection === "defects" ? ["trigger"] : [])].includes(f.key));
         return <label className={f.type === "textarea" ? styles["full"] : ""} key={f.key}>{f.label}{required && f.key !== "name" && f.key !== "context" ? " *" : ""}{f.key === "grade" && ["qualities", "defects", "techniques"].includes(collection) ? <select required value={String(draft[f.key] ?? "")} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.value }))}><option value="">Selecionar…</option>{[1,2,3,4,5].map(n => { const value = `${collection === "qualities" ? "Q" : collection === "defects" ? "D" : "G"}${n}`; return <option key={value}>{value}</option>; })}</select> : f.type === "textarea" ? <textarea required={required} readOnly={official && ["description","effect"].includes(f.key)} value={String(draft[f.key] ?? "")} maxLength={20000} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.value }))} /> : f.type === "checkbox" ? <input type="checkbox" checked={draft[f.key] === true} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.checked }))} /> : <input readOnly={official && ["name","source"].includes(f.key) && collection !== "conditions"} type={f.type ?? "text"} value={String(draft[f.key] ?? "")} required={required} maxLength={f.key === "name" || f.key === "context" ? 160 : 1000} step={f.key === "weight" ? "any" : "1"} min={f.type === "number" ? 0 : undefined} onChange={e => setDraft(d => ({ ...d, [f.key]: f.type === "number" ? e.target.value === "" ? null : Number(e.target.value) : e.target.value }))} />}</label>;
-      })}</fieldset>
+      })}</fieldset>}
       {invalid && <p role="alert">Confira os campos e os valores informados.</p>}
-      <footer className={styles["footer"]}><button type="button" disabled={busy} onClick={wizard && step > 0 ? () => setStep(previous => previous - 1) : onClose}>{wizard && step > 0 ? "← VOLTAR" : "Cancelar"}</button><button className={styles["primary"]} disabled={busy}>{busy ? "Salvando…" : wizard && step < 3 ? "CONTINUAR →" : "Salvar registro"}</button></footer>
+      {confirmDelete && <div className={styles["deleteConfirm"]} role="alert"><strong>Remover este registro de defesa?</strong><span>Essa alteração será registrada no histórico da ficha.</span><button type="button" disabled={busy} onClick={() => setConfirmDelete(false)}>Cancelar</button><button type="button" disabled={busy} onClick={async () => { if (await onDelete?.()) onClose(); }}>{busy ? "Removendo…" : "Confirmar remoção"}</button></div>}
+      <footer className={styles["footer"]}>{onDelete && record && !confirmDelete ? <button type="button" className={styles["deleteButton"]} disabled={busy} onClick={() => setConfirmDelete(true)}>Remover registro</button> : <span /> }<div><button type="button" disabled={busy} onClick={onClose}>Cancelar</button><button className={styles["primary"]} disabled={busy}>{busy ? "Salvando…" : "Salvar registro"}</button></div></footer>
     </form>
-  </dialog>;
+  </ModalDialog>;
 }

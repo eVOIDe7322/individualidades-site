@@ -1,0 +1,6 @@
+.target { display:contents; }
+.card { position:fixed; z-index:100; box-sizing:border-box; overflow:auto; padding:16px 18px; background:#fbfaf7; border:1px solid #c9c2b5; border-top:3px solid #b94132; box-shadow:0 6px 18px #17171726; color:#171717; text-align:left; white-space:normal; overflow-wrap:anywhere; font:400 14px/1.5 Arial,sans-serif; }
+.card strong { display:block; font:700 21px/26px "Roboto Condensed",Arial,sans-serif; }
+.cost { display:block; margin:4px 0 12px; color:#b94132; font:700 13px/20px "Roboto Condensed",Arial,sans-serif; }
+.description { display:block; white-space:pre-line; }
+.card small { display:block; margin-top:12px; color:#66625c; font-size:12px; }

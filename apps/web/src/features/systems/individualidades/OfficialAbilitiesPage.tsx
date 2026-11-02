@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { individualidadesOfficialAbilitySchema, individualidadesOfficialAbilityPublishSchema, type IndividualidadesOfficialAbility } from "@individualidades/contracts/systems/individualidades";
 import { getSupabaseClient } from "../../authentication";
@@ -6,6 +6,7 @@ import { DriveShell, type WorkspaceIdentity } from "../../../shared/ui/DriveShel
 import core from "../../../shared/ui/Workspace.module.css";
 import styles from "./sheet/CatalogDialog.module.css";
 import { combatLabels, officialAbilityFields } from "./sheet/index.ts";
+import { ModalDialog } from "../../../shared/ui/ModalDialog";
 
 export function OfficialAbilitiesPage(identity: WorkspaceIdentity) {
   const cache = useQueryClient();
@@ -42,13 +43,10 @@ export function OfficialAbilitiesPage(identity: WorkspaceIdentity) {
 }
 
 function OfficialAbilityDialog({ item, onClose, onReload, onPublished }: { item: IndividualidadesOfficialAbility; onClose: () => void; onReload: () => void; onPublished: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const returnFocus = useRef(document.activeElement as HTMLElement | null);
   const [draft, setDraft] = useState(item.definition);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<"validation" | "conflict" | "save" | null>(null);
   const pending = useRef<ReturnType<typeof individualidadesOfficialAbilityPublishSchema.parse> | null>(null);
-  useEffect(() => { const element = dialog.current; element?.showModal(); return () => { element?.close(); queueMicrotask(() => returnFocus.current?.focus()); }; }, []);
   async function submit(event: FormEvent) {
     event.preventDefault();
     const parsed = individualidadesOfficialAbilityPublishSchema.safeParse({ content_id: item.id, expected_version: item.version, command_id: pending.current?.command_id ?? crypto.randomUUID(), definition: { ...draft, name: draft.name.trim() } });
@@ -62,7 +60,7 @@ function OfficialAbilityDialog({ item, onClose, onReload, onPublished }: { item:
     } catch { setError("save"); }
     finally { setSaving(false); }
   }
-  return <dialog ref={dialog} data-mode="create" className={styles["dialog"]} aria-labelledby="official-ability-title" onCancel={event => { event.preventDefault(); if (!saving) onClose(); }}><form onSubmit={event => void submit(event)}>
+  return <ModalDialog size="large" mode="create" className={styles["dialog"]} labelledBy="official-ability-title" dismissible={!saving} onRequestClose={onClose}><form onSubmit={event => void submit(event)}>
     <header className={styles["header"]}><span>CONTEÚDO OFICIAL / INDIVIDUALIDADES · VERSÃO {item.version}</span><h2 id="official-ability-title">EDITAR HABILIDADE</h2><button type="button" aria-label="Fechar edição oficial" disabled={saving} onClick={onClose}>×</button></header>
     <p className={styles["intro"]}>{item.content_type === "basic_ability" ? "Básica" : "Escolhível"} · {item.definition.specialization ? combatLabels[item.definition.specialization] : "Individualidades"} · Nível {item.definition.minimum_level}. Salvar publica uma nova versão para todas as fichas vinculadas.</p>
     <fieldset className={styles["form"]} disabled={saving || Boolean(pending.current)}>
@@ -74,5 +72,5 @@ function OfficialAbilityDialog({ item, onClose, onReload, onPublished }: { item:
     </fieldset>
     {error && <p role="alert" className={styles["error"]}>{error === "conflict" ? "Outra publicação alterou esta habilidade. Seu rascunho foi mantido; carregue a versão atual antes de editar novamente." : error === "validation" ? "Confira os campos preenchidos." : "Não foi possível confirmar a publicação. Tente novamente."}</p>}
     <footer className={styles["footer"]}><button type="button" disabled={saving} onClick={onClose}>CANCELAR</button>{error === "conflict" ? <button type="button" onClick={onReload}>CARREGAR VERSÃO ATUAL</button> : <button className={styles["primary"]} disabled={saving}>{saving ? "PUBLICANDO…" : error === "save" ? "TENTAR NOVAMENTE" : "SALVAR NO CATÁLOGO"}</button>}</footer>
-  </form></dialog>;
+  </form></ModalDialog>;
 }

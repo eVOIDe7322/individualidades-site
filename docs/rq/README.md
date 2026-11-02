@@ -1,5 +1,16 @@
 # Requisitos de implementação
 
+[RQ-022 — Gestão de membros da ficha](RQ-022-sheet-members.md): CORE; Owner gere memberships Editor/Leitor de contas ativas existentes. Links e Owners permanecem fora do recorte.
+
+[RQ-018 — PI máximo base e bônus automáticos](RQ-018-individuality-pi-maximum-source.md): SYSTEM/INDIVIDUALIDADES; PI Máximo em Técnicas soma a Base e Expansão de Reserva oficial vinculada.
+[RQ-019 — Efeitos automáticos e revisão dos Treinamentos](RQ-019-training-effects-and-editorial-refresh.md): SYSTEM/INDIVIDUALIDADES; descrições revisadas, atributo e recursos derivados de Treinamentos oficiais.
+
+[RQ-017 — Base funcional compartilhada para modais](RQ-017-shared-modal-foundation.md): CROSS-CUTTING; dimensões e comportamento comum, com aparência e regras específicas por sistema.
+
+[RQ-016 — Fórmulas personalizadas nos cálculos da ficha](RQ-016-sheet-formula-overrides.md): SYSTEM/INDIVIDUALIDADES; override por ficha de valores numéricos derivados, no formato textual restrito, com submodal em Ajustes com a mesa.
+
+[RQ-014 — Técnicas e Modificações MD-01](RQ-014-technique-modifications.md): SYSTEM/INDIVIDUALIDADES; criação compacta, seleção contextual, Espaços e biblioteca privada existente.
+
 [RQ-013 — Textos no padrão administrativo](RQ-013-structured-ability-text.md): SYSTEM/INDIVIDUALIDADES; efeito e parâmetros distribuídos nos campos existentes, sem alterar regras.
 
 [RQ-012 — Cálculos nos treinamentos](RQ-012-training-calculation-formatting.md): SYSTEM/INDIVIDUALIDADES; catálogo, descrições na ficha e tooltips com valores atuais.
@@ -35,3 +46,9 @@ RQ-008 [Edição administrativa de habilidades oficiais](RQ-008-official-abiliti
 ## Estado consolidado da integração — 2026-10-29
 
 RQ-003 tem gates LOCAL fechados: 47 pgTAP de acesso, integração Auth/Edge e revogação Google/Data API e alerta de retenção, conforme ACCESS_READINESS. Identidade de operador e operação hospedada continuam limitadas ao ambiente configurado; nenhum remoto foi promovido. RQ-005 a RQ-013 têm os recortes locais implementados e evidências próprias. Parágrafos anteriores de prontidão/execução são históricos. Integração em main em [INTEGRATION_MAIN](../INTEGRATION_MAIN.md).
+
+RQ-015 [Editor MD-02](RQ-015-technique-editor.md), Scope SYSTEM/INDIVIDUALIDADES, em rq/015-technique-editor.
+[RQ-020 — Compromissos de PI das Técnicas](RQ-020-technique-pi-commitments.md): SYSTEM/INDIVIDUALIDADES; alternância de Reserva, soma automática de Passiva em Reserva e máximos de PI derivados.
+[RQ-021 — Duração Permanente em Técnicas](RQ-021-technique-permanent-duration.md): SYSTEM/INDIVIDUALIDADES; opção de duração tipada, sem inferir efeitos ou pagamentos adicionais.
+
+[RQ-022 — Gestão de membros da ficha](RQ-022-sheet-members.md) está REVIEW: CORE; convite de plataforma é separado do compartilhamento da ficha. Convite/aceite e gestão Owner → Editor/Leitor validados em LOCAL; revogação da allowlist, Owner protegido, contas sem vínculo, concorrência e negativas de Editor/Leitor cobertos.

@@ -1,5 +1,6 @@
-export const descriptionVariables = ["FOR", "VEL", "INT", "CAR", "CON", "TEC", "POD", "PROF", "NVL"] as const;
-export type DescriptionVariables = Record<typeof descriptionVariables[number], number>;
+export const descriptionVariables = ["FOR", "VEL", "INT", "CAR", "CON", "TEC", "POD", "PROF", "NVL", "XP", "AUTO"] as const;
+type BaseDescriptionVariable = "FOR" | "VEL" | "INT" | "CAR" | "CON" | "TEC" | "POD" | "PROF" | "NVL";
+export type DescriptionVariables = Record<BaseDescriptionVariable, number> & Partial<Record<"XP" | "AUTO", number>>;
 
 /** Bounded arithmetic only. No JavaScript, property access, calls or effect execution. */
 export function calculateDescription(expression: string, values: DescriptionVariables): { result: number; expanded: string } | null {
@@ -71,4 +72,14 @@ export function calculateDescription(expression: string, values: DescriptionVari
     const result = Math.floor(checked(value));
     return { result: Object.is(result, -0) ? 0 : result, expanded };
   } catch { return null; }
+}
+
+/** A sheet-owned formula replaces one numeric output while exposing its default as AUTO. */
+export function applyCalculationFormula(formula: string | undefined, automatic: number | null, values: DescriptionVariables): { value: number | null; expanded: string | null; invalid: boolean } {
+  if (!formula) return { value: automatic, expanded: null, invalid: false };
+  if (automatic === null || !Number.isFinite(automatic)) return { value: null, expanded: null, invalid: true };
+  const match = /^\{([^{}]{1,256})\}$/.exec(formula.trim());
+  if (!match) return { value: null, expanded: null, invalid: true };
+  const calculated = calculateDescription(match[1]!, { ...values, AUTO: automatic });
+  return calculated ? { value: calculated.result, expanded: calculated.expanded, invalid: false } : { value: null, expanded: null, invalid: true };
 }

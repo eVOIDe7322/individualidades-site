@@ -1,5 +1,8 @@
 import { z } from "zod";
 export * from "./catalog.ts";
+export * from "./technique-construction.ts";
+export * from "./technique-configuration.ts";
+export * from "./calculation-formulas.ts";
 export * from "./official-abilities.ts";
 import { rpgSystemDefinitionSchema } from "../../core/index.ts";
 

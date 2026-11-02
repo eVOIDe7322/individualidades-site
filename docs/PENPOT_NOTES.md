@@ -3608,3 +3608,73 @@ Fonte viva consultada novamente pelo MCP; [captura das threads 235–252](source
 ## Implementação dos seletores — RQ-007
 
 Fonte adicional preservada em [rq007-penpot-catalogs-2026-10-28.json](sources/rq007-penpot-catalogs-2026-10-28.json): comentários resolvidos e abertos dos seletores e criações, texto, geometria e tokens. A precedência de PENPOT-159 sobre o rótulo “Criar e usar” resulta em “Criar e voltar”. Ficha e página Core permanecem separadas; nenhum frame/comentário foi movido ou sobrescrito. [Mapa dos fluxos e exceções](systems/individualidades/CONTENT_CATALOGS.md).
+
+## MD-01 — implementação solicitada
+
+Página d1632c30-3377-80de-8008-df1318e19413, arquivo db879e1e-2a0e-810a-8008-d4337802dd47. Comentários lidos ao vivo antes de editar o projeto; nenhuma alteração no Penpot nesta implementação.
+
+## PENPOT-253 — MD-01 / Escopo
+
+Thread seqNumber 253; tipo UX/BEHAVIOR; resolved=false. Proposta independente SYSTEM/INDIVIDUALIDADES. Preservar páginas anteriores. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-254 — MD-01 / Criação compacta
+
+Thread seqNumber 254; tipo UX/BEHAVIOR; resolved=false. Rascunho único; parâmetros e capacidade sob demanda, sem assistente de quatro etapas. Substitui o fluxo antigo neste recorte. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-255 — MD-01 / Seletor
+
+Thread seqNumber 255; tipo UX/BEHAVIOR; resolved=false. Intenções e busca dos 24 itens; Ver detalhes não seleciona nem altera Espaços. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-256 — MD-01 / Configuração
+
+Thread seqNumber 256; tipo UX/BEHAVIOR; resolved=false. Só a referência concreta inclui um registro e revela campos. Área pede duas formas; voltar preserva escolhas. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-257 — MD-01 / Espaços
+
+Thread seqNumber 257; tipo UX/BEHAVIOR/CALCULATION; resolved=false. Total de Grau e extras com origem; custos finais e saldo; nenhum PT/PI automático. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-258 — MD-01 / Detalhes
+
+Thread seqNumber 258; tipo UX/BEHAVIOR; resolved=false. Texto integral recolhido e origem na edição atual; sem execução de efeitos. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-259 — MD-01 / Personalizada
+
+Thread seqNumber 259; tipo UX/BEHAVIOR; resolved=false. Mesma superfície e fluxo privado existente; criação retorna ao catálogo antes de selecionar. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-260 — MD-01 / Cobertura
+
+Thread seqNumber 260; tipo UX/BEHAVIOR; resolved=false. Os 24 itens permanecem; intenções são grupos de UX e não novas regras. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## PENPOT-261 — MD-01 / Estados
+
+Thread seqNumber 261; tipo UX/BEHAVIOR; resolved=false. Protótipo de Área, detalhes, retorno, remoção e personalizada; foco/teclado/scroll e limites documentados. Fonte primária: página MD-01 e respectiva thread. Implementação: RQ-014.
+
+## MD-02 — implementação RQ-015
+
+Página 53019619-e2ed-8031-8008-dff5b6d1f6a6, arquivo db879e1e-2a0e-810a-8008-d4337802dd47. Os 22 quadros e comentários PENPOT-262–267 foram consultados; páginas anteriores permanecem intactas. Identificação/Funcionamento/Modificar Técnica + resumo lateral, seleção/configuração na mesma superfície, Mesa recolhida, estados pendentes e uma rolagem de conteúdo. Resumo se reorganiza em tablets.
+
+Conflito explicitamente resolvido: usuário manteve piso universal final, inclusive RD e metros, em vez de ceil/frações dos exemplos. Implementação não altera os quadros/fontes históricos. Livro online preservado em docs/sources/rq015-technique-book.json; opções/cálculos ficam no módulo. Comparação visual é conferência contra a MD-02, não uma nova baseline aprovada automaticamente.
+
+### PENPOT-262 — MD-02, fonte de comportamento
+
+Comentário da proposta MD-02, consultado antes da implementação. Aplicável somente ao editor de Técnicas; os parâmetros selecionados, calculados e manuais são documentados no RQ-015. Não substitui os comentários históricos das demais páginas.
+
+### PENPOT-263 — MD-02, fonte de comportamento
+
+Fonte complementar do mesmo recorte e página. Regras mecânicas seguem o livro atual e as decisões explícitas do usuário.
+
+### PENPOT-264 — MD-02, fonte de comportamento
+
+Fonte complementar do mesmo recorte e página; não autoriza interpretar texto narrativo como efeito executável.
+
+### PENPOT-265 — MD-02, fonte de comportamento
+
+Fonte complementar do mesmo recorte e página; preservada junto à proposta separada, sem mover frames existentes.
+
+### PENPOT-266 — MD-02, fonte de comportamento
+
+Fonte complementar do mesmo recorte e página; detalhes de integração e limites em RQ-015.
+
+### PENPOT-267 — MD-02, fonte de comportamento
+
+Fonte complementar do mesmo recorte e página; arredondamento tem a decisão posterior e explícita de piso universal final.

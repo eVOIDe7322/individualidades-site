@@ -58,6 +58,7 @@ export function useEditableSheet(sheetId: string, userId: string, onStatus: (sta
     cache.setQueryData<IndividualidadesEditableSheet>(["individualidades-editable", userId, sheetId], previous => {
       if (!previous) return previous;
       if ("catalog" in changeData) return previous;
+      if ("calculation_formulas" in changeData) return { ...previous, calculation_formulas: changeData.calculation_formulas };
       if ("values" in changeData) return individualidadesEditableSheetSchema.parse({ ...previous, values: { ...previous.values, ...changeData.values } });
       if ("skill" in changeData) return { ...previous, skills: [...previous.skills.filter(s => s.id !== changeData.skill.id), changeData.skill] };
       const collection = changeData.collection;

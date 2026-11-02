@@ -1,3 +1,6 @@
+import { testTechniqueEditor } from "./technique-editor-integration.mjs";
+import { testTechniqueModifications } from "./technique-modifications-integration.mjs";
+import { testSheetMembers } from "./sheet-members-integration.mjs";
 import { testOfficialAbilities } from "./official-abilities-integration.mjs";
 import { testAbilityFormatting } from "./ability-formatting-integration.mjs";
 import { testTrainingFormatting } from "./training-formatting-integration.mjs";
@@ -40,7 +43,7 @@ async function runBrowser(env) {
   let log = "";
   for (const stream of [vite.stdout, vite.stderr]) stream.on("data", b => { log = (log + b.toString()).slice(-2000); });
   await waitFor(async () => { if (vite.exitCode !== null) throw new Error("Vite failed: " + log); try { return (await fetch("http://127.0.0.1:4175")).ok; } catch { return false; } }, "browser test server");
-  const child = spawn(process.execPath, [join(root, "node_modules/@playwright/test/cli.js"), "test", "--config", "playwright.rq005.config.ts"], { cwd: root, env, windowsHide: true, stdio: "inherit" });
+  const child = spawn(process.execPath, [join(root, "node_modules/@playwright/test/cli.js"), "test", "--config", "playwright.rq005.config.ts", ...(process.env["RQ014_BROWSER_GREP"] ? ["--grep", process.env["RQ014_BROWSER_GREP"]] : [])], { cwd: root, env, windowsHide: true, stdio: "inherit" });
   await new Promise((resolve, reject) => { child.once("error", reject); child.once("exit", code => code === 0 ? resolve() : reject(new Error("Sheet browser suite failed"))); });
 }
 
@@ -52,6 +55,11 @@ try {
   const tap = fixtureCli(["test", "db"]);
   assert.match(tap, /Result: PASS/);
   const tapAssertions = Number(tap.match(/Tests=(\d+)/)?.[1]); assert.ok(tapAssertions >= 93); pass("migration replay and " + tapAssertions + " pgTAP assertions");
+  if (process.env["RQ014_EVIDENCE"] === "1" || process.env["RQ015_EVIDENCE"] === "1") {
+    const advisors = fixtureCli(["db", "advisors", "--local", "--type", "security", "--level", "warn", "--fail-on", "warn", "--output-format", "json"]);
+    writeFileSync(join(root,process.env["RQ015_EVIDENCE"] === "1" ? "tmp/rq015-security-advisors.json" : "tmp/rq014-security-advisors.json"), advisors);
+    pass("local security advisors report no warn/error findings");
+  }
   const keys = fixtureCredentials();
   const admin = makeClient(fixtureApi, keys.serviceKey);
   const suffix = crypto.randomUUID().slice(0, 8);
@@ -69,6 +77,7 @@ try {
   }
   const a = await account("owner");
   const b = await account("other");
+  const c = await account("parallel-member");
   const templateId = crypto.randomUUID(); const versionId = crypto.randomUUID();
   fixtureSql(`insert into sheet_private.rpg_systems values('individualidades','Individualidades') on conflict(id) do nothing;
     insert into sheet_private.templates(id,system_id,author_user_id,name) values(${sql(templateId)},'individualidades',${sql(a.id)},'Individualidades — Ficha em branco');
@@ -92,6 +101,8 @@ try {
   assert.equal((await b.client.rpc("read_sheet", { sheet_id: result.sheetId })).error?.code, "42501");
   assert.equal((await b.client.rpc("read_individualidades_initial_sheet", { sheet_id: result.sheetId })).error?.code, "42501");
   assert.equal((await b.client.rpc("create_sheet_from_template", command)).error?.code, "42501");
+  await testSheetMembers({ owner: a, member: b, parallelMember: c, sheetId: result.sheetId });
+  pass("RQ022 Owner shares with Editor/Viewer and Editor/Viewer cannot manage membership");
   assert.ok((await makeClient(fixtureApi, keys.anonKey).rpc("list_available_templates")).error);
   assert.ok((await admin.rpc("create_sheet_from_template", command)).error);
   assert.ok((await a.client.schema("sheet_private").from("sheets").select()).error);
@@ -135,9 +146,13 @@ try {
   const publisher = await account("catalog-admin");
   const official = await testOfficialAbilities({ owner:a, other:b, publisher, versionId, anonymous:makeClient(fixtureApi,keys.anonKey), service:admin });
   pass("RQ008 System Admin publication and two-player live updates");
+  await testTechniqueEditor({owner:a,other:b,versionId});
+  pass("RQ015 typed configuration persistence, legacy compatibility, revision/retry and access guards");
+  await testTechniqueModifications({ owner: a, other: b, versionId });
+  pass("RQ014 catalog, persistence/retry, legacy preservation, live official references, budget and private snapshot denial cases");
   await runBrowser({ ...process.env, RQ008_ADMIN_EMAIL:publisher.email, RQ008_ADMIN_PASSWORD:publisher.password, RQ008_PLAYER_SHEET_ID:official.sheetId, RQ005_E2E: "1", VITE_SUPABASE_URL: fixtureApi, VITE_SUPABASE_PUBLISHABLE_KEY: keys.anonKey,
     RQ005_TEST_EMAIL: a.email, RQ005_TEST_PASSWORD: a.password, RQ005_OTHER_EMAIL: b.email, RQ005_OTHER_PASSWORD: b.password, RQ005_PRIVATE_SHEET_ID: result.sheetId, RQ006_VIEW_SHEET_ID: viewSheet.data.sheetId });
-  assert.equal(fixtureSql("select count(*) from sheet_private.sheets where name='Ficha com resposta perdida'"), "1");
+  if (!process.env["RQ014_BROWSER_GREP"]) assert.equal(fixtureSql("select count(*) from sheet_private.sheets where name='Ficha com resposta perdida'"), "1");
   const browserReport = JSON.parse(readFileSync(join(root,"tmp/rq006-playwright.json"),"utf8")); const browserTests = browserReport.stats.expected; assert.equal(browserReport.stats.unexpected,0); pass(browserTests + " browser journeys pass against the real local API");
   const types = fixtureCli(["gen", "types", "typescript", "--local"]);
   writeFileSync(join(root, "packages/database-types/src/database.types.ts"), "// GENERATED FILE — DO NOT EDIT MANUALLY.\n" + types);
@@ -145,8 +160,11 @@ try {
   const trainingRun = process.env["RQ012_EVIDENCE"] === "1";
   const structuredRun = process.env["RQ013_EVIDENCE"] === "1";
   const mainRun = process.env["MAIN_INTEGRATION_EVIDENCE"] === "1";
-  const evidenceFile = mainRun ? "main-integration-validation-2026-10-29.json" : structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
-  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: mainRun ? "RQ-003–013 / MAIN INTEGRATION" : structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 277, basicAbilities: 18, date: mainRun || structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: [[1440,960],[1280,800],[1024,768]], screenshots: structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
+  const editorRun = process.env["RQ015_EVIDENCE"] === "1";
+  const techniqueRun = process.env["RQ014_EVIDENCE"] === "1";
+  const membersRun = process.env["RQ022_EVIDENCE"] === "1";
+  const evidenceFile = membersRun ? "rq022-sheet-members-validation.json" : editorRun ? "rq015-technique-editor-validation.json" : techniqueRun ? "rq014-technique-modifications-validation.json" : mainRun ? "main-integration-validation-2026-10-29.json" : structuredRun ? "rq013-structured-integration-2026-10-29.json" : trainingRun ? "rq012-training-integration-2026-10-29.json" : "rq008-official-abilities-integration-2026-10-28.json";
+  writeFileSync(join(root, "docs/sources", evidenceFile), JSON.stringify({ rq: membersRun ? "RQ-022" : editorRun ? "RQ-015" : techniqueRun ? "RQ-014" : mainRun ? "RQ-003–013 / MAIN INTEGRATION" : structuredRun ? "RQ-013" : trainingRun ? "RQ-012" : "RQ-008", catalogEntries: 301, basicAbilities: 18, date: membersRun || editorRun || techniqueRun ? new Date().toISOString().slice(0,10) : mainRun || structuredRun || trainingRun ? "2026-10-29" : "2026-10-28", fixtureProject, fixtureApi, pgTapAssertions: tapAssertions, browserTests, checks, viewports: editorRun ? [[1440,960],[1280,800],[1024,768],[768,1024]] : [[1440,960],[1280,800],[1024,768]], screenshots: editorRun ? "tmp/rq015-ui" : techniqueRun ? "tmp/rq014-ui" : structuredRun ? "tmp/rq013-ui" : trainingRun ? "tmp/rq012-ui" : "tmp/rq005-ui", browserFilter: process.env["RQ014_BROWSER_GREP"] ?? null, generatedTypes: true, realUserData: false, remoteChanges: false }, null, 2) + "\n");
   console.log("Sheet creation/editing integration passed. No credentials were written to the evidence.");
 } catch (error) { console.error(error instanceof Error ? error.message : "Fixture failed"); process.exitCode = 1; }
 finally {
