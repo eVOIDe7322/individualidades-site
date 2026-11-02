@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { DriveShell, type WorkspaceIdentity } from "../../shared/ui/DriveShell";
 import core from "../../shared/ui/Workspace.module.css";
 import { createTemplateDraft, listManagedTemplates, listTemplateAuthorRecoveryCandidates, listTemplateGrants, listTemplateVersions, manageTemplateGrant, publishTemplateDraft, recoverTemplateAuthor, retireTemplateVersion, setCurrentTemplateVersion } from "./api";
 import styles from "./TemplateManagementPage.module.css";
+import { ModalDialog } from "../../shared/ui/ModalDialog";
+import { discardTemplateDraft } from "./api";
 
 export function TemplateManagementPage(identity: WorkspaceIdentity) {
-  const client = useQueryClient();
+  const client = useQueryClient(); const location = useLocation();
   const managed = useQuery({ queryKey: ["managed-templates", identity.userId], queryFn: listManagedTemplates, retry: false });
   const recoveryKey = ["template-author-recovery", identity.userId];
   const recoveryCandidates = useQuery({ queryKey: recoveryKey, queryFn: listTemplateAuthorRecoveryCandidates, enabled: identity.isSystemAdmin === true, retry: false });
@@ -25,12 +27,13 @@ export function TemplateManagementPage(identity: WorkspaceIdentity) {
   const [recoveryTarget, setRecoveryTarget] = useState("");
   const [recoveryEmail, setRecoveryEmail] = useState("");
   const [recoveryReason, setRecoveryReason] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(typeof location.state?.templateNotice === "string" ? location.state.templateNotice : "");
   const [error, setError] = useState("");
   const [removeTarget, setRemoveTarget] = useState<{ userId: string; email: string } | null>(null);
   const [removeReason, setRemoveReason] = useState("");
   const [retireTarget, setRetireTarget] = useState<string | null>(null);
   const [working, setWorking] = useState(false);
+  const [discard, setDiscard] = useState<{ id: string; head: string | null; commandId: string } | null>(null);
   const removalDialog = useRef<HTMLDialogElement>(null);
   const retireDialog = useRef<HTMLDialogElement>(null);
   const draftCommand = useRef<{ templateId: string; sourceId: string; commandId: string } | null>(null);
@@ -115,6 +118,7 @@ export function TemplateManagementPage(identity: WorkspaceIdentity) {
   }
   return <DriveShell {...identity} search="" onSearch={() => undefined}>
     <div className={styles["heading"]}><div><p className={styles["eyebrow"]}>TEMPLATES</p><h1>Templates que gerencio</h1><p className={core["subtitle"]}>Controle quem pode usar cada modelo e publique versões sem alterar fichas existentes.</p></div><Link className={core["secondary"]} to="/templates">Ver templates disponíveis</Link></div>
+    {identity.isSystemAdmin && <p><Link className={core["primary"]} to="/admin/templates/new">Criar Template</Link></p>}
     {managed.isPending && <p role="status">Carregando templates…</p>}
     {managed.isError && <div className={core["error"]} role="alert">Não foi possível carregar seus templates. <button className={core["secondary"]} type="button" onClick={() => void managed.refetch()}>Tentar novamente</button></div>}
     {identity.isSystemAdmin && <section className={styles["adminRecovery"]} aria-labelledby="author-recovery-heading">
@@ -147,17 +151,18 @@ export function TemplateManagementPage(identity: WorkspaceIdentity) {
         </section>
         <section className={styles["panel"]} aria-labelledby="template-versions-heading">
           <div className={styles["sectionHeading"]}><div><h2 id="template-versions-heading">Versões</h2><p>Cada versão publicada é imutável. Fichas existentes mantêm sua origem.</p></div><button type="button" className={core["quietButton"]} onClick={() => void versions.refetch()} disabled={versions.isFetching}>Atualizar</button></div>
-          <div className={styles["draftForm"]}><label htmlFor="template-base-version">Criar rascunho a partir de</label><select id="template-base-version" value={sourceId} onChange={event => setSourceId(event.target.value)} disabled={availableSources.length === 0 || working}><option value="">Selecione uma versão publicada</option>{availableSources.map(version => <option value={version.versionId} key={version.versionId}>v{version.versionLabel}{version.isCurrent ? " · Atual" : ""}</option>)}</select><button type="button" className={core["secondary"]} disabled={!sourceId || working} onClick={() => void startDraft()}>Criar rascunho</button><p className={styles["hint"]}>O rascunho recebe uma cópia do conteúdo escolhido e ainda não possui número. A edição do conteúdo será oferecida pelo módulo do sistema em outra entrega.</p></div>
+          <div className={styles["draftForm"]}><label htmlFor="template-base-version">Criar rascunho a partir de</label><select id="template-base-version" value={sourceId} onChange={event => setSourceId(event.target.value)} disabled={availableSources.length === 0 || working}><option value="">Selecione uma versão publicada</option>{availableSources.map(version => <option value={version.versionId} key={version.versionId}>v{version.versionLabel}{version.isCurrent ? " · Atual" : ""}</option>)}</select><button type="button" className={core["secondary"]} disabled={!sourceId || working} onClick={() => void startDraft()}>Criar rascunho</button><p className={styles["hint"]}>O rascunho recebe uma cópia do conteúdo escolhido e ainda não possui número. Abra o rascunho para preparar e visualizar o conteúdo inicial.</p></div>
           {versions.isLoading ? <p role="status">Carregando versões…</p> : versions.isError ? <p className={styles["error"]} role="alert">Não foi possível carregar as versões.</p>
             : <ul className={styles["versionList"]}>{versions.data?.map(version => <li key={version.versionId}>
               <div><strong>{version.status === "DRAFT" ? "Rascunho" : `Versão ${version.versionLabel}`}{version.isCurrent ? " · Atual" : ""}</strong>
-                <span>{version.status === "DRAFT" ? `Cópia de v${version.sourceVersionLabel ?? "—"}` : version.status === "RETIRED" ? "Retirada · não pode ser republicada" : "Publicada"}</span></div>
-              <div className={styles["versionActions"]}>{version.status === "DRAFT" && <button className={core["secondary"]} type="button" disabled={working} onClick={() => void perform(() => publishTemplateDraft(templateId, version.versionId), result => `Versão ${result.versionLabel} publicada.`)}>Publicar</button>}
+                <span>{version.status === "DRAFT" ? (version.sourceVersionId ? `Cópia de v${version.sourceVersionLabel ?? "—"}` : "Inicial vazio") : version.status === "RETIRED" ? "Retirada · não pode ser republicada" : "Publicada"}</span></div>
+              <div className={styles["versionActions"]}>{version.status === "DRAFT" ? <><Link className={core["secondary"]} to={`/templates/${templateId}/versions/${version.versionId}/edit`}>Editar conteúdo</Link><button type="button" className={styles["remove"]} disabled={working} onClick={() => setDiscard({ id: version.versionId, head: version.headRevisionId ?? null, commandId: crypto.randomUUID() })}>Descartar</button></> : <Link className={core["secondary"]} to={`/templates/${templateId}/versions/${version.versionId}/edit?mode=preview&history=1`}>Ver conteúdo e histórico</Link>}{version.status === "DRAFT" && !version.headRevisionId && <button className={core["secondary"]} type="button" disabled={working} onClick={() => void perform(() => publishTemplateDraft(templateId, version.versionId, version.headRevisionId), result => `Versão ${result.versionLabel} publicada.`)}>Publicar</button>}
                 {version.status === "PUBLISHED" && <>{!version.isCurrent && <button className={core["secondary"]} type="button" disabled={working} onClick={() => void perform(() => setCurrentTemplateVersion(templateId, version.versionId), `Versão ${version.versionLabel} marcada como atual.`)}>Marcar atual</button>}<button className={styles["remove"]} type="button" disabled={working} onClick={() => setRetireTarget(version.versionId)}>Retirar</button></>}</div>
             </li>)}</ul>}
         </section>
       </div>
     </>}
+    {discard && <ModalDialog size="compact" className={styles["dialog"]} labelledBy="discard-template-title" dismissible={!working} onRequestClose={() => setDiscard(null)}><div style={{ padding: 28 }}><h2 id="discard-template-title">Descartar rascunho?</h2><p>O conteúdo e todas as revisões deste rascunho serão excluídos permanentemente.</p><p>Versões publicadas e fichas existentes permanecem preservadas.</p><div className={styles["dialogActions"]}><button type="button" disabled={working} onClick={() => setDiscard(null)}>Cancelar</button><button type="button" className={styles["danger"]} disabled={working} onClick={() => { const target = discard; void perform(async () => { await discardTemplateDraft(templateId, target.id, target.head, target.commandId); client.removeQueries({ queryKey: ["template-draft", identity.userId, templateId, target.id] }); client.removeQueries({ queryKey: ["template-editorial-history", identity.userId, target.id] }); setDiscard(null); }, "Rascunho descartado."); }}>{working ? "Descartando…" : "Descartar permanentemente"}</button></div></div></ModalDialog>}
     <dialog ref={removalDialog} className={styles["dialog"]} aria-labelledby="grant-remove-title" onCancel={event => { event.preventDefault(); if (!working) setRemoveTarget(null); }}>
       <form onSubmit={event => void confirmRemoval(event)}><h2 id="grant-remove-title">Remover acesso ao Template?</h2><p><strong>{removeTarget?.email}</strong> não poderá criar novas fichas com este modelo. Fichas existentes permanecem intactas.</p><label htmlFor="grant-remove-reason">Motivo</label><textarea id="grant-remove-reason" required minLength={3} maxLength={500} rows={3} value={removeReason} onChange={event => setRemoveReason(event.target.value)} disabled={working} /><p className={styles["hint"]}>Não inclua emails ou credenciais no motivo.</p><div className={styles["dialogActions"]}><button className={core["secondary"]} type="button" disabled={working} onClick={() => setRemoveTarget(null)}>Cancelar</button><button className={styles["danger"]} type="submit" disabled={working || removeReason.trim().length < 3}>{working ? "Removendo…" : "Remover acesso"}</button></div></form>
     </dialog>

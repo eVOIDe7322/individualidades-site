@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useContext, useState, type FormEvent } from "react";
+import { TemplateContentContext } from "./template-context";
 import { individualidadesSheetChangeSchema, type IndividualidadesEditableSheet, type IndividualidadesSheetChange } from "@individualidades/contracts/systems/individualidades";
 import styles from "./CatalogDialog.module.css";
 import { TrainingDescription } from "./TrainingDescription";
@@ -23,8 +24,9 @@ export const recordForms: Record<Collection, { title: string; fields: Field[] }>
   talents: { title: "talento", fields: [name, description, reference, uses] },
   chosen_abilities: { title: "habilidade", fields: [name, description, reference, uses] },
 };
-export function RecordDialog({ collection, record, official = false, content = [], busy, onClose, onSave, onDelete }: { collection: Collection; record?: Record<string, unknown>; official?: boolean; content?: IndividualidadesEditableSheet["content"]; busy: boolean; onClose: () => void; onSave: (change: IndividualidadesSheetChange) => Promise<boolean>; onDelete?: () => Promise<boolean> }) {
+export function RecordDialog({ collection, record, official = false, content = [], busy, onClose, onSave, onDelete, onDirty }: { collection: Collection; record?: Record<string, unknown>; official?: boolean; content?: IndividualidadesEditableSheet["content"]; busy: boolean; onClose: () => void; onSave: (change: IndividualidadesSheetChange) => Promise<boolean>; onDelete?: () => Promise<boolean>; onDirty?: () => void }) {
   const config = recordForms[collection];
+  const templateContext = useContext(TemplateContentContext);
   const automaticAttributeTraining = collection === "training_entries" && Boolean(record && content.some(item => item.instance_id === record["id"] && item.catalog_item_id === individualidadesImproveAttributeTrainingId));
   const [draft, setDraft] = useState<Record<string, unknown>>(() => record ?? Object.fromEntries([["id", crypto.randomUUID()], ...config.fields.map(f => [f.key, f.type === "checkbox" ? false : f.type === "number" ? f.nullable ? null : f.key === "quantity" ? 1 : 0 : ""])]));
   const [invalid, setInvalid] = useState(false);
@@ -38,7 +40,7 @@ export function RecordDialog({ collection, record, official = false, content = [
   const defense = collection === "damage_defenses";
   const compact = collection === "qualities" || collection === "defects" || defense;
   return <ModalDialog size={compact ? "compact" : "standard"} mode={compact ? "compact" : "create"} className={styles["dialog"]} labelledBy="record-title" dismissible={!busy} onRequestClose={onClose}>
-    <form onSubmit={event => void submit(event)}><header className={styles["header"]}><span>INDIVIDUALIDADES / {record ? "REGISTRO DA FICHA" : "CRIAÇÃO"}</span><h2 id="record-title">{record ? "Editar" : "Criar"} {config.title}</h2><button type="button" aria-label="Fechar formulário" disabled={busy} onClick={onClose}>×</button></header>
+    <form onInputCapture={onDirty} onSubmit={event => void submit(event)}><header className={styles["header"]}><span>INDIVIDUALIDADES / {templateContext ? "CONTEÚDO INICIAL" : record ? "REGISTRO DA FICHA" : "CRIAÇÃO"}</span><h2 id="record-title">{record ? "Editar" : "Criar"} {config.title}</h2><button type="button" aria-label="Fechar formulário" disabled={busy} onClick={onClose}>×</button></header>
       {official && <p className={styles["intro"]}>Definição oficial atualizada pelo catálogo. Ajuste aqui os dados desta instância.</p>}
       {collection === "training_entries" && record && <div className={styles["intro"]}><TrainingDescription instanceId={String(record["id"])} content={content} /></div>}
       {automaticAttributeTraining && <label>Atributo que recebe +1<select required value={String(draft["attribute_increase"] ?? "")} onChange={e => setDraft(d => ({ ...d, attribute_increase: e.target.value || null }))}><option value="">Selecionar atributo…</option>{[["strength","Força"],["speed","Velocidade"],["intelligence","Inteligência"],["charisma","Carisma"],["constitution","Constituição"],["technique","Técnica"],["power","Poder"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select><small>O bônus é aplicado automaticamente aos totais e cálculos da ficha.</small></label>}
@@ -50,7 +52,7 @@ export function RecordDialog({ collection, record, official = false, content = [
           <label className={styles["defenseOption"]}><input type="checkbox" checked={draft["resistant"] === true} onChange={e => setDraft(d => ({ ...d, resistant: e.target.checked }))}/><span><strong>Resistência</strong><small>Marque se a ficha possui resistência a este dano ou contexto.</small></span><b aria-hidden="true">✓</b></label>
           <label className={styles["defenseOption"]}><input type="checkbox" checked={draft["immune"] === true} onChange={e => setDraft(d => ({ ...d, immune: e.target.checked }))}/><span><strong>Imunidade</strong><small>Marque se a ficha é imune a este dano ou contexto.</small></span><b aria-hidden="true">✓</b></label>
         </div>
-      </fieldset> : <fieldset className={styles["form"]} disabled={busy}>{config.fields.map(f => {
+      </fieldset> : <fieldset className={styles["form"]} disabled={busy}>{config.fields.filter(f => !templateContext || f.key !== "remaining_uses").map(f => {
         const required = !f.nullable && (["name", "context"].includes(f.key) || ["qualities", "defects"].includes(collection) && ["grade", "description", ...(collection === "defects" ? ["trigger"] : [])].includes(f.key));
         return <label className={f.type === "textarea" ? styles["full"] : ""} key={f.key}>{f.label}{required && f.key !== "name" && f.key !== "context" ? " *" : ""}{f.key === "grade" && ["qualities", "defects", "techniques"].includes(collection) ? <select required value={String(draft[f.key] ?? "")} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.value }))}><option value="">Selecionar…</option>{[1,2,3,4,5].map(n => { const value = `${collection === "qualities" ? "Q" : collection === "defects" ? "D" : "G"}${n}`; return <option key={value}>{value}</option>; })}</select> : f.type === "textarea" ? <textarea required={required} readOnly={official && ["description","effect"].includes(f.key)} value={String(draft[f.key] ?? "")} maxLength={20000} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.value }))} /> : f.type === "checkbox" ? <input type="checkbox" checked={draft[f.key] === true} onChange={e => setDraft(d => ({ ...d, [f.key]: e.target.checked }))} /> : <input readOnly={official && ["name","source"].includes(f.key) && collection !== "conditions"} type={f.type ?? "text"} value={String(draft[f.key] ?? "")} required={required} maxLength={f.key === "name" || f.key === "context" ? 160 : 1000} step={f.key === "weight" ? "any" : "1"} min={f.type === "number" ? 0 : undefined} onChange={e => setDraft(d => ({ ...d, [f.key]: f.type === "number" ? e.target.value === "" ? null : Number(e.target.value) : e.target.value }))} />}</label>;
       })}</fieldset>}

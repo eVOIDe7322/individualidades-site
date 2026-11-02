@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-02",
+  "branch": "rq/025-template-authoring",
+  "scope": "LOCAL isolated rq005-sheet-test",
+  "database": "rq025-template-authoring-validation.json",
+  "browser": "rq025-template-ui-validation.json",
+  "webUnitTests": 63,
+  "nodeTests": 89,
+  "contractsTypecheck": "passed",
+  "webTypecheck": "passed",
+  "changedFilesLint": "passed",
+  "build": "passed; existing size warning for 569 kB entry chunk",
+  "bundleSecretAndSourceMapScan": "passed",
+  "documentation": "passed",
+  "boundaries": "passed",
+  "migrationReplay": "passed",
+  "declarativeConvergence": "No schema changes found",
+  "securityAdvisor": {
+    "results": [],
+    "message": "db advisors"
+  },
+  "visualLiveComparison": "pending: No Penpot instance connected for user token after user reported reconnection",
+  "developmentDatabaseUpdated": false,
+  "production": false
+}

@@ -1,0 +1,35 @@
+{
+    "formatVersion":  1,
+    "redactSecrets":  true,
+    "scope":  "database",
+    "loadOrder":  [
+                      "access.sql",
+                      "sheets_core.sql",
+                      "sheets_individualidades.sql",
+                      "sheet_editing.sql",
+                      "content_catalogs.sql",
+                      "official_abilities.sql",
+                      "sheets_operations.sql",
+                      "template_management.sql",
+                      "template_definition_validation.sql",
+                      "template_authoring.sql",
+                      "template_preview.sql",
+                      "zz_template_authoring_ownership.sql"
+                  ],
+    "profile":  "supabase",
+    "defaultOwner":  "postgres",
+    "files":  [
+                  "access.sql",
+                  "sheets_core.sql",
+                  "sheets_individualidades.sql",
+                  "sheet_editing.sql",
+                  "content_catalogs.sql",
+                  "official_abilities.sql",
+                  "sheets_operations.sql",
+                  "template_management.sql",
+                  "template_definition_validation.sql",
+                  "template_authoring.sql",
+                  "template_preview.sql",
+                  "zz_template_authoring_ownership.sql"
+              ]
+}

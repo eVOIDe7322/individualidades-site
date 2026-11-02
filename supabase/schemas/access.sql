@@ -383,6 +383,7 @@ returns bigint language plpgsql volatile security definer set search_path = ''
 as $$
 declare removed bigint;
 begin
+  delete from sheet_private.template_authoring_audit where expires_at <= now();
   delete from app_private.access_audit_events where expires_at <= now();
   get diagnostics removed = row_count;
   return removed;

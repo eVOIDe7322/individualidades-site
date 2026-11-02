@@ -4,6 +4,7 @@ export * from "./technique-construction.ts";
 export * from "./technique-configuration.ts";
 export * from "./calculation-formulas.ts";
 export * from "./official-abilities.ts";
+export * from "./template-definition.ts";
 import { rpgSystemDefinitionSchema } from "../../core/index.ts";
 
 export const individualidadesSystemDefinitionSchema = rpgSystemDefinitionSchema.extend({

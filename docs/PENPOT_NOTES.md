@@ -3678,3 +3678,27 @@ Fonte complementar do mesmo recorte e página; detalhes de integração e limite
 ### PENPOT-267 — MD-02, fonte de comportamento
 
 Fonte complementar do mesmo recorte e página; arredondamento tem a decisão posterior e explícita de piso universal final.
+
+## RQ-025 — Editor de conteúdo inicial de Template
+
+Página nova `RQ-025 · Editor do Template / Individualidades` (id `abad9564-edeb-80de-8008-e2851f8d1c4b`), criada em separado; nenhuma página ou frame anterior foi movido ou alterado.
+
+- Board `01 · Editor do conteúdo inicial / PROPOSTA` (`abad9564-edeb-80de-8008-e2855317d7ea`): estado inicial tipado, identidade/conceito, construção, seletores de módulo, catálogos oficiais e prévia lateral.
+- Board `02 · Editor / identidade estendida e registros / PROPOSTA` (`abad9564-edeb-80de-8008-e2868bc59b97`): campos de identidade estendida, parâmetros de combate, defesas e registros restantes da matriz.
+- Board `03 · Prévia e validação / PROPOSTA` (`abad9564-edeb-80de-8008-e285575b4bb6`): prévia somente leitura e validação do schema/referências, com retorno à gestão Core de versões.
+- Comment threads 272–276: fronteira Core/módulo; campos permitidos e valores iniciais (DECISION-061/063); privacidade, prévia, publicação imutável e distinção entre campos manuais, selecionados e calculados.
+- Escopo visual: desktop 1440×960, aprovado pelo usuário em 2026-11-02. O estilo do módulo deriva da MD-02; a navegação e governança de versões continuam no Core. A aprovação é visual e não substitui os gates de implementação.
+- Fluxo relacionado preservado: Core board 56 (versões do autor) → board 58 (preparar nova versão) → editor do módulo (boards 01/02) → prévia (board 03) → gestão Core de versões/publicação. Os comentários 268–271 foram lidos antes do trabalho; a thread 271 recebeu resposta com as decisões posteriores, mantendo o comentário original e a pendência de autoria inativa; boards e comentários anteriores foram preservados.
+
+IDs RQ-025 são internos ao repositório; os números/threads de Penpot acima permanecem IDs externos.
+
+Complemento Core do RQ-025: na página `CORE PLATFORM / APP SHELL`, board `59 / Admin / Criar Template e designar autora / PROPOSTA · desktop 1440×960` (`abad9564-edeb-80de-8008-e2874337afa4`), com thread 277. É uma tela neutra para System Admin escolher nome, sistema e conta autora ativa elegível. Registra que a criação inicia draft vazio, sem publicar, conceder uso ou atribuir autoria/acesso ao Admin. O board 54 aprovado foi exportado/revisado e não foi modificado.
+
+Aceite visual do RQ-025: o usuário aprovou em 2026-11-02 os três boards do editor de Individualidades e o board Core 59 em desktop 1440×960. Respostas de aprovação foram gravadas nas threads 272–275 e 277. O aceite não aprova implementação, responsividade nem comportamento fora dos comentários/regras.
+
+Complemento visual de DECISION-079 — na página `CORE PLATFORM / APP SHELL`, board `60 / Dialog / Descartar rascunho / PROPOSTA · desktop 1440×960` (`93b09a03-b889-80d1-8008-e296498699ad`), thread 278. A composição deriva do dialog 58 de nova versão; boards 56/58 permanecem inalterados. O fundo deste frame mostra um draft em edição e a ação “Descartar”. O estado informa que definição e revisões do draft são eliminadas, preservando versões publicadas/retiradas, seus históricos e Sheets existentes. Cancelar/fechar preserva o draft. A resposta na thread 278 esclarece que a versão publicada não aparece na fixture de fundo, mas permanece preservada. Proposta desktop. O usuário aprovou visualmente em 2026-11-02 (“perfeito, seguimos”); atualização formal da thread 278 pendente porque o plugin suspendeu.
+
+
+### RQ-025 — implementação e limite da revisão em 2026-11-02
+
+Editor, criação/atribuição Core e descarte foram implementados com o handoff dos boards 01–03, 59 e 60 e threads 272–278 preservados. Chromium validou 1440×960 e layout funcional 1024×768, com screenshots locais em `tmp/rq025-ui`; não constituem baseline aprovada ou aceite responsivo. Após o usuário informar reconexão e aba ativa, `execute_code` ainda retornou “No Penpot instance connected for user token”. Portanto, nenhuma comparação visual ao vivo ou atualização de comentário foi concluída nesta execução. Nenhum board/página/comentário existente foi modificado. A resposta formal de aceite na thread 278 continua pendente. Evidências e rotas em [TEMPLATE_AUTHORING](systems/individualidades/TEMPLATE_AUTHORING.md).

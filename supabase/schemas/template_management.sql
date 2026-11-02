@@ -109,7 +109,7 @@ as $$ begin
   if not sheet_private.can_manage_template(target_template) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('versionId',v.id,'versionLabel',v.version_label,
       'status',case when v.published_at is null then 'DRAFT' when v.retired_at is not null then 'RETIRED' else 'PUBLISHED' end,
-      'sourceVersionId',v.source_version_id,'sourceVersionLabel',source.version_label,'isCurrent',coalesce(t.current_version_id=v.id,false),
+      'headRevisionId',v.head_revision_id,'sourceVersionId',v.source_version_id,'sourceVersionLabel',source.version_label,'isCurrent',coalesce(t.current_version_id=v.id,false),
       'createdAt',coalesce(v.published_at,v.created_at)) order by v.published_at desc nulls first,v.id)
     from sheet_private.template_versions v join sheet_private.templates t on t.id=v.template_id
     left join sheet_private.template_versions source on source.id=v.source_version_id
@@ -192,10 +192,11 @@ begin
   end if;
   select * into source from sheet_private.template_versions v where v.id=source_version and v.template_id=target_template
     and v.published_at is not null and v.retired_at is null;
-  if not found then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+  if not found or not sheet_composition.supports_definition(source.system_id,source.format_version,source.definition_key,source.source_hash) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
   insert into sheet_private.template_versions(id,template_id,system_id,author_user_id,version_label,source_version_id,draft_command_id,
     definition_key,format_version,source_hash,published_at,retired_at)
   values(draft_id,target_template,source.system_id,actor,null,source.id,command,source.definition_key,source.format_version,source.source_hash,null,null);
+  perform individualidades_private.append_template_revision(draft_id,coalesce((select d.definition from individualidades_private.template_revision_definitions d where d.revision_id=source.head_revision_id),individualidades_private.empty_template_definition()));
   return jsonb_build_object('versionId',draft_id,'sourceVersionId',source.id,'status','DRAFT');
 end $$;
 alter function sheet_composition.create_template_draft(uuid,uuid,uuid) owner to sheet_api;
@@ -212,8 +213,9 @@ begin
   perform app_private.lock_email(actor_email);
   if not public.current_user_access() or not sheet_private.can_manage_template(target_template) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
   perform sheet_private.lock_template(target_template);
-  select * into draft from sheet_private.template_versions v where v.id=target_version and v.template_id=target_template and v.source_version_id is not null;
-  if not found then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+  select * into draft from sheet_private.template_versions v where v.id=target_version and v.template_id=target_template;
+  if not found or not sheet_composition.supports_definition(draft.system_id,draft.format_version,draft.definition_key,draft.source_hash) then raise exception 'Resource unavailable.' using errcode='42501'; end if;
+  if draft.head_revision_id is not null and nullif(current_setting('app.template_publish_head',true),'')::uuid is distinct from draft.head_revision_id then raise exception 'Revision conflict.' using errcode='40001'; end if;
   if draft.published_at is not null then return jsonb_build_object('versionId',draft.id,'versionLabel',draft.version_label); end if;
   select coalesce(max(version_label::bigint),0)+1 into next_label from sheet_private.template_versions
     where template_id=target_template and version_label ~ '^[1-9][0-9]*$';

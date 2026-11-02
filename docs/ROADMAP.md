@@ -4,6 +4,8 @@
 
 `main` contém os recortes locais RQ-003 a RQ-024. Consulte o [índice de RQs](rq/README.md) para o estado e as evidências de cada recorte; integração local não representa validação hospedada ou deploy. RQ-014 a RQ-022 foram integrados no commit `82cb3a9`, RQ-023 em seguida e RQ-024 no commit `7a4d654`.
 
+**RQ-025 está em REVIEW isolado** na branch `rq/025-template-authoring`: autoria tipada do conteúdo inicial de Individualidades, revisão restaurável, prévia e integração com a criação de Sheet. O Core conserva identidade, autor, grants e ciclo de versão; a aplicação continua local e não altera produção. Editor e jornada integrada passaram em fixture; comparação visual ao vivo permanece pendente da conexão MCP.
+
 **RQ-024 integrado localmente em `main` (`7a4d654`), permanece em REVIEW:** gestão autoral de acesso e versões de Template, conforme [SPEC-008](spec/SPEC-008.md) e [RQ-024](rq/RQ-024-template-access-versioning.md). A fixture LOCAL descartável passou em 206 asserções pgTAP, E2E focado, typecheck, lint, build, fronteiras, documentação e Security Advisor; veja [evidência](sources/rq024-template-management-validation.json). A bateria Chromium ampla teve cinco falhas em jornadas de outros RQs, registradas no RQ-024. DECISION-062/068–073, envelope de auditoria e aceite visual desktop 1440×960 estão fechados. Este recorte copia payloads sem edição; editores serão RQs próprios por sistema. Compartilhamento por link permanece em DECISION-017/SPEC-007; serviço hospedado segue os gates de [ACCESS_READINESS](core/ACCESS_READINESS.md).
 
 Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência equivalente aos RQs externos do Penpot. Cada entrega será vertical e menor conforme SPEC; não dividir artificialmente frontend/backend.

@@ -1,0 +1,35 @@
+{
+  "scope": "LOCAL isolated rq005-sheet-test",
+  "browser": "Chromium",
+  "expected": 1,
+  "unexpected": 0,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960,
+      "scope": "desktop handoff"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scope": "functional layout check; no visual acceptance inferred"
+    }
+  ],
+  "flows": [
+    "System Admin assigns author",
+    "official catalog and Technique Modification selection",
+    "unsaved Link and browser Back guards",
+    "modal survives browser tab switch",
+    "live read-only preview",
+    "save/history/restore",
+    "stale revision preserves edits",
+    "lost response retries identical command",
+    "publish confirmed revision",
+    "discard preserves publications",
+    "granted user previews actual published content and creates Sheet",
+    "non-author denied"
+  ],
+  "screenshots": "tmp/rq025-ui",
+  "penpotLiveComparison": "pending connection",
+  "production": false
+}

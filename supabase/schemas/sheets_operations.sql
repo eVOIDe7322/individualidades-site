@@ -6,7 +6,7 @@ grant create on schema sheet_composition to sheet_api;
 
 create function sheet_composition.supports_definition(system text, format integer, definition text, source text)
 returns boolean language sql immutable set search_path=''
-as $$ select coalesce(system='individualidades' and format=1 and definition='blank-character-v1'
+as $$ select coalesce(system='individualidades' and format=1 and definition in ('blank-character-v1','individualidades-template-v1')
   and source='1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57',false); $$;
 revoke all on function sheet_composition.supports_definition(text,integer,text,text) from public, anon, authenticated, service_role;
 grant execute on function sheet_composition.supports_definition(text,integer,text,text) to sheet_api;

@@ -1,5 +1,6 @@
 // GENERATED FILE — DO NOT EDIT MANUALLY.
 
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
@@ -50,6 +51,9 @@ export type Database = {
 "create_sheet_from_template":
 { Args: { "command_id": string,"name": string,"template_version_id": string }; Returns: Json
                            },
+"create_template":
+{ Args: { "author_email": string,"command_id": string,"template_name": string }; Returns: Json
+                           },
 "create_template_draft":
 { Args: { "command_id": string,"source_version_id": string,"template_id": string }; Returns: Json
                            },
@@ -95,6 +99,9 @@ export type Database = {
 "publish_template_draft":
 { Args: { "template_id": string,"version_id": string }; Returns: Json
                            },
+"publish_template_revision":
+{ Args: { "expected_revision": string,"template_id": string,"version_id": string }; Returns: Json
+                           },
 "read_individualidades_catalog":
 { Args: { "sheet_id": string }; Returns: Json
                            },
@@ -103,6 +110,12 @@ export type Database = {
                            },
 "read_individualidades_sheet":
 { Args: { "sheet_id": string }; Returns: Json
+                           },
+"read_individualidades_template_catalog":
+{ Args: { "template_id": string }; Returns: Json
+                           },
+"read_individualidades_template_preview":
+{ Args: { "version_id": string }; Returns: Json
                            },
 "read_sheet":
 { Args: { "sheet_id": string }; Returns: Json
@@ -121,6 +134,9 @@ export type Database = {
                            },
 "set_current_template_version":
 { Args: { "template_id": string,"version_id": string }; Returns: undefined
+                           },
+"template_authoring":
+{ Args: { "command_id"?: string,"definition"?: Json,"expected_revision"?: string,"operation": string,"source_revision"?: string,"template_id": string,"version_id": string }; Returns: Json
                            }
           }
           Enums: {

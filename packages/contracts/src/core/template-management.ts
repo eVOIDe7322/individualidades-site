@@ -10,6 +10,7 @@ export const templateGrantsSchema = z.array(templateGrantSchema);
 export const templateVersionSchema = z.object({
   versionId: z.string().uuid(), versionLabel: z.string().nullable(), status: z.enum(["DRAFT", "PUBLISHED", "RETIRED"]),
   sourceVersionId: z.string().uuid().nullable(), sourceVersionLabel: z.string().nullable(), isCurrent: z.boolean(),
+  headRevisionId: z.string().uuid().nullable().optional(),
   createdAt: z.string().datetime({ offset: true }),
 }).strict();
 export const templateVersionsSchema = z.array(templateVersionSchema);
@@ -22,3 +23,11 @@ export type ManagedTemplate = z.infer<typeof managedTemplateSchema>;
 export type TemplateGrant = z.infer<typeof templateGrantSchema>;
 export type TemplateVersion = z.infer<typeof templateVersionSchema>;
 export type TemplateAuthorRecoveryCandidate = z.infer<typeof templateAuthorRecoveryCandidateSchema>;
+
+export const createTemplateResultSchema = z.object({ templateId: z.string().uuid(), versionId: z.string().uuid(), revisionId: z.string().uuid() }).strict();
+export const templateRevisionResultSchema = z.object({ versionId: z.string().uuid(), revisionId: z.string().uuid() }).strict();
+export const discardTemplateDraftResultSchema = z.object({ versionId: z.string().uuid(), discarded: z.literal(true) }).strict();
+export const templateEditorialHistorySchema = z.array(z.object({
+  revisionId: z.string().uuid(), sequence: z.number().int().positive(), authorId: z.string().uuid(),
+  createdAt: z.string().datetime({ offset: true }), checksum: z.string().regex(/^[a-f0-9]{64}$/),
+}).strict());

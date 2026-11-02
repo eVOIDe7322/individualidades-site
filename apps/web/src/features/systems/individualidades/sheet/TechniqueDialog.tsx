@@ -4,6 +4,7 @@ import { createTechniqueConfiguration, individualidadesSheetChangeSchema, type I
 import { calculateTechnique, techniqueArchetypes, modificationDiscount, qualityDiscountLimit, techniqueReadout, techniqueSpaces } from "@individualidades/domain/systems/individualidades";
 import { DescriptionText, DescriptionValues } from "./DescriptionText";
 import { contentCatalogQuery } from "./contentCatalog";
+import { TemplateContentContext } from "./template-context";
 import { modificationIntents, searchModificationText, simpleModificationName } from "./modificationIntents";
 import { Pencil } from "./SheetControls";
 import { ModificationHint, ModificationHintScope } from "./ModificationHint";
@@ -43,7 +44,8 @@ export function TechniqueDialog({ record, state, sheetId, userId, combat, busy, 
   const [active, setActive] = useState<string | null>(null), [detail, setDetail] = useState<IndividualidadesCatalogItem | null>(null);
   const [formulaDialog,setFormulaDialog]=useState(false);
   const [error, setError] = useState(""), [saveFailed, setSaveFailed] = useState(false), [retrying, setRetrying] = useState(false);
-  const catalog = useQuery(contentCatalogQuery(sheetId, userId));
+  const templateContext = useContext(TemplateContentContext);
+  const catalog = useQuery({ ...contentCatalogQuery(sheetId, userId), ...(templateContext ? { enabled: false, initialData: templateContext.catalogItems } : {}) });
   const paneRef = useRef<HTMLElement>(null), fieldsRef = useRef<HTMLFieldSetElement>(null);
   const selectorScroll = useRef(0), editorScroll = useRef(0);
 

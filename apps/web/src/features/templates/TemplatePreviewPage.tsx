@@ -31,6 +31,7 @@ export function TemplatePreviewPage({ renderers, ...identity }: WorkspaceIdentit
     {query.isPending && <div role="status" aria-label="Carregando template" className={styles["loading"]} />}
     {query.isError && <div role="alert" className={styles["error"]}>Não foi possível carregar o template. <button className={styles["secondary"]} type="button" onClick={() => void query.refetch()}>Tentar novamente</button></div>}
     {query.isSuccess && !template && <section className={styles["empty"]}><h2>Template indisponível</h2><p>Confira se ainda tem acesso a esta versão publicada.</p><Link className={styles["secondary"]} to="/templates">Voltar aos templates</Link></section>}
+    {template && renderer && <nav className={pageStyles["tabs"]} aria-label="Páginas do Template">{renderer.pages.map(item => <Link key={item.id} aria-current={page?.id === item.id ? "page" : undefined} to={`/templates/preview/${templateVersionId}?page=${item.id}`}>{item.label}</Link>)}</nav>}
     {template && <main className={pageStyles["preview"]} aria-label={`Prévia de ${template.templateName}`}>
       {renderer && page ? renderer.render(template, page.id, identity.userId) : <section className={styles["empty"]}><h2>Prévia visual indisponível</h2><p>Este sistema ainda não tem uma prévia implementada.</p></section>}
     </main>}

@@ -41,7 +41,9 @@ test("RQ-024 author manages a Template's grants and version lifecycle", async ({
   await expect(page.getByRole("status")).toContainText("Rascunho criado com uma cópia");
   const draftRow = page.locator("li").filter({ hasText: "Cópia de v1" });
   await expect(draftRow).toBeVisible();
-  await draftRow.getByRole("button", { name: "Publicar", exact: true }).click();
+  await draftRow.getByRole("link", { name: "Editar conteúdo", exact: true }).click();
+  await page.getByRole("button", { name: "Publicar", exact: true }).click();
+  await page.getByRole("button", { name: "Confirmar publicação", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Versão 3 publicada.");
   const publishedRow = page.locator("li").filter({ hasText: "Versão 3" });
   await expect(publishedRow).toBeVisible();

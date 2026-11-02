@@ -5,3 +5,4 @@
 .notice { margin:0 0 18px; padding:10px 14px; border-left:3px solid #315f57; background:#f3f6f4; color:#36433f; }
 .preview { overflow-x:auto; border:1px solid #d9deda; background:#fff; }
 @media (max-width:760px) { .heading { flex-direction:column; gap:12px; } .actions { width:100%; } }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; } .tabs a { padding:10px 14px; border:1px solid #d7dce3; color:#334155; text-decoration:none; } .tabs a[aria-current=page] { background:#e9edf6; border-color:#60749a; }

@@ -1,4 +1,5 @@
-import { type ReactNode, type Ref } from "react";
+import { useContext, type ReactNode, type Ref } from "react";
+import { TemplateContentContext } from "./template-context";
 import { findTechniqueArchetype, findTechniqueAttribute, individualidadesSkills, techniqueArchetypes, techniqueEffectAttributes, techniqueLimitations, calculateTechnique } from "@individualidades/domain/systems/individualidades";
 import { createTechniqueConfiguration, type IndividualidadesEditableSheet, type TechniqueConfiguration, type TechniqueConstruction } from "@individualidades/contracts/systems/individualidades";
 import { damageTypes, durationLabels, paymentLabels, rangeLabels, targetLabels, type TechniqueDraft } from "./techniqueEditorState";
@@ -11,6 +12,7 @@ export function TechniqueEditorFields({draft,state,calculation,setDraft,setConst
   onArchetypes:()=>void; onAdd:()=>void; onFormulaOverrides:()=>void; addRef:Ref<HTMLButtonElement>; selectedList:ReactNode; showProblems?:boolean; requiredAttribute?:boolean;
 }) {
   const cfg=draft.configuration!;
+  const templateContext=useContext(TemplateContentContext);
   const c=calculation;
   const arch=findTechniqueArchetype(draft.archetype);
   const construction=draft.construction??{version:1 as const,extras:[],modifications:[]};
@@ -52,7 +54,7 @@ export function TechniqueEditorFields({draft,state,calculation,setDraft,setConst
       <details className={styles["advanced"]}><summary>Extrema e outros parâmetros</summary>{configText("extreme_consequence","Consequência Extrema")}{text("recharge","Recarga")}{text("requirements","Requisitos registrados",false,true)}</details>
     </>}{<div className={styles["narrative"]}>{text("description","Descrição narrativa",false,true)}</div>}</section>
     <section className={styles["editorSection"]}><h3><b>03</b> MODIFICAR TÉCNICA</h3>{selectedList}<div className={styles["row"]}><button ref={addRef} type="button" className={styles["button"]} disabled={draft.grade==="G0"} onClick={onAdd}>＋ Adicionar modificação</button></div>{fieldError("modifications")}
-      <details className={styles["tableAdjustments"]}><summary>Ajustes com a mesa</summary><button type="button" className={styles["button"]} onClick={onFormulaOverrides}>Editar fórmulas calculadas da ficha</button>{construction.extras.map((extra,i)=><div className={styles["extraEditor"]} key={i}>
+      <details className={styles["tableAdjustments"]}><summary>Ajustes com a mesa</summary>{!templateContext && <button type="button" className={styles["button"]} onClick={onFormulaOverrides}>Editar fórmulas calculadas da ficha</button>}{construction.extras.map((extra,i)=><div className={styles["extraEditor"]} key={i}>
         {extra.kind==="limitation"&&<label>Limitação<select value={extra.limitation_type??"manual"} onChange={e=>{const kind=e.target.value;const item=techniqueLimitations.find(r=>r[0]===kind);setConstruction(c=>({...c,extras:c.extras.map((x,j)=>j===i?{...x,...(item?{limitation_type:item[0]}:{limitation_type:undefined}),source:item?`${item[1]}: ${item[1+extra.spaces]}`:x.source}:x)}));}}><option value="manual">Registro manual</option>{techniqueLimitations.map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label>}
         <label>{extra.kind==="limitation"?"Impacto real":"Espaços do Aprimoramento"}<select value={extra.spaces} onChange={e=>{const n=Number(e.target.value),item=techniqueLimitations.find(r=>r[0]===extra.limitation_type);setConstruction(c=>({...c,extras:c.extras.map((x,j)=>j===i?{...x,spaces:n,source:item?`${item[1]}: ${item[1+n]}`:x.source}:x)}));}}>{extra.kind==="limitation"?[1,2,3].map(n=><option value={n} key={n}>{["Leve","Relevante","Severa"][n-1]} · +{n} Espaço{n>1?"s":""}</option>):Array.from(new Set([extra.spaces,1,2,3,4,5])).sort((a,b)=>a-b).map(n=><option value={n} key={n}>+{n}</option>)}</select></label>
         <label>Origem / dificuldade<input value={extra.source} maxLength={1000} onChange={e=>setConstruction(c=>({...c,extras:c.extras.map((x,j)=>j===i?{...x,source:e.target.value}:x)}))}/></label><button type="button" onClick={()=>setConstruction(c=>({...c,extras:c.extras.filter((_,j)=>i!==j)}))}>Remover</button></div>)}

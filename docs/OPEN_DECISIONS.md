@@ -731,3 +731,63 @@ Status: RESOLVED.
 - Context: o Core governa autoria e proveniência, enquanto cada módulo conhece sua definição e validação de conteúdo.
 - Why it matters: não criar um contrato de edição genérico antes da fronteira de conteúdo estar definida por sistema.
 - Status: RESOLVED.
+
+## DECISION-074 — Conteúdo editável em Template de Individualidades
+
+- Scope: SYSTEM/INDIVIDUALIDADES; SPEC-008; proposta RQ-025.
+- Question: quais dados o autor pode preparar no estado inicial de um Template?
+- Context: DECISION-063 fixa o primeiro Template oficial vazio; o estado inicial atual não aceita escolhas ou registros.
+- Options: (a) somente valores base configuráveis; (b) estado inicial tipado com escolhas e conteúdo selecionado pelos catálogos existentes; (c) editar campos/estrutura/layout.
+- Current recommendation: (b), limitado a contratos e seletores tipados já existentes, mantendo regras, estrutura e defaults obrigatórios do sistema; sem configuração arbitrária de layout/campos.
+- Why it matters: define payload, validação do módulo, impacto de catálogos e o que a prévia precisa reproduzir.
+- Decision (2026-11-02): após ser apresentada a opção recomendada “ficha inicial preenchida com conteúdo selecionado”, o usuário respondeu “continue então”. Interpretação registrada: aprovada a opção (b), limitada aos dados e seletores tipados do módulo, sem alterar campos/layout/regras arbitrariamente.
+- Status: RESOLVED. A matriz de campos e a proveniência permitida foram aprovadas e registradas em RQ-025; schema físico, controles finais e evidências permanecem no RQ de implementação. A opção (c) conflita com a fronteira aprovada contra builder universal.
+
+## DECISION-075 — Criação de novas entidades Template
+
+- Scope: CORE/CROSS-CUTTING; SPEC-008; proposta RQ-025.
+- Question: quem pode criar uma nova entidade Template e designar seu autor?
+- Context: DECISION-062 define o que o autor designado pode administrar, mas o fluxo atual cobre Templates já existentes e não define como novos Templates entram na plataforma.
+- Options: (a) System Admin cria o Template e designa um autor elegível; (b) qualquer conta ativa autorizada cria e torna-se autora; (c) capacidade delegada explicitamente por System Admin.
+- Decision (2026-11-02): somente System Admin pode criar uma entidade Template e designar seu autor. Essa ação não concede ao Admin acesso de uso nem autoria implícita; o autor designado administra versões e grants segundo DECISION-062.
+- Why it matters: determina abuso/duplicação, governança de catálogo, auditoria e operação Core antes que um módulo possa editar versões.
+- Status: RESOLVED para criação e designação de autoria. Elegibilidade da conta designada segue as regras de conta ativa/acesso da plataforma.
+
+## DECISION-076 — Base da primeira versão de um Template novo
+
+- Scope: CROSS-CUTTING/SYSTEM; SPEC-008; proposta RQ-025.
+- Question: de onde vem o conteúdo inicial de uma entidade Template recém-criada, antes de existir uma versão publicada que possa ser copiada?
+- Context: RQ-024 define que rascunhos podem copiar uma versão publicada escolhida; DECISION-075 reserva criação do Template a System Admin. Um Template novo ainda não tem versão publicada.
+- Options: (a) o módulo fornece uma definição inicial compilada e tipada para criar o primeiro rascunho; (b) System Admin escolhe outro Template/versão do mesmo sistema para copiar; (c) criação do Template e do primeiro draft ficam separadas e não há conteúdo inicial até o autor configurá-lo.
+- Decision (2026-11-02): o usuário aprovou a opção (a): usar a definição inicial vazia, tipada e suportada pelo módulo; o autor designado personaliza o rascunho. Não copiar conteúdo entre sistemas nem criar personagem de demonstração.
+- Why it matters: define bootstrap do ciclo de versões, compatibilidade do schema e o que a prévia apresenta antes da primeira publicação.
+- Status: RESOLVED para a origem da primeira versão. Detalhes de transação/idempotência pertencem ao RQ-025 e não alteram esta decisão.
+
+## DECISION-077 — Auditoria do conteúdo de drafts de Template
+
+- Scope: CROSS-CUTTING/SYSTEM; RQ-025 e RQs futuros de autoria de Template.
+- Question: quais mutações do conteúdo versionado geram auditoria, e qual dado pode ser retido?
+- Context: o envelope aprovado para grants e recuperação de autoria cobre mutações concluídas, ator/alvo/operação/instante/motivo/resultado, 90 dias e leitura por operador autorizado. Ele não define auditoria para salvamento frequente de drafts nem retenção do conteúdo histórico.
+- Options: (a) auditar somente operações de ciclo de vida, sem cada salvamento; (b) auditar cada salvamento concluído com metadados e referência/hash da revisão, sem payload ou texto narrativo; (c) auditar cada salvamento incluindo o payload completo.
+- Current recommendation: (b), sem exigir motivo em cada autosave; manter payload fora do log de auditoria. Definir separadamente retenção e leitura do histórico de draft, pois auditoria operacional e histórico editorial atendem a propósitos distintos.
+- Decision (2026-11-02): o usuário escolheu a opção (b): cada salvamento concluído gera trilha com ator, versão, data e revisão/hash, sem copiar o payload para o log; histórico editorial do draft permanece uma política separada.
+- Why it matters: drafts podem conter dados narrativos ou referências de campanha; o log não deve duplicar conteúdo sem necessidade, mas conflitos e publicação precisam ser rastreáveis.
+- Status: RESOLVED para conteúdo do log de auditoria. Retenção/leitura do histórico editorial do draft continua como critério do RQ, separado dos logs operacionais.
+
+## DECISION-078 — Histórico editorial e restauração de drafts de Template
+
+- Scope: SYSTEM/INDIVIDUALIDADES, composto pelo ciclo de vida CORE; RQ-025.
+- Question: como preservar e restaurar alterações do autor em conteúdo versionado?
+- Context: salvamentos podem concorrer e precisam ser rastreáveis; o log de auditoria não guarda o payload. Versões publicadas são imutáveis e não podem ser sobrescritas.
+- Decision (2026-11-02): manter revisões editoriais restauráveis durante a vida da versão, separadas do log operacional. Restaurar uma revisão nunca apaga nem reescreve revisões posteriores: em draft, cria nova revisão corrente; em versão publicada, a revisão escolhida só pode iniciar um novo draft independente, conforme o ciclo Core de versões.
+- Boundary: histórico editorial mantém conteúdo e precisa de controle de leitura pelo autor designado, além de esquema/versionamento tipado do módulo. Não herda a retenção de 90 dias dos logs de auditoria. A política física de exclusão do histórico quando um draft é descartado pertence ao RQ.
+- Status: RESOLVED para a experiência e a imutabilidade; exclusão física acompanha a retenção do draft e deve ser fechada no RQ.
+
+## DECISION-079 — Descarte do histórico editorial de drafts de Template
+
+- Scope: CROSS-CUTTING/SYSTEM; RQ-025 e autoria futura de Template.
+- Question: quando o autor descarta um draft, o que acontece com sua definição e as revisões editoriais restauráveis?
+- Context: DECISION-078 exige revisões restauráveis durante a vida da versão e separa esse payload do log operacional metadata-only.
+- Decision (2026-11-02): ao descartar explicitamente um draft, eliminar atomicamente e de forma irrecuperável pela UI sua definição corrente e todas as revisões editoriais restauráveis. O descarte não remove versões publicadas/retiradas nem seus históricos. Logs operacionais permanecem separados, metadata-only e sujeitos à política própria; não reter payload pelo log.
+- Why it matters: fecha o ciclo de vida do payload editorial e impede que drafts abandonados retenham conteúdo indefinidamente sem afetar versões já publicadas.
+- Status: RESOLVED.

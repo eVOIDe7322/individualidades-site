@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { createBrowserRouter, RouterProvider, Route, Routes } from "react-router";
 import { lazy, Suspense } from "react";
 import {
   AuthProvider,
@@ -19,11 +19,7 @@ const WorkspaceRoutes = lazy(() => import("../routes/WorkspaceRoutes").then(m =>
 
 const queryClient = new QueryClient();
 
-export function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
+function ApplicationRoutes() { return (        <AuthProvider>
           <Routes>
             {import.meta.env.DEV && <Route path="/__local-rq003-google-revocation" element={<LocalGoogleRevocationProbe />} />}
             <Route path="/login" element={<AuthRoute><LoginPage /></AuthRoute>} />
@@ -36,8 +32,8 @@ export function App() {
             <Route path="/auth/password-updated" element={<PasswordUpdatedPage />} />
             <Route path="/*" element={<ProtectedRoute><Suspense fallback={<main role="status">Carregando fichas…</main>}><WorkspaceRoutes /></Suspense></ProtectedRoute>} />
           </Routes>
-        </AuthProvider>
-      </BrowserRouter>
-    </QueryClientProvider>
-  );
-}
+        </AuthProvider>); }
+
+const router = createBrowserRouter([{ path: "*", element: <ApplicationRoutes /> }]);
+
+export function App() { return <QueryClientProvider client={queryClient}><RouterProvider router={router} /></QueryClientProvider>; }

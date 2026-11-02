@@ -2,3 +2,10 @@ export { IndividualidadesSheet, individualidadesSheetPages } from "./EditableShe
 export { createIndividualidadesTemplatePreview } from "./template-preview";
 export { combatLabels } from "./combatChoices";
 export { officialAbilityFields } from "./officialAbilityFields";
+export { RecordDialog, recordForms, type Collection } from "./RecordDialog";
+export { TechniqueDialog } from "./TechniqueDialog";
+export { CatalogDialog } from "./CatalogDialog";
+export { CombatChoiceDialog } from "./CombatChoiceDialog";
+export { DamageTypeSelectorDialog } from "./DamageTypeSelectorDialog";
+export { DescriptionValues } from "./DescriptionText";
+export { TemplateContentContext } from "./template-context";

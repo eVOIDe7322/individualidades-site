@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-025 — Autoria de conteúdo de Template para Individualidades](RQ-025-individualidades-template-authoring.md): SYSTEM/INDIVIDUALIDADES com composição Core; implementação autorizada após aceite visual e decisões 074–079. Contrato tipado, revisão restaurável, preview e publicação imutável; descarte remove draft e revisões atomicamente. Branch `rq/025-template-authoring`, **REVIEW**: editor e jornada integrada implementados; 44 assertions específicas / 250 na regressão DB, três corridas e Chromium aprovados. Comparação visual ao vivo pendente da conexão Penpot; banco de uso/main não alterados.
+
 [RQ-024 — Acesso autoral e versionamento de Templates](RQ-024-template-access-versioning.md): CROSS-CUTTING; integrado localmente em `main` no commit `7a4d654`, status REVIEW. 206 pgTAP, E2E focado, typecheck, lint, build, fronteiras, docs e Security Advisor passaram; a bateria Chromium ampla teve cinco falhas em jornadas fora do escopo. Conteúdo copiado sem edição.
 
 [RQ-022 — Gestão de membros da ficha](RQ-022-sheet-members.md): CORE; Owner gere memberships Editor/Leitor de contas ativas existentes. Links e Owners permanecem fora do recorte.

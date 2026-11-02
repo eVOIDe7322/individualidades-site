@@ -51,7 +51,7 @@ create table sheet_private.template_versions (
   foreign key(source_version_id,template_id) references sheet_private.template_versions(id,template_id) deferrable initially immediate,
   check((published_at is null and version_label is null and retired_at is null) or
     (published_at is not null and version_label is not null and (retired_at is null or retired_at>=published_at))),
-  check(published_at is not null or (source_version_id is not null and draft_command_id is not null)),
+  check(published_at is not null or draft_command_id is not null),
   unique(template_id,version_label), unique(id,template_id), unique(id,template_id,system_id), unique(template_id,id)
 );
 create unique index template_draft_command_unique on sheet_private.template_versions(template_id,author_user_id,draft_command_id) where draft_command_id is not null;

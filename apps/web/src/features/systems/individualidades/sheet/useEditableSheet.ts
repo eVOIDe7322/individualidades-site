@@ -73,5 +73,5 @@ export function useEditableSheet(sheetId: string, userId: string, onStatus: (sta
     const result = await query.refetch();
     onStatus(result.isSuccess ? "saved" : "error");
   }
-  return { ...query, save, markDirty, markClean, busy: busy || Boolean(error && pending.current), error, retry: transmit, reload };
+  return { ...query, ...(previewData ? { data: previewData } : {}), save, markDirty, markClean, busy: busy || Boolean(error && pending.current), error, retry: transmit, reload };
 }

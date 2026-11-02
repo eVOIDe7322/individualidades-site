@@ -1,5 +1,6 @@
 import { DescriptionText } from "./DescriptionText";
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
+import { TemplateContentContext } from "./template-context";
 import { useQuery } from "@tanstack/react-query";
 import { type IndividualidadesCatalogItem, type IndividualidadesContentType, type IndividualidadesEditableSheet, type IndividualidadesSheetChange } from "@individualidades/contracts/systems/individualidades";
 import { contentCatalogQuery } from "./contentCatalog";
@@ -27,7 +28,8 @@ export function CatalogDialog({ kind, sheetId, userId, state, instanceId, busy, 
   const [source, setSource] = useState("");
   const [duration, setDuration] = useState("");
   const [attributeIncrease, setAttributeIncrease] = useState("");
-  const collection = useQuery(contentCatalogQuery(sheetId,userId));
+  const templateContext = useContext(TemplateContentContext);
+  const collection = useQuery({ ...contentCatalogQuery(sheetId,userId), ...(templateContext ? { enabled: false, initialData: templateContext.catalogItems } : {}) });
   const items = [...(collection.data ?? []).filter(item => !customItems.some(custom => custom.id === item.id)), ...customItems].filter(item => item.content_type === kind);
   const options = items.filter(item => (origin === "ALL" || item.origin === origin) && (!category || item.definition.category === category) && searchText(item.definition.name + " " + item.definition.description).includes(searchText(query)));
   const item = items.find(option => option.id === selected);
@@ -43,8 +45,8 @@ export function CatalogDialog({ kind, sheetId, userId, state, instanceId, busy, 
   return <ModalDialog size="large" mode={creating ? "create" : "select"} className={styles["dialog"]} labelledBy="catalog-title" dismissible={!disabled} onRequestClose={() => { if (creating) back(); else onClose(); }}>
     <header className={styles["header"]}><span>{creating ? "CRIAÇÃO PERSONALIZADA" : "CATÁLOGO"} / {plurals[kind]}</span><h2 id="catalog-title">{creating ? "CRIAR" : "SELECIONAR"} {catalogLabels[kind].toLocaleUpperCase("pt-BR")}</h2><button type="button" aria-label={creating ? "Voltar ao catálogo" : "Fechar catálogo"} disabled={disabled} onClick={creating ? back : onClose}>×</button></header>
     {creating ? <CustomContentForm kind={kind} sheetId={sheetId} busy={busy} onPending={setSaving} initialCombat={{specialization:state.values.specialization,focus:state.values.focus}} onCancel={back} onCreated={created=>{setCustomItems(previous=>[...previous.filter(option=>option.id!==created.id),created]);select(created);setOrigin("ALL");setCreating(false);requestAnimationFrame(()=>search.current?.focus());}} /> : <>
-      <div className={styles["searchArea"]}><label>BUSCAR POR NOME OU DESCRIÇÃO<input autoFocus ref={search} type="search" placeholder="Digite para buscar…" value={query} onChange={e => setQuery(e.target.value)} /></label><label>ORIGEM<select value={origin} onChange={e => setOrigin(e.target.value)}><option value="ALL">Livro e personalizados</option><option value="OFFICIAL">Do livro</option><option value="CUSTOM">Personalizados</option></select></label>
-        <div className={styles["filters"]}>{[["ALL", "TODOS"], ["OFFICIAL", "DO LIVRO"], ["CUSTOM", "PERSONALIZADOS"]].map(([value, label]) => <button type="button" key={value} aria-pressed={origin === value} onClick={() => setOrigin(value!)}>{label}</button>)}</div><label aria-label="Categoria"><select aria-label="Categoria" value={category} onChange={e => setCategory(e.target.value)}><option value="">Todas · {options.length} opções</option>{[...new Set(items.map(option => option.definition.category))].sort().map(value => <option key={value}>{value}</option>)}</select></label>
+      <div className={styles["searchArea"]}><label>BUSCAR POR NOME OU DESCRIÇÃO<input autoFocus ref={search} type="search" placeholder="Digite para buscar…" value={query} onChange={e => setQuery(e.target.value)} /></label><label>ORIGEM<select value={origin} onChange={e => setOrigin(e.target.value)}><option value="ALL">{templateContext ? "Do livro" : "Livro e personalizados"}</option><option value="OFFICIAL">Do livro</option>{!templateContext && <option value="CUSTOM">Personalizados</option>}</select></label>
+        <div className={styles["filters"]}>{[["ALL", "TODOS"], ["OFFICIAL", "DO LIVRO"], ["CUSTOM", "PERSONALIZADOS"]].filter(([value]) => !templateContext || value !== "CUSTOM").map(([value, label]) => <button type="button" key={value} aria-pressed={origin === value} onClick={() => setOrigin(value!)}>{label}</button>)}</div><label aria-label="Categoria"><select aria-label="Categoria" value={category} onChange={e => setCategory(e.target.value)}><option value="">Todas · {options.length} opções</option>{[...new Set(items.map(option => option.definition.category))].sort().map(value => <option key={value}>{value}</option>)}</select></label>
       </div>
       <div className={styles["body"]}>
         <div className={styles["options"]} aria-label="Opções do catálogo">
@@ -67,7 +69,7 @@ export function CatalogDialog({ kind, sheetId, userId, state, instanceId, busy, 
         </> : <><h3>Selecione uma opção</h3><p>Veja a descrição e os requisitos antes de confirmar.</p></>}</section>
       </div>
       {error && <p role="alert" className={styles["error"]}>{error}</p>}
-      <footer className={styles["footer"]}><button ref={createTrigger} type="button" disabled={disabled} onClick={() => { setCreating(true); setError(""); }}>+ CRIAR PERSONALIZADO</button><div><button type="button" disabled={disabled} onClick={onClose}>CANCELAR</button><button type="button" className={styles["primary"]} disabled={disabled || !item || !Number.isInteger(points) || points < 0 || (item.id === individualidadesImproveAttributeTrainingId && !attributeIncrease)} onClick={() => void confirm()}>{busy ? "SALVANDO…" : kind === "condition" ? "ADICIONAR" : kind === "training" ? "CONFIRMAR TREINAMENTO" : "SELECIONAR"}</button></div></footer>
+      <footer className={styles["footer"]}>{!templateContext && <button ref={createTrigger} type="button" disabled={disabled} onClick={() => { setCreating(true); setError(""); }}>+ CRIAR PERSONALIZADO</button>}<div><button type="button" disabled={disabled} onClick={onClose}>CANCELAR</button><button type="button" className={styles["primary"]} disabled={disabled || !item || !Number.isInteger(points) || points < 0 || (item.id === individualidadesImproveAttributeTrainingId && !attributeIncrease)} onClick={() => void confirm()}>{busy ? "SALVANDO…" : kind === "condition" ? "ADICIONAR" : kind === "training" ? "CONFIRMAR TREINAMENTO" : "SELECIONAR"}</button></div></footer>
     </>}
   </ModalDialog>;
 }

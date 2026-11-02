@@ -1,0 +1,9 @@
+{
+  "scope": "LOCAL isolated rq005-sheet-test",
+  "pgTapAssertions": 44,
+  "databaseRegressionAssertions": 250,
+  "concurrentSaves": "one commit, one revision conflict",
+  "saveBeforePublish": "publish rejects stale head",
+  "publishBeforeSave": "save rejected",
+  "production": false
+}
