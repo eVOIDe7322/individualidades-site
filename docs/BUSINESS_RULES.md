@@ -46,13 +46,16 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | --- | --- | --- |
 | CHAR-001 | Ficha pode ter múltiplos OWNERs; usar relação de membros, sem owner único implícito. | Produto §15 |
 | CHAR-002 | OWNER edita e pode excluir; EDITOR edita e não exclui; VIEWER só visualiza. | Produto §16 |
-| CHAR-003 | Não inventar outras diferenças OWNER/EDITOR fora de decisões específicas. No recorte RQ-022, Owner gere memberships Editor/Viewer; links permanecem pendentes. | Produto §16; CORE-SHARE-005 |
+| CHAR-003 | Não inventar outras diferenças OWNER/EDITOR fora de decisões específicas. No recorte RQ-022, Owner gere memberships Editor/Viewer; link de compartilhamento está fora do escopo atual. | Produto §16; CORE-SHARE-005; DECISION-017 |
 | CHAR-004 | Admin pode executar operações administrativas especificadas sem tornar-se OWNER. | Produto §16 |
 | CHAR-005 | Não há arquivamento. Estados da ficha: ACTIVE e TRASHED. | Produto §21 |
 | CHAR-006 | Criação normal atribui OWNER ao usuário solicitante; criação administrativa em nome de terceiro exige Owner(s) alvo explícitos e não torna o admin membro automaticamente. | DECISION-034 (2026-10-24) |
-| CORE-SHARE-005 | No recorte RQ-022, somente Owner de Sheet ACTIVE pode listar membros e adicionar/remover/trocar papel de contas ativas e autorizadas entre EDITOR e VIEWER. Owner não pode gerir Owner nem o próprio vínculo; convites, links e demais autoridades permanecem separados. | Fechamento parcial de DECISION-003 no RQ-022 (2026-11-01) |
+| CORE-SHARE-005 | Somente Owner de Sheet ACTIVE pode listar membros e adicionar/remover/trocar papel de contas ativas e autorizadas entre EDITOR e VIEWER. Owner não pode gerir Owner nem o próprio vínculo. | RQ-022; DECISION-003 (parcial) |
+| CORE-SHARE-006 | O compartilhamento ativo de Sheets usa membership de contas existentes e autorizadas. Links públicos/privados e sessões derivadas de link estão fora do escopo atual; sem membership, o acesso à Sheet é negado. | DECISION-017 (2026-11-03); PRODUCT |
 
 ## Core — compartilhamento (CORE-SHARE; aliases SHARE)
+
+SHARE-001–004 abaixo são preservados como histórico da proposta antiga de links; não são requisitos ativos e estão supersedidos por CORE-SHARE-006.
 
 | ID | Regra | Origem |
 | --- | --- | --- |
@@ -78,7 +81,7 @@ Status: regras de produto abaixo aceitas pelo contexto; não equivalem a SPECs a
 | ID | Regra | Origem |
 | --- | --- | --- |
 | TRASH-001 | Exclusão comum move para TRASHED por 30 dias, depois exclusão permanente; manter trashed_at/trash_expires_at/trashed_by. | Produto §21 |
-| TRASH-002 | Restaurar antes da expiração; acesso e links durante lixeira são DECISION-REQUIRED. | Produto §21 |
+| TRASH-002 | Restaurar antes da expiração; acesso de membros durante lixeira permanece DECISION-REQUIRED. Links/sessões estão fora do escopo atual (DECISION-017). | Produto §21; DECISION-017 |
 | TRASH-003 | OWNER pode pedir exclusão permanente; exigir digitar exatamente nome mostrado em CAPS antes de habilitar ação. | Produto §22 |
 | TRASH-004 | Registrar executor, timestamp e origem da exclusão permanente; admin pode excluir no painel conforme regras administrativas. | Produto §22 |
 

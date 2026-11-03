@@ -39,7 +39,7 @@ Não criar uma tabela por formulário, aba, tipo de conteúdo ou frame. Também 
 | Conteúdo | Definição oficial | Catálogo administrado/versionado por sistema | Estrutura específica do módulo; em Individualidades derivada do livro e validada por categoria; exemplo não vira registro oficial | DECISION-021/022/024/025; SPEC-009/011/012 |
 | Conteúdo | Definição privada | Biblioteca exclusiva do criador (`owner_id`/`user_id`) | RLS impede outro usuário de listar/ler/alterar; não conceder exceção admin implícita | SPEC-006/010/014/SECURITY |
 | Conteúdo | Instância/snapshot na ficha | Dados independentes associados à ficha | Membros veem instância conforme permissão; não atravessar para biblioteca privada; origem não propaga silenciosamente | DECISION-037 se atualização explícita; SPEC-010/012/015 |
-| Compartilhamento | Link/concessão + sessões derivadas | Dados de concessão, verificação e revogação server-side | Senha fora do URL/sem plaintext; sessões expiram/revogam; link não é membership por padrão | DECISION-003/005/017/023/035; SPEC-007/014/019 |
+| Compartilhamento | Membership da ficha para conta ativa autorizada | Vínculo `user_id`/Sheet e papel | Acesso exige membership explícita; link e sessão derivada fora do escopo atual (DECISION-017; SPEC-007 histórica) | CORE-SHARE-005/006; SPEC-006 |
 | Histórico | Revisão da ficha | Marcador de concorrência e proveniência por ficha | Separada de todos os demais eixos de versão; escrita obsoleta não substitui estado atual silenciosamente | DECISION-007/008; SPEC-012/013 |
 | Histórico | Snapshot histórico | Estado recuperável/auditável conforme política da capacidade | `sheet_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias; sem fixação permanente implícita | DECISION-008/013/020; SPEC-012/014 |
 | Operação | Evento de auditoria | Registro de operações relevantes | Exclusão permanente exige ator, timestamp e origem; outros eventos/retensão não definidos | DECISION-013; SPEC-014 |
@@ -71,7 +71,6 @@ Os identificadores abaixo nomeiam conceitos para rastreabilidade; não aprovam f
 | Definição de conteúdo → instância de ficha | Uma instância pertence à ficha; uma definição pode ser copiada para nenhuma ou várias fichas | Identidade própria da instância, ficha de destino e proveniência/versão quando aplicável | Não exigir dependência viva da origem privada; campos de proveniência e atualização explícita: DECISION-037 |
 | Ficha → revisão aceita | Revisões pertencem ao histórico de uma ficha | Identidade da ficha, revisão aceita, ator e instante | Granularidade e algoritmo de revisão/conflito: DECISION-007/030 |
 | Ficha → snapshot histórico | Snapshot descreve estado de uma ficha em uma revisão | Identidade da ficha, revisão, `created_by_user_id`, `created_at` | Frequência, restauração e retenção detalhada: DECISION-008 |
-| Ficha → link de compartilhamento → sessão | Link concede acesso a uma ficha; sessões derivam de link validado | Identidades de ficha/link/sessão e dados de expiração/revogação | Elegibilidade, capacidade, senha e política de lixeira: DECISION-017/023/035 e SPEC-007 |
 | Individualidades: personagem → instância ativa de condição | Instância ativa associa-se ao personagem do módulo; catálogo é conceito separado | Identidade da instância/personagem e autoria por revisão da Sheet | Não generalizar condições para todos os RPGs; campos e persistência aguardam SPEC-011/RQ |
 
 Nenhum identificador conceitual de conteúdo privado deve ser usado para conceder acesso à biblioteca de origem. A identidade da instância e sua autorização pertencem ao escopo da ficha. Para condições ativas, as operações são individuais (COND-001–003); instâncias não recebem eixo de versão próprio além da revisão aceita da ficha.
@@ -102,7 +101,7 @@ Estes pontos são requisitos/limites para modelagem, mas não prescrevem constra
 - Snapshot histórico e fila offline têm autoria, estado, permissão e retenção diferentes (VERSION-002/003, SAVE-003).
 - Passwords/tokens não são armazenados em texto puro nem enviados a cliente/logs (SEC-004/005/014).
 
-Gates: owner inicial/último owner (DECISION-001/002/034); acesso durante lixeira e links (DECISION-004/005); template e conteúdo oficial (DECISION-021/022/036); migrações e snapshots (DECISION-006/008/037); operação concorrente/offline (DECISION-007/009/030/038); auditoria e remoção de conta (DECISION-013/020).
+Gates: owner inicial/último owner (DECISION-001/002/034); acesso durante lixeira (DECISION-004); links estão fora do escopo atual (DECISION-017; DECISION-005 não aplicável); template e conteúdo oficial (DECISION-021/022/036); migrações e snapshots (DECISION-006/008/037); operação concorrente/offline (DECISION-007/009/030/038); auditoria e remoção de conta (DECISION-013/020).
 
 ## Tipos de decisão que ficam para o RQ de dados
 

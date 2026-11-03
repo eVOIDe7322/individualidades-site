@@ -40,7 +40,7 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-006/007.
 - Possible options: Owner; owner/editor; permissão separada.
 - Current recommendation: Matriz por ação; sem diferença nova silenciosa.
-- Decisão parcial (2026-11-01, RQ-022): Owner de Sheet ACTIVE pode gerir Editor/Viewer de conta já ativa e allowlisted; Editor não gere membership neste recorte. Não pode alterar Owner nem o próprio vínculo. Links, convite/aceite, allowlist versus link e autoridade de gestão de links permanecem abertos em SPEC-007/DECISION-017.
+- Decisão parcial (2026-11-01, RQ-022): Owner de Sheet ACTIVE pode gerir Editor/Viewer de conta já ativa e allowlisted; Editor não gere membership neste recorte. Não pode alterar Owner nem o próprio vínculo. Links de compartilhamento estão fora do escopo atual (DECISION-017); convite/aceite de membership e gestão de Owner seguem fora das capacidades implementadas.
 - Status: PARTIALLY RESOLVED; restante DECISION-REQUIRED / OPEN.
 
 ## DECISION-004 — Lixeira e membros
@@ -61,7 +61,8 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 - When it must be decided: SPEC-007.
 - Possible options: Suspender; revogar; manter leitura.
 - Current recommendation: Avaliar suspensão; confirmar restauração.
-- Status: DECISION-REQUIRED / OPEN.
+- Decision (2026-11-03): links e sessões de compartilhamento estão fora do escopo atual do produto; não há link/sessão ativa para transicionar ao entrar/restaurar ficha da lixeira. Se a capacidade voltar ao escopo, reabrir esta decisão antes de implementar.
+- Status: RESOLVED — NOT APPLICABLE IN CURRENT SCOPE.
 
 ## DECISION-006 — Migração de template
 
@@ -182,13 +183,10 @@ Itens sem resolução explícita permanecem **DECISION-REQUIRED (OPEN)**. As dec
 
 ## DECISION-017 — Links e allowlist
 
-- Question: Link permite anônimo ou exige autenticação/allowlist? Quais papéis concede?
-- Context: ACCESS-001 vs SHARE-001; PERMISSIONS
-- Why it matters: Pode conflitar acesso restrito e link público.
-- When it must be decided: SPEC-007 antes de endpoint.
-- Possible options: Só allowlisted; exceção de leitura por link; outros.
-- Current recommendation: Manter requisito restrito; modelar exceção só se explícita.
-- Status: DECISION-REQUIRED / OPEN.
+- Question: Link de compartilhamento permite anônimo ou exige autenticação/allowlist? Quais papéis concede?
+- Context: ACCESS-001 vs SHARE-001; PERMISSIONS.
+- Decision (2026-11-03): links públicos/privados de compartilhamento e sessões derivadas de link ficam fora do escopo atual do produto. O acesso a uma Sheet requer membership explícita de conta existente e autorizada. Não implementar endpoints, UI ou schema de links. Esta decisão não escolhe elegibilidade ou papel de uma capacidade futura; sua eventual reintrodução requer nova decisão de produto e revisão de SPEC-007.
+- Status: RESOLVED — OUT OF CURRENT PRODUCT SCOPE.
 
 ## DECISION-018 — Provisionamento e identidade
 

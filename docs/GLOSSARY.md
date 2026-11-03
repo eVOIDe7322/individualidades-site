@@ -24,7 +24,7 @@ Vocabulário separado por responsabilidade conforme ADR-018. O modelo é conceit
 | SheetContentSnapshot | Instância isolada de conteúdo inserida na ficha; visível conforme permissão da Sheet |
 | SheetRevision / sheet_revision | Revisão aceita da ficha para concorrência/autoria; não é nível RPG |
 | SheetSnapshot | Estado histórico de Sheet/revisão/autor/tempo; distinto de snapshot de conteúdo |
-| ShareLink / ShareSession | Concessão e sessão limitadas à ficha, com expiração/revogação conforme SPEC-007 |
+| ShareLink / ShareSession | Termos históricos da proposta SPEC-007; fora do escopo atual e sem entidade/capacidade ativa (DECISION-017) |
 | TRASHED | Estado de lixeira da Sheet; não é arquivamento |
 | Dirty / offline queue | Alteração ainda não confirmada / fila durável local; não são histórico confirmado |
 | ruleset_version | Edição das regras interpretadas pelo módulo, no contexto de seu sistema |

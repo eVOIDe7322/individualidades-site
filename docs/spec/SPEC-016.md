@@ -23,7 +23,7 @@ Definir qual camada é responsável por ler/escrever dados, validar contratos, a
 | `packages/domain` | Regras puras determinísticas aprovadas | Sem React, DOM, browser, Supabase, CSS ou transporte HTTP |
 | Supabase Data API | Acesso direto a operações CRUD simples autorizadas por grants + RLS | Cada objeto exposto exige privilégio explícito e policy adequada; não é autorização só porque o usuário está autenticado |
 | PostgreSQL RPC | Operação transacional/data-intensive que precisa consistência entre mudanças no banco ou lógica próxima dos dados | `EXECUTE` é uma superfície de API; validar ator/escopo; preferir invoker; privilégio elevado exige justificativa e grants restritos |
-| Supabase Edge Function | Secret externo, API paga, fluxo protegido/sessão de link ou coordenação privilegiada fora da transação de banco | Validar identidade e autorização atuais; não confiar no payload/ID do cliente; service/secret key só quando indispensável e servidor-side |
+| Supabase Edge Function | Secret externo, API paga ou coordenação privilegiada fora da transação de banco; fluxos de link/sessão estão fora do escopo atual (DECISION-017) | Validar identidade e autorização atuais; não confiar no payload/ID do cliente; service/secret key só quando indispensável e servidor-side |
 | `packages/database-types` | Tipos gerados do schema corrente | GENERATED FILE — DO NOT EDIT MANUALLY; não é contrato de produto nem DTO de endpoint |
 
 Não criar `apps/api`/servidor Node nesta fase. Edge Function e RPC são fronteiras server-side apropriadas quando a operação exigir; não colocar lógica em função server-side por hábito se Data API + RLS bastarem.
@@ -36,7 +36,7 @@ Não criar `apps/api`/servidor Node nesta fase. Edge Function e RPC são frontei
 | Gravar várias entidades com uma invariável atômica de domínio | RPC PostgreSQL | Uma transação no banco aplica/valida conjunto; testar `EXECUTE`, invoker/definer, `search_path`, autorização e idempotência |
 | Comparar revisão esperada, gravar mudança, autoria e revisão nova como unidade | RPC ou outra operação transacional server-side aprovada | Compatibilizar com SPEC-012/013; retorno inclui revisão confirmada e conflito explícito; não substituir estado integral cegamente |
 | Consumir API paga/secret ou integrar serviço externo | Edge Function | Autenticação → allowlist/estado → permissão/quota → provedor; registrar consumo conforme RQ/DECISION-012; nunca browser direto |
-| Validar senha de link e emitir sessão de compartilhamento | Edge Function ou fluxo server-side equivalente | Só após SPEC-007/014/019 definir elegibilidade, escopo, persistência e revogação; não expor senha/token |
+| Validar senha de link e emitir sessão de compartilhamento | — | Fora do escopo atual por DECISION-017; a linha permanece apenas como item histórico da proposta SPEC-007 |
 | Trabalho interno/admin privilegiado | RPC/Edge Function conforme atomicidade e dependências externas | Caller, autoridade, alvo, escopo, idempotência e auditoria verificados server-side; sem bypass de RLS genérico |
 | Atualizar estado visual/cache ou validar formato de campo | Feature/web + contrato compartilhado quando requerido | Validação UX não substitui regra de domínio ou segurança server-side |
 
@@ -96,7 +96,7 @@ Dados provenientes de fila offline usam o mesmo significado de comando e precisa
 | Quais operações são CRUD direto e quais precisam transação? | SPEC-005/012/013/015 + RQ |
 | Como comando de concorrência/idempotência é representado? | DECISION-007/009 e SPEC-013 |
 | Quais tabelas/views/functions podem ser expostas e a quais roles? | SPEC-006/014/015 |
-| O que exige Edge Function (secret, external, link/session, privilegiado)? | SPEC-004/007/014 e RQ |
+| O que exige Edge Function (secret, external ou privilegiado)? | SPEC-004/014 e RQ; links/sessões fora do escopo atual (DECISION-017) |
 | Como versionar request/response após alteração de schema/conteúdo? | SPEC-012/015 |
 | Quais erros podem ser retornados sem vazar recurso privado? | SPEC-006/007/010/014 |
 | Como serão limites, idempotência e auditoria de APIs pagas? | DECISION-012/013 |

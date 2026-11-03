@@ -23,7 +23,7 @@ Sequência recomendada: 001 → 002 + primeiro lote 011 → 003 → 004/005/008 
 | [SPEC-004](SPEC-004.md) | Accounts and Access | SPEC-001/002 | Não autorizado/desabilitado bloqueado no servidor; identidade/vínculo fechados. |
 | [SPEC-005](SPEC-005.md) | Sheets | SPEC-003; entrada de SPEC-008 | Criação, edição, lixeira/restauração/exclusão têm invariantes sem owner único. |
 | [SPEC-006](SPEC-006.md) | Permissions | SPEC-004/005 | Nenhum ? nas células da capacidade a implementar; cenários negativos definidos. |
-| [SPEC-007](SPEC-007.md) | Sharing | SPEC-006 | Senha/expiração/confiança/revogação e relação com allowlist especificadas. |
+| [SPEC-007](SPEC-007.md) | Sharing (histórica; fora do escopo atual) | SPEC-006 | Proposta preservada para referência; não autoriza implementação sem nova decisão de produto (DECISION-017). |
 | [SPEC-008](SPEC-008.md) | Templates | SPEC-003/005 | Criação por versão autorizada; grants individuais e autoria exclusiva; publicação imutável e retirada preservando fichas existentes. |
 | [SPEC-009](SPEC-009.md) | Official Content | SPEC-003/011 | Itens implementados têm fonte e política de versão; exemplos não viram catálogo. |
 | [SPEC-010](SPEC-010.md) | Custom Content | SPEC-006/009 | Membro vê snapshot sem acessar origem privada; edição não propaga. |

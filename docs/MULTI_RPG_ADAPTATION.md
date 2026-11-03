@@ -19,7 +19,7 @@ RQ-002 técnico já existe em main; a expressão “antes do bootstrap principal
 
 ## 2. Core Platform Definition
 
-User/Access/Auth/allowlist/conta, RpgSystem, Sheet, Template/TemplateVersion, SheetMember/permissões, ShareLink/ShareSession, biblioteca privada e governança oficial, histórico/SheetRevision/SheetSnapshot, SheetContentSnapshot, lixeira, dirty/autosave/offline/conflitos e administração. O Core identifica e autoriza recursos; não interpreta atributos, PI/PT ou Técnica. Definição navegável em [core](core/README.md).
+User/Access/Auth/allowlist/conta, RpgSystem, Sheet, Template/TemplateVersion, SheetMember/permissões, biblioteca privada e governança oficial, histórico/SheetRevision/SheetSnapshot, SheetContentSnapshot, lixeira, dirty/autosave/offline/conflitos e administração. Compartilhamento ativo usa membership; ShareLink/ShareSession permanecem apenas como proposta histórica fora do escopo atual (DECISION-017). O Core identifica e autoriza recursos; não interpreta atributos, PI/PT ou Técnica. Definição navegável em [core](core/README.md).
 
 ## 3. Individualidades Module Definition
 

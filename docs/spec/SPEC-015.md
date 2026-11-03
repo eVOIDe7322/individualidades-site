@@ -35,11 +35,11 @@ O mapa de dados lista conceitos, relações e invariantes; não afirma que todos
 2. Ficha/arquivo, membership/papéis, conteúdo RPG e ciclo ACTIVE/TRASHED.
 3. Template oficial/versionado e proveniência de criação.
 4. Definições de conteúdo oficial/privado e instâncias isoladas na ficha.
-5. Compartilhamento por link e sessões derivadas.
+5. ShareLink/ShareSession aparecem apenas como conceitos da proposta histórica SPEC-007; fora do escopo atual por DECISION-017 e não candidatos ao schema ativo. Compartilhamento ativo usa SheetMember.
 6. Revisões, snapshots históricos e auditoria.
 7. Fila de alterações local, fora do banco de produto.
 
-O mapa [DATA_MODEL](../DATA_MODEL.md) também registra relações e identificadores conceituais. Membership, origem de template, instância privada copiada para ficha, autoria/revisão, links/sessões e condição ativa têm fronteiras distintas. Cardinalidades não confirmadas permanecem explícitas como pendência; isso não impede SPEC conceitual nem autoriza completar o modelo físico por inferência.
+O mapa [DATA_MODEL](../DATA_MODEL.md) também registra relações e identificadores conceituais. Membership, origem de template, instância privada copiada para ficha, autoria/revisão e condição ativa têm fronteiras distintas; links/sessões são apenas históricos e não entram no schema ativo. Cardinalidades não confirmadas permanecem explícitas como pendência; isso não impede SPEC conceitual nem autoriza completar o modelo físico por inferência.
 
 Domínio RPG continua incremental em SPEC-011. Campo ou catálogo sem fonte revisada não entra em schema oficial por inferência.
 
@@ -94,7 +94,7 @@ Esses itens descrevem saída futura. Não criam formato, nomes SQL ou comportame
 - Ficha preserva template escolhido; migração de versão não ocorre silenciosamente (TEMPLATE-002/003; DECISION-036).
 - `template_version`, `sheet_revision`, `ruleset_version`, `schema_version` e `content_version` são eixos separados (VERSION-001).
 - Histórico registra `sheet_id`, revisão, timestamp e ator; retenção aproximadamente 30 dias, sem snapshots permanentes sem requisito (VERSION-002/003).
-- Links e tokens precisam de escopo/expiração/revogação, mas o papel/elegibilidade estão em aberto (SHARE-001–004; DECISION-017/023/035).
+- Link/token constam apenas da proposta histórica SPEC-007; fora do escopo atual por DECISION-017. Se forem reconsiderados, revisar escopo, elegibilidade, expiração e revogação antes do schema.
 - Operações offline revalidam identidade/permissão/revisão ao sincronizar; política local em DECISION-009/030/038.
 - Exclusão definitiva e auditoria dependem de autorização e decisões de retenção/conta (TRASH-003/004; DECISION-013/020/031).
 

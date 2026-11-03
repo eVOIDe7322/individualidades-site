@@ -6,7 +6,7 @@
 
 **RQ-025 está em REVIEW isolado** na branch `rq/025-template-authoring`: autoria tipada do conteúdo inicial de Individualidades, revisão restaurável, prévia e integração com a criação de Sheet. O Core conserva identidade, autor, grants e ciclo de versão; a aplicação continua local e não altera produção. Editor e jornada integrada passaram em fixture; comparação visual ao vivo permanece pendente da conexão MCP.
 
-**RQ-024 integrado localmente em `main` (`7a4d654`), permanece em REVIEW:** gestão autoral de acesso e versões de Template, conforme [SPEC-008](spec/SPEC-008.md) e [RQ-024](rq/RQ-024-template-access-versioning.md). A fixture LOCAL descartável passou em 206 asserções pgTAP, E2E focado, typecheck, lint, build, fronteiras, documentação e Security Advisor; veja [evidência](sources/rq024-template-management-validation.json). A bateria Chromium ampla teve cinco falhas em jornadas de outros RQs, registradas no RQ-024. DECISION-062/068–073, envelope de auditoria e aceite visual desktop 1440×960 estão fechados. Este recorte copia payloads sem edição; editores serão RQs próprios por sistema. Compartilhamento por link permanece em DECISION-017/SPEC-007; serviço hospedado segue os gates de [ACCESS_READINESS](core/ACCESS_READINESS.md).
+**RQ-024 integrado localmente em `main` (`7a4d654`), permanece em REVIEW:** gestão autoral de acesso e versões de Template, conforme [SPEC-008](spec/SPEC-008.md) e [RQ-024](rq/RQ-024-template-access-versioning.md). A fixture LOCAL descartável passou em 206 asserções pgTAP, E2E focado, typecheck, lint, build, fronteiras, documentação e Security Advisor; veja [evidência](sources/rq024-template-management-validation.json). A bateria Chromium ampla teve cinco falhas em jornadas de outros RQs, registradas no RQ-024. DECISION-062/068–073, envelope de auditoria e aceite visual desktop 1440×960 estão fechados. Este recorte copia payloads sem edição; editores serão RQs próprios por sistema. Compartilhamento por link foi removido do escopo atual por DECISION-017; serviço hospedado segue os gates de [ACCESS_READINESS](core/ACCESS_READINESS.md).
 
 Candidatos, **não RQs funcionais fechados**. Nenhum número reserva sequência equivalente aos RQs externos do Penpot. Cada entrega será vertical e menor conforme SPEC; não dividir artificialmente frontend/backend.
 
@@ -46,9 +46,9 @@ Atualização complementar de 2026-10-26: o controle positivo do adaptador Googl
 | EPIC-ABILITIES | Base/Individualidade e recursos | SPEC-003/011/017; manual vs automático validado |
 | EPIC-OPTIONS | Talentos, especialização, Estilos e habilidades | Catálogos verificados, escolhas/requisitos e escopo de automáticos fechados |
 | EPIC-TECHNIQUES | Registro em etapas e orçamento de construção | Domínio Técnica validado, limites e fórmulas aprovados; não usar exemplos como regras |
-| EPIC-SHARING | Membros/links protegidos e revogação | SPEC-006/007 e decisões de anônimo/cookies/lixeira |
+| EPIC-SHARING | Membership de fichas por contas ativas autorizadas | SPEC-006; SPEC-007 está fora do escopo atual (DECISION-017) |
 
-RQ-022 implementa o primeiro recorte de EPIC-SHARING: Owner gere membership de Editor/Leitor em contas existentes. Convite administrativo para acesso à plataforma fica no RQ-003; ele não cria membership em fichas. Links públicos/convites de compartilhamento e operações de gestão de Owner continuam sujeitos às decisões abertas.
+RQ-022 implementa o recorte ativo de compartilhamento: Owner gere membership de Editor/Leitor em contas existentes. Convite administrativo para acesso à plataforma fica no RQ-003; ele não cria membership em fichas. Links públicos/privados e sessões derivadas estão fora do escopo atual (DECISION-017); gestão de Owner continua sujeita às decisões abertas.
 | EPIC-HISTORY | Histórico, restauração, lixeira e exclusão | SPEC-005/012/014; auditoria/retenção/permissões fechadas |
 | EPIC-RELEASE | Hardening visual/segurança e produção | SPEC-018/019, hosting por ADR, checks reproduzíveis e rollback |
 

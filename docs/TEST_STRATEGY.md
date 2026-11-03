@@ -44,6 +44,6 @@ O workspace contém runtime React técnico, metadados Core/módulo e contratos m
 
 ## Fixtures e seeds planejados
 
-Admin, Owner A/B, Editor, Viewer, Unauthorized e Disabled; fichas ativa/trashed/multi-owner; oficial e privados A/B; link protegido/expirado. Valores locais sintéticos, sem emails reais, tokens produtivos ou coleção completa do livro.
+Admin, Owner A/B, Editor, Viewer, Unauthorized e Disabled; fichas ativa/trashed/multi-owner; oficial e privados A/B. Não criar fixtures de link/sessão enquanto a capacidade estiver fora do escopo (DECISION-017). Valores locais sintéticos, sem emails reais, tokens produtivos ou coleção completa do livro.
 Relógio e dados fixos para retenção, autosave e screenshots. Isolar cenários e limpar somente LOCAL.
 Não criar testes espelhando implementação ou cristalizando pendências. Um RQ indica testes aplicáveis e justifica N/A; CI completa deve falhar quando validação obrigatória estiver ausente.

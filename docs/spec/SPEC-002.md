@@ -22,7 +22,7 @@ Estabelecer nomes sem ambiguidade entre identidade/acesso, arquivo de ficha, per
 | System Admin | Papel/capacidade administrativa persistida; não implica membership/ownership de ficha. | OWNER | ACCESS-003, CHAR-004 |
 | Sheet / arquivo de ficha | Recurso colaborativo genérico com system_id, origem de template, membros e revisões; seus dados/tipo são definidos pelo módulo RPG. | Personagem como conceito do livro ou template | CHAR-001, TEMPLATE-002 |
 | Personagem RPG (Individualidades) | Entidade conceitual do livro, descrita por escolhas e atributos; sua representação digital pertence a uma ficha. | Arquivo, conta ou proprietário | BOOK-007; Livro §2.1, PDF p. 8 |
-| Membro | Vínculo de um `user_id` com uma ficha e um papel nela. | Allowlist, admin ou destinatário de link | CHAR-001/002 |
+| Membro | Vínculo explícito de um `user_id` com uma ficha e um papel nela. | Allowlist, admin ou destinatário de link (termo histórico, fora do escopo atual) | CHAR-001/002; CORE-SHARE-006 |
 | OWNER / EDITOR / VIEWER | Papéis de membro. Owner edita e pode excluir; Editor edita e não exclui; Viewer só consulta. | Administrador de sistema | CHAR-002/003 |
 | Template | Modelo aprovado que pode originar fichas. | Ficha comum duplicável | TEMPLATE-001/002; governança em DECISION-022 |
 | Versão de template | Versão imutável/identificável do modelo usada na criação. | Revisão da ficha ou versão das regras | TEMPLATE-002/003, VERSION-001 |
@@ -45,11 +45,11 @@ Estabelecer nomes sem ambiguidade entre identidade/acesso, arquivo de ficha, per
 | Termo | Definição neste domínio | Não confundir com | Fonte/estado |
 | --- | --- | --- | --- |
 | Acesso ao aplicativo | Autorização para usar o produto após autenticação e verificação de acesso. | Acesso a uma ficha, permissão de IA ou papel administrativo | ACCESS-001/002; vínculo técnico em DECISION-018 |
-| Acesso à ficha | Capacidade resultante de membership ou de concessão de compartilhamento definida pelo produto. | Allowlist, que autoriza acesso ao aplicativo | CHAR-001/002; SHARE-001; interação entre link e allowlist em DECISION-017 |
+| Acesso à ficha | Capacidade resultante de membership explícita de uma conta ativa autorizada. | Allowlist, que autoriza acesso ao aplicativo; link é proposta histórica fora do escopo atual | CHAR-001/002; CORE-SHARE-006; DECISION-017 |
 | Owner / proprietário | Papel de membro da ficha com edição e autoridade de exclusão descritas. Uma ficha pode ter múltiplos owners. | Dono de biblioteca de conteúdo ou System Admin | CHAR-001/002; gestão de owners em DECISION-001/002/034 |
-| Compartilhamento | Concessão de acesso a uma ficha por membro ou link conforme política a especificar. | Allowlist ou cópia da ficha | SHARE-001; SPEC-007 |
-| Link de compartilhamento | Meio de apresentar uma ficha a um destinatário segundo senha/expiração opcionais e política de acesso pendente. | URL que contém senha ou membership permanente | SHARE-001/002; DECISION-017 |
-| Sessão de compartilhamento | Autorização temporária resultante de validação de link protegido, sujeita a expiração/revogação. | Sessão de autenticação da conta | SHARE-002/003/004; armazenamento seguro em DECISION-023 |
+| Compartilhamento | Acesso a uma ficha por membership explícita; links não fazem parte do escopo atual. | Allowlist ou cópia da ficha | CORE-SHARE-005/006; DECISION-017 |
+| Link de compartilhamento | Conceito preservado somente na proposta histórica SPEC-007; fora do escopo atual e sem concessão ativa. | Membership permanente | DECISION-017; SPEC-007 histórica |
+| Sessão de compartilhamento | Conceito preservado somente na proposta histórica SPEC-007; fora do escopo atual. | Sessão de autenticação da conta | DECISION-017; SPEC-007 histórica |
 | Conteúdo oficial | Definição administrada pelo sistema e disponibilizada conforme publicação/governança. | Conteúdo personalizado ou instância já inserida na ficha | CONTENT-001/005; publicação/versionamento em DECISION-021 |
 | Conteúdo personalizado | Conteúdo criado por pessoa usuária e privado à sua biblioteca. | Conteúdo oficial ou conteúdo copiado para ficha | CONTENT-002; acesso protegido por RLS |
 | Instância de conteúdo na ficha | Snapshot de conteúdo privado inserido no escopo da ficha, visível a quem pode acessar a ficha. | Biblioteca privada original ou revisão histórica | CONTENT-003/004 |
@@ -63,7 +63,7 @@ Os termos acima descrevem o vocabulário do produto e não definem estrutura de 
 ## Regras de uso do vocabulário
 
 - Usar “Ficha” para o recurso colaborativo da aplicação e “personagem RPG” para o conceito representado.
-- Usar “membro” para relação com a ficha e “destinatário de link” para acesso por compartilhamento; não presumir que um se converta no outro.
+- Usar “membro” para relação com a ficha; “destinatário de link” só em citações da proposta histórica SPEC-007.
 - Usar `user_id` para identidade técnica; não usar email como chave de propriedade ou permissão persistente.
 - Sempre qualificar “versão” pelo eixo: template, revisão da ficha, regras, schema ou conteúdo.
 - Sempre qualificar “snapshot” como histórico ou instância de conteúdo.

@@ -11,7 +11,7 @@ Status: separação Core Platform / RPG Systems aprovada em ADR-018; dados físi
 | Templates | Template, TemplateVersion | Um sistema por Template; versões pertencem ao Template; criação só por versão selecionada |
 | Fichas | Sheet, SheetMember, papéis, ciclo de vida | Sheet preserva system_id/template_id/template_version; vários Owners; Editor não exclui |
 | Conteúdo | OfficialContent, CustomContent, SheetContentSnapshot | Sistema e tipo específicos; privado tem owner_id; inserção não abre biblioteca |
-| Sharing | ShareLink, ShareSession | Escopo Sheet; mesmo mecanismo em todos os RPGs; políticas abertas continuam abertas |
+| Sharing | SheetMember e papel | Acesso compartilhado exige membership explícita de conta ativa autorizada; links/sessões fora do escopo atual (DECISION-017) |
 | Histórico | SheetRevision, SheetSnapshot, atribuição | Revisão/autor/tempo; sem interpretar nível, PV ou Técnica; Editor/Owner leem histórico |
 | Persistência local | Dirty state, alteração pendente, fila, conflito | Ordem por ficha/autor, revisão-base; nova autorização na sincronização |
 | Administração | Usuários/allowlist; sistemas/templates/versões/oficial | Capacidades explícitas; editores de conteúdo pertencem aos módulos |

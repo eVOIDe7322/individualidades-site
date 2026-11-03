@@ -20,7 +20,7 @@ Sistemas futuros entram como módulos desenvolvidos no código; ainda não há o
 
 Pessoas autorizadas autenticam com Google OAuth ou email/senha; user_id identifica propriedade. Allowlist, estado da conta, permissão de IA e administração são independentes de sistema e de membership. ACTIVE/DISABLED/DELETED mantêm as regras existentes, sem redefinir remoção definitiva de conta.
 
-Sheets suportam múltiplos Owners, Editors e Viewers. Owner edita/exclui, Editor edita/não exclui, Viewer consulta. Administração não concede ownership. Compartilhamento e suas sessões pertencem ao Core e seguem as mesmas regras qualquer que seja o RPG. Histórico de alterações da ficha pode ser consultado por Editor/Owner; auditoria administrativa tem escopo próprio ainda aberto.
+Sheets suportam múltiplos Owners, Editors e Viewers. Owner edita/exclui, Editor edita/não exclui, Viewer consulta. Administração não concede ownership. O compartilhamento ativo é por membership de contas existentes e autorizadas. Links de compartilhamento e sessões derivadas de links estão fora do escopo atual; acesso sem membership é negado. Histórico de alterações da ficha pode ser consultado por Editor/Owner; auditoria administrativa tem escopo próprio ainda aberto.
 
 ## Conteúdo e versões
 

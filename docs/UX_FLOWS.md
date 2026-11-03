@@ -16,7 +16,7 @@ Direção atual: [Core Design Architecture](CORE_UX_DESIGN_ARCHITECTURE.md). O p
 | Nova Técnica → quatro etapas → validar → salvar | UX-008 | Rascunho único; não paga PI ao cadastrar |
 | Adicionar/editar/encerrar condição | UX-005, PENPOT-176–178 | Atua em registro, sem substituir lista nem catálogo |
 | Editar → dirty → autosave/queue → sincronização | SAVE-001–004 | Ordem e revisão; conflito não sobrescreve |
-| Link protegido → senha → sessão | SHARE-001–004 | Acesso anônimo/allowlist ainda aberto |
+| Compartilhar ficha → gerir membros autorizados | CORE-SHARE-005/006; RQ-022 | Acesso exige conta ativa autorizada e membership explícita; links fora do escopo atual (DECISION-017) |
 | Excluir → lixeira → restaurar ou expirar | TRASH-001–004 | Permissões na lixeira pendentes |
 | Exclusão permanente | TRASH-003/004 | Nome em CAPS exato e auditoria; servidor revalida |
 

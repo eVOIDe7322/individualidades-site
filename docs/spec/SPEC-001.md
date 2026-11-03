@@ -19,7 +19,7 @@ Esta tabela distingue requisitos de produto já registrados da proposta de prime
 | Identidade, autenticação e allowlist | AUTH-001–003; ACCESS-001; Produto §§10–11 | SPEC-004 | Candidata, condicionada | DECISION-018/019; sem cadastro público |
 | Estados de conta e administração | ACCOUNT-001–002; ACCESS-002–004; Produto §§12–14 | SPEC-004/014 | A administração completa fica fora; estado da conta afeta acesso | DECISION-020; quotas pagas em DECISION-012 |
 | Fichas, membros e papéis | CHAR-001–004; Produto §§15–16 | SPEC-005/006 | Consulta/edição mínima candidata; gestão completa fora | DECISION-034 e matriz de permissões |
-| Compartilhamento direto e por link | SHARE-001–004; Produto §§17–18 | SPEC-007 | Fora da proposta | DECISION-017 e regras de sessão/revogação |
+| Compartilhamento entre membros | CORE-SHARE-005/006; Produto §§17–18 | SPEC-006 | Membership de contas ativas autorizadas; links fora do escopo atual | DECISION-017; reabrir somente por nova decisão de produto |
 | Templates e criação de fichas | TEMPLATE-001–003; Produto §§19–20 | SPEC-008 | Candidata, condicionada | DECISION-022; migração futura em DECISION-006 |
 | Lixeira, restauração e exclusão permanente | TRASH-001–004; Produto §§21–22 | SPEC-005/006 | Fora da proposta | DECISION-001/002 e DECISION-013 para auditoria |
 | Catálogo oficial | CONTENT-001/005; Produto §23 | SPEC-009 | Catálogo integral fora da proposta | Conteúdo e publicação derivados de SPEC-011; DECISION-021 |
@@ -48,7 +48,7 @@ As fontes de produto citadas são o contexto inicial (§§1–66), representado 
 
 ### Fora do primeiro fluxo proposto
 
-Compartilhamento por link, gestão completa de membros, lixeira e restauração, exclusão permanente, biblioteca de conteúdo personalizado, catálogo completo do livro, execução de regras de mesa e integração com APIs pagas. Essas capacidades permanecem requisitos do produto e serão especificadas em seus próprios SPECs; ficam fora deste primeiro recorte para evitar apresentá-las como já especificadas.
+Compartilhamento por link, gestão completa de membros, lixeira e restauração, exclusão permanente, biblioteca de conteúdo personalizado, catálogo completo do livro, execução de regras de mesa e integração com APIs pagas. Links estão fora do escopo atual do produto (DECISION-017); as demais capacidades continuam requisitos a especificar conforme seus gates.
 
 Autosave e fila offline não são descartados do produto. O contrato e a política de conflito precisam ser especificados antes de qualquer RQ que persista edição de ficha; ver SPEC-013 e DECISION-030.
 

@@ -2,9 +2,11 @@
 
 Scope: CORE. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/ADR-018-multi-rpg-platform-architecture.md).
 
-ShareLink e ShareSession apontam à Sheet. O fluxo de compartilhamento é único e não depende de regras ou renderer do sistema; pendências de elegibilidade permanecem.
+**Fora do escopo atual do produto — proposta histórica.** O conteúdo abaixo registra a proposta anterior de ShareLink/ShareSession e não autoriza implementação. Compartilhamento ativo de Sheet é por membership; a matriz vigente está em [SPEC-006](SPEC-006.md). A exclusão foi aprovada na [DECISION-017](../OPEN_DECISIONS.md#decision-017--links-e-allowlist).
 
-Status: DRAFT — invariantes de segurança conhecidos; elegibilidade, autoridade e sessão ainda abertas.
+Status: OUT OF SCOPE — nenhuma feature de link/sessão será implementada no escopo atual. Reabrir exige decisão de produto e revisão desta SPEC.
+
+O restante deste documento é somente o registro da proposta anterior; definições, opções e critérios abaixo não são requisitos ativos.
 
 ## Objetivo
 

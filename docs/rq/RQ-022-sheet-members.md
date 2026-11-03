@@ -23,7 +23,7 @@ Esta delimitação fecha somente autoridade para gerir Editor/Leitor (parcial de
 
 ## Fora do escopo / gates
 
-- Links públicos, aceite de convites de compartilhamento e política de allowlist versus link: SPEC-007 e DECISION-017. Convites administrativos da plataforma permanecem no fluxo separado de RQ-003.
+- Links públicos/privados e sessões derivadas: fora do escopo atual por DECISION-017; SPEC-007 é apenas histórico. Convites administrativos da plataforma permanecem no fluxo separado de RQ-003.
 - Adicionar, remover, transferir ou sair como Owner: DECISION-001/002.
 - Gerenciar membership por Editor: permanece negado neste recorte; não generaliza para links.
 - Membership e histórico de Sheet não são alterados por regra de sistema RPG.
