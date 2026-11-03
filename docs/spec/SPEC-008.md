@@ -4,7 +4,7 @@ Scope: CROSS-CUTTING. Revisão arquitetural de 2026-10-26 — [ADR-018](../adr/A
 
 Template pertence a RpgSystem e TemplateVersion pertence a Template. Sheet preserva os três vínculos consistentes. O Core governa criação/proveniência; estrutura interna é do módulo. Primeiro template oficial é de Individualidades.
 
-Status: DRAFT geral. O recorte de gestão autoral RQ-024 está integrado localmente em `main` no commit `7a4d654` e permanece em REVIEW; DECISION-062/068–073 e o aceite visual desktop dos frames 55–58 estão registrados. A autoria do conteúdo tipado de Individualidades continua especificada separadamente no RQ-025, ainda DRAFT.
+Status: DRAFT geral. O recorte de gestão autoral RQ-024 está concluído e integrado localmente em `main` nos commits `7a4d654` e `3b1b950`; o usuário encerrou sua revisão em 2026-11-02. O aceite visual cobre somente desktop 1440×960 nos frames 55–58; outros viewports e teclado/foco não foram validados. DECISION-062/068–073 permanecem registradas. A autoria do conteúdo tipado de Individualidades continua especificada separadamente no RQ-025.
 
 ## Objetivo
 

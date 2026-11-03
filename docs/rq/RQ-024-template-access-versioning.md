@@ -4,7 +4,7 @@ Scope: CROSS-CUTTING. Esta entrega implementa grants e ciclo de versões no Core
 
 ## Status
 
-REVIEW — commit `7a4d654` integrado localmente em `main` em 2026-11-02 a partir da branch isolada `rq/024-template-access-versioning-clean`. A bateria Chromium completa passou em 18/18 jornadas; as cinco falhas E2E anteriormente registradas foram corrigidas atualizando fixture, fluxo e seletores para a UI atual. REVIEW permanece somente pelo limite do handoff visual: aprovação e verificação visual cobrem desktop 1440×960; outros viewports e keyboard/focus continuam sem validação. Sem deploy ou validação hospedada. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
+DONE — revisão encerrada pelo usuário em 2026-11-02. O aceite visual fica limitado ao desktop 1440×960, conforme a aprovação já registrada; outros viewports e teclado/foco não foram validados e não fazem parte deste aceite. A bateria Chromium completa passou em 18/18 jornadas; as cinco falhas E2E anteriormente registradas foram corrigidas atualizando fixture, fluxo e seletores para a UI atual. Implementação integrada localmente em `main` nos commits `7a4d654` e `3b1b950`; sem deploy ou validação hospedada. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
 
 ## Context
 
@@ -110,7 +110,7 @@ Matriz executada em fixture LOCAL descartável: 206 asserções pgTAP; grant/rev
 
 In `rq/024-template-access-versioning-clean`, replaying the fixture reconfirmed 206 pgTAP assertions and the focused RQ-024 Chromium journey for grants and version lifecycle. `pnpm typecheck`, `pnpm build`, `pnpm lint`, `pnpm check:boundaries`, `pnpm check:docs`, `git diff --check`, and the local Supabase Security Advisor passed; the Advisor reported no warnings. Database types were regenerated from the local schema/migrations. The fixture was removed and the `individualidades-site` local stack remained active.
 
-The original full-suite run exposed five stale journeys outside RQ-024: `admin-invitations`, `sheet-catalogs`, `sheet-editing`, `sheet-sharing`, and `training-formulas`. Follow-up changes update the synthetic System Admin fixture and version-publication assertions for the current RQ-025 API, then align those journeys with current labels, selector/dialog flows, and duplicated shell/sheet headings. No product behavior changed. The complete 18-journey Chromium suite now passes alongside 250 pgTAP assertions and the RQ-024 concurrency/access checks. The fixture was removed and the user's local Supabase stack preserved. REVIEW remains only for the visual handoff limits listed above.
+The original full-suite run exposed five stale journeys outside RQ-024: `admin-invitations`, `sheet-catalogs`, `sheet-editing`, `sheet-sharing`, and `training-formulas`. Follow-up changes update the synthetic System Admin fixture and version-publication assertions for the current RQ-025 API, then align those journeys with current labels, selector/dialog flows, and duplicated shell/sheet headings. No product behavior changed. The complete 18-journey Chromium suite now passes alongside 250 pgTAP assertions and the RQ-024 concurrency/access checks. The fixture was removed and the user's local Supabase stack preserved. At that time, review remained for the approved visual handoff limit; the user closed it on 2026-11-02 with acceptance restricted to desktop 1440×960. No hosted validation was performed.
 
 ## Dependencies
 
@@ -123,4 +123,4 @@ Migration aditiva gerada do schema declarativo; ensaiar reset/upgrade em Supabas
 
 ## Definition of Done
 
-Critérios fechados, domain/contracts/database/frontend integrados verticalmente; concorrência e negativas provadas em LOCAL; docs e evidência atualizadas; typecheck, lint e jornada funcional passam; nenhum segredo/dado real exposto; nenhuma alteração a `main`. Em REVIEW: não há baseline visual determinística aprovada nem prova de responsividade/teclado/foco fora do viewport desktop, e a edição tipada de payload é RQ futuro por sistema conforme DECISION-073.
+Critérios fechados, domain/contracts/database/frontend integrados verticalmente; concorrência e negativas provadas em LOCAL; docs e evidência atualizadas; typecheck, lint e jornada funcional passam; nenhum segredo/dado real exposto. O usuário encerrou a revisão para o escopo aprovado: desktop 1440×960. Não há baseline visual determinística nem prova de responsividade/teclado/foco fora desse viewport; esses limites não foram incluídos no aceite. A edição tipada de payload é RQ futuro por sistema conforme DECISION-073.
