@@ -54,6 +54,7 @@ export function WorkspaceRoutes() {
   return <>{signOutError && <p role="alert">Não foi possível sair. Tente novamente.</p>}<Routes key={userId}>
     <Route path="/" element={<SheetListPage {...identity} />} />
     <Route path="/sheets" element={<SheetListPage {...identity} />} />
+    <Route path="/sheets/shared" element={<SheetListPage {...identity} view="shared" />} />
     <Route path="/templates" element={<TemplateListPage {...identity} />} />
     <Route path="/templates/preview/:templateVersionId" element={<TemplatePreviewPage {...identity} renderers={templatePreviewRenderers} />} />
     <Route path="/templates/:templateId/versions/:versionId/edit" element={<TemplateAuthoringPage {...identity} />} />
