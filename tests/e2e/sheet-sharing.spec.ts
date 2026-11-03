@@ -18,7 +18,8 @@ test("RQ-022 Owner manages sharing; Editor and Viewer cannot manage members", as
 
   await signIn(page, ownerEmail, ownerPassword);
   await page.goto(`/sheets/${sheetId}`);
-  await expect(page.getByRole("heading", { name: "Fixture HTTP", exact: true })).toBeVisible();
+  const fixtureSheet = page.getByRole("article", { name: "Individualidades — Ficha Geral" });
+  await expect(fixtureSheet.getByRole("heading", { name: "Fixture HTTP", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Compartilhar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Compartilhar ficha" });
   await expect(dialog.getByText(ownerEmail, { exact: true })).toBeVisible();
@@ -33,7 +34,7 @@ test("RQ-022 Owner manages sharing; Editor and Viewer cannot manage members", as
   try {
     await signIn(memberPage, memberEmail, memberPassword);
     await memberPage.goto(`/sheets/${sheetId}`);
-    await expect(memberPage.getByRole("heading", { name: "Fixture HTTP", exact: true })).toBeVisible();
+    await expect(memberPage.getByRole("article", { name: "Individualidades — Ficha Geral" }).getByRole("heading", { name: "Fixture HTTP", exact: true })).toBeVisible();
     await expect(memberPage.getByText("Edição", { exact: true })).toBeVisible();
     await expect(memberPage.getByRole("button", { name: "Compartilhar", exact: true })).toHaveCount(0);
 

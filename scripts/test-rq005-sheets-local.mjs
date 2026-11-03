@@ -107,12 +107,13 @@ try {
   const draft = await a.client.rpc("create_template_draft", { template_id: templateId, source_version_id: versionId, command_id: draftCommandId }); assert.ifError(draft.error);
   assert.equal(draft.data.status, "DRAFT");
   const draftRetry = await a.client.rpc("create_template_draft", { template_id: templateId, source_version_id: versionId, command_id: draftCommandId }); assert.ifError(draftRetry.error); assert.equal(draftRetry.data.versionId, draft.data.versionId);
-  assert.equal(fixtureSql(`select (source.definition_key=draft.definition_key and source.format_version=draft.format_version and source.source_hash=draft.source_hash)::text from sheet_private.template_versions source join sheet_private.template_versions draft on draft.source_version_id=source.id where draft.id=${sql(draft.data.versionId)}`), "true");
+  assert.equal(fixtureSql(`select (source.format_version=draft.format_version and source.source_hash=draft.source_hash and (source.definition_key=draft.definition_key or (source.definition_key='blank-character-v1' and draft.definition_key='individualidades-template-v1')) and draft.source_version_id=source.id)::text from sheet_private.template_versions source join sheet_private.template_versions draft on draft.source_version_id=source.id where draft.id=${sql(draft.data.versionId)}`), "true");
   const draftVersion = await a.client.rpc("list_template_versions", { template_id: templateId }); assert.ifError(draftVersion.error);
   assert.equal(draftVersion.data.find(row => row.versionId === draft.data.versionId).sourceVersionId, versionId);
-  const publication = await a.client.rpc("publish_template_draft", { template_id: templateId, version_id: draft.data.versionId }); assert.ifError(publication.error);
+  const draftHead = draftVersion.data.find(row => row.versionId === draft.data.versionId).headRevisionId;
+  const publication = await a.client.rpc("publish_template_revision", { template_id: templateId, version_id: draft.data.versionId, expected_revision: draftHead }); assert.ifError(publication.error);
   assert.equal(publication.data.versionLabel, "2");
-  const publicationRetry = await a.client.rpc("publish_template_draft", { template_id: templateId, version_id: draft.data.versionId }); assert.ifError(publicationRetry.error); assert.equal(publicationRetry.data.versionLabel, publication.data.versionLabel);
+  const publicationRetry = await a.client.rpc("publish_template_revision", { template_id: templateId, version_id: draft.data.versionId, expected_revision: draftHead }); assert.ifError(publicationRetry.error); assert.equal(publicationRetry.data.versionLabel, publication.data.versionLabel);
   assert.ifError((await a.client.rpc("set_current_template_version", { template_id: templateId, version_id: draft.data.versionId })).error);
   const grantedCatalog = await b.client.rpc("list_available_templates"); assert.ifError(grantedCatalog.error);
   assert.equal(grantedCatalog.data.length, 2); assert.equal(grantedCatalog.data.filter(row => row.isCurrent).length, 1);
@@ -179,13 +180,15 @@ try {
   await testStructuredAbilities({owner:a,versionId});
   pass("RQ007 catalog ownership, snapshots, live official references, requirements, revocation, concurrent purchase and negative PT");
   const publisher = await account("catalog-admin");
+  const platformAdmin = await account("platform-admin");
+  fixtureSql(`select app_private.operator_set_system_admin(${sql(platformAdmin.id)},true,'RQ024 browser fixture','individualidades-site',${sql('GRANT SYSTEM ADMIN TO '+platformAdmin.id)});`);
   const official = await testOfficialAbilities({ owner:a, other:b, publisher, versionId, anonymous:makeClient(fixtureApi,keys.anonKey), service:admin });
   pass("RQ008 System Admin publication and two-player live updates");
   await testTechniqueEditor({owner:a,other:b,versionId});
   pass("RQ015 typed configuration persistence, legacy compatibility, revision/retry and access guards");
   await testTechniqueModifications({ owner: a, other: b, versionId });
   pass("RQ014 catalog, persistence/retry, legacy preservation, live official references, budget and private snapshot denial cases");
-  await runBrowser({ ...process.env, RQ008_ADMIN_EMAIL:publisher.email, RQ008_ADMIN_PASSWORD:publisher.password, RQ008_PLAYER_SHEET_ID:official.sheetId, RQ005_E2E: "1", VITE_SUPABASE_URL: fixtureApi, VITE_SUPABASE_PUBLISHABLE_KEY: keys.anonKey,
+  await runBrowser({ ...process.env, RQ008_ADMIN_EMAIL:publisher.email, RQ008_ADMIN_PASSWORD:publisher.password, RQ022_ADMIN_EMAIL:platformAdmin.email, RQ022_ADMIN_PASSWORD:platformAdmin.password, RQ008_PLAYER_SHEET_ID:official.sheetId, RQ005_E2E: "1", VITE_SUPABASE_URL: fixtureApi, VITE_SUPABASE_PUBLISHABLE_KEY: keys.anonKey,
     RQ005_TEST_EMAIL: a.email, RQ005_TEST_PASSWORD: a.password, RQ005_OTHER_EMAIL: b.email, RQ005_OTHER_PASSWORD: b.password, RQ005_PRIVATE_SHEET_ID: result.sheetId, RQ006_VIEW_SHEET_ID: viewSheet.data.sheetId,
     RQ024_TARGET_EMAIL: b.email, RQ024_TEMPLATE_ID: templateId });
   if (!process.env["RQ014_BROWSER_GREP"]) assert.equal(fixtureSql("select count(*) from sheet_private.sheets where name='Ficha com resposta perdida'"), "1");

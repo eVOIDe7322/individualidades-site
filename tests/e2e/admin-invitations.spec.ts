@@ -32,10 +32,11 @@ test("RQ-022 platform invitation screen is System Admin only and sends the enter
   });
   await signIn(page, adminEmail, adminPassword);
   await page.goto("/admin/users/invitations");
-  await expect(page.getByRole("heading", { name: "Convidar usuário", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Usuários e acesso", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Novo convite", exact: true })).toBeVisible();
   await page.getByLabel("Email da pessoa", { exact: true }).fill("new-member@example.test");
   await page.getByLabel("Motivo do convite", { exact: true }).fill("Pessoa da campanha sintética");
   await page.getByRole("button", { name: "Enviar convite", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("A pessoa foi autorizada");
+  await expect(page.getByText("Acesso autorizado. O convite foi capturado", { exact: false })).toBeVisible();
   expect(requestBody).toEqual({ email: "new-member@example.test", reason: "Pessoa da campanha sintética" });
 });

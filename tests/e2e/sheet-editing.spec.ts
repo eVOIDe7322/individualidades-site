@@ -23,7 +23,7 @@ test("real editing, skill totals, records, shared pages, revision history and re
   await expect(page.getByRole("table", { name: "Perícias", exact: true }).getByRole("row")).toHaveCount(24);
   await fill(page,"Nome do personagem","Akira de teste");
   await fill(page,"Campanha","Cidade em movimento");
-  await fill(page,"VELOCIDADE","4");
+  await fill(page,"VELOCIDADE distribuição","4");
   await page.getByRole("checkbox",{name:"Treino em Acrobacia",exact:true}).check(); await saved(page);
   await fill(page,"Outros em Acrobacia","-1");
   await expect(page.getByLabel("Total de Acrobacia",{exact:true})).toHaveText("+5");
@@ -35,13 +35,13 @@ test("real editing, skill totals, records, shared pages, revision history and re
   await dialog.getByRole("button",{name:"ADICIONAR",exact:true}).click(); await saved(page);
   await expect(page.getByText("ABALADO",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"+ TIPO DE DANO",exact:true}).click();
-  await dialog.getByLabel("Tipo / contexto",{exact:true}).fill("Fogo");
-  await dialog.getByLabel("RD",{exact:true}).fill("2");
-  await dialog.getByLabel("Resistência",{exact:true}).check();
+  await dialog.getByRole("button",{name:/^Fogo/}).click();
+  await dialog.getByLabel(/^Redução de dano \(RD\)/).fill("2");
+  await dialog.getByLabel(/^Resistência/).check();
   await dialog.getByRole("button",{name:"Salvar registro",exact:true}).click(); await saved(page);
   await expect(page.getByRole("switch",{name:"Resistência: Fogo"})).toBeChecked();
   await tab(page,"Individualidade"); await fill(page,"Conceito da Individualidade","Percebe e projeta vibrações.");
-  await fill(page,"PI máximo","8");
+  await fill(page,"PI máximo base","8");
   await page.getByLabel("ATRIBUTO DO ATAQUE",{exact:true}).selectOption("power"); await saved(page);
   await page.getByLabel("Perícia do ataque",{exact:true}).selectOption("fight"); await saved(page);
   await expect(page.getByText("1d20 +1",{exact:true})).toHaveCount(2);

@@ -2,13 +2,13 @@
   "rq": "RQ-024",
   "catalogEntries": 301,
   "basicAbilities": 18,
-  "date": "2026-11-02",
+  "date": "2026-11-03",
   "fixtureProject": "rq005-sheet-test",
   "fixtureApi": "http://127.0.0.1:55321",
-  "pgTapAssertions": 206,
-  "browserTests": 1,
+  "pgTapAssertions": 250,
+  "browserTests": 18,
   "checks": [
-    "migration replay and 206 pgTAP assertions",
+    "migration replay and 250 pgTAP assertions",
     "catalog uses explicit per-user Template grants",
     "RQ024 exact-email grants, non-enumerable/rate-limited lookup, idempotent immutable copy, serialized numeric publication, explicit current version and audit",
     "eight simultaneous HTTP retries create one Sheet and one Owner",
@@ -23,7 +23,7 @@
     "RQ008 System Admin publication and two-player live updates",
     "RQ015 typed configuration persistence, legacy compatibility, revision/retry and access guards",
     "RQ014 catalog, persistence/retry, legacy preservation, live official references, budget and private snapshot denial cases",
-    "1 browser journeys pass against the real local API",
+    "18 browser journeys pass against the real local API",
     "RQ024 explicit audited author recovery preserves historical version author"
   ],
   "viewports": [
@@ -33,7 +33,7 @@
     ]
   ],
   "screenshots": "tmp/rq024-ui",
-  "browserFilter": "RQ-024 author manages a Template",
+  "browserFilter": null,
   "generatedTypes": true,
   "realUserData": false,
   "remoteChanges": false

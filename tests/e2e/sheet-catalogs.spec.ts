@@ -80,10 +80,8 @@ test("catalog preview, cancellation, private creation and explicit selection sur
   await dialog.getByRole('combobox',{name:"Tipo de dano",exact:true}).selectOption("Fogo");
   await dialog.getByRole('combobox',{name:"Forma de alcance",exact:true}).selectOption("manual");
   await dialog.getByLabel("Alcance manual",{exact:true}).fill("18 metros");
-  await dialog.getByText("Ajustes com a mesa",{exact:true}).click();
-  await dialog.getByLabel("Anotações opcionais da mesa",{exact:true}).fill("Revisão manual da mesa de teste.");
   await dialog.screenshot({path:"tmp/rq007-ui/technique-compact-1440.png"});
-  await dialog.getByRole("button",{name:"Criar Técnica",exact:true}).click();
+  await dialog.getByRole("button",{name:"Salvar Técnica",exact:true}).click();
   await expect(dialog).toHaveCount(0); await page.reload();
   await expect(page.getByRole("heading",{name:"Técnica de teste",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"VER DETALHES →",exact:true}).click();

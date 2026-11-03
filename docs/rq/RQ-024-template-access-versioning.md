@@ -4,7 +4,7 @@ Scope: CROSS-CUTTING. Esta entrega implementa grants e ciclo de versões no Core
 
 ## Status
 
-REVIEW — commit `7a4d654` integrado localmente em `main` em 2026-11-02 a partir da branch isolada `rq/024-template-access-versioning-clean`. A validação focada passou; a bateria Chromium ampla registrou cinco falhas em jornadas fora do escopo, descritas abaixo. Sem deploy ou validação hospedada. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
+REVIEW — commit `7a4d654` integrado localmente em `main` em 2026-11-02 a partir da branch isolada `rq/024-template-access-versioning-clean`. A bateria Chromium completa passou em 18/18 jornadas; as cinco falhas E2E anteriormente registradas foram corrigidas atualizando fixture, fluxo e seletores para a UI atual. REVIEW permanece somente pelo limite do handoff visual: aprovação e verificação visual cobrem desktop 1440×960; outros viewports e keyboard/focus continuam sem validação. Sem deploy ou validação hospedada. Evidência: [rq024-template-management-validation.json](../sources/rq024-template-management-validation.json).
 
 ## Context
 
@@ -110,7 +110,7 @@ Matriz executada em fixture LOCAL descartável: 206 asserções pgTAP; grant/rev
 
 In `rq/024-template-access-versioning-clean`, replaying the fixture reconfirmed 206 pgTAP assertions and the focused RQ-024 Chromium journey for grants and version lifecycle. `pnpm typecheck`, `pnpm build`, `pnpm lint`, `pnpm check:boundaries`, `pnpm check:docs`, `git diff --check`, and the local Supabase Security Advisor passed; the Advisor reported no warnings. Database types were regenerated from the local schema/migrations. The fixture was removed and the `individualidades-site` local stack remained active.
 
-The complete 18-journey Chromium suite was also attempted. The RQ-024 journey passed, but five journeys from other recuts failed in this run: `admin-invitations` (undefined test credentials), `sheet-catalogs` (annotations field not found), `sheet-editing` (VELOCIDADE label not found), `sheet-sharing` (ambiguous heading selector), and `training-formulas` (PT-a-registrar field not found). Those journeys were not changed or repaired in this branch. Workspace-wide browser regression is therefore not green; focused RQ-024 evidence is green. Status remains REVIEW pending review of those out-of-scope failures and the visual handoff, which is approved only for desktop.
+The original full-suite run exposed five stale journeys outside RQ-024: `admin-invitations`, `sheet-catalogs`, `sheet-editing`, `sheet-sharing`, and `training-formulas`. Follow-up changes update the synthetic System Admin fixture and version-publication assertions for the current RQ-025 API, then align those journeys with current labels, selector/dialog flows, and duplicated shell/sheet headings. No product behavior changed. The complete 18-journey Chromium suite now passes alongside 250 pgTAP assertions and the RQ-024 concurrency/access checks. The fixture was removed and the user's local Supabase stack preserved. REVIEW remains only for the visual handoff limits listed above.
 
 ## Dependencies
 

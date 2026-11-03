@@ -19,7 +19,7 @@ test("training formulas appear in preview, persisted rows and editing dialog and
   const preview=dialog.getByRole("tooltip",{includeHidden:true}).filter({hasText:"5 * NVL(1) = 5"});
   await preview.locator("..").focus();await expect(preview).toBeVisible();
   await page.keyboard.press("Escape");await expect(dialog).toBeVisible();
-  await dialog.getByRole("spinbutton",{name:/PT a registrar/}).fill("10");
+  await dialog.getByRole("spinbutton",{name:/PT gastos nesta compra/}).fill("10");
   await dialog.getByRole("button",{name:"CONFIRMAR TREINAMENTO",exact:true}).click();await expect(dialog).toHaveCount(0);
   const table=page.getByRole("table",{name:"Treinamentos",exact:true});
   await expect(table.getByRole("tooltip",{includeHidden:true}).filter({hasText:"5 * NVL(1) = 5"})).toHaveCount(1);
