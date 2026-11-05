@@ -1,7 +1,7 @@
 .workspace { --ink: #222a30; --muted: #626c72; --action: #315f57; --border: #d9deda; --selected: #e6efeb; color: var(--ink); background: white; min-height: 100vh; font-size: 14px; }
 .topbar { height: 64px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding: 12px 24px; }
 .brand { flex: 0 0 224px; color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
-.brand span { font-size: 27px; color: var(--action); }
+.brand img { width: 30px; height: 30px; display: block; flex: 0 0 30px; }
 .search { width: min(680px, 60vw); height: 40px; border: 1px solid transparent; border-radius: 6px; padding: 0 16px; background: #eef0ed; }
 .avatar { background: var(--selected); color: var(--action); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; flex-shrink: 0; }
 .profileMenu { position: relative; margin-left: auto; }

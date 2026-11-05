@@ -53,7 +53,7 @@ export function DriveShell({ children, search, onSearch, onSearchSubmit, userLab
     <a href="#workspace-content" className={styles["skipLink"]}>Ir para o conteúdo</a>
     <header className={styles["topbar"]}>
       <button className={styles["menuButton"]} aria-label="Abrir navegação" onClick={() => menu.current?.showModal()}>☰</button>
-      <NavLink to="/" className={styles["brand"] ?? ""}><span aria-hidden="true">▤</span> Fichas</NavLink>
+      <NavLink to="/" className={styles["brand"] ?? ""}><img src="/platform-mark.svg" alt="" /> Fichas</NavLink>
       <input type="search" aria-label={searchLabel} placeholder={`${searchLabel}…`} value={search} onChange={e => onSearch(e.target.value)} onKeyDown={e => { if (e.key === "Enter") onSearchSubmit?.(); }} className={styles["search"]} />
       <details ref={profileMenu} className={styles["profileMenu"]}>
         <summary className={styles["profileTrigger"]} aria-label={`Conta: ${profileLabel}`} title="Abrir menu da conta">

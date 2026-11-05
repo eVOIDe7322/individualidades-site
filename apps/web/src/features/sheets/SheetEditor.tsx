@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { SheetSummary } from "@individualidades/contracts/core";
@@ -23,6 +23,10 @@ export function SheetEditor({ renderers, ...identity }: WorkspaceIdentity & { re
   const closeShare = useCallback(() => setShare(false), []);
   const [saveStatus, setSaveStatus] = useState<"saved" | "dirty" | "saving" | "error" | "conflict">("saved");
   const query = useQuery({ queryKey: ["sheet", identity.userId, sheetId], queryFn: () => readSheet(sheetId), retry: false });
+  useEffect(() => {
+    if (query.data?.name) document.title = `${query.data.name} · Fichas`;
+    else if (query.isError) document.title = "Ficha indisponível · Fichas";
+  }, [query.data?.name, query.isError]);
   if (query.isPending) return <main className={styles["unavailable"]} role="status">Carregando ficha…</main>;
   if (query.isError) return <main className={styles["unavailable"]}><h1>Ficha indisponível</h1><p role="alert">Não foi possível abrir a ficha. Confira seu acesso e tente novamente.</p><button onClick={() => void query.refetch()}>Tentar novamente</button> <Link to="/sheets">Voltar às fichas</Link></main>;
   const sheet = query.data;

@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-026 — Identidade do documento do site](RQ-026-site-document-identity.md): CORE; favicon vetorial, identidade neutra e títulos de navegador por rota.
+
 [RQ-025 ? Autoria de conteúdo de Template para Individualidades](RQ-025-individualidades-template-authoring.md): SYSTEM/INDIVIDUALIDADES com composição Core; concluído localmente e aceito pelo usuário em 2026-11-02. Integrado em `main` no commit `baed5e3`; migrations aplicadas sem reset no Supabase LOCAL. 44 assertions específicas, três corridas, 250 assertions DB e jornada Chromium passaram. Produção não alterada.
 
 [RQ-024 — Acesso autoral e versionamento de Templates](RQ-024-template-access-versioning.md): CROSS-CUTTING; DONE, integrado localmente em `main` nos commits `7a4d654` e `3b1b950`. 206 pgTAP, E2E focado, typecheck, lint, build, fronteiras, docs, Security Advisor e bateria Chromium 18/18 passaram. Revisão do usuário encerrada em 2026-11-02; aceite visual limitado a desktop 1440×960. Conteúdo copiado sem edição; sem validação hospedada.
