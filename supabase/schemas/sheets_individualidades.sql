@@ -8,6 +8,8 @@ create table individualidades_private.initial_characters (
   sheet_id uuid primary key,
   system_id text not null default 'individualidades' check(system_id='individualidades'),
   format_version integer not null default 1 check(format_version=1),
+  ruleset_source_hash text not null default '1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57'
+    check(ruleset_source_hash in ('1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57','2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57')),
   character_name text not null check(character_name=sheet_private.normalize_sheet_name(character_name) and character_name<>'' and sheet_private.name_length_utf16(character_name)<=160),
   experience bigint not null default 0 check(experience=0),
   strength smallint not null default 1 check(strength=1),
@@ -37,7 +39,7 @@ as $$ declare c individualidades_private.initial_characters%rowtype; begin
   if not found then raise exception 'Resource unavailable.' using errcode='42501'; end if;
   return jsonb_build_object(
     'schemaVersion',c.format_version,'sheetType','character',
-    'rulesetSourceHash','1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57',
+    'rulesetSourceHash',c.ruleset_source_hash,
     'characterName',c.character_name,'campaign',null,'experience',c.experience,
     'attributes',jsonb_build_object('strength',c.strength,'speed',c.speed,'intelligence',c.intelligence,'charisma',c.charisma,'constitution',c.constitution,'technique',c.technique,'power',c.power),
     'trainingPointsReceived',c.training_points_received,

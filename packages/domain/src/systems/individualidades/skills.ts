@@ -1,4 +1,4 @@
-/** Current book §§6.1 (PDF 79–80), Penpot GERAL-10/11/12/13. */
+/** Current book V0.9 §6.1 (PDF 90–91), Penpot GERAL-10/11/12/13. */
 export const individualidadesSkills = [
   ["acrobatics", "Acrobacia", "speed", "VEL"], ["athletics", "Atletismo", "strength", "FOR"],
   ["performance", "Atuação", "charisma", "CAR"], ["diplomacy", "Diplomacia", "charisma", "CAR"],

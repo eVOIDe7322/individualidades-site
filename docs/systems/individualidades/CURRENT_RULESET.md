@@ -1,50 +1,46 @@
-# Individualidades — fonte atual e reconciliação
+# Individualidades — regras atuais e proveniência
 
-Scope: SYSTEM/INDIVIDUALIDADES. Atualizado em 2026-10-28.
+Scope: SYSTEM/INDIVIDUALIDADES. Fonte atual desde 2026-11-05: [Individualidades V0.9](../../../references/individualidades/2026-11-05/Individualidades-V0.9.pdf), 141 páginas, SHA-256 `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`. O catálogo e sua proveniência estão em [RQ-027](../../rq/RQ-027-book-v09-refresh.md). A captura de 2026-10-28 e sua cobertura limitada permanecem preservadas em [book-edition-2026-10-28.json](../../sources/book-edition-2026-10-28.json); os registros antigos não são fonte corrente.
 
-Fonte atual: [PDF enviado pelo usuário](../../../references/individualidades/2026-10-28/Individualidades.pdf), 122 páginas, SHA-256 `1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57`. A data identifica a captura, não uma versão semântica inventada do ruleset. A [evidência de edição](../../sources/book-edition-2026-10-28.json) lista a cobertura desta revisão.
+## Criação, atributos e recursos
 
-O PDF histórico de 152 páginas e os mapeamentos em `docs/book/` permanecem preservados. Seus números de página, taxonomia e inventários não são automaticamente válidos na edição nova. Para mecânicas fora da cobertura abaixo, reler a seção da fonte atual antes de implementar; não copiar a regra antiga por coincidência de título.
+V0.9 §§2.1–2.3, pp. 6–10: sete atributos iniciam em 1; apenas protagonistas distribuem 18 pontos. A Variante Pessoal é escolhida pelo jogador. O pacote inicial contém 25 PT. Resistências são duas perícias distintas escolhidas entre Fortitude, Reflexo, Vontade e Atletismo, além das `5 + Inteligência` perícias treinadas; as opções restantes dessa lista também podem ser escolhidas entre as perícias iniciais.
 
-## Criação e escolhas
+PV iniciais: `[(FOR ÷ 2) + CON + 1] × 2 + 10`. Ganho por nível posterior: `CON + (FOR ÷ 2)`. PE máximo no nível 1: `(CON ÷ 2) + POD + 1`; nos níveis seguintes: `NVL + (CON ÷ 2) + POD`, arredondado para baixo. Permanecem válidas as decisões aprovadas para arredondamento final e preservação do dano/gasto atual quando um máximo permanente muda.
 
-As seções 2.1–2.2, p. 6, definem sete atributos, todos inicialmente em 1, e 25 PT iniciais. Os 18 pontos adicionais dos protagonistas são uma distribuição explícita; a ficha vazia não os distribui nem escolhe Variante, Personalidade ou especialização pelo jogador. O usuário confirmou nesta execução: nova ficha em branco com XP 0, atributos 1, 25 PT e escolhas pendentes. Nome inicial segue DECISION-061. Akira e demais exemplos do Penpot não são defaults.
+PI Máximo é PI Base + bônus do Saldo (até +5) + Expansões/modificadores permitidos; Reserva 2 fornece 8 PI Base. Velocidade negativa vale 0 para movimento. O bônus contínuo de movimento respeita o teto de +9 m; movimento concedido segue limites de uma fonte por turno e uma interceptação com movimento por rodada. Alcances usam a fórmula registrada em cada habilidade; distâncias fracionárias são mantidas.
 
-## Especialização e Enfoque
+## Progressão e especializações
 
-Seção 4.2, pp. 24–26, e seções específicas em pp. 27–47:
+V0.9 §§3.1–3.4, pp. 15–25: os limiares de XP e proficiência permanecem os registrados abaixo; nível é derivado de XP acumulado. Habilidades básicas são recebidas nos níveis 1, 3, 5, 7, 9 e 12; uma habilidade escolhida é adquirida por nível de 2 a 12. O enfoque é escolhido no nível 1 e recebe estágios cumulativos nos níveis 1, 6 e 12.
 
-| Especialização de combate | Enfoques |
-| --- | --- |
-| Ofensiva | Vanguarda, Duelista, Artilheiro |
-| Tática | Atirador, Escaramuçador, Controlador |
-| Suporte | Guardião, Amparador, Estrategista |
-
-A especialização descreve atuação em combate. A Base descreve o poder diretamente e não exige uma classificação. Emissora/Transformação/Mutante e Estilo de Domínio não são opções de especialização/enfoque da edição atual; palavras como emissão e transformação podem continuar descrevendo a ficção de uma Técnica.
-
-Seções 3.3 e 4.2–4.3, pp. 15, 25 e 48: seis básicas nos níveis 1, 3, 5, 7, 9 e 12; uma habilidade escolhida em cada nível 2–12; Enfoque único com estágios Inicial/1, Avançado/6 e Máximo/12, cumulativos salvo substituição expressa. Escolhas de especialização são independentes dos Talentos. Catálogos completos, efeitos e alternativas não foram validados nesta execução e não entram no inicializador.
-
-## XP, nível e proficiência
-
-Seções 3.1–3.2, p. 14, conferidas visualmente. PENPOT-252 e a correção de PENPOT-249 tornam XP a entrada e nível um resultado somente leitura. A tabela permanece igual à edição anterior, mas a automação agora tem decisão explícita do usuário.
-
-| XP acumulado mínimo | Nível | Proficiência |
+| XP mínimo | Nível | Proficiência |
 | ---: | ---: | ---: |
 | 0 | 1 | 2 |
 | 300 | 2 | 2 |
-| 1200 | 3 | 3 |
-| 3750 | 4 | 3 |
-| 8400 | 5 | 3 |
-| 18300 | 6 | 3 |
-| 38400 | 7 | 4 |
-| 80000 | 8 | 4 |
-| 162500 | 9 | 5 |
-| 325500 | 10 | 5 |
-| 660000 | 11 | 6 |
-| 1350000 | 12 | 6 |
+| 1.200 | 3 | 3 |
+| 3.750 | 4 | 3 |
+| 8.400 | 5 | 3 |
+| 18.300 | 6 | 3 |
+| 38.400 | 7 | 4 |
+| 80.000 | 8 | 4 |
+| 162.500 | 9 | 5 |
+| 325.500 | 10 | 5 |
+| 660.000 | 11 | 6 |
+| 1.350.000 | 12 | 6 |
 
-Contrato técnico de CALC-122: XP é inteiro seguro e não negativo; nível corresponde ao maior limiar atingido. XP acima do último limiar permanece registrado e resulta em nível 12, sem inventar nível 13. Valores fracionários, negativos, não finitos ou inseguros são rejeitados, sem arredondamento ou coerção. Esse cálculo informa nível/proficiência; não escolhe habilidades, concede Talentos, aplica efeitos, gasta PT ou recalcula PV/PE.
+Cada especialização tem seis habilidades básicas, 27 escolhas e três enfoques. Em cada nível de escolha (2, 6 e 10), há três opções comuns e duas exclusivas de cada enfoque. A Tática usa **Atirador, Flanqueador e Controlador**. O armazenamento mantém o identificador legado `escaramucador` para fichas existentes; a UI apresenta o nome atual Flanqueador. Os 81 cards escolhidos, 18 básicos e 27 estágios de enfoque foram atualizados com o texto de V0.9. Descrições são texto de regra e não executam efeitos por si mesmas.
 
-## Fronteira do primeiro estado
+## Perícias, Treinamentos e conteúdo oficial
 
-O [contrato de criação](../../core/SHEET_CREATION_CONTRACT.md) descreve o estado vazio, seus valores conhecidos e os campos ainda não informados. `null` significa não informado; não substituir por zero. Equipamento/dinheiro inicial e escolhas da Base permanecem pendentes de registro, sem aplicar pacote inicial por inferência (DECISION-051). Cálculos de PV/PE e outros CALCs continuam com seus gates próprios.
+V0.9 §6.1, pp. 90–91, mantém as 23 perícias e seus atributos de referência. A lista completa e o vínculo de atributo estão tipados em `packages/domain/src/systems/individualidades/skills.ts`. Treinamento em uma perícia soma Proficiência uma vez; recebê-lo novamente não acumula outra Proficiência.
+
+V0.9 §§5.2–5.6, pp. 84–89, revisa aquisições, custos e textos de treinamento. Melhorar Atributo custa 20 PT, aumenta um atributo em +1, permite no máximo uma compra por nível e respeita os limites de atributo. Expansão de Reserva acrescenta +2 PI Máximo por compra e segue a sequência própria; Melhorar Atributo, Casca Grossa e Vitalidade Exponencial mantêm os efeitos automáticos já tipados. Descrições não são executadas como código.
+
+Os catálogos oficiais correntes preservam os IDs existentes e atualizam definições: 6 Variantes, 17 Personalidades, 75 Talentos, 81 habilidades escolhidas, 44 Equipamentos, 36 Condições, 18 Treinamentos, 18 habilidades básicas e 24 Modificações. As referências por item e o hash do PDF estão nos manifests RQ-027. Modificações e habilidades de Técnica seguem §§4.7–4.14, pp. 60–72; nenhuma fórmula ou propriedade é inferida do layout da ficha.
+
+Conteúdo oficial ligado por referência acompanha a definição corrente; instâncias personalizadas e snapshots de usuário mantêm sua privacidade e não são reescritos por esta atualização editorial. Conteúdo oficial de V0.9 altera as definições por migração versionada, sem fabricar eventos de publicação administrativa ou revisões de fichas.
+
+## Limites desta reconciliação
+
+O PDF V0.9 substitui a edição de outubro como fonte corrente. O índice e extrações de `docs/book/` continuam sendo evidência histórica, salvo atualização explícita. Este RQ atualiza conteúdo oficial, os cards básicos/de enfoque e as referências; não implica recálculo retroativo de fichas, revalidação de templates existentes, aplicação a Supabase hospedado ou revisão visual do Penpot.

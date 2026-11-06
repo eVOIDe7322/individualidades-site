@@ -1,6 +1,6 @@
 # Registro de fontes
 
-**Fonte mecânica atual de Individualidades:** [edição recebida em 2026-10-28](../references/individualidades/2026-10-28/Individualidades.pdf), 122 páginas; SHA-256 `1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57`. [Manifesto de integridade/cobertura](sources/book-edition-2026-10-28.json) e [reconciliação atual](systems/individualidades/CURRENT_RULESET.md). A edição de 152 páginas abaixo é histórica; nenhum hash, transcrição ou ID antigo foi reescrito.
+**Fonte mecânica atual de Individualidades:** [V0.9, recebida em 2026-11-05](../references/individualidades/2026-11-05/Individualidades-V0.9.pdf), 141 páginas; SHA-256 `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`. [Catálogo V0.9 e limites de cobertura](systems/individualidades/CURRENT_RULESET.md), [RQ-027](rq/RQ-027-book-v09-refresh.md), [catalog data](sources/rq027-v09-individualidades-catalog.json), [basic abilities](sources/rq027-v09-basic-abilities.json) e [modifications](sources/rq027-v09-modifications.json). A captura de 2026-10-28 e a edição de 152 páginas continuam preservadas como histórico; hashes, transcrições e IDs antigos não foram reescritos.
 
 Captura inicial: 2026-10-23. O pedido de produto de 66 seções e o adendo “PENPOT COMMENTS” são a origem normativa das decisões aceitas; referências “Produto §N” nos documentos apontam para suas seções. BUSINESS_RULES consolida os requisitos sem transformar recomendações em decisões aceitas.
 

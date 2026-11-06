@@ -7,7 +7,7 @@ grant create on schema sheet_composition to sheet_api;
 create function sheet_composition.supports_definition(system text, format integer, definition text, source text)
 returns boolean language sql immutable set search_path=''
 as $$ select coalesce(system='individualidades' and format=1 and definition in ('blank-character-v1','individualidades-template-v1')
-  and source='1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57',false); $$;
+  and source in ('1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57','2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57'),false); $$;
 revoke all on function sheet_composition.supports_definition(text,integer,text,text) from public, anon, authenticated, service_role;
 grant execute on function sheet_composition.supports_definition(text,integer,text,text) to sheet_api;
 
@@ -56,7 +56,7 @@ begin
   insert into sheet_private.sheet_members(sheet_id,user_id,role) values(new_sheet,actor,'OWNER');
   -- Static composition dispatch. No supplied RPG data or arbitrary executable definition.
   if v.system_id='individualidades' then
-    insert into individualidades_private.initial_characters(sheet_id,character_name) values(new_sheet,normalized);
+    insert into individualidades_private.initial_characters(sheet_id,character_name,ruleset_source_hash) values(new_sheet,normalized,v.source_hash);
   else raise exception 'Resource unavailable.' using errcode='42501'; end if;
   insert into sheet_private.creation_commands(actor_id,command_id,template_version_id,normalized_name,sheet_id)
   values(actor,command_id,v.id,normalized,new_sheet);

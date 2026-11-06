@@ -104,7 +104,7 @@ export const saveIndividualidadesTemplateDraftSchema = z.object({
   expectedRevision: z.string().uuid().nullable(), definition: individualidadesTemplateDefinitionSchema,
 }).strict();
 
-export const individualidadesTemplateRulesetSourceHash = "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57";
+export const individualidadesTemplateRulesetSourceHash = "2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57";
 
 /** DECISION-063 initializer for a first draft; it is not a published version or a Sheet. */
 export function createEmptyIndividualidadesTemplateDefinition(): IndividualidadesTemplateDefinition {

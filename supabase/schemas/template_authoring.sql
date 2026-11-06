@@ -9,7 +9,7 @@ create function individualidades_private.valid_template_definition(value jsonb) 
 language plpgsql stable set search_path='' as $$
 declare k text; r jsonb; begin
  if value is null or octet_length(value::text)>1048576 or not extensions.jsonb_matches_schema(individualidades_private.template_definition_schema(),value) then return false; end if;
- if value->>'rulesetSourceHash'<>'1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57' then return false; end if;
+ if value->>'rulesetSourceHash' not in ('1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57','2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57') then return false; end if;
  foreach k in array array['skills','officialContent','qualities','defects','equipment','techniques','talents','chosenAbilities','trainingEntries','damageDefenses'] loop
    if (select count(distinct coalesce(e->>'id',e->>'instanceId')) from jsonb_array_elements(value->k)e)<>jsonb_array_length(value->k) then return false; end if;
  end loop;
@@ -195,7 +195,7 @@ declare actor uuid:=sheet_private.actor_id(); target_author uuid; t uuid:=gen_ra
  if target_author is null then raise exception 'Resource unavailable.' using errcode='42501'; end if;
  insert into sheet_private.templates(id,system_id,author_user_id,name,created_by) values(t,'individualidades',target_author,template_name,actor);
  insert into sheet_private.template_versions(id,template_id,system_id,author_user_id,definition_key,format_version,source_hash,source_origin,draft_command_id)
- values(v,t,'individualidades',target_author,'individualidades-template-v1',1,'1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57','COMPILED_EMPTY_INITIALIZER',command_id);
+ values(v,t,'individualidades',target_author,'individualidades-template-v1',1,'2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57','COMPILED_EMPTY_INITIALIZER',command_id);
  rid:=individualidades_private.append_template_revision(v,individualidades_private.empty_template_definition());
  result:=jsonb_build_object('templateId',t,'versionId',v,'revisionId',rid);
  insert into sheet_private.template_authoring_commands(actor_id,command_id,operation,request_hash,result) values(actor,command_id,'CREATE',fingerprint,result);

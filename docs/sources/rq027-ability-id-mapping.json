@@ -1,0 +1,1221 @@
+{
+  "edition": "V0.9",
+  "sourceHash": "2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57",
+  "items": [
+    {
+      "id": "47c63f16-1744-442a-a238-99b7b10e9ce8",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "GOLPES DE PRESSÃO",
+        "level": 2,
+        "focus": "vanguarda"
+      },
+      "current": {
+        "name": "GOLPES DE PRESSÃO",
+        "level": 2,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "f05395a3-733d-404e-aa02-2f37b02ea4af",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "RECUPERAÇÃO DE EQUILÍBRIO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "RECUPERAÇÃO DE EQUILÍBRIO",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "dd25888b-d018-4eac-ab53-11243df7e74c",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "FÔLEGO DE COMBATE",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "PASSO DE RUPTURA",
+        "level": 2,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "873f689d-5ea5-4934-a5bf-5ae356ba5813",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "ATAQUE OPORTUNO",
+        "level": 2,
+        "focus": "duelista"
+      },
+      "current": {
+        "name": "ATAQUE OPORTUNO",
+        "level": 2,
+        "focus": "duelista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "92856de3-cd5d-40e4-ac7c-1e210874cb67",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "DEFESA OFENSIVA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "DEFESA OFENSIVA",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "7bf18a34-22e6-44b9-ab4a-9d79d7b1b2ee",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "AJUSTE FINO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "CONVITE AO ERRO",
+        "level": 2,
+        "focus": "duelista"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "9e140dbc-2a78-43fb-a5ef-496094fbccdd",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "POTÊNCIA CONCENTRADA",
+        "level": 2,
+        "focus": "artilheiro"
+      },
+      "current": {
+        "name": "SETOR DE FOGO",
+        "level": 2,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "7edeb601-06da-4b29-ae67-2ca1010444ab",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "DISPARO CONTROLADO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "DISPARO CONTROLADO",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "5b43cad3-c720-4879-ae3a-967c5a48deb5",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "RITMO OFENSIVO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "DISPARO DE COBERTURA",
+        "level": 2,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "006bec8c-0156-457e-a61c-b30ee487c4ed",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "IMPACTO AMPLIFICADO",
+        "level": 6,
+        "focus": "vanguarda"
+      },
+      "current": {
+        "name": "IMPACTO AMPLIFICADO",
+        "level": 6,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "51df7d59-2ef0-4c56-ab4f-9431dfb3894d",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "FIRMEZA DE VANGUARDA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "FIRMEZA DE VANGUARDA",
+        "level": 6,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "e96cabef-e62d-40b7-a1e0-f8b7dc9d7afc",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "RESISTÊNCIA TREINADA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "RESISTÊNCIA TREINADA",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "4b99ddde-eb09-4c73-a860-d3588669b900",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "OPORTUNISMO TREINADO",
+        "level": 6,
+        "focus": "duelista"
+      },
+      "current": {
+        "name": "OPORTUNISMO TREINADO",
+        "level": 6,
+        "focus": "duelista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "fdfc8251-6f9b-4d05-ac21-39807403a29d",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "CONTRA MANOBRA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "CONTRA MANOBRA",
+        "level": 6,
+        "focus": "duelista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "3ac80198-51dd-4335-a1bf-09ce40397787",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "SEQUÊNCIA DIRIGIDA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "SEQUÊNCIA DIRIGIDA",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "2faf9a33-01e9-495f-ab9e-ee0bec84792c",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "POTÊNCIA FOCADA",
+        "level": 6,
+        "focus": "artilheiro"
+      },
+      "current": {
+        "name": "FOGO DE CONTENÇÃO",
+        "level": 6,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "ab89234c-d1ec-43b5-a8cd-cbe012f65df1",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "TRAÇADO AJUSTÁVEL",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "PREPARAÇÃO DE SALVA",
+        "level": 6,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "d004f499-d308-4898-a915-70c776e989f0",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "MODULAÇÃO DE ENERGIA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "RITMO RECUPERADO",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "e8305b98-258d-4c2c-a953-1922e73bdcde",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "PRESSÃO DECISIVA",
+        "level": 10,
+        "focus": "vanguarda"
+      },
+      "current": {
+        "name": "PRESSÃO DECISIVA",
+        "level": 10,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "bcad41b4-9448-4265-a8f2-1d2f3916fbf5",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "ENTRADA AGRESSIVA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "ENTRADA AGRESSIVA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "76b5dffb-3fab-4460-a18c-f525822031ff",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "BRECHA NA DEFESA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "BRECHA NA DEFESA",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "15b3c6b9-1c9e-4ad5-ad47-c8d2db4337dd",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "OPORTUNISMO EXPERIENTE",
+        "level": 10,
+        "focus": "duelista"
+      },
+      "current": {
+        "name": "OPORTUNISMO EXPERIENTE",
+        "level": 10,
+        "focus": "duelista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "16c01631-72c4-4a35-a2a4-5ea686da425c",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "CONTRA-ATAQUE CORPORAL",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "RESPOSTA DECISIVA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "abb44323-b399-4bcd-a3f1-0ed0dc63cf86",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "TÉCNICA REFLEXA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "ROMPER A LINHA",
+        "level": 10,
+        "focus": "vanguarda"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "1f5ba416-a0c8-47fe-abf7-5b9b187f9314",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "POTÊNCIA DECISIVA",
+        "level": 10,
+        "focus": "artilheiro"
+      },
+      "current": {
+        "name": "LEITURA DO RIVAL",
+        "level": 10,
+        "focus": "duelista"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "fbaa1267-bed8-49cf-a7c9-db019cf84ec7",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "PULSO DUPLO",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "FOGO CRUZADO",
+        "level": 10,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "05edf303-2b74-4836-af72-59e03f6baaea",
+      "specialization": "ofensiva",
+      "previous": {
+        "name": "INSTABILIDADE PROVOCADA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "CORREDOR PROTEGIDO",
+        "level": 10,
+        "focus": "artilheiro"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "79df44d6-aded-4b64-ab4f-2b89c3111b31",
+      "specialization": "tatica",
+      "previous": {
+        "name": "APLICAÇÃO CONCENTRADA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "APLICAÇÃO CONCENTRADA",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "b0f37eb7-aab3-4f6e-a017-cf53e8fbfeae",
+      "specialization": "tatica",
+      "previous": {
+        "name": "SENTIDO DIRIGIDO",
+        "level": 2,
+        "focus": "atirador"
+      },
+      "current": {
+        "name": "MIRA ACOMPANHADA",
+        "level": 2,
+        "focus": "atirador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "d10bae84-2f4f-4034-aaee-4bc44950da31",
+      "specialization": "tatica",
+      "previous": {
+        "name": "LEITURA DE VESTÍGIOS",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "LEITURA DE VESTÍGIOS",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "b8575319-c96c-46a7-a532-d0825be67354",
+      "specialization": "tatica",
+      "previous": {
+        "name": "LOCOMOÇÃO TREINADA",
+        "level": 2,
+        "focus": "escaramucador"
+      },
+      "current": {
+        "name": "LOCOMOÇÃO TREINADA",
+        "level": 2,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "404af472-035a-4133-ab83-4aa421cf9c7f",
+      "specialization": "tatica",
+      "previous": {
+        "name": "ENTRADA DISCRETA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "ENTRADA DISCRETA",
+        "level": 2,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "42d69b86-1773-44a5-ada2-ee836d22eb4f",
+      "specialization": "tatica",
+      "previous": {
+        "name": "IMPULSO TÁTICO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "POSIÇÃO PREPARADA",
+        "level": 2,
+        "focus": "atirador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "6b0e49f7-9936-4b15-a976-b25ecb45f4e2",
+      "specialization": "tatica",
+      "previous": {
+        "name": "MANOBRA TREINADA",
+        "level": 2,
+        "focus": "controlador"
+      },
+      "current": {
+        "name": "MANOBRA TREINADA",
+        "level": 2,
+        "focus": "controlador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "6f29b749-fec7-48bc-a8c7-3ea84fe885ec",
+      "specialization": "tatica",
+      "previous": {
+        "name": "MÃOS LEVES",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "PASSAGEM NEGADA",
+        "level": 2,
+        "focus": "controlador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "2a1d50aa-7f08-4096-a2da-3bf6dd344fac",
+      "specialization": "tatica",
+      "previous": {
+        "name": "MANIPULAÇÃO TREINADA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "MANIPULAÇÃO TREINADA",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "4417b047-3e8e-4847-af25-7601995caff6",
+      "specialization": "tatica",
+      "previous": {
+        "name": "DISPARO DE INTERRUPÇÃO",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "DISPARO DE INTERRUPÇÃO",
+        "level": 6,
+        "focus": "atirador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "45b5a0e0-f85c-4303-a944-2eef87843b49",
+      "specialization": "tatica",
+      "previous": {
+        "name": "SENTIDOS ESPECIALIZADOS",
+        "level": 6,
+        "focus": "atirador"
+      },
+      "current": {
+        "name": "ÂNGULO ESTUDADO",
+        "level": 6,
+        "focus": "atirador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "2ecad7c3-113b-4701-ab08-4f7d9eeff429",
+      "specialization": "tatica",
+      "previous": {
+        "name": "VARREDURA ÁGIL",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "VARREDURA ÁGIL",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "64ad2bdf-7788-474c-adbd-58d7874c1051",
+      "specialization": "tatica",
+      "previous": {
+        "name": "LOCOMOÇÃO APERFEIÇOADA",
+        "level": 6,
+        "focus": "escaramucador"
+      },
+      "current": {
+        "name": "LOCOMOÇÃO APERFEIÇOADA",
+        "level": 6,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "4c510208-ace1-4ea8-a8ca-9e6ebe09009b",
+      "specialization": "tatica",
+      "previous": {
+        "name": "ARRANQUE TÁTICO",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "ARRANQUE TÁTICO",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "891c5281-0bf2-45e2-a581-fd3f571ca67d",
+      "specialization": "tatica",
+      "previous": {
+        "name": "RETIRADA TÁTICA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "RETIRADA TÁTICA",
+        "level": 6,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "97b0f961-7c7a-4082-af3c-266f06210533",
+      "specialization": "tatica",
+      "previous": {
+        "name": "CONTROLE PERSISTENTE",
+        "level": 6,
+        "focus": "controlador"
+      },
+      "current": {
+        "name": "CONTROLE PERSISTENTE",
+        "level": 6,
+        "focus": "controlador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "2087328d-3f1f-4e5c-a4e1-baa1b905a541",
+      "specialization": "tatica",
+      "previous": {
+        "name": "CONDUÇÃO SIMULTÂNEA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "CONDUÇÃO DO ALVO",
+        "level": 6,
+        "focus": "controlador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "e30a3cdc-58d2-4a33-a595-b394a4c412b6",
+      "specialization": "tatica",
+      "previous": {
+        "name": "RECONFIGURAÇÃO FLUIDA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "REAÇÃO CALCULADA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "e288aade-6311-43dd-a82d-e7aee0c0b47b",
+      "specialization": "tatica",
+      "previous": {
+        "name": "SENSIBILIDADE COMPLETA",
+        "level": 10,
+        "focus": "atirador"
+      },
+      "current": {
+        "name": "TAREFA PARALELA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "4893a61c-d11d-480b-a242-63142d11df00",
+      "specialization": "tatica",
+      "previous": {
+        "name": "RESPOSTA APRIMORADA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "JANELA PERFEITA",
+        "level": 10,
+        "focus": "atirador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "17108787-d1d0-44f9-af6d-0537c5d7075c",
+      "specialization": "tatica",
+      "previous": {
+        "name": "COORDENAÇÃO PARALELA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "MIRA INABALÁVEL",
+        "level": 10,
+        "focus": "atirador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "789f2835-aa2f-42c6-ad6d-3d6a8a9ef19b",
+      "specialization": "tatica",
+      "previous": {
+        "name": "DESVIO TÁTICO",
+        "level": 10,
+        "focus": "escaramucador"
+      },
+      "current": {
+        "name": "DESVIO TÁTICO",
+        "level": 10,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "f59f0677-7b10-4028-a5a6-62aab4e24b4c",
+      "specialization": "tatica",
+      "previous": {
+        "name": "RECONFIGURAÇÃO REFLEXA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "TROCA DE FRENTE",
+        "level": 10,
+        "focus": "escaramucador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "37ad976a-4d51-42b1-a7df-7bee141b1593",
+      "specialization": "tatica",
+      "previous": {
+        "name": "CONTROLE MINUCIOSO",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "CONTROLE MINUCIOSO",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "aa160fb5-2944-4bec-a11b-8450f6659870",
+      "specialization": "tatica",
+      "previous": {
+        "name": "CONTROLE PRECISO",
+        "level": 10,
+        "focus": "controlador"
+      },
+      "current": {
+        "name": "CONTROLE PRECISO",
+        "level": 10,
+        "focus": "controlador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "440817df-be66-41bc-aadd-8f7c14f6ad82",
+      "specialization": "tatica",
+      "previous": {
+        "name": "ENCADEAMENTO TÁTICO",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "ENCADEAMENTO TÁTICO",
+        "level": 10,
+        "focus": "controlador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "742f0b58-d032-4d2e-a8ce-4f7fcf688124",
+      "specialization": "tatica",
+      "previous": {
+        "name": "PERSISTÊNCIA REFORÇADA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "PERSISTÊNCIA REFORÇADA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "14ba5670-a29f-44d2-ae69-85bbfbca535a",
+      "specialization": "suporte",
+      "previous": {
+        "name": "POSTURA DEFENSIVA",
+        "level": 2,
+        "focus": "guardiao"
+      },
+      "current": {
+        "name": "POSTURA DEFENSIVA",
+        "level": 2,
+        "focus": "guardiao"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "5d5c2d07-d51e-446f-a5d0-3f348c6824d3",
+      "specialization": "suporte",
+      "previous": {
+        "name": "PROTEÇÃO FÍSICA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "PROTEÇÃO FÍSICA",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "70752fc8-b499-41d4-ac90-f133917526bc",
+      "specialization": "suporte",
+      "previous": {
+        "name": "AMORTECIMENTO PREPARADO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "RETIRADA ASSISTIDA",
+        "level": 2,
+        "focus": "amparador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "28bc3f3f-a121-4647-a0f9-fdb41e3bab6c",
+      "specialization": "suporte",
+      "previous": {
+        "name": "MOBILIDADE DE RESGATE",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "PLANO DE ABERTURA",
+        "level": 2,
+        "focus": "estrategista"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "93b2e804-8470-415d-aa4a-aadf8c67f0b1",
+      "specialization": "suporte",
+      "previous": {
+        "name": "PRONTIDÃO PROTETORA",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "LINHA FIRME",
+        "level": 6,
+        "focus": "guardiao"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "4934c1cc-0d88-4aa1-a62a-b9e2e32cc37a",
+      "specialization": "suporte",
+      "previous": {
+        "name": "APOIO DIRETO",
+        "level": 2,
+        "focus": "amparador"
+      },
+      "current": {
+        "name": "APOIO DIRETO",
+        "level": 2,
+        "focus": "amparador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "f936c4d1-1234-4d21-ac94-e66ed9e84080",
+      "specialization": "suporte",
+      "previous": {
+        "name": "MANEJO DE APOIO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "MANEJO DE APOIO",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "4882ddf7-d538-4719-a499-c2ef39b6ed8d",
+      "specialization": "suporte",
+      "previous": {
+        "name": "ENTREGA COORDENADA",
+        "level": 2,
+        "focus": "estrategista"
+      },
+      "current": {
+        "name": "ENTREGA COORDENADA",
+        "level": 2,
+        "focus": "estrategista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "82e572a7-1659-4232-abf9-ff9034b5e832",
+      "specialization": "suporte",
+      "previous": {
+        "name": "AVISO PRECISO",
+        "level": 2,
+        "focus": null
+      },
+      "current": {
+        "name": "AVISO PRECISO",
+        "level": 2,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "b61c436e-0e3b-4fec-afe9-5820b114c7fd",
+      "specialization": "suporte",
+      "previous": {
+        "name": "POSTURA REFORÇADA",
+        "level": 6,
+        "focus": "guardiao"
+      },
+      "current": {
+        "name": "EVACUAÇÃO SEGURA",
+        "level": 6,
+        "focus": "amparador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "7d683511-de76-4bf0-a7c5-1c95f8c2b691",
+      "specialization": "suporte",
+      "previous": {
+        "name": "BLOQUEIO MANIFESTADO",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "TROCA COORDENADA",
+        "level": 6,
+        "focus": "estrategista"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "b233099d-c583-4cab-ab28-86507f646f91",
+      "specialization": "suporte",
+      "previous": {
+        "name": "AMPARO PROTETOR",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "AMPARO PROTETOR",
+        "level": 2,
+        "focus": "guardiao"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "0a201822-8a42-4487-a80b-ae9ff5f99f4b",
+      "specialization": "suporte",
+      "previous": {
+        "name": "PROTEÇÃO REFORÇADA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "PROTEÇÃO REFORÇADA",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "d96d6ea3-f31d-4f46-a5e9-da4b3954b627",
+      "specialization": "suporte",
+      "previous": {
+        "name": "FOCO ININTERRUPTO",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "FOCO ININTERRUPTO",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "ad63bbd2-5c53-40dd-ace5-ac98d835ce2c",
+      "specialization": "suporte",
+      "previous": {
+        "name": "APOIO REDIRECIONADO",
+        "level": 6,
+        "focus": "amparador"
+      },
+      "current": {
+        "name": "INTERPOSIÇÃO PREPARADA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "66a9f590-99c7-4936-a131-b0f5a2228629",
+      "specialization": "suporte",
+      "previous": {
+        "name": "EXECUÇÃO DE APOIO",
+        "level": 6,
+        "focus": "estrategista"
+      },
+      "current": {
+        "name": "EXECUÇÃO DE APOIO",
+        "level": 6,
+        "focus": "estrategista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "8aa786b7-02a3-4814-ae96-5b6f65d40fc9",
+      "specialization": "suporte",
+      "previous": {
+        "name": "ANCORAGEM PROTETORA",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "ANCORAGEM PROTETORA",
+        "level": 6,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "bf3729d5-f247-4dac-aca4-265dfae3ca20",
+      "specialization": "suporte",
+      "previous": {
+        "name": "AUXÍLIO À RECUPERAÇÃO",
+        "level": 6,
+        "focus": null
+      },
+      "current": {
+        "name": "AUXÍLIO À RECUPERAÇÃO",
+        "level": 6,
+        "focus": "amparador"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "0781b4a8-29c0-4d66-a135-d91ade7afb9e",
+      "specialization": "suporte",
+      "previous": {
+        "name": "DEFESA ADAPTADA",
+        "level": 10,
+        "focus": "guardiao"
+      },
+      "current": {
+        "name": "DEFESA ADAPTADA",
+        "level": 10,
+        "focus": "guardiao"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "00a48bd6-967a-40ad-a2f0-17a3fd5ec48d",
+      "specialization": "suporte",
+      "previous": {
+        "name": "GUARDA DE RESGATE",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "GUARDA DE RESGATE",
+        "level": 6,
+        "focus": "guardiao"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "1df0f50a-34ed-4fc5-a195-c1b0132f5063",
+      "specialization": "suporte",
+      "previous": {
+        "name": "INTERPOSIÇÃO MANIFESTADA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "AMPARO CONTÍNUO",
+        "level": 10,
+        "focus": "amparador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "3c196cc4-2f46-4108-aa65-fdd5d078144f",
+      "specialization": "suporte",
+      "previous": {
+        "name": "PROTEÇÃO SUPERIOR",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "PROTEÇÃO SUPERIOR",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "9f17894c-6561-4314-a49a-2618260d934f",
+      "specialization": "suporte",
+      "previous": {
+        "name": "CAMPO COMPARTILHADO",
+        "level": 10,
+        "focus": "amparador"
+      },
+      "current": {
+        "name": "RETIRADA DE EMERGÊNCIA",
+        "level": 10,
+        "focus": "amparador"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "9b04fb82-118b-47cc-aca8-f815f79632d8",
+      "specialization": "suporte",
+      "previous": {
+        "name": "ASSIMILAÇÃO DE IMPACTO",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "INVERSÃO DO PLANO",
+        "level": 10,
+        "focus": "estrategista"
+      },
+      "mapping": "same-specialization-stable-id"
+    },
+    {
+      "id": "0ed146df-fb33-4b57-a4f5-40c41170b8b0",
+      "specialization": "suporte",
+      "previous": {
+        "name": "RESPOSTA PROTETORA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "RESPOSTA PROTETORA",
+        "level": 10,
+        "focus": "guardiao"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "1730c2f6-3f91-4de6-aec9-2a226cadda6c",
+      "specialization": "suporte",
+      "previous": {
+        "name": "USO COORDENADO",
+        "level": 10,
+        "focus": "estrategista"
+      },
+      "current": {
+        "name": "USO COORDENADO",
+        "level": 10,
+        "focus": "estrategista"
+      },
+      "mapping": "same-title"
+    },
+    {
+      "id": "c6aa6f09-24dd-4666-adf5-9bf5a9d88cfd",
+      "specialization": "suporte",
+      "previous": {
+        "name": "VIGILÂNCIA COMPARTILHADA",
+        "level": 10,
+        "focus": null
+      },
+      "current": {
+        "name": "VIGILÂNCIA COMPARTILHADA",
+        "level": 10,
+        "focus": null
+      },
+      "mapping": "same-title"
+    }
+  ]
+}

@@ -3,12 +3,17 @@ import { sheetNameSchema } from "../../core/index.ts";
 
 const emptyRecords = () => z.array(z.never());
 const unconfiguredResource = () => z.object({ current: z.null(), temporary: z.literal(0) }).strict();
+const acceptedRulesetSourceHashes = [
+  "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57",
+  "2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57",
+] as const;
 
 /** Initial creation only: no unvalidated content records, choices or effects. */
 export const individualidadesInitialSheetStateSchema = z.object({
   schemaVersion: z.literal(1),
   sheetType: z.literal("character"),
-  rulesetSourceHash: z.literal("1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57"),
+  // Existing initial records retain the previous source hash; new ones use V0.9.
+  rulesetSourceHash: z.enum(acceptedRulesetSourceHashes),
   characterName: sheetNameSchema,
   campaign: z.null(),
   experience: z.literal(0),

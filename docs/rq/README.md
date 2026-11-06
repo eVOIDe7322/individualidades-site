@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-027 ? Atualiza??o do livro Individualidades para V0.9](RQ-027-book-v09-refresh.md): SYSTEM/INDIVIDUALIDADES; cat?logos, habilidades b?sicas/enfoques e Modifica??es atualizados. Migrations aplicadas ao Supabase LOCAL sem reset; produ??o intocada.
+
 [RQ-026 — Identidade do documento do site](RQ-026-site-document-identity.md): CORE; favicon vetorial, identidade neutra e títulos de navegador por rota.
 
 [RQ-025 ? Autoria de conteúdo de Template para Individualidades](RQ-025-individualidades-template-authoring.md): SYSTEM/INDIVIDUALIDADES com composição Core; concluído localmente e aceito pelo usuário em 2026-11-02. Integrado em `main` no commit `baed5e3`; migrations aplicadas sem reset no Supabase LOCAL. 44 assertions específicas, três corridas, 250 assertions DB e jornada Chromium passaram. Produção não alterada.

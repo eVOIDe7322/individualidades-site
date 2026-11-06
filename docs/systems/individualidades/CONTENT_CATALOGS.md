@@ -2,20 +2,24 @@
 
 Scope: CROSS-CUTTING. Propriedade, vínculo de sistema, snapshots, autorização e revisão são Core; tipos, formulários e requisitos são SYSTEM/INDIVIDUALIDADES. Implementação em [RQ-007](../../rq/RQ-007-content-catalogs.md).
 
-## Fontes conferidas
+## Fonte atual — V0.9
 
-Edição física de 122 páginas fornecida em 28/10/2026, SHA256 `1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57`. [Dados revisados](../../sources/rq007-individualidades-catalog.json) preservam hash e página por entrada; `node scripts/build-individualidades-catalog.mjs` verifica edição, IDs, contratos e cobertura antes de gerar DML. Não usa a edição histórica de 152 páginas.
+Edição de 141 páginas fornecida em 05/11/2026, SHA-256 `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`. [Catálogo atualizado](../../sources/rq027-v09-individualidades-catalog.json), [habilidades básicas](../../sources/rq027-v09-basic-abilities.json) e [Modificações](../../sources/rq027-v09-modifications.json) preservam hash e página. O gerador `node scripts/build-rq027-book-refresh.mjs` valida os contratos e produz apenas a migration local versionada; não conecta nem aplica nada em banco remoto. A fonte RQ-007 de 28/10 e o gerador histórico permanecem preservados.
 
-| Tipo | Opções | Páginas |
+| Tipo | Opções | Páginas V0.9 |
 | --- | ---: | --- |
-| Variantes | 6 | 9 |
-| Personalidades e habilidade vinculada | 17 | 10–13 |
-| Talentos | 75 | 15–23 |
-| Habilidades escolhidas | 81 | 29–47 |
-| Equipamentos, suporte e munições | 44 | 105–114 |
-| Treinamentos e aquisições de desenvolvimento | 18 | 74–78 |
+| Variantes | 6 | 10 |
+| Personalidades e habilidade vinculada | 17 | 10–14 |
+| Talentos | 75 | 16–25 |
+| Habilidades escolhidas | 81 | 33–53 |
+| Habilidades básicas | 18 | 31–32, 39–40, 47–48 |
+| Estágios de enfoque | 27 | 30–31, 38–39, 46–47 |
+| Modificações | 24 | 65–66 |
+| Equipamentos, suporte e munições | 44 | 124–130 |
+| Treinamentos e aquisições de desenvolvimento | 18 | 84–89 |
+| Condições | 36 | 137–141 |
 
-Habilidades: 27 por especialização, das quais 18 comuns e três por enfoque. O seletor disponibiliza todas as opções do módulo. Nível, especialização, enfoque, repetição e pré-requisitos continuam metadados de referência, sem bloquear aquisição. Não há checkbox de conferência nem limite automático de escolhas. Texto não é uma linguagem executável.
+Habilidades escolhidas: 27 por especialização; no conjunto de cada especialização há nove opções comuns e seis por enfoque. Nos níveis 2, 6 e 10, cada faixa oferece três comuns e duas opções por enfoque. O catálogo e os estágios foram revisados para V0.9, inclusive o nome Flanqueador; o identificador persistido antigo `escaramucador` permanece como chave compatível. O seletor disponibiliza opções sem bloquear por nível, especialização, enfoque ou pré-requisitos. Texto não é uma linguagem executável.
 
 ## Fluxo
 

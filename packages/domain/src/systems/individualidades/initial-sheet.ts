@@ -1,6 +1,6 @@
 import { normalizeSheetName } from "../../core/index.ts";
 
-export const individualidadesRulesetSourceHash = "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57";
+export const individualidadesRulesetSourceHash = "2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57";
 
 /** Creation-only format. Future editing commands need their own concrete schemas. */
 export interface IndividualidadesInitialSheetState {
