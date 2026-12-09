@@ -323,7 +323,7 @@ create function individualidades_private.validate_edit_object(obj jsonb, allowed
 revoke all on function individualidades_private.validate_edit_object(jsonb,text[]) from public,anon,authenticated,service_role;
 grant execute on function individualidades_private.validate_edit_object(jsonb,text[]) to sheet_api;
 create function individualidades_private.training_adjusted_values(target uuid, v jsonb) returns jsonb language plpgsql stable set search_path='' as $$
-declare strength_bonus integer:=0; speed_bonus integer:=0; intelligence_bonus integer:=0; charisma_bonus integer:=0; constitution_bonus integer:=0; technique_bonus integer:=0; power_bonus integer:=0; constitution_value numeric; level integer; health_bonus numeric:=0; result jsonb:=v;
+declare strength_bonus integer:=0; speed_bonus integer:=0; intelligence_bonus integer:=0; charisma_bonus integer:=0; constitution_bonus integer:=0; technique_bonus integer:=0; power_bonus integer:=0; constitution_value numeric; level numeric; health_bonus numeric:=0; result jsonb:=v; formulas jsonb; variables jsonb;
 begin
  select count(*) filter(where t.attribute_increase='strength'),count(*) filter(where t.attribute_increase='speed'),count(*) filter(where t.attribute_increase='intelligence'),count(*) filter(where t.attribute_increase='charisma'),count(*) filter(where t.attribute_increase='constitution'),count(*) filter(where t.attribute_increase='technique'),count(*) filter(where t.attribute_increase='power')
  into strength_bonus,speed_bonus,intelligence_bonus,charisma_bonus,constitution_bonus,technique_bonus,power_bonus
@@ -335,12 +335,20 @@ begin
  result:=jsonb_set(result,'{constitution}',to_jsonb((v->>'constitution')::numeric+constitution_bonus),false);
  result:=jsonb_set(result,'{technique}',to_jsonb((v->>'technique')::numeric+technique_bonus),false);
  result:=jsonb_set(result,'{power}',to_jsonb((v->>'power')::numeric+power_bonus),false);
- constitution_value:=(result->>'constitution')::numeric;
- level:=case when (v->>'experience')::bigint>=1350000 then 12 when (v->>'experience')::bigint>=660000 then 11 when (v->>'experience')::bigint>=325500 then 10 when (v->>'experience')::bigint>=162500 then 9 when (v->>'experience')::bigint>=80000 then 8 when (v->>'experience')::bigint>=38400 then 7 when (v->>'experience')::bigint>=18300 then 6 when (v->>'experience')::bigint>=8400 then 5 when (v->>'experience')::bigint>=3750 then 4 when (v->>'experience')::bigint>=1200 then 3 when (v->>'experience')::bigint>=300 then 2 else 1 end;
+ select coalesce(jsonb_object_agg(entry->>'key', entry->'formula'), '{}'::jsonb) into formulas
+ from jsonb_array_elements(coalesce(v->'calculation_formulas', '[]'::jsonb)) entry;
+ variables:=individualidades_private.sheet_formula_variables(result, formulas);
+ constitution_value:=(variables->>'CON')::numeric;
+ level:=(variables->>'NVL')::numeric;
  if exists(select 1 from individualidades_private.training_entries t join content_private.sheet_content c on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training' and c.official_item_id='88d51171-bfe5-4795-ab50-838c41eaa68c' where t.sheet_id=target) then health_bonus:=health_bonus+constitution_value*2; end if;
  if exists(select 1 from individualidades_private.training_entries t join content_private.sheet_content c on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training' and c.official_item_id='291a8d66-c333-4d92-ad90-3b459d32264d' where t.sheet_id=target) then health_bonus:=health_bonus+level*3; end if;
- result:=jsonb_set(result,'{bonus_health}',to_jsonb(coalesce((v->>'bonus_health')::numeric,0)+health_bonus),false);
- return jsonb_set(result, '{bonus_stamina}', to_jsonb(coalesce((v->>'bonus_stamina')::numeric, 0) + 2 * (
+ result:=result||jsonb_build_object('formula_variables', variables, 'formulas', formulas);
+ result:=jsonb_set(result,'{bonus_health}',to_jsonb(coalesce(
+   individualidades_private.evaluate_formula(formulas->>'bonuses.health', (v->>'bonus_health')::double precision, variables, false),
+   (v->>'bonus_health')::double precision, 0) + health_bonus::double precision), false);
+ return jsonb_set(result, '{bonus_stamina}', to_jsonb(coalesce(
+   individualidades_private.evaluate_formula(formulas->>'bonuses.stamina', (v->>'bonus_stamina')::double precision, variables, false),
+   (v->>'bonus_stamina')::double precision, 0) + 2 * (
    select least(4, count(*))
    from individualidades_private.training_entries t
    join content_private.sheet_content c
@@ -351,14 +359,30 @@ end $$;
 revoke all on function individualidades_private.training_adjusted_values(uuid,jsonb) from public,anon,authenticated,service_role;
 grant execute on function individualidades_private.training_adjusted_values(uuid,jsonb) to sheet_api;
 create function individualidades_private.resource_maximums(v jsonb) returns numeric[] language sql immutable set search_path='' as $$
- with level as (select case when (v->>'experience')::bigint>=1350000 then 12 when (v->>'experience')::bigint>=660000 then 11 when (v->>'experience')::bigint>=325500 then 10 when (v->>'experience')::bigint>=162500 then 9 when (v->>'experience')::bigint>=80000 then 8 when (v->>'experience')::bigint>=38400 then 7 when (v->>'experience')::bigint>=18300 then 6 when (v->>'experience')::bigint>=8400 then 5 when (v->>'experience')::bigint>=3750 then 4 when (v->>'experience')::bigint>=1200 then 3 when (v->>'experience')::bigint>=300 then 2 else 1 end n)
- select array[floor(((v->>'strength')::numeric/2+(v->>'constitution')::numeric+1)*2+10+(n-1)*((v->>'constitution')::numeric+(v->>'strength')::numeric/2)+(v->>'bonus_health')::numeric),floor((v->>'constitution')::numeric/2+(v->>'power')::numeric+n+(v->>'bonus_stamina')::numeric)] from level;
+ with context as (
+   select coalesce((v#>>'{formula_variables,NVL}')::double precision,
+          individualidades_private.level_from_xp((v->>'experience')::bigint)) as level,
+          coalesce((v#>>'{formula_variables,FOR}')::double precision, (v->>'strength')::double precision) / 2 as half_strength,
+          coalesce((v#>>'{formula_variables,CON}')::double precision, (v->>'constitution')::double precision) as constitution,
+          coalesce((v#>>'{formula_variables,POD}')::double precision, (v->>'power')::double precision) as power
+ ), maximums as (
+   select floor((half_strength + constitution + 1) * 2 + 10
+     + (level - 1) * (constitution + half_strength) + (v->>'bonus_health')::double precision) as health,
+     floor((case when level=1 then constitution / 2 + power + 1 else level + constitution / 2 + power end)
+     + (v->>'bonus_stamina')::double precision) as stamina
+   from context
+ )
+ select array[
+   coalesce(individualidades_private.evaluate_formula(v#>>'{formulas,resources.health_max}', health, v->'formula_variables', true), health)::numeric,
+   coalesce(individualidades_private.evaluate_formula(v#>>'{formulas,resources.stamina_max}', stamina, v->'formula_variables', true), stamina)::numeric
+ ] from maximums;
 $$;
 revoke all on function individualidades_private.resource_maximums(jsonb) from public,anon,authenticated,service_role;
 grant execute on function individualidades_private.resource_maximums(jsonb) to sheet_api;
 
 create function individualidades_private.save_character(target uuid, expected bigint, command uuid, changes jsonb) returns jsonb language plpgsql volatile security definer set search_path='' as $$
-declare actor uuid:=sheet_private.actor_id(); actor_email text; rev bigint; prior sheet_private.sheet_revisions%rowtype; obj jsonb; initial jsonb; collection text; rid uuid; formula_row jsonb; formula_key text; formula_seen text[]:='{}'; max_health_before numeric; max_health_after numeric; max_stamina_before numeric; max_stamina_after numeric; current_values jsonb; begin
+declare actor uuid:=sheet_private.actor_id(); actor_email text; rev bigint; prior sheet_private.sheet_revisions%rowtype; obj jsonb; initial jsonb; collection text; rid uuid; formula_row jsonb; formula_key text; formula_seen text[]:='{}'; maximums_before numeric[]; maximums_after numeric[]; current_values jsonb;
+ initial_state jsonb; previous_formulas jsonb; next_formulas jsonb; formula_inputs jsonb; begin
  if actor is null or not sheet_private.can_edit_sheet(target) or command is null or expected is null or expected<0 or jsonb_typeof(changes)<>'object' or octet_length(changes::text)>200000 then raise exception 'Resource unavailable.' using errcode='42501'; end if;
  select normalized_email into actor_email from app_private.account_access where user_id=actor; perform app_private.lock_email(actor_email);
  select revision into rev from sheet_private.sheets where id=target for update;
@@ -366,7 +390,9 @@ declare actor uuid:=sheet_private.actor_id(); actor_email text; rev bigint; prio
  select * into prior from sheet_private.sheet_revisions r where r.sheet_id=target and r.command_id=command;
  if found then if prior.author_id<>actor or prior.change_data<>changes or prior.revision<>expected+1 then raise exception 'Command conflict.' using errcode='23505'; end if; return individualidades_private.read_character(target); end if;
  if rev<>expected then raise exception 'Revision conflict.' using errcode='40001'; end if;
- initial:=individualidades_private.read_character(target)->'values';
+ initial_state:=individualidades_private.read_character(target);
+ initial:=initial_state->'values';
+ previous_formulas:=initial_state->'calculation_formulas';
  insert into individualidades_private.character_sheets select (jsonb_populate_record(null::individualidades_private.character_sheets,initial||jsonb_build_object('sheet_id',target,'calculation_formulas','[]'::jsonb))).* on conflict do nothing;
  if changes ? 'calculation_formulas' then
   perform individualidades_private.validate_edit_object(changes,array['calculation_formulas']); obj:=changes->'calculation_formulas';
@@ -374,9 +400,34 @@ declare actor uuid:=sheet_private.actor_id(); actor_email text; rev bigint; prio
   for formula_row in select value from jsonb_array_elements(obj) loop
    perform individualidades_private.validate_edit_object(formula_row,array['key','formula']);
    formula_key:=formula_row->>'key';
-   if jsonb_typeof(formula_row->'key')<>'string' or jsonb_typeof(formula_row->'formula')<>'string' or length(formula_key)>120 or length(formula_row->>'formula')>258 or (formula_key !~ '^(attributes\.(strength|speed|intelligence|charisma|constitution|technique|power)|progression\.(level|proficiency|available_training_points)|resources\.(health_max|stamina_max|individuality_reserved|individuality_passive|individuality_in_play)|combat\.(passive_defense|movement|dodge|block|attack_base|dc_base|attack|dc)|skills\.(acrobatics|athletics|performance|diplomacy|deception|dodge|fortitude|stealth|history|initiative|inspiration|intimidation|investigation|fight|medicine|perception|prediction|provocation|reflex|survival|tactics|technology|will)\.total|technique:[0-9a-fA-F-]{36}:(spaces\.(total|used|discount|additional|free)|range|area\.(radius|line|cone)|mode\.(basic|potent|extreme)\.(value|faces|pi)))$') or (formula_row->>'formula' !~ '^\{[^{}]+\}$') or (formula_row->>'formula' !~ '^[{}A-Za-z_0-9[:space:]+*/().,×÷−-]+$') or (formula_key like 'technique:%' and not exists(select 1 from individualidades_private.techniques t where t.sheet_id=target and lower(t.id::text)=lower(split_part(formula_key,':',2)))) or formula_key=any(formula_seen) then raise exception 'Invalid formulas.' using errcode='22023'; end if;
+   if jsonb_typeof(formula_row->'key')<>'string' or jsonb_typeof(formula_row->'formula')<>'string' or length(formula_key)>120 or length(formula_row->>'formula')>258 or (formula_key !~ '^(attributes\.(strength|speed|intelligence|charisma|constitution|technique|power)|progression\.(level|proficiency|available_training_points)|resources\.(health_max|stamina_max|individuality_reserved|individuality_passive|individuality_in_play)|combat\.(passive_defense|movement|dodge|block|attack_base|dc_base|attack|dc)|bonuses\.(passive_defense|movement|dodge|block|health|stamina)|skills\.(acrobatics|athletics|performance|diplomacy|deception|dodge|fortitude|stealth|history|initiative|inspiration|intimidation|investigation|fight|medicine|perception|prediction|provocation|reflex|survival|tactics|technology|will)\.total|technique:[0-9a-fA-F-]{36}:(spaces\.(total|used|discount|additional|free)|range|area\.(radius|line|cone)|mode\.(basic|potent|extreme)\.(value|faces|pi)))$') or (formula_row->>'formula' !~ '^\{[^{}]+\}$') or (formula_row->>'formula' !~ '^[{}A-Za-z_0-9[:space:]+*/().,×÷−-]+$') or (formula_key like 'technique:%' and not exists(select 1 from individualidades_private.techniques t where t.sheet_id=target and lower(t.id::text)=lower(split_part(formula_key,':',2)))) or formula_key=any(formula_seen) then raise exception 'Invalid formulas.' using errcode='22023'; end if;
    formula_seen:=array_append(formula_seen,formula_key);
   end loop;
+  for formula_row in
+    select entry from jsonb_array_elements(obj) entry
+    where entry->>'key' like 'bonuses.%' and not (previous_formulas @> jsonb_build_array(entry))
+  loop
+    if formula_inputs is null then
+      formula_inputs:=individualidades_private.training_adjusted_values(target, initial || jsonb_build_object('calculation_formulas', obj));
+    end if;
+    if individualidades_private.evaluate_formula(formula_row->>'formula',
+      (initial->>('bonus_' || split_part(formula_row->>'key', '.', 2)))::double precision,
+      formula_inputs->'formula_variables', false) is null then
+      raise exception 'Invalid bonus formula.' using errcode='22023';
+    end if;
+  end loop;
+
+  if exists(select 1 from jsonb_array_elements(previous_formulas || obj) entry
+    where entry->>'key' in ('bonuses.health', 'bonuses.stamina')) then
+    maximums_before:=individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(
+      target, initial || jsonb_build_object('calculation_formulas', previous_formulas)));
+    maximums_after:=individualidades_private.resource_maximums(coalesce(formula_inputs,
+      individualidades_private.training_adjusted_values(target, initial || jsonb_build_object('calculation_formulas', obj))));
+    update individualidades_private.character_sheets set
+      health_current=health_current + greatest(0, maximums_after[1] - maximums_before[1]),
+      stamina_current=stamina_current + greatest(0, maximums_after[2] - maximums_before[2])
+    where sheet_id=target;
+  end if;
   update individualidades_private.character_sheets set calculation_formulas=obj where sheet_id=target;
  elsif changes ? 'values' then
  perform individualidades_private.validate_edit_object(changes,array['values']); obj:=changes->'values';
@@ -429,9 +480,18 @@ if obj ? 'success_points' and jsonb_typeof(obj->'success_points') <> 'number' an
 if obj ? 'available_creations' and jsonb_typeof(obj->'available_creations') <> 'number' and obj->'available_creations'<>'null'::jsonb then raise exception 'Invalid request.' using errcode='22023'; end if;
  if obj ? 'attack_skill' and jsonb_typeof(obj->'attack_skill')<>'string' and obj->'attack_skill'<>'null'::jsonb then raise exception 'Invalid request.' using errcode='22023'; end if;
  update individualidades_private.character_sheets c set (character_name,campaign,experience,strength,speed,intelligence,charisma,constitution,technique,power,training_points_received,health_current,health_temporary,stamina_current,stamina_temporary,individuality_current,individuality_maximum,individuality_reserved,individuality_temporary,bonus_passive_defense,bonus_movement,bonus_dodge,bonus_block,bonus_health,bonus_stamina,specialization,focus,variant,personality,personality_relationship,personality_uses,concept,limits,source,recovery,conversion,attack_skill,attack_attribute,dc_attribute,attack_bonus,dc_bonus,notes,money,popularity,success_points,available_creations)=(select character_name,campaign,experience,strength,speed,intelligence,charisma,constitution,technique,power,training_points_received,health_current,health_temporary,stamina_current,stamina_temporary,individuality_current,individuality_maximum,individuality_reserved,individuality_temporary,bonus_passive_defense,bonus_movement,bonus_dodge,bonus_block,bonus_health,bonus_stamina,specialization,focus,variant,personality,personality_relationship,personality_uses,concept,limits,source,recovery,conversion,attack_skill,attack_attribute,dc_attribute,attack_bonus,dc_bonus,notes,money,popularity,success_points,available_creations from jsonb_populate_record(null::individualidades_private.character_sheets,initial||obj)) where sheet_id=target;
+ select coalesce(jsonb_agg(entry order by ord), '[]'::jsonb) into next_formulas
+ from jsonb_array_elements(previous_formulas) with ordinality as entries(entry, ord)
+ where entry->>'key' not like 'bonuses.%' or not (obj ? ('bonus_' || split_part(entry->>'key', '.', 2)));
+ maximums_before:=individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(
+   target, initial || jsonb_build_object('calculation_formulas', previous_formulas)));
+ maximums_after:=individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(
+   target, initial || obj || jsonb_build_object('calculation_formulas', next_formulas)));
  update individualidades_private.character_sheets set
- health_current=case when not(obj ? 'health_current') then health_current+greatest(0,(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial||obj)))[1]-(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial)))[1]) else health_current end,
- stamina_current=case when not(obj ? 'stamina_current') then stamina_current+greatest(0,(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial||obj)))[2]-(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial)))[2]) else stamina_current end where sheet_id=target;
+   calculation_formulas=next_formulas,
+   health_current=case when not(obj ? 'health_current') then health_current + greatest(0, maximums_after[1] - maximums_before[1]) else health_current end,
+   stamina_current=case when not(obj ? 'stamina_current') then stamina_current + greatest(0, maximums_after[2] - maximums_before[2]) else stamina_current end
+ where sheet_id=target;
  elsif changes ? 'skill' then
  perform individualidades_private.validate_edit_object(changes,array['skill']); obj:=changes->'skill'; perform individualidades_private.validate_edit_object(obj,array['id','trained','others']);
  if jsonb_typeof(obj->'id')<>'string' or jsonb_typeof(obj->'trained')<>'boolean' or jsonb_typeof(obj->'others')<>'number' or (obj->>'others')::numeric<>trunc((obj->>'others')::numeric) then raise exception 'Invalid request.' using errcode='22023'; end if;
@@ -474,8 +534,8 @@ if obj ? 'description' and jsonb_typeof(obj->'description') <> 'string' then rai
 if obj ? 'grade' and jsonb_typeof(obj->'grade') <> 'string' then raise exception 'Invalid request.' using errcode='22023'; end if;
  insert into individualidades_private.defects select (jsonb_populate_record(null::individualidades_private.defects,'{"name":"","description":"","grade":""}'::jsonb||obj||jsonb_build_object('sheet_id',target,'created_at',now()))).* on conflict(sheet_id,id) do update set name=excluded.name,description=excluded.description,grade=excluded.grade,trigger=excluded.trigger; end if;
 when 'training_entries' then
- max_health_before:=(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial)))[1];
- max_stamina_before:=(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,initial)))[2];
+ maximums_before:=individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(
+   target, initial || jsonb_build_object('calculation_formulas', previous_formulas)));
  if changes ? 'removeId' then delete from individualidades_private.training_entries where sheet_id=target and id=rid; if not found then raise exception 'Record unavailable.' using errcode='22023'; end if;
  else perform individualidades_private.validate_edit_object(obj,array['id','name','category','points','attribute_increase']);
  if obj ? 'name' and jsonb_typeof(obj->'name') <> 'string' then raise exception 'Invalid request.' using errcode='22023'; end if;
@@ -484,10 +544,12 @@ if obj ? 'points' and jsonb_typeof(obj->'points') <> 'number' then raise excepti
 if obj ? 'attribute_increase' and obj->'attribute_increase'<>'null'::jsonb and (jsonb_typeof(obj->'attribute_increase')<>'string' or obj->>'attribute_increase' not in ('strength','speed','intelligence','charisma','constitution','technique','power')) then raise exception 'Invalid request.' using errcode='22023'; end if;
  insert into individualidades_private.training_entries select (jsonb_populate_record(null::individualidades_private.training_entries,'{"name":"","category":"","points":0,"attribute_increase":null}'::jsonb||obj||jsonb_build_object('sheet_id',target,'created_at',now()))).* on conflict(sheet_id,id) do update set name=excluded.name,category=excluded.category,points=excluded.points,attribute_increase=excluded.attribute_increase; end if;
  current_values:=individualidades_private.read_character(target)->'values';
- max_health_after:=(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,current_values)))[1];
- max_stamina_after:=(individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(target,current_values)))[2];
- update individualidades_private.character_sheets set health_current=health_current+(max_health_after-max_health_before) where sheet_id=target and health_current is not null;
- update individualidades_private.character_sheets set stamina_current=stamina_current+(max_stamina_after-max_stamina_before) where sheet_id=target and stamina_current is not null;
+ maximums_after:=individualidades_private.resource_maximums(individualidades_private.training_adjusted_values(
+   target, current_values || jsonb_build_object('calculation_formulas', previous_formulas)));
+ update individualidades_private.character_sheets set
+   health_current=health_current + (maximums_after[1] - maximums_before[1]),
+   stamina_current=stamina_current + (maximums_after[2] - maximums_before[2])
+ where sheet_id=target and (health_current is not null or stamina_current is not null);
 when 'equipment' then
  if changes ? 'removeId' then delete from individualidades_private.equipment where sheet_id=target and id=rid; if not found then raise exception 'Record unavailable.' using errcode='22023'; end if;
  else perform individualidades_private.validate_edit_object(obj,array['id','name','quantity','weight','status','notes']);

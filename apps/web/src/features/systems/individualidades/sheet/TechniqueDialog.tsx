@@ -11,7 +11,7 @@ import { ModificationHint, ModificationHintScope } from "./ModificationHint";
 import { TechniqueEditorFields } from "./TechniqueEditorFields";
 import { TechniqueSummary } from "./TechniqueSummary";
 import { FormulaOverridesDialog } from "./FormulaOverridesDialog";
-import { applyTechniqueFormulaOverrides, applyTechniqueSpaceFormulaOverrides, sheetFormulaVariables, sheetTechniqueContext } from "./formulaOverrides";
+import { applyTechniqueFormulaOverrides, applyTechniqueSpaceFormulaOverrides, sheetTechniqueContext } from "./formulaOverrides";
 import { chooseTechniqueArchetype, initializeTechnique } from "./techniqueEditorState";
 import shared from "./CatalogDialog.module.css";
 import styles from "./TechniqueDialog.module.css";
@@ -60,7 +60,7 @@ export function TechniqueDialog({ record, state, sheetId, userId, combat, busy, 
   const selected = construction.modifications.find(m => m.id === active);
   const instinctive = draft.grade === "G0";
   const rawBudget = techniqueSpaces(draft.grade, construction, state.qualities);
-  const formulaVariables = sheetFormulaVariables(state, values.PROF, values.NVL);
+  const formulaVariables = values;
   const budget = applyTechniqueSpaceFormulaOverrides(state, draft.id, rawBudget, formulaVariables, construction.extras.reduce((n,item)=>n+item.spaces,0),construction.modifications.reduce((n,item)=>n+modificationDiscount(item,state.qualities),0));
   const computedRaw=calculateTechnique({...draft,construction},sheetTechniqueContext(state,formulaVariables,combat));
   const computed=applyTechniqueFormulaOverrides(state,draft.id,computedRaw,formulaVariables);

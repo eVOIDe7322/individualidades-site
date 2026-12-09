@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-029 — Fórmulas em Bônus escolhíveis](RQ-029-choice-bonus-formulas.md) permite expressões nos seis campos de bônus da Ficha Geral.
+
 [RQ-028 — Atualização do livro para V1.0](RQ-028-book-v10-refresh.md) atualiza os valores e textos oficiais e a origem de novas definições.
 
 [RQ-027 ? Atualiza??o do livro Individualidades para V0.9](RQ-027-book-v09-refresh.md): SYSTEM/INDIVIDUALIDADES; cat?logos, habilidades b?sicas/enfoques e Modifica??es atualizados. Migrations aplicadas ao Supabase LOCAL sem reset; produ??o intocada.

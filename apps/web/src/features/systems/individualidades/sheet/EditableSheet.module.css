@@ -102,3 +102,5 @@
 .detailsButton { min-height:40px; width:100%; border:0; background:#171717; color:#fbfaf7; font:700 13px/18px "Roboto Condensed",Arial,sans-serif; cursor:pointer; }
 .detailsButton:hover { background:#38352f; }
 @media(max-width:1100px) { .proficiency { width: auto; }.resourceValues .value:last-child::before { left: -8px; } }
+
+.bonusResult { display: block; margin-top: 5px; color: var(--muted); font: 13px/1.35 Arial, sans-serif; overflow-wrap: anywhere; }

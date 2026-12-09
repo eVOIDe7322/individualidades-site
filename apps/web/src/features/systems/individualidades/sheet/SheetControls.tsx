@@ -4,9 +4,10 @@ import styles from "./EditableSheet.module.css";
 
 export function Pencil() { return <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="m4 15 11-11 5 5L9 20l-6 1 1-6Zm10-10 5 5M4 15l5 5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>; }
 
-export function InlineField({ label, value, numeric = false, integer = false, min, required = false, multiline = false, disabled, onSave, onDirty, onClean, className = "" }: {
+export function InlineField({ label, value, numeric = false, integer = false, min, required = false, multiline = false, disabled, onSave, onDirty, onClean, parseDraft, className = "" }: {
   label: string; value: string | number | null; numeric?: boolean; integer?: boolean; min?: number; required?: boolean; multiline?: boolean; disabled: boolean;
-  onSave: (value: string | number | null) => Promise<boolean>; onDirty: () => void; onClean?: () => void; className?: string;
+  onSave: (value: string | number | null) => Promise<boolean>; onDirty: () => void; onClean?: () => void;
+  parseDraft?: (draft: string) => number | string | undefined; className?: string;
 }) {
   const [draft, setDraft] = useState(value === null ? "" : String(value));
   const [invalid, setInvalid] = useState(false);
@@ -16,7 +17,9 @@ export function InlineField({ label, value, numeric = false, integer = false, mi
   useEffect(() => { if (!active.current) setDraft(value === null ? "" : String(value)); }, [value]);
   async function commit() {
     active.current = false;
-    const next = numeric ? draft.trim() === "" ? null : Number(draft) : draft.trim() || null;
+    const text = draft.trim();
+    const next = parseDraft ? parseDraft(text) : numeric ? text === "" ? null : Number(text) : text || null;
+    if (next === undefined) { setInvalid(true); return; }
     if (required && next === null) { setInvalid(true); return; }
     if (numeric && next !== null && (typeof next !== "number" || !Number.isFinite(next) || Math.abs(next) > Number.MAX_SAFE_INTEGER || (integer && !Number.isInteger(next)) || (min !== undefined && next < min))) { setInvalid(true); return; }
     setInvalid(false);

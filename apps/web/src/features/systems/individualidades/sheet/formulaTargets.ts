@@ -1,36 +1,17 @@
-import type { IndividualidadesEditableSheet } from "@individualidades/contracts/systems/individualidades";
-import { applyCalculationFormula, calculateTechnique, individualidadesSkills, individualityCombat, modificationDiscount, progressionFromExperience, resourceMaximums, skillTotal, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus, individualidadesTrainingAttributeBonuses, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
-import { applyTechniqueFormulaOverrides, sheetTechniqueContext } from "./formulaOverrides";
+import { individualidadesChoiceBonuses, type IndividualidadesEditableSheet } from "@individualidades/contracts/systems/individualidades";
+import { calculateTechnique, individualidadesSkills, individualityCombat, modificationDiscount, skillTotal, techniqueSpaces, individualidadesPiMaximum, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
+import { applyTechniqueFormulaOverrides, choiceBonus, choiceBonusLabels, formulaValue, sheetCalculationVariables, sheetMovement, sheetResourceMaximums, sheetTechniqueContext } from "./formulaOverrides";
 
 export type FormulaTarget = { key: string; label: string; automatic: number | null; group: string };
 
 export function formulaTargets(state: IndividualidadesEditableSheet): FormulaTarget[] {
   const v = state.values;
   const piMaximum = individualidadesPiMaximum(v.individuality_maximum, state.training_entries, state.content);
-  const trainingAttributes = individualidadesTrainingAttributeBonuses(state.training_entries, state.content);
-  const baseAttributes = { strength:v.strength+trainingAttributes.strength, speed:v.speed+trainingAttributes.speed, intelligence:v.intelligence+trainingAttributes.intelligence, charisma:v.charisma+trainingAttributes.charisma, constitution:v.constitution+trainingAttributes.constitution, technique:v.technique+trainingAttributes.technique, power:v.power+trainingAttributes.power };
-  const formulas = new Map((state.calculation_formulas ?? []).map(item => [item.key, item.formula]));
-  const base = progressionFromExperience(v.experience);
-  const baseVariables = { FOR:baseAttributes.strength, VEL:baseAttributes.speed, INT:baseAttributes.intelligence, CAR:baseAttributes.charisma, CON:baseAttributes.constitution, TEC:baseAttributes.technique, POD:baseAttributes.power, PROF:base.proficiency, NVL:base.level, XP:v.experience };
-  const attributes = {
-    strength:applyCalculationFormula(formulas.get("attributes.strength"),baseAttributes.strength,baseVariables).value ?? baseAttributes.strength,
-    speed:applyCalculationFormula(formulas.get("attributes.speed"),baseAttributes.speed,baseVariables).value ?? baseAttributes.speed,
-    intelligence:applyCalculationFormula(formulas.get("attributes.intelligence"),baseAttributes.intelligence,baseVariables).value ?? baseAttributes.intelligence,
-    charisma:applyCalculationFormula(formulas.get("attributes.charisma"),baseAttributes.charisma,baseVariables).value ?? baseAttributes.charisma,
-    constitution:applyCalculationFormula(formulas.get("attributes.constitution"),baseAttributes.constitution,baseVariables).value ?? baseAttributes.constitution,
-    technique:applyCalculationFormula(formulas.get("attributes.technique"),baseAttributes.technique,baseVariables).value ?? baseAttributes.technique,
-    power:applyCalculationFormula(formulas.get("attributes.power"),baseAttributes.power,baseVariables).value ?? baseAttributes.power,
-  };
-  const adjustedVariables = { ...baseVariables, FOR:attributes.strength, VEL:attributes.speed, INT:attributes.intelligence, CAR:attributes.charisma, CON:attributes.constitution, TEC:attributes.technique, POD:attributes.power };
-  const levelResult = applyCalculationFormula(formulas.get("progression.level"), base.level, adjustedVariables);
-  const level = levelResult.invalid ? base.level : levelResult.value ?? base.level;
-  const proficiencyResult = applyCalculationFormula(formulas.get("progression.proficiency"), base.proficiency, { ...adjustedVariables, NVL:level });
-  const proficiency = proficiencyResult.invalid ? base.proficiency : proficiencyResult.value ?? base.proficiency;
-  const variables = { ...adjustedVariables, PROF:proficiency, NVL:level };
-  const formula = (key: string, automatic: number | null) => {
-    const result = applyCalculationFormula(formulas.get(key), automatic, variables);
-    return result.invalid ? automatic : result.value;
-  };
+  const { base, variables } = sheetCalculationVariables(state);
+  const proficiency = variables.PROF;
+  const attributes = { strength: variables.FOR, speed: variables.VEL, intelligence: variables.INT, charisma: variables.CAR, constitution: variables.CON, technique: variables.TEC, power: variables.POD };
+  const formula = (key: string, automatic: number | null) => formulaValue(state, key, automatic, variables);
+  const bonus = (id: typeof individualidadesChoiceBonuses[number]) => choiceBonus(state, id, variables);
   const skills = Object.fromEntries(individualidadesSkills.map(([id]) => [id, state.skills.find(s => s.id === id) ?? { id, trained:false, others:0 }])) as Record<string, { id:string; trained:boolean; others:number }>;
   const skillTotalValue = (id: string) => {
     const definition = individualidadesSkills.find(([key]) => key === id)!;
@@ -43,7 +24,7 @@ export function formulaTargets(state: IndividualidadesEditableSheet): FormulaTar
   const rawCombat = individualityCombat(v, attributes, Boolean(v.attack_skill && attackSkill?.trained), proficiency);
   const attackBase = formula("combat.attack_base", rawCombat.attackBase);
   const dcBase = formula("combat.dc_base", rawCombat.dcBase);
-  const combat = { ...rawCombat, attackBase, dcBase, attack:formula("combat.attack", attackBase === null ? null : attackBase + v.attack_bonus), dc:formula("combat.dc", dcBase === null ? null : dcBase + v.dc_bonus), dodge:formula("combat.dodge", skillTotalValue("dodge") + v.bonus_dodge), block:formula("combat.block", skillTotalValue("fight") + v.bonus_block) };
+  const combat = { ...rawCombat, attackBase, dcBase, attack:formula("combat.attack", attackBase === null ? null : attackBase + v.attack_bonus), dc:formula("combat.dc", dcBase === null ? null : dcBase + v.dc_bonus), dodge:formula("combat.dodge", Math.floor(skillTotalValue("dodge") + bonus("dodge"))), block:formula("combat.block", Math.floor(skillTotalValue("fight") + bonus("block"))) };
   const context = sheetTechniqueContext(state, variables, combat);
   const piCommitments = summarizeTechniquePiCommitments(state.techniques.map(record => {
     const cfg = record.configuration;
@@ -56,33 +37,34 @@ export function formulaTargets(state: IndividualidadesEditableSheet): FormulaTar
   const totalReserved = automaticReserved === null ? null : v.individuality_reserved + automaticReserved;
   const effectiveReserved = formula("resources.individuality_reserved", totalReserved);
   const individualityInPlay = piMaximum === null || effectiveReserved === null ? null : piMaximum - effectiveReserved;
-  const healthBonus = v.bonus_health + individualidadesTrainingHealthBonus(state.training_entries, state.content, attributes.constitution, level);
-  const staminaBonus = v.bonus_stamina + individualidadesTrainingStaminaBonus(state.training_entries, state.content);
-  const max = resourceMaximums(attributes.strength, attributes.constitution, attributes.power, level, healthBonus, staminaBonus);
+  const max = sheetResourceMaximums(state, variables);
   const targets: FormulaTarget[] = [
-    { key:"attributes.strength", label:"Força · total", automatic:baseAttributes.strength, group:"Atributos" },
-    { key:"attributes.speed", label:"Velocidade · total", automatic:baseAttributes.speed, group:"Atributos" },
-    { key:"attributes.intelligence", label:"Inteligência · total", automatic:baseAttributes.intelligence, group:"Atributos" },
-    { key:"attributes.charisma", label:"Carisma · total", automatic:baseAttributes.charisma, group:"Atributos" },
-    { key:"attributes.constitution", label:"Constituição · total", automatic:baseAttributes.constitution, group:"Atributos" },
-    { key:"attributes.technique", label:"Técnica · total", automatic:baseAttributes.technique, group:"Atributos" },
-    { key:"attributes.power", label:"Poder · total", automatic:baseAttributes.power, group:"Atributos" },
-    { key:"progression.level", label:"Nível", automatic:base.level, group:"Progressão" },
-    { key:"progression.proficiency", label:"Proficiência", automatic:base.proficiency, group:"Progressão" },
+    { key:"attributes.strength", label:"Força · total", automatic:base.FOR, group:"Atributos" },
+    { key:"attributes.speed", label:"Velocidade · total", automatic:base.VEL, group:"Atributos" },
+    { key:"attributes.intelligence", label:"Inteligência · total", automatic:base.INT, group:"Atributos" },
+    { key:"attributes.charisma", label:"Carisma · total", automatic:base.CAR, group:"Atributos" },
+    { key:"attributes.constitution", label:"Constituição · total", automatic:base.CON, group:"Atributos" },
+    { key:"attributes.technique", label:"Técnica · total", automatic:base.TEC, group:"Atributos" },
+    { key:"attributes.power", label:"Poder · total", automatic:base.POD, group:"Atributos" },
+    { key:"progression.level", label:"Nível", automatic:base.NVL, group:"Progressão" },
+    { key:"progression.proficiency", label:"Proficiência", automatic:base.PROF, group:"Progressão" },
     { key:"progression.available_training_points", label:"PT disponíveis", automatic:v.training_points_received - state.training_entries.reduce((total, entry) => total + entry.points, 0), group:"Progressão" },
     { key:"resources.health_max", label:"PV máximos", automatic:max.health, group:"Recursos" },
     { key:"resources.stamina_max", label:"PE máximos", automatic:max.stamina, group:"Recursos" },
     { key:"resources.individuality_reserved", label:"PI reservado", automatic:totalReserved, group:"Recursos" },
     { key:"resources.individuality_passive", label:"Passivas em Reserva · componente do PI reservado", automatic:piCommitments.passive, group:"Recursos" },
     { key:"resources.individuality_in_play", label:"PI máximo em jogo", automatic:individualityInPlay, group:"Recursos" },
-    { key:"combat.passive_defense", label:"Defesa passiva", automatic:6 + attributes.speed + (skills["dodge"]!.trained ? proficiency : 0) + v.bonus_passive_defense, group:"Combate" },
-    { key:"combat.movement", label:"Deslocamento", automatic:Math.floor(9 + 1.5 * Math.max(attributes.speed, 0) + v.bonus_movement), group:"Combate" },
-    { key:"combat.dodge", label:"Esquiva", automatic:skillTotalValue("dodge") + v.bonus_dodge, group:"Combate" },
-    { key:"combat.block", label:"Bloqueio", automatic:skillTotalValue("fight") + v.bonus_block, group:"Combate" },
+    { key:"combat.passive_defense", label:"Defesa passiva", automatic:Math.floor(6 + attributes.speed + (skills["dodge"]!.trained ? proficiency : 0) + bonus("passive_defense")), group:"Combate" },
+    { key:"combat.movement", label:"Deslocamento", automatic:sheetMovement(state, variables), group:"Combate" },
+    { key:"combat.dodge", label:"Esquiva", automatic:Math.floor(skillTotalValue("dodge") + bonus("dodge")), group:"Combate" },
+    { key:"combat.block", label:"Bloqueio", automatic:Math.floor(skillTotalValue("fight") + bonus("block")), group:"Combate" },
     { key:"combat.attack_base", label:"Ataque base", automatic:rawCombat.attackBase, group:"Combate" },
     { key:"combat.dc_base", label:"CD base", automatic:rawCombat.dcBase, group:"Combate" },
     { key:"combat.attack", label:"Ataque final", automatic:rawCombat.attack, group:"Combate" },
     { key:"combat.dc", label:"CD final", automatic:rawCombat.dc, group:"Combate" },
+    ...individualidadesChoiceBonuses.map(id => ({
+      key: `bonuses.${id}`, label: choiceBonusLabels[id], automatic: v[`bonus_${id}`], group: "Bônus escolhíveis",
+    })),
     ...individualidadesSkills.map(([id, label, , abbreviation]) => { const row = skills[id]!; const attribute = ({ FOR:attributes.strength, VEL:attributes.speed, INT:attributes.intelligence, CAR:attributes.charisma, CON:attributes.constitution, TEC:attributes.technique, POD:attributes.power } as const)[abbreviation]; return { key:`skills.${id}.total`, label:`${label} · ${abbreviation}`, automatic:skillTotal(attribute, row.trained, proficiency, row.others), group:"Perícias" }; }),
   ];
   for (const record of state.techniques) {

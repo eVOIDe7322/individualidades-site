@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import type { IndividualidadesEditableSheet, IndividualidadesSheetChange, IndividualidadesContentType } from "@individualidades/contracts/systems/individualidades";
-import type { DescriptionVariables } from "@individualidades/domain/systems/individualidades";
-import { individualidadesSkills, skillTotal, resourceMaximums, progressionFromExperience, individualityCombat, applyCalculationFormula, calculateTechnique, findTechniqueArchetype, modificationDiscount, techniqueReadout, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus, individualidadesTrainingAttributeBonuses, individualidadesImproveAttributeTrainingId, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
+import { individualidadesChoiceBonuses, individualidadesEditableValuesSchema, type IndividualidadesEditableSheet, type IndividualidadesSheetChange, type IndividualidadesContentType, type IndividualidadesChoiceBonus } from "@individualidades/contracts/systems/individualidades";
+import { individualidadesSkills, skillTotal, individualityCombat, calculateTechnique, findTechniqueArchetype, modificationDiscount, techniqueReadout, techniqueSpaces, individualidadesPiMaximum, individualidadesImproveAttributeTrainingId, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
 import { InlineField, Pencil, Section, Value } from "./SheetControls";
 import { RecordDialog, type Collection } from "./RecordDialog";
 import { DamageTypeSelectorDialog } from "./DamageTypeSelectorDialog";
@@ -20,11 +19,11 @@ import { resolvedBasicAbilities } from "./resolvedBasicAbilities";
 import { AbilityDetails } from "./AbilityDetails";
 import styles from "./EditableSheet.module.css";
 
-import { applyTechniqueFormulaOverrides, applyTechniqueSpaceFormulaOverrides, sheetTechniqueContext } from "./formulaOverrides";
+import { applyTechniqueFormulaOverrides, applyTechniqueSpaceFormulaOverrides, choiceBonus, choiceBonusLabels, evaluateSheetFormula, sheetCalculationVariables, sheetMovement, sheetResourceMaximums, sheetTechniqueContext } from "./formulaOverrides";
 
 export const individualidadesSheetPages = [{ id: "general", label: "Ficha Geral" }, { id: "base", label: "Individualidade" }, { id: "options", label: "Talentos e Habilidades" }, { id: "techniques", label: "Técnicas" }, { id: "progression", label: "Evolução / Equipamento" }] as const;
 const attributes = [["strength", "FORÇA"], ["speed", "VELOCIDADE"], ["intelligence", "INTELIGÊNCIA"], ["charisma", "CARISMA"], ["constitution", "CONSTITUIÇÃO"], ["technique", "TÉCNICA"], ["power", "PODER"]] as const;
-const bonuses = [["bonus_passive_defense", "DEFESA PASSIVA"], ["bonus_movement", "DESLOCAMENTO"], ["bonus_dodge", "ESQUIVA"], ["bonus_block", "BLOQUEIO"], ["bonus_health", "PV MÁXIMOS"], ["bonus_stamina", "PE MÁXIMOS"]] as const;
+const bonusFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 6 });
 const signed = (n: number) => `${n >= 0 ? "+" : ""}${n}`;
 type Values = IndividualidadesEditableSheet["values"];
 
@@ -40,21 +39,16 @@ export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSave
   const state = sheet.data;
   const v = state.values;
   const piMaximum = individualidadesPiMaximum(v.individuality_maximum, state.training_entries, state.content);
-  const trainingAttributes = individualidadesTrainingAttributeBonuses(state.training_entries, state.content);
-  const baseAttributes = Object.fromEntries(attributes.map(([id]) => [id, v[id] + trainingAttributes[id]])) as Record<(typeof attributes)[number][0], number>;
+  const { variables: descriptionValues } = sheetCalculationVariables(state);
+  const effectiveAttributes = { strength: descriptionValues.FOR, speed: descriptionValues.VEL, intelligence: descriptionValues.INT, charisma: descriptionValues.CAR, constitution: descriptionValues.CON, technique: descriptionValues.TEC, power: descriptionValues.POD };
+  const progression = { level: descriptionValues.NVL, proficiency: descriptionValues.PROF };
   const formulas = state.calculation_formulas ?? [];
   const formulaMap = new Map(formulas.map(item => [item.key, item.formula]));
-  const baseProgression = progressionFromExperience(v.experience);
-  const formulaValue = (key: string, automatic: number | null, variables:DescriptionVariables = { FOR:effectiveAttributes.strength, VEL:effectiveAttributes.speed, INT:effectiveAttributes.intelligence, CAR:effectiveAttributes.charisma, CON:effectiveAttributes.constitution, TEC:effectiveAttributes.technique, POD:effectiveAttributes.power, PROF:0, NVL:1, XP:v.experience }) => {
-    const result = applyCalculationFormula(formulaMap.get(key), automatic, variables);
+  const formulaValue = (key: string, automatic: number | null, variables = descriptionValues) => {
+    const result = evaluateSheetFormula(key, formulaMap.get(key), automatic, variables);
     return result.invalid ? automatic : result.value;
   };
-  const attributeVariables = { FOR:baseAttributes.strength, VEL:baseAttributes.speed, INT:baseAttributes.intelligence, CAR:baseAttributes.charisma, CON:baseAttributes.constitution, TEC:baseAttributes.technique, POD:baseAttributes.power, PROF:baseProgression.proficiency, NVL:baseProgression.level, XP:v.experience };
-  const effectiveAttributes = Object.fromEntries(attributes.map(([id]) => [id, formulaValue(`attributes.${id}`, baseAttributes[id], attributeVariables) ?? baseAttributes[id]])) as Record<(typeof attributes)[number][0], number>;
-  const level = formulaValue("progression.level", baseProgression.level, { FOR:effectiveAttributes.strength, VEL:effectiveAttributes.speed, INT:effectiveAttributes.intelligence, CAR:effectiveAttributes.charisma, CON:effectiveAttributes.constitution, TEC:effectiveAttributes.technique, POD:effectiveAttributes.power, PROF:baseProgression.proficiency, NVL:baseProgression.level, XP:v.experience }) ?? baseProgression.level;
-  const proficiency = formulaValue("progression.proficiency", baseProgression.proficiency, { FOR:effectiveAttributes.strength, VEL:effectiveAttributes.speed, INT:effectiveAttributes.intelligence, CAR:effectiveAttributes.charisma, CON:effectiveAttributes.constitution, TEC:effectiveAttributes.technique, POD:effectiveAttributes.power, PROF:baseProgression.proficiency, NVL:level, XP:v.experience }) ?? baseProgression.proficiency;
-  const progression = { ...baseProgression, level, proficiency };
-  const descriptionValues = { FOR: effectiveAttributes.strength, VEL: effectiveAttributes.speed, INT: effectiveAttributes.intelligence, CAR: effectiveAttributes.charisma, CON: effectiveAttributes.constitution, TEC: effectiveAttributes.technique, POD: effectiveAttributes.power, PROF: progression.proficiency, NVL: progression.level, XP:v.experience };
+  const bonus = (id: IndividualidadesChoiceBonus) => choiceBonus(state, id, descriptionValues);
   const rawCombat = individualityCombat(v, effectiveAttributes, Boolean(v.attack_skill && state.skills.find(s=>s.id===v.attack_skill)?.trained), progression.proficiency);
   const attackBase = formulaValue("combat.attack_base", rawCombat.attackBase, descriptionValues);
   const dcBase = formulaValue("combat.dc_base", rawCombat.dcBase, descriptionValues);
@@ -63,12 +57,10 @@ export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSave
     dcBase,
     attack: formulaValue("combat.attack", attackBase===null?null:attackBase+v.attack_bonus, descriptionValues),
     dc: formulaValue("combat.dc", dcBase===null?null:dcBase+v.dc_bonus, descriptionValues),
-    dodge: formulaValue("combat.dodge", total("dodge")+v.bonus_dodge, descriptionValues),
-    block: formulaValue("combat.block", total("fight")+v.bonus_block, descriptionValues),
+    dodge: formulaValue("combat.dodge", Math.floor(total("dodge") + bonus("dodge")), descriptionValues),
+    block: formulaValue("combat.block", Math.floor(total("fight") + bonus("block")), descriptionValues),
   };
-  const automaticTrainingHealth = individualidadesTrainingHealthBonus(state.training_entries, state.content, effectiveAttributes.constitution, progression.level);
-  const automaticTrainingStamina = individualidadesTrainingStaminaBonus(state.training_entries, state.content);
-  const rawMaximums = resourceMaximums(effectiveAttributes.strength, effectiveAttributes.constitution, effectiveAttributes.power, progression.level, v.bonus_health + automaticTrainingHealth, v.bonus_stamina + automaticTrainingStamina);
+  const rawMaximums = sheetResourceMaximums(state, descriptionValues);
   const maximums = {
     health: formulaValue("resources.health_max", rawMaximums.health, descriptionValues),
     stamina: formulaValue("resources.stamina_max", rawMaximums.stamina, descriptionValues),
@@ -89,6 +81,36 @@ export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSave
   const disabled = !canEdit || sheet.busy;
   const setValue = async (field: keyof Values, value: string | number | null) => sheet.save({ values: { [field]: value } } as IndividualidadesSheetChange);
   const field = (key: keyof Values, label: string, numeric = false, multiline = false) => <InlineField label={label} value={v[key]} numeric={numeric} required={key === "character_name" || (numeric && !["health_current","stamina_current","individuality_current","individuality_maximum","money","popularity","success_points","available_creations"].includes(key))} integer={numeric && !["bonus_movement", "money"].includes(key)} multiline={multiline} disabled={disabled} onClean={sheet.markClean} onSave={value => setValue(key, value)} onDirty={sheet.markDirty} />;
+  function bonusField(id: IndividualidadesChoiceBonus) {
+    const fieldKey = `bonus_${id}` as const;
+    const formulaKey = `bonuses.${id}`;
+    const expression = formulaMap.get(formulaKey);
+    const fixed = v[fieldKey];
+    const label = `Bônus de ${choiceBonusLabels[id].toLocaleLowerCase("pt-BR")}`;
+    const result = evaluateSheetFormula(formulaKey, expression, fixed, descriptionValues);
+    return <Value key={id} label={choiceBonusLabels[id].toLocaleUpperCase("pt-BR")}>
+      <InlineField
+        label={label}
+        value={expression ?? fixed}
+        disabled={disabled}
+        onDirty={sheet.markDirty}
+        onClean={sheet.markClean}
+        parseDraft={draft => {
+          if (draft.startsWith("{")) {
+            return evaluateSheetFormula(formulaKey, draft, fixed, descriptionValues).invalid ? undefined : draft;
+          }
+          const number = draft === "" ? fixed : Number(draft.replace(",", "."));
+          return individualidadesEditableValuesSchema.shape[fieldKey].safeParse(number).success ? number : undefined;
+        }}
+        onSave={value => typeof value === "string"
+          ? sheet.save({ calculation_formulas: [...formulas.filter(item => item.key !== formulaKey), { key: formulaKey, formula: value }] })
+          : setValue(fieldKey, value)}
+      />
+      {expression && <output className={styles["bonusResult"]} aria-label={`Valor calculado de ${label.toLocaleLowerCase("pt-BR")}`}>
+        {result.invalid ? `Fórmula inválida · usa ${bonusFormat.format(fixed)}` : `= ${bonusFormat.format(result.value ?? fixed)}`}
+      </output>}
+    </Value>;
+  }
   const empty = (text: string) => <p className={styles["empty"]}>{text}</p>;
   const catalogKinds: Partial<Record<Collection, IndividualidadesContentType>> = { conditions: "condition", equipment: "equipment", training_entries: "training", talents: "talent", chosen_abilities: "ability" };
   const button = (collection: Collection, text: string, dark = false) => canEdit ? <button className={dark ? styles["darkButton"] : styles["outlineButton"]} disabled={disabled} onClick={() => { const kind = catalogKinds[collection]; if (kind) { setCatalogInstance(null); setCatalog(kind); } else setEditor({ collection }); }}>{text}</button> : null;
@@ -115,11 +137,11 @@ export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSave
             <table className={styles["skills"]} aria-label="Perícias"><colgroup><col style={{ width: "37.5%" }} /><col style={{ width: "16.25%" }} /><col style={{ width: "14.4%" }} /><col style={{ width: "15.9%" }} /><col style={{ width: "15.95%" }} /></colgroup><thead><tr><th>PERÍCIA</th><th>ATRIBUTO</th><th>TREINO</th><th>OUTROS ✎</th><th>TOTAL =</th></tr></thead><tbody>{individualidadesSkills.map(([id, label, , abbreviation]) => { const row = skill(id); return <tr key={id}><th scope="row">{label}</th><td>{abbreviation}</td><td><input type="checkbox" aria-label={`Treino em ${label}`} checked={row.trained} disabled={disabled} onChange={e => void sheet.save({ skill: { ...row, trained: e.target.checked } })} /></td><td><InlineField label={`Outros em ${label}`} value={row.others} numeric integer disabled={disabled} onDirty={sheet.markDirty} onSave={value => sheet.save({ skill: { ...row, others: Number(value ?? 0) } })} /></td><td><output aria-label={`Total de ${label}`}>{signed(total(id))}</output></td></tr>; })}</tbody></table>
             <p className={styles["hint"]}>Total = atributo + proficiência (se treinada) + Outros.</p><p className={styles["hint"]}>Registre aqui os bônus manuais de outras fontes.</p>
           </Section><div>
-            <Section number="03" title="COMBATE RÁPIDO" action={<Link className={styles["outlineButton"] ?? ""} to="?page=options">VER HABILIDADES →</Link>}><div className={styles["two"]}>{readonly("DEFESA PASSIVA", formulaValue("combat.passive_defense", 6 + effectiveAttributes.speed + (skill("dodge").trained ? progression.proficiency : 0) + v.bonus_passive_defense, descriptionValues) ?? "—")}{readonly("DESLOCAMENTO", `${formulaValue("combat.movement", Math.floor(9 + 1.5 * Math.max(effectiveAttributes.speed, 0) + v.bonus_movement), descriptionValues) ?? "—"} m`)}{readonly("ESQUIVA", signed(formulaValue("combat.dodge", total("dodge") + v.bonus_dodge, descriptionValues) ?? 0))}{readonly("BLOQUEIO", signed(formulaValue("combat.block", total("fight") + v.bonus_block, descriptionValues) ?? 0))}</div><p className={styles["hint"]}>Inclui Bônus escolhíveis e Outros aplicáveis.</p></Section>
+            <Section number="03" title="COMBATE RÁPIDO" action={<Link className={styles["outlineButton"] ?? ""} to="?page=options">VER HABILIDADES →</Link>}><div className={styles["two"]}>{readonly("DEFESA PASSIVA", formulaValue("combat.passive_defense", Math.floor(6 + effectiveAttributes.speed + (skill("dodge").trained ? progression.proficiency : 0) + bonus("passive_defense")), descriptionValues) ?? "—")}{readonly("DESLOCAMENTO", `${formulaValue("combat.movement", sheetMovement(state, descriptionValues), descriptionValues) ?? "—"} m`)}{readonly("ESQUIVA", signed(combat.dodge ?? 0))}{readonly("BLOQUEIO", signed(combat.block ?? 0))}</div><p className={styles["hint"]}>Inclui Bônus escolhíveis e Outros aplicáveis.</p></Section>
             <Section number="04" title="CONDIÇÕES" className={styles["conditionsSection"] ?? ""} action={button("conditions", "+ CONDIÇÃO", true)}>{state.conditions.length ? state.conditions.map(r => <div key={r.id} className={styles["condition"]}><div><strong>{r.name}</strong><p>{r.effect}</p><small>Origem: {r.source || "—"} · Duração: {r.duration || "—"}</small></div>{edit("conditions", r, r.name)}</div>) : empty("Nenhuma condição ativa.")}</Section>
             <Section number="05" title="RD E RESISTÊNCIAS" className={styles["defensesSection"] ?? ""}><table className={styles["dataTable"]} aria-label="RD e resistências"><thead><tr><th>TIPO / CONTEXTO</th><th>RD</th><th>RESISTÊNCIA</th><th>IMUNIDADE</th></tr></thead><tbody>{state.damage_defenses.map(r => <tr key={r.id}><td><button disabled={disabled} className={styles["textButton"]} onClick={() => setEditor({ collection: "damage_defenses", record: r })}>{r.context} {!disabled && <Pencil />}</button></td><td>{r.rd}</td><td><input type="checkbox" role="switch" aria-label={`Resistência: ${r.context}`} checked={r.resistant} disabled={disabled} onChange={e => void sheet.save({ collection: "damage_defenses", record: { ...r, resistant: e.target.checked } })} /></td><td><input type="checkbox" role="switch" aria-label={`Imunidade: ${r.context}`} checked={r.immune} disabled={disabled} onChange={e => void sheet.save({ collection: "damage_defenses", record: { ...r, immune: e.target.checked } })} /></td></tr>)}{state.damage_defenses.length === 0 && [0, 1, 2].map(i => <tr key={i} aria-hidden="true"><td>Tipo de dano…</td><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table><div className={styles["alignRight"]}>{canEdit&&<button className={styles["outlineButton"]} disabled={disabled} onClick={()=>setDamageTypeSelector(true)}>+ TIPO DE DANO</button>}</div></Section>
           </div></div>
-          <Section number="06" title="BÔNUS ESCOLHÍVEIS" className={styles["bonusSection"] ?? ""}><p>Talentos e habilidades escolhidas são registros independentes.</p><div className={styles["six"]}>{bonuses.map(([id, label]) => <Value key={id} label={label}>{field(id, `Bônus de ${label.toLocaleLowerCase()}`, true)}</Value>)}</div><p>Defesa passiva: bônus permanentes. Outros não se repetem em Esquiva/Bloqueio.</p></Section>
+          <Section number="06" title="BÔNUS ESCOLHÍVEIS" className={styles["bonusSection"] ?? ""}><p>Use um número ou uma fórmula entre chaves, como <code>{"{PROF + 2}"}</code>. AUTO é o valor fixo do campo.</p><div className={styles["six"]}>{individualidadesChoiceBonuses.map(bonusField)}</div><p>Defesa passiva: bônus permanentes. Outros não se repetem em Esquiva/Bloqueio.</p></Section>
         </>}
         {pageId === "base" && <>
           <div className={styles["three"]}>{readonly("ESPECIALIZAÇÃO (REFERÊNCIA)", v.specialization ? labels[v.specialization] : "—")}{readonly("ENFOQUE (REFERÊNCIA)", v.focus ? labels[v.focus] : "—")}<Value label="PI MÁXIMO BASE">{field("individuality_maximum", "PI máximo base", true)}</Value></div>

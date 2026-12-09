@@ -60,7 +60,11 @@ export function useEditableSheet(sheetId: string, userId: string, onStatus: (sta
       if (!previous) return previous;
       if ("catalog" in changeData) return previous;
       if ("calculation_formulas" in changeData) return { ...previous, calculation_formulas: changeData.calculation_formulas };
-      if ("values" in changeData) return individualidadesEditableSheetSchema.parse({ ...previous, values: { ...previous.values, ...changeData.values } });
+      if ("values" in changeData) {
+        const calculationFormulas = previous.calculation_formulas?.filter(item =>
+          !item.key.startsWith("bonuses.") || !Object.hasOwn(changeData.values, `bonus_${item.key.slice("bonuses.".length)}`));
+        return individualidadesEditableSheetSchema.parse({ ...previous, values: { ...previous.values, ...changeData.values }, calculation_formulas: calculationFormulas });
+      }
       if ("skill" in changeData) return { ...previous, skills: [...previous.skills.filter(s => s.id !== changeData.skill.id), changeData.skill] };
       const collection = changeData.collection;
       const records = previous[collection];

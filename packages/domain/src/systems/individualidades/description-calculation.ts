@@ -3,7 +3,7 @@ type BaseDescriptionVariable = "FOR" | "VEL" | "INT" | "CAR" | "CON" | "TEC" | "
 export type DescriptionVariables = Record<BaseDescriptionVariable, number> & Partial<Record<"XP" | "AUTO", number>>;
 
 /** Bounded arithmetic only. No JavaScript, property access, calls or effect execution. */
-export function calculateDescription(expression: string, values: DescriptionVariables): { result: number; expanded: string } | null {
+export function calculateDescription(expression: string, values: DescriptionVariables, rounding: "floor" | "none" = "floor"): { result: number; expanded: string } | null {
   if (!expression.trim() || expression.length > 256) return null;
   const tokens: { text: string; value?: number }[] = [];
   let expanded = "";
@@ -69,17 +69,18 @@ export function calculateDescription(expression: string, values: DescriptionVari
   try {
     const value = sum(0);
     if (position !== tokens.length) return null;
-    const result = Math.floor(checked(value));
+    const exact = checked(value);
+    const result = rounding === "floor" ? Math.floor(exact) : exact;
     return { result: Object.is(result, -0) ? 0 : result, expanded };
   } catch { return null; }
 }
 
 /** A sheet-owned formula replaces one numeric output while exposing its default as AUTO. */
-export function applyCalculationFormula(formula: string | undefined, automatic: number | null, values: DescriptionVariables): { value: number | null; expanded: string | null; invalid: boolean } {
+export function applyCalculationFormula(formula: string | undefined, automatic: number | null, values: DescriptionVariables, rounding: "floor" | "none" = "floor"): { value: number | null; expanded: string | null; invalid: boolean } {
   if (!formula) return { value: automatic, expanded: null, invalid: false };
   if (automatic === null || !Number.isFinite(automatic)) return { value: null, expanded: null, invalid: true };
   const match = /^\{([^{}]{1,256})\}$/.exec(formula.trim());
   if (!match) return { value: null, expanded: null, invalid: true };
-  const calculated = calculateDescription(match[1]!, { ...values, AUTO: automatic });
+  const calculated = calculateDescription(match[1]!, { ...values, AUTO: automatic }, rounding);
   return calculated ? { value: calculated.result, expanded: calculated.expanded, invalid: false } : { value: null, expanded: null, invalid: true };
 }
