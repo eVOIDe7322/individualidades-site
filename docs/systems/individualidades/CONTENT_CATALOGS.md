@@ -2,11 +2,11 @@
 
 Scope: CROSS-CUTTING. Propriedade, vínculo de sistema, snapshots, autorização e revisão são Core; tipos, formulários e requisitos são SYSTEM/INDIVIDUALIDADES. Implementação em [RQ-007](../../rq/RQ-007-content-catalogs.md).
 
-## Fonte atual — V0.9
+## Fonte atual — V1.0
 
-Edição de 141 páginas fornecida em 05/11/2026, SHA-256 `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`. [Catálogo atualizado](../../sources/rq027-v09-individualidades-catalog.json), [habilidades básicas](../../sources/rq027-v09-basic-abilities.json) e [Modificações](../../sources/rq027-v09-modifications.json) preservam hash e página. O gerador `node scripts/build-rq027-book-refresh.mjs` valida os contratos e produz apenas a migration local versionada; não conecta nem aplica nada em banco remoto. A fonte RQ-007 de 28/10 e o gerador histórico permanecem preservados.
+[Individualidades V1.0](../../../references/individualidades/v1.0/Individualidades-V1.0.pdf), 142 páginas. O [manifesto de diferenças](../../sources/rq028-v10-changes.json) e o [RQ-028](../../rq/RQ-028-book-v10-refresh.md) registram as mudanças e as páginas conferidas. O gerador `node scripts/build-rq028-book-refresh.mjs` valida contratos e proveniência e gera a migração de dados na pasta versionada. Os catálogos de V0.9 do RQ-027 permanecem como base histórica.
 
-| Tipo | Opções | Páginas V0.9 |
+| Tipo | Opções | Páginas V1.0 |
 | --- | ---: | --- |
 | Variantes | 6 | 10 |
 | Personalidades e habilidade vinculada | 17 | 10–14 |
@@ -15,11 +15,11 @@ Edição de 141 páginas fornecida em 05/11/2026, SHA-256 `2fb7f83ca38b988300ed1
 | Habilidades básicas | 18 | 31–32, 39–40, 47–48 |
 | Estágios de enfoque | 27 | 30–31, 38–39, 46–47 |
 | Modificações | 24 | 65–66 |
-| Equipamentos, suporte e munições | 44 | 124–130 |
-| Treinamentos e aquisições de desenvolvimento | 18 | 84–89 |
-| Condições | 36 | 137–141 |
+| Equipamentos, suporte e munições | 44 | 124–131 |
+| Treinamentos e aquisições de desenvolvimento | 24 | 84–90 |
+| Condições | 36 | 138–142 |
 
-Habilidades escolhidas: 27 por especialização; no conjunto de cada especialização há nove opções comuns e seis por enfoque. Nos níveis 2, 6 e 10, cada faixa oferece três comuns e duas opções por enfoque. O catálogo e os estágios foram revisados para V0.9, inclusive o nome Flanqueador; o identificador persistido antigo `escaramucador` permanece como chave compatível. O seletor disponibiliza opções sem bloquear por nível, especialização, enfoque ou pré-requisitos. Texto não é uma linguagem executável.
+Habilidades escolhidas: 27 por especialização; no conjunto de cada especialização há nove opções comuns e seis por enfoque. Nos níveis 2, 6 e 10, cada faixa oferece três comuns e duas opções por enfoque. O catálogo e os estágios mantêm o nome Flanqueador. O identificador persistido `escaramucador` permanece como chave compatível. O seletor disponibiliza opções sem bloquear por nível, especialização, enfoque ou pré-requisitos. Texto não é uma linguagem executável.
 
 ## Fluxo
 

@@ -6,13 +6,14 @@ const unconfiguredResource = () => z.object({ current: z.null(), temporary: z.li
 const acceptedRulesetSourceHashes = [
   "1806b11741ff74220bf5d222f58d9380bb2592727f3f8ad4dcca621fb141be57",
   "2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57",
+  "8e8bd7cc7b44c855c10c0abdd78b018622d8784f63075e2a42352d3396672d43",
 ] as const;
 
 /** Initial creation only: no unvalidated content records, choices or effects. */
 export const individualidadesInitialSheetStateSchema = z.object({
   schemaVersion: z.literal(1),
   sheetType: z.literal("character"),
-  // Existing initial records retain the previous source hash; new ones use V0.9.
+  // Preserve the source edition of existing records.
   rulesetSourceHash: z.enum(acceptedRulesetSourceHashes),
   characterName: sheetNameSchema,
   campaign: z.null(),

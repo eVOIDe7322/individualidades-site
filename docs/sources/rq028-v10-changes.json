@@ -1,0 +1,145 @@
+{
+  "edition": "V1.0",
+  "sourcePath": "references/individualidades/v1.0/Individualidades-V1.0.pdf",
+  "sha256": "8e8bd7cc7b44c855c10c0abdd78b018622d8784f63075e2a42352d3396672d43",
+  "pageCount": 142,
+  "training": {
+    "Especialista em Resgate": {
+      "page": 87,
+      "description": "Ao transportar uma criatura dentro da sua capacidade de carga, reduza à metade o custo adicional de movimento causado pelo transporte, sem reduzir o custo normal do percurso. Uma vez por rodada, ao falhar em Medicina para estabilizar uma criatura ao toque, gaste 2 PE para repetir o teste e usar o melhor resultado, sem outra ação. Isso não restaura PV nem permite estabilizar sem os meios exigidos.",
+      "requirements": "Inteligência e Técnica 5; treinado em Medicina.",
+      "cost": 20,
+      "repeatable": false
+    },
+    "Especialista Aquático": {
+      "page": 88,
+      "description": "Seu deslocamento de natação se torna igual ao deslocamento normal. Receba +2 em Fortitude para conservar o fôlego ao sofrer dano submerso. Uma vez por rodada, após falhar em Atletismo para nadar contra correnteza ou em Fortitude para conservar o fôlego, gaste 2 PE para repetir o teste e usar o melhor resultado, sem outra ação. Não concede respiração aquática nem ignora penalidades de armas ou Técnicas debaixo d’água.",
+      "requirements": "Constituição e Técnica 5.",
+      "cost": 30,
+      "repeatable": false
+    },
+    "Vitalidade Exponencial": {
+      "page": 89,
+      "description": "Receba PV adicionais iguais a {3 * NVL}.",
+      "requirements": "Constituição: 5",
+      "cost": 10,
+      "repeatable": false
+    },
+    "Pensamento Rápido": {
+      "page": 89,
+      "description": "Antes da iniciativa, escolha uma criatura a até {9 + 1,5 * INT} metros que possa ouvir você. Apresente um plano com objetivo e ações concretas. Até o fim da Cena, ela recebe +2 nos testes de d20 ligados diretamente ao plano. O benefício termina antes se o plano for concluído, abandonado ou se tornar impossível. Escolha uma criatura por combate. O bônus não aumenta dano nem recupera recursos.",
+      "requirements": "Técnica e Inteligência: 5",
+      "cost": 12,
+      "repeatable": false
+    },
+    "Identidade Secreta": {
+      "page": 89,
+      "description": "Prepare um disfarce com materiais adequados em 10 minutos. Enquanto o usar, receba +2 em Enganação para ocultar sua identidade. Uma vez por Cena, ao falhar nesse teste, pague 2 PE para repeti-lo e ficar com o melhor resultado. Provas físicas e detecção sem teste continuam válidas.",
+      "requirements": "Carisma 4 e treinado em Enganação.",
+      "cost": 20,
+      "repeatable": false
+    },
+    "Segundas intenções": {
+      "page": 89,
+      "description": "Uma vez por Cena, ao falhar em um teste de Enganação ou Diplomacia durante uma conversa, gaste 2 PE para reformular a abordagem e repetir o teste, usando o melhor resultado, sem outra ação. Se ainda falhar, aplique normalmente as consequências. Não afeta Intimidação, Provocação, ataques, defesas ou resistências, nem obriga alguém a aceitar uma proposta impossível.",
+      "requirements": "Carisma 5.",
+      "cost": 10,
+      "repeatable": false
+    },
+    "Formação Complementar": {
+      "page": 89,
+      "description": "Receba treinamento em uma perícia na qual ainda não seja treinado, exceto resistências. Pode adquirir novamente para escolher outra perícia; a Proficiência não se soma duas vezes à mesma perícia.",
+      "requirements": "nenhum.",
+      "cost": 10,
+      "repeatable": true,
+      "id": "f104d41f-21f9-5fc0-a86a-f3861c319500"
+    },
+    "Reserva de Fôlego": {
+      "page": 89,
+      "description": "Cada compra dá +2 PE máximos. Compre a partir dos níveis 1, 4, 7 e 10, até quatro vezes (+8 PE). As quatro compras custam 70 PT ao todo. Ajuste os PE atuais conforme 2.3. A primeira compra custa 10 PT, e cada compra anterior aumenta o custo em 5 PT.",
+      "requirements": "nível da compra disponível.",
+      "cost": null,
+      "repeatable": true,
+      "id": "76157bd9-e2f8-55e6-bca4-3cf7a1d8d773"
+    },
+    "Condicionamento Específico": {
+      "page": 89,
+      "description": "Escolha Fortitude, Reflexo ou Vontade e receba +1 nos testes dessa resistência. Pode adquirir novamente para outra resistência, uma única vez por resistência.",
+      "requirements": "nenhum.",
+      "cost": 15,
+      "repeatable": true,
+      "id": "26f2c29b-d72e-5704-abb6-6b7b28778f39"
+    },
+    "Fôlego de Emergência": {
+      "page": 89,
+      "description": "Uma vez por Descanso Longo, gaste uma Ação Padrão para recuperar {PROF} PE, até seu máximo. Recupere o uso ao concluir um Descanso Longo. Só pode adquirir uma vez.",
+      "requirements": "nenhum.",
+      "cost": 15,
+      "repeatable": false,
+      "id": "2470f49a-7886-5b1c-a36d-515f70081a2c"
+    },
+    "Aperfeiçoamento de Perícia": {
+      "page": 89,
+      "description": "Receba +1 em uma perícia treinada à escolha, exceto Luta, defesas e resistências. Cada compra exige uma perícia diferente.",
+      "requirements": "treinado na perícia escolhida.",
+      "cost": 10,
+      "repeatable": true,
+      "id": "469c674b-3c8c-5593-baa5-1c3187064847"
+    },
+    "Treinamento de Talento": {
+      "page": 90,
+      "description": "Escolha um Talento adicional e cumpra seus requisitos. Uma compra por faixa (níveis 1–4, 5–8 e 9–12), até três. Compras não usadas expiram ao fim da faixa.",
+      "requirements": "os do Talento escolhido.",
+      "cost": 20,
+      "repeatable": true,
+      "id": "e6404f1a-e0e3-5cac-aaa0-cd2069b51e84"
+    },
+    "Aprender Técnica": {
+      "page": 84,
+      "description": "Aprenda Técnicas de Individualidade compatíveis com a Base (4.7). A Manifestação Instintiva é única, G0 e custa 0 PT. Qualquer personagem pode aprender Técnicas de Treinamento aprovadas pelo Mestre, com uma semana de prática. Elas usam PE quando houver custo. Para ambos os tipos, os custos são G1 10 PT, G2 15 PT, G3 20 PT, G4 30 PT e G5 40 PT. Cumpra os requisitos antes da compra."
+    }
+  },
+  "equipment": {
+    "Pistola": {
+      "damage": "4d8",
+      "price": "$ 2.500",
+      "pricePage": 130
+    },
+    "Espingarda": {
+      "damage": "6d8",
+      "price": "$ 4.500",
+      "pricePage": 130
+    },
+    "Submetralhadora": {
+      "damage": "4d8",
+      "price": "$ 5.000",
+      "pricePage": 131
+    },
+    "Rifle de Assalto": {
+      "damage": "5d8",
+      "price": "$ 8.000",
+      "pricePage": 131
+    },
+    "Rifle de Precisão": {
+      "damage": "5d10",
+      "price": "$ 12.000",
+      "pricePage": 131
+    },
+    "Munição Leve": {
+      "price": "$ 120 (30)",
+      "pricePage": 131
+    },
+    "Cartucho de Espingarda": {
+      "price": "$ 120 (12)",
+      "pricePage": 131
+    },
+    "Munição Longa": {
+      "price": "$ 300 (60)",
+      "pricePage": 131
+    },
+    "Munição Pesada": {
+      "price": "$ 250 (10)",
+      "pricePage": 131
+    }
+  }
+}

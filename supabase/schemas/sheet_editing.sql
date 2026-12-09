@@ -338,9 +338,15 @@ begin
  constitution_value:=(result->>'constitution')::numeric;
  level:=case when (v->>'experience')::bigint>=1350000 then 12 when (v->>'experience')::bigint>=660000 then 11 when (v->>'experience')::bigint>=325500 then 10 when (v->>'experience')::bigint>=162500 then 9 when (v->>'experience')::bigint>=80000 then 8 when (v->>'experience')::bigint>=38400 then 7 when (v->>'experience')::bigint>=18300 then 6 when (v->>'experience')::bigint>=8400 then 5 when (v->>'experience')::bigint>=3750 then 4 when (v->>'experience')::bigint>=1200 then 3 when (v->>'experience')::bigint>=300 then 2 else 1 end;
  if exists(select 1 from individualidades_private.training_entries t join content_private.sheet_content c on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training' and c.official_item_id='88d51171-bfe5-4795-ab50-838c41eaa68c' where t.sheet_id=target) then health_bonus:=health_bonus+constitution_value*2; end if;
- if exists(select 1 from individualidades_private.training_entries t join content_private.sheet_content c on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training' and c.official_item_id='291a8d66-c333-4d92-ad90-3b459d32264d' where t.sheet_id=target) then health_bonus:=health_bonus+level*5; end if;
+ if exists(select 1 from individualidades_private.training_entries t join content_private.sheet_content c on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training' and c.official_item_id='291a8d66-c333-4d92-ad90-3b459d32264d' where t.sheet_id=target) then health_bonus:=health_bonus+level*3; end if;
  result:=jsonb_set(result,'{bonus_health}',to_jsonb(coalesce((v->>'bonus_health')::numeric,0)+health_bonus),false);
- return result;
+ return jsonb_set(result, '{bonus_stamina}', to_jsonb(coalesce((v->>'bonus_stamina')::numeric, 0) + 2 * (
+   select least(4, count(*))
+   from individualidades_private.training_entries t
+   join content_private.sheet_content c
+     on c.sheet_id=t.sheet_id and c.instance_id=t.id and c.content_type='training'
+   where t.sheet_id=target and c.official_item_id='76157bd9-e2f8-55e6-bca4-3cf7a1d8d773'
+ )), false);
 end $$;
 revoke all on function individualidades_private.training_adjusted_values(uuid,jsonb) from public,anon,authenticated,service_role;
 grant execute on function individualidades_private.training_adjusted_values(uuid,jsonb) to sheet_api;

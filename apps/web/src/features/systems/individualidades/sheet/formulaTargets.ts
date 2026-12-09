@@ -1,5 +1,5 @@
 import type { IndividualidadesEditableSheet } from "@individualidades/contracts/systems/individualidades";
-import { applyCalculationFormula, calculateTechnique, individualidadesSkills, individualityCombat, modificationDiscount, progressionFromExperience, resourceMaximums, skillTotal, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingAttributeBonuses, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
+import { applyCalculationFormula, calculateTechnique, individualidadesSkills, individualityCombat, modificationDiscount, progressionFromExperience, resourceMaximums, skillTotal, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus, individualidadesTrainingAttributeBonuses, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
 import { applyTechniqueFormulaOverrides, sheetTechniqueContext } from "./formulaOverrides";
 
 export type FormulaTarget = { key: string; label: string; automatic: number | null; group: string };
@@ -56,7 +56,9 @@ export function formulaTargets(state: IndividualidadesEditableSheet): FormulaTar
   const totalReserved = automaticReserved === null ? null : v.individuality_reserved + automaticReserved;
   const effectiveReserved = formula("resources.individuality_reserved", totalReserved);
   const individualityInPlay = piMaximum === null || effectiveReserved === null ? null : piMaximum - effectiveReserved;
-  const max = resourceMaximums(attributes.strength, attributes.constitution, attributes.power, level, v.bonus_health+individualidadesTrainingHealthBonus(state.training_entries,state.content,attributes.constitution,level), v.bonus_stamina);
+  const healthBonus = v.bonus_health + individualidadesTrainingHealthBonus(state.training_entries, state.content, attributes.constitution, level);
+  const staminaBonus = v.bonus_stamina + individualidadesTrainingStaminaBonus(state.training_entries, state.content);
+  const max = resourceMaximums(attributes.strength, attributes.constitution, attributes.power, level, healthBonus, staminaBonus);
   const targets: FormulaTarget[] = [
     { key:"attributes.strength", label:"Força · total", automatic:baseAttributes.strength, group:"Atributos" },
     { key:"attributes.speed", label:"Velocidade · total", automatic:baseAttributes.speed, group:"Atributos" },

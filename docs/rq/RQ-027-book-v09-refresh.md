@@ -1,6 +1,6 @@
 # RQ-027 — Atualização do conteúdo de Individualidades para V0.9
 
-**Scope:** SYSTEM/INDIVIDUALIDADES
+Scope: SYSTEM/INDIVIDUALIDADES.
 **Status:** Migrations aplicadas ao Supabase LOCAL sem reset; pronta para teste funcional, checks t?cnicos pendentes
 **Fonte:** `references/individualidades/2026-11-05/Individualidades-V0.9.pdf`
 **SHA-256:** `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`

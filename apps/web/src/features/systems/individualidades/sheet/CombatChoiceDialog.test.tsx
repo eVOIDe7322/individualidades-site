@@ -24,7 +24,7 @@ describe("Combat choice flow", () => {
   });
   it.each([
     ["ofensiva", ["VANGUARDA", "DUELISTA", "ARTILHEIRO"]],
-    ["tatica", ["ATIRADOR", "ESCARAMUÇADOR", "CONTROLADOR"]],
+    ["tatica", ["ATIRADOR", "FLANQUEADOR", "CONTROLADOR"]],
     ["suporte", ["GUARDIÃO", "AMPARADOR", "ESTRATEGISTA"]],
   ] as const)("opens only the three focus choices belonging to %s", (specialization, names) => {
     render(<CombatChoiceDialog {...props()} initialStep="focus" specialization={specialization as CombatSpecialization} />);

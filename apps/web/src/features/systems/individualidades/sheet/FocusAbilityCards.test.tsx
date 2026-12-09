@@ -13,7 +13,7 @@ describe("Focus ability cards", () => {
     rerender(<FocusAbilityCards focus="amparador" level={6} />);
     expect(screen.queryByText(/repita um dado de dano/)).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Enfoque Avançado" })).toHaveAttribute("data-received", "true");
-    expect(screen.getByText(/repetir até dois dados/)).toBeVisible();
+    expect(within(screen.getByRole("region", { name: "Enfoque Avançado" })).getByText(/entregar-lhe um consumível acessível/)).toBeVisible();
     expect(screen.getByRole("region", { name: "Enfoque Máximo" })).toHaveAttribute("data-received", "false");
     rerender(<FocusAbilityCards focus="amparador" level={12} />);
     expect(screen.getAllByText("RECEBIDA AUTOMATICAMENTE")).toHaveLength(3);
