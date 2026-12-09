@@ -1,7 +1,10 @@
 import { z } from "zod";
 
 const skillKeys = "acrobatics|athletics|performance|diplomacy|deception|dodge|fortitude|stealth|history|initiative|inspiration|intimidation|investigation|fight|medicine|perception|prediction|provocation|reflex|survival|tactics|technology|will";
-const fixedKey = new RegExp(`^(attributes\\.(strength|speed|intelligence|charisma|constitution|technique|power)|progression\\.(level|proficiency|available_training_points)|resources\\.(health_max|stamina_max|individuality_reserved|individuality_passive|individuality_in_play)|combat\\.(passive_defense|movement|dodge|block|attack_base|dc_base|attack|dc)|skills\\.(${skillKeys})\\.total)$`);
+export const individualidadesChoiceBonuses = ["passive_defense", "movement", "dodge", "block", "health", "stamina"] as const;
+export type IndividualidadesChoiceBonus = typeof individualidadesChoiceBonuses[number];
+
+const fixedKey = new RegExp(`^(attributes\\.(strength|speed|intelligence|charisma|constitution|technique|power)|progression\\.(level|proficiency|available_training_points)|resources\\.(health_max|stamina_max|individuality_reserved|individuality_passive|individuality_in_play)|combat\\.(passive_defense|movement|dodge|block|attack_base|dc_base|attack|dc)|bonuses\\.(${individualidadesChoiceBonuses.join("|")})|skills\\.(${skillKeys})\\.total)$`);
 const techniqueKey = /^technique:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}:(spaces\.(total|used|discount|additional|free)|range|area\.(radius|line|cone)|mode\.(basic|potent|extreme)\.(value|faces|pi))$/i;
 
 export const calculationFormulaSchema = z.object({

@@ -14,6 +14,9 @@ select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid
 select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid='individualidades_private.initial_characters'::regclass),'module state has forced RLS');
 select is(sheet_private.name_length_utf16(repeat('😀',80)),160,'UTF-16 limit agrees with JavaScript for astral characters');
 select is(sheet_private.normalize_sheet_name(chr(160)||chr(9)||'Ágata  Ren'||chr(65279)),'Ágata  Ren','normalization agrees with ECMAScript whitespace without changing internal spaces');
+select is(individualidades_private.evaluate_formula('{AUTO + −(PROF × 2) + 1,5}',5,'{"PROF":2}',false),2.5::double precision,'formula keeps decimal, unary and parenthesized arithmetic');
+select is(individualidades_private.evaluate_formula('{2 3}',0,'{}',false),null::double precision,'formula rejects adjacent operands separated by a space');
+select is(individualidades_private.evaluate_formula('{(-2,5)}',0,'{}',true),-3::double precision,'final rounding floors negative results');
 
 select app_private.operator_authorize_email('rq005-a@example.test',true,'Sheet test','individualidades-site','AUTHORIZE rq005-a@example.test');
 select app_private.operator_authorize_email('rq005-b@example.test',true,'Sheet test','individualidades-site','AUTHORIZE rq005-b@example.test');
@@ -68,6 +71,22 @@ update sheet_private.sheet_members set role='EDITOR' where user_id='10000000-000
 set local role authenticated;
 select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,3,gen_random_uuid(),'{"values":{"notes":"Editor wrote this"}}')$q$,'Editor can save');
 select is(jsonb_array_length(public.read_sheet_history(current_setting('rq005.sheet')::uuid)),4,'Editor can consult history');
+select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,4,gen_random_uuid(),'{"values":{"stamina_current":3,"bonus_stamina":1}}')$q$,'Editor records a stamina current value and fixed bonus');
+select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,5,'60000000-0000-4000-8000-000000000029',
+  '{"calculation_formulas":[{"key":"bonuses.health","formula":"{(NVL + FOR) / 2}"},{"key":"bonuses.stamina","formula":"{CON / 2}"},{"key":"bonuses.movement","formula":"{AUTO + 1,5 × VEL}"}]}')$q$,'Editor saves the choice bonus formulas');
+select is((public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)#>>'{values,health_current}')::numeric,24::numeric,'PV rises by the formula bonus');
+select is((public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)#>>'{values,stamina_current}')::numeric,4::numeric,'PE includes the fraction before rounding the maximum');
+select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,5,'60000000-0000-4000-8000-000000000029',
+  '{"calculation_formulas":[{"key":"bonuses.health","formula":"{(NVL + FOR) / 2}"},{"key":"bonuses.stamina","formula":"{CON / 2}"},{"key":"bonuses.movement","formula":"{AUTO + 1,5 × VEL}"}]}')$q$,'Formula retry is idempotent');
+select is((public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)#>>'{values,stamina_current}')::numeric,4::numeric,'Retry applies the maximum delta once');
+select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,6,gen_random_uuid(),'{"values":{"constitution":5}}')$q$,'Constitution changes a stamina formula');
+select is((public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)#>>'{values,stamina_current}')::numeric,6::numeric,'PE current follows its recomputed maximum');
+select lives_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,7,gen_random_uuid(),'{"values":{"bonus_health":6}}')$q$,'A fixed value replaces a formula');
+select is(jsonb_array_length(public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)->'calculation_formulas'),2,'The other formulas remain saved');
+select is((public.read_individualidades_sheet(current_setting('rq005.sheet')::uuid)#>>'{values,health_current}')::numeric,34::numeric,'Only the difference from the old formula is added to PV');
+select throws_ok($q$select public.save_individualidades_sheet(current_setting('rq005.sheet')::uuid,8,gen_random_uuid(),
+  '{"calculation_formulas":[{"key":"bonuses.health","formula":"{1 / (PROF - 3)}"}]}')$q$,
+  '22023','Invalid bonus formula.','A formula with division by zero is rejected');
 reset role;
 select ok(not has_function_privilege('anon','public.save_individualidades_sheet(uuid,bigint,uuid,jsonb)','EXECUTE'),'anon cannot call save');
 select ok(not has_function_privilege('service_role','public.save_individualidades_sheet(uuid,bigint,uuid,jsonb)','EXECUTE'),'service role is not a browser write path');

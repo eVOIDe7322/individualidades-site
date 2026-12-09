@@ -18,6 +18,8 @@ Permitir que Owner e Editor ajustem, por ficha, as fórmulas que produzem valore
 - Dados são versionados, estritamente validados no contrato e no banco, limitados a 400 overrides por ficha e a chaves de cálculo registradas pelo módulo, e protegidos pela mesma RLS/RPC da ficha. Não armazenar fórmula arbitrária em tabela Core.
 - Sem fórmulas para rótulos, texto narrativo, enums ou escolhas manuais. Valores ausentes continuam pendentes; não viram zero.
 
+A [RQ-029](RQ-029-choice-bonus-formulas.md) estende a sintaxe aos seis Bônus escolhíveis da Ficha Geral.
+
 ## Fonte e decisões
 
 - Pedido explícito do usuário em 2026-11-01: todos os valores derivados da ficha podem ter a fórmula editada; o editor pode abrir como submodal.

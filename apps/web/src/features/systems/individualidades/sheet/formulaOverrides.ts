@@ -1,11 +1,32 @@
-import type { IndividualidadesEditableSheet } from "@individualidades/contracts/systems/individualidades";
-import { applyCalculationFormula, calculateTechnique, resourceMaximums, type DescriptionVariables, individualidadesTrainingAttributeBonuses, individualidadesTrainingHealthBonus } from "@individualidades/domain/systems/individualidades";
+import type { IndividualidadesChoiceBonus, IndividualidadesEditableSheet } from "@individualidades/contracts/systems/individualidades";
+import { applyCalculationFormula, calculateTechnique, progressionFromExperience, resourceMaximums, type DescriptionVariables, individualidadesTrainingAttributeBonuses, individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus } from "@individualidades/domain/systems/individualidades";
 import { techniqueContext } from "./techniqueEditorState";
 
 export function formulaValue(state: IndividualidadesEditableSheet, key: string, automatic: number | null, variables: DescriptionVariables): number | null {
   const formula = state.calculation_formulas?.find(item => item.key === key)?.formula;
-  const result = applyCalculationFormula(formula, automatic, variables);
+  const result = evaluateSheetFormula(key, formula, automatic, variables);
   return result.invalid ? automatic : result.value;
+}
+
+export function evaluateSheetFormula(key: string, formula: string | undefined, automatic: number | null, variables: DescriptionVariables) {
+  return applyCalculationFormula(formula, automatic, variables, key.startsWith("bonuses.") ? "none" : "floor");
+}
+
+export function choiceBonus(state: IndividualidadesEditableSheet, bonus: IndividualidadesChoiceBonus, variables: DescriptionVariables) {
+  const fixed = state.values[`bonus_${bonus}`];
+  return formulaValue(state, `bonuses.${bonus}`, fixed, variables) ?? fixed;
+}
+
+export function sheetResourceMaximums(state: IndividualidadesEditableSheet, variables: DescriptionVariables) {
+  const health = choiceBonus(state, "health", variables)
+    + individualidadesTrainingHealthBonus(state.training_entries, state.content, variables.CON, variables.NVL);
+  const stamina = choiceBonus(state, "stamina", variables)
+    + individualidadesTrainingStaminaBonus(state.training_entries, state.content);
+  return resourceMaximums(variables.FOR, variables.CON, variables.POD, variables.NVL, health, stamina);
+}
+
+export function sheetMovement(state: IndividualidadesEditableSheet, variables: DescriptionVariables) {
+  return Math.floor(9 + 1.5 * Math.max(variables.VEL, 0) + choiceBonus(state, "movement", variables));
 }
 
 export function applyTechniqueFormulaOverrides(
@@ -66,7 +87,7 @@ export function applyTechniqueSpaceFormulaOverrides(
   };
 }
 
-export function sheetBaseFormulaVariables(state: IndividualidadesEditableSheet, proficiency: number, level: number): DescriptionVariables {
+function sheetBaseFormulaVariables(state: IndividualidadesEditableSheet, proficiency: number, level: number): DescriptionVariables {
   const values = state.values;
   const bonus = individualidadesTrainingAttributeBonuses(state.training_entries, state.content);
   return {
@@ -83,9 +104,13 @@ export function sheetBaseFormulaVariables(state: IndividualidadesEditableSheet, 
   };
 }
 
-export function sheetFormulaVariables(state: IndividualidadesEditableSheet, proficiency: number, level: number): DescriptionVariables {
-  const base = sheetBaseFormulaVariables(state,proficiency,level);
-  return {
+export const choiceBonusLabels = { passive_defense: "Defesa passiva", movement: "Deslocamento", dodge: "Esquiva", block: "Bloqueio", health: "PV máximos", stamina: "PE máximos" } satisfies Record<IndividualidadesChoiceBonus, string>;
+
+export function sheetCalculationVariables(state: IndividualidadesEditableSheet) {
+  const { proficiency, level } = progressionFromExperience(state.values.experience);
+  const base = sheetBaseFormulaVariables(state, proficiency, level);
+  const attributes = {
+    ...base,
     FOR: formulaValue(state, "attributes.strength", base.FOR, base) ?? base.FOR,
     VEL: formulaValue(state, "attributes.speed", base.VEL, base) ?? base.VEL,
     INT: formulaValue(state, "attributes.intelligence", base.INT, base) ?? base.INT,
@@ -93,18 +118,16 @@ export function sheetFormulaVariables(state: IndividualidadesEditableSheet, prof
     CON: formulaValue(state, "attributes.constitution", base.CON, base) ?? base.CON,
     TEC: formulaValue(state, "attributes.technique", base.TEC, base) ?? base.TEC,
     POD: formulaValue(state, "attributes.power", base.POD, base) ?? base.POD,
-    PROF: proficiency,
-    NVL: level,
-    XP: state.values.experience,
   };
+  const NVL = formulaValue(state, "progression.level", level, attributes) ?? level;
+  const PROF = formulaValue(state, "progression.proficiency", proficiency, { ...attributes, NVL }) ?? proficiency;
+  return { base, variables: { ...attributes, NVL, PROF } };
 }
 
 export function sheetTechniqueContext(state: IndividualidadesEditableSheet, variables: DescriptionVariables, combat: { attack:number|null; dc:number|null }) {
-  const values = state.values;
-  const healthBonus = individualidadesTrainingHealthBonus(state.training_entries,state.content,variables.CON,variables.NVL);
-  const maximums = resourceMaximums(variables.FOR, variables.CON, variables.POD, variables.NVL, values.bonus_health+healthBonus, values.bonus_stamina);
+  const maximums = sheetResourceMaximums(state, variables);
   const health = formulaValue(state, "resources.health_max", maximums.health, variables) ?? maximums.health;
-  const standardMovement = Math.floor(9 + 1.5 * Math.max(variables.VEL, 0) + values.bonus_movement);
+  const standardMovement = sheetMovement(state, variables);
   const movement = formulaValue(state, "combat.movement", standardMovement, variables) ?? standardMovement;
   return {
     ...techniqueContext(state, variables, combat),
