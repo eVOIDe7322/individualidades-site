@@ -1,0 +1,135 @@
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import {
+  individualidadesCatalogItemSchema,
+  individualidadesContentDefinitionSchema,
+} from "../packages/contracts/src/systems/individualidades/index.ts";
+import { individualidadesOfficialAbilitySchema } from "../packages/contracts/src/systems/individualidades/official-abilities.ts";
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const source = readJson("../docs/sources/rq028-v10-changes.json");
+const previous = ["individualidades-catalog", "basic-abilities", "modifications"]
+  .flatMap((kind) => readJson(`../docs/sources/rq027-v09-${kind}.json`).items);
+const target = new URL("../supabase/migrations/20261209000200_individualidades_v10_catalog_refresh.sql", import.meta.url);
+const hash = createHash("sha256").update(readFileSync(new URL(`../${source.sourcePath}`, import.meta.url))).digest("hex");
+const previousHash = previous[0].source_hash;
+if (hash !== source.sha256 || previous.length !== 319 || previous.some((row) => row.source_hash !== previousHash)) {
+  throw new Error("Unexpected Individualidades source or catalog");
+}
+
+const equipmentPagesWithPricesAt130 = new Set([
+  "Arma Improvisada", "Bastão", "Foice", "Espada", "Lança", "Machadinha", "Manopla",
+  "Martelo", "Nunchaku", "Soqueira", "Arco Curto", "Arco Longo", "Arco Composto",
+]);
+const ids = new Set();
+const reviewed = new Set();
+const sql = (value) => `'${value.replaceAll("'", "''")}'`;
+const jsonb = (value) => `${sql(JSON.stringify(value))}::jsonb`;
+
+function validate(item, page) {
+  if (ids.has(item.id) || !Number.isInteger(page) || page < 1 || page > source.pageCount) {
+    throw new Error(`Duplicate item or invalid source page: ${item.id}, ${page}`);
+  }
+  ids.add(item.id);
+  if (item.content_type === "basic_ability") individualidadesOfficialAbilitySchema.parse(item);
+  else if (item.content_type === "modification") individualidadesContentDefinitionSchema.parse(item.definition);
+  else individualidadesCatalogItemSchema.parse(item);
+}
+
+const updates = previous.map(({ source_page: oldPage, id, system_id, content_type, origin, version, definition }) => {
+  const item = { id, system_id, content_type, origin, version, definition };
+  const { name, description, details, reference } = item.definition;
+  const training = item.content_type === "training" ? source.training[name] : undefined;
+  const equipment = item.content_type === "equipment" ? source.equipment[name] : undefined;
+  if (training || equipment) reviewed.add(name);
+  if (training?.id) throw new Error(`An existing training was given a new ID: ${name}`);
+
+  const page = training?.page ?? (
+    name === "Altruísta" ? 11 :
+    name === "Expansão de Reserva" ? 87 :
+    oldPage >= 90 ? oldPage + 1 : oldPage
+  );
+  const revisedReference = reference.replace("V0.9", "V1.0").replace(/p\. \d+$/, `p. ${page}`);
+  const patch = training ? Object.fromEntries(Object.entries(training).filter(([key]) => key !== "page")) : {};
+  if (equipment?.damage) {
+    if (!/^Dano: \d+d\d+ /.test(description)) throw new Error(`Missing known damage field for ${name}`);
+    patch.description = description.replace(/^Dano: \d+d\d+/, `Dano: ${equipment.damage}`);
+  }
+
+  const oldPrice = details.price ?? null;
+  const priceLabel = equipment?.price ?? oldPrice?.split(" · ")[0] ?? (name === "Arma Improvisada" ? "Conforme o objeto" : null);
+  const pricePage = equipment?.pricePage ?? (equipmentPagesWithPricesAt130.has(name) ? 130 : 131);
+  const price = priceLabel === null ? null : `${priceLabel} · Individualidades V1.0 · p. ${pricePage}`;
+
+  validate({ ...item, definition: { ...item.definition, ...patch, reference: revisedReference, details: price === null ? details : { ...details, price } } }, page);
+  return `    (${sql(item.id)}::uuid, ${sql(item.content_type)}, ${page}, ${jsonb(patch)}, ${sql(reference)}, ${sql(revisedReference)}, ${oldPrice === null ? "null" : sql(oldPrice)}, ${price === null ? "null" : sql(price)}, ${Boolean(equipment)})`;
+});
+
+const additions = [];
+for (const [name, { id, page, ...training }] of Object.entries(source.training)) {
+  if (!id) continue;
+  reviewed.add(name);
+  const definition = {
+    name,
+    category: "Outros treinamentos",
+    reference: `Individualidades · V1.0 · p. ${page}`,
+    minimum_level: 1,
+    specialization: null,
+    focus: null,
+    weight: null,
+    details: {},
+    ...training,
+  };
+  validate({ id, system_id: "individualidades", content_type: "training", origin: "OFFICIAL", version: 1, definition }, page);
+  additions.push(`  (${sql(id)}, 'individualidades', 'training', ${jsonb(definition)}, ${sql(hash)}, ${page})`);
+}
+if (reviewed.size !== Object.keys(source.training).length + Object.keys(source.equipment).length || additions.length !== 6) {
+  throw new Error("Incomplete set of V1.0 changes");
+}
+
+const migration = `-- Generated by scripts/build-rq028-book-refresh.mjs from the reviewed V1.0 changes.
+do $refresh$
+declare
+  refreshed integer;
+  already_current integer;
+begin
+  select count(*) into already_current
+  from content_private.items
+  where system_id = 'individualidades' and owner_id is null and source_hash = ${sql(hash)};
+  if already_current = ${ids.size} then return; end if;
+
+  with source(id, content_type, page, patch, old_reference, reference, old_price, price, changed_price) as (values
+${updates.join(",\n")}
+  )
+  update content_private.items as item
+     set definition = item.definition || source.patch
+         || case when item.definition->>'reference' = source.old_reference
+                 then jsonb_build_object('reference', source.reference) else '{}'::jsonb end
+         || case when source.price is not null and (source.changed_price or item.definition#>>'{details,price}' is not distinct from source.old_price)
+                 then jsonb_build_object('details', coalesce(item.definition->'details', '{}'::jsonb) || jsonb_build_object('price', source.price))
+                 else '{}'::jsonb end,
+         source_hash = ${sql(hash)},
+         source_page = source.page,
+         version = item.version + 1,
+         updated_at = now()
+    from source
+   where item.id = source.id and item.content_type = source.content_type and item.system_id = 'individualidades'
+     and item.owner_id is null and item.source_hash = ${sql(previousHash)};
+  get diagnostics refreshed = row_count;
+  if refreshed <> ${previous.length} then
+    raise exception 'Expected ${previous.length} prior official Individualidades items, refreshed %', refreshed;
+  end if;
+
+  insert into content_private.items (id, system_id, content_type, definition, source_hash, source_page)
+  values
+${additions.join(",\n")};
+end;
+$refresh$;
+`;
+
+if (process.argv.includes("--check")) {
+  if (readFileSync(target, "utf8").replaceAll("\r\n", "\n") !== migration) throw new Error("V1.0 migration differs from the reviewed data");
+} else {
+  writeFileSync(target, migration, "utf8");
+}
+console.log(`Validated ${previous.length} existing items and ${additions.length} new trainings against the V1.0 source.`);

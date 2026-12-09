@@ -6,7 +6,7 @@ import { createIndividualidadesInitialSheet, individualidadesRulesetSourceHash, 
 import { createSheetCommandSchema, createSheetResultSchema, sheetNameSchema } from "../packages/contracts/src/core/index.ts";
 import { individualidadesExperienceSchema, individualidadesInitialSheetStateSchema } from "../packages/contracts/src/systems/individualidades/index.ts";
 
-// Independently transcribed from the visually reviewed current PDF, physical p. 14.
+// Progression thresholds from Individualidades V1.0, §3.2.
 const progression = [
   [0, 1, 2], [300, 2, 2], [1200, 3, 3], [3750, 4, 3], [8400, 5, 3], [18300, 6, 3],
   [38400, 7, 4], [80000, 8, 4], [162500, 9, 5], [325500, 10, 5], [660000, 11, 6], [1350000, 12, 6],
@@ -69,9 +69,14 @@ test("blank initializer conforms to the strict module contract and exact source 
   assert.equal(state.techniques.length, 0);
   assert.equal(Object.hasOwn(state, "level"), false);
   assert.equal(Object.hasOwn(state, "proficiency"), false);
-  const source = JSON.parse(readFileSync(new URL("../docs/sources/book-edition-2026-10-28.json", import.meta.url)));
+  const source = JSON.parse(readFileSync(new URL("../docs/sources/rq028-v10-changes.json", import.meta.url)));
   assert.equal(state.rulesetSourceHash, source.sha256);
   assert.equal(individualidadesRulesetSourceHash, source.sha256);
+  const october = JSON.parse(readFileSync(new URL("../docs/sources/book-edition-2026-10-28.json", import.meta.url)));
+  const v09 = JSON.parse(readFileSync(new URL("../docs/sources/rq027-v09-individualidades-catalog.json", import.meta.url)));
+  for (const rulesetSourceHash of [october.sha256, v09.sha256]) {
+    assert.equal(individualidadesInitialSheetStateSchema.safeParse({ ...state, rulesetSourceHash }).success, true);
+  }
 });
 
 test("instances and resource groups have no shared mutable defaults", () => {

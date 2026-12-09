@@ -8,7 +8,7 @@ export const individualidadesSystemDefinition = Object.freeze({
 export { individualidadesXpProgression, progressionFromExperience } from "./progression.ts";
 export type { IndividualidadesProgression } from "./progression.ts";
 export { expansionOfReserveTrainingId, individualidadesPiMaximum } from "./pi-maximum.ts";
-export { individualidadesTrainingHealthBonus, individualidadesTrainingAttributeBonuses, individualidadesAttributes, individualidadesImproveAttributeTrainingId } from "./training-effects.ts";
+export { individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus, individualidadesTrainingAttributeBonuses, individualidadesAttributes, individualidadesImproveAttributeTrainingId } from "./training-effects.ts";
 export type { IndividualidadesAttribute } from "./training-effects.ts";
 export { createIndividualidadesInitialSheet, individualidadesRulesetSourceHash } from "./initial-sheet.ts";
 export type { IndividualidadesInitialSheetState } from "./initial-sheet.ts";

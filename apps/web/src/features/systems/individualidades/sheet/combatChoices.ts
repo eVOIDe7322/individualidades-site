@@ -4,7 +4,7 @@ export type CombatSpecialization = NonNullable<IndividualidadesEditableSheet["va
 export type CombatFocus = NonNullable<IndividualidadesEditableSheet["values"]["focus"]>;
 export const combatLabels = { ofensiva: "Ofensiva", tatica: "Tática", suporte: "Suporte", vanguarda: "Vanguarda", duelista: "Duelista", artilheiro: "Artilheiro", atirador: "Atirador", escaramucador: "Flanqueador", controlador: "Controlador", guardiao: "Guardião", amparador: "Amparador", estrategista: "Estrategista" } as const;
 export const combatSpecializations = ["ofensiva", "tatica", "suporte"] as const;
-// Current V0.9, §4.2, p. 27. The stored focus ID escaramucador remains a compatibility key for existing sheets.
+// Current V1.0, §4.2, p. 27. The stored focus ID escaramucador remains a compatibility key for existing sheets.
 export const combatFocusChoices = {
   ofensiva: [
     { id: "vanguarda", description: "Mantenha a pressão e use o impacto dos ataques para abrir espaço." },

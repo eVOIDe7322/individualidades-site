@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { IndividualidadesEditableSheet, IndividualidadesSheetChange, IndividualidadesContentType } from "@individualidades/contracts/systems/individualidades";
 import type { DescriptionVariables } from "@individualidades/domain/systems/individualidades";
-import { individualidadesSkills, skillTotal, resourceMaximums, progressionFromExperience, individualityCombat, applyCalculationFormula, calculateTechnique, findTechniqueArchetype, modificationDiscount, techniqueReadout, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingAttributeBonuses, individualidadesImproveAttributeTrainingId, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
+import { individualidadesSkills, skillTotal, resourceMaximums, progressionFromExperience, individualityCombat, applyCalculationFormula, calculateTechnique, findTechniqueArchetype, modificationDiscount, techniqueReadout, techniqueSpaces, individualidadesPiMaximum, individualidadesTrainingHealthBonus, individualidadesTrainingStaminaBonus, individualidadesTrainingAttributeBonuses, individualidadesImproveAttributeTrainingId, summarizeTechniquePiCommitments } from "@individualidades/domain/systems/individualidades";
 import { InlineField, Pencil, Section, Value } from "./SheetControls";
 import { RecordDialog, type Collection } from "./RecordDialog";
 import { DamageTypeSelectorDialog } from "./DamageTypeSelectorDialog";
@@ -67,7 +67,8 @@ export function IndividualidadesSheet({ sheetId, pageId, userId, canEdit, onSave
     block: formulaValue("combat.block", total("fight")+v.bonus_block, descriptionValues),
   };
   const automaticTrainingHealth = individualidadesTrainingHealthBonus(state.training_entries, state.content, effectiveAttributes.constitution, progression.level);
-  const rawMaximums = resourceMaximums(effectiveAttributes.strength, effectiveAttributes.constitution, effectiveAttributes.power, progression.level, v.bonus_health + automaticTrainingHealth, v.bonus_stamina);
+  const automaticTrainingStamina = individualidadesTrainingStaminaBonus(state.training_entries, state.content);
+  const rawMaximums = resourceMaximums(effectiveAttributes.strength, effectiveAttributes.constitution, effectiveAttributes.power, progression.level, v.bonus_health + automaticTrainingHealth, v.bonus_stamina + automaticTrainingStamina);
   const maximums = {
     health: formulaValue("resources.health_max", rawMaximums.health, descriptionValues),
     stamina: formulaValue("resources.stamina_max", rawMaximums.stamina, descriptionValues),

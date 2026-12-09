@@ -1,10 +1,13 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
-select is((select count(*)::integer from content_private.items where owner_id is null and content_type='training'),18,'all training entries retained');
-select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Identidade Secreta') like '%CD {10 + PROF + POD}%','training DC uses current owner values');
-select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Vitalidade Exponencial') like '%{5 * NVL}%','training scales with level');
-select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Expansão de Reserva') like '%O custo em PT da próxima compra é 10 + 5 por Expansão anterior%','unknown purchase count is not partially calculated');
+select is((select count(*)::integer from content_private.items where owner_id is null and content_type='training'),24,'V1.0 includes all official training entries');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Identidade Secreta') like '%Enganação%2 PE%','Secret Identity uses the V1.0 effect');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Vitalidade Exponencial') like '%{3 * NVL}%','Vitality grants 3 PV per level');
+select ok((select definition->>'description' from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Expansão de Reserva') like '%10 + 5 × número de Expansões anteriores%','Reserve Expansion has a variable purchase cost');
 select is((select (definition->>'cost')::integer from content_private.items where owner_id is null and content_type='training' and definition->>'name'='Casca Grossa'),10,'catalog PT cost unchanged');
+select ok((select definition->>'description' from content_private.items where owner_id is null and id='76157bd9-e2f8-55e6-bca4-3cf7a1d8d773') like '%1, 4, 7 e 10%70 PT%','Stamina Reserve lists its levels and total cost');
+select is((select definition#>>'{details,price}' from content_private.items where owner_id is null and id='dcedbf40-9a57-4509-a685-e64e18a4fe4c'),'$ 2.500 · Individualidades V1.0 · p. 130','pistol displays the current price');
+select ok((select definition->>'description' from content_private.items where owner_id is null and id='dcedbf40-9a57-4509-a685-e64e18a4fe4c') like 'Dano: 4d8 %','pistol displays the current damage');
 select * from finish();
 rollback;

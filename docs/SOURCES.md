@@ -1,6 +1,6 @@
 # Registro de fontes
 
-**Fonte mecânica atual de Individualidades:** [V0.9, recebida em 2026-11-05](../references/individualidades/2026-11-05/Individualidades-V0.9.pdf), 141 páginas; SHA-256 `2fb7f83ca38b988300ed1ac15dd93837e5eb014dab13565177c274c9d51ffc57`. [Catálogo V0.9 e limites de cobertura](systems/individualidades/CURRENT_RULESET.md), [RQ-027](rq/RQ-027-book-v09-refresh.md), [catalog data](sources/rq027-v09-individualidades-catalog.json), [basic abilities](sources/rq027-v09-basic-abilities.json) e [modifications](sources/rq027-v09-modifications.json). A captura de 2026-10-28 e a edição de 152 páginas continuam preservadas como histórico; hashes, transcrições e IDs antigos não foram reescritos.
+**Fonte mecânica atual de Individualidades:** [V1.0](../references/individualidades/v1.0/Individualidades-V1.0.pdf), 142 páginas. SHA-256 `8e8bd7cc7b44c855c10c0abdd78b018622d8784f63075e2a42352d3396672d43`. Consulte o [RQ-028](rq/RQ-028-book-v10-refresh.md), o [manifesto de diferenças](sources/rq028-v10-changes.json) e as [regras atuais](systems/individualidades/CURRENT_RULESET.md). O [RQ-027](rq/RQ-027-book-v09-refresh.md) preserva a V0.9 e sua trilha de proveniência.
 
 Captura inicial: 2026-10-23. O pedido de produto de 66 seções e o adendo “PENPOT COMMENTS” são a origem normativa das decisões aceitas; referências “Produto §N” nos documentos apontam para suas seções. BUSINESS_RULES consolida os requisitos sem transformar recomendações em decisões aceitas.
 

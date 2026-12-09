@@ -3,6 +3,7 @@ export const individualidadesImproveAttributeTrainingId = "fefd2c28-952c-49cb-a0
 const trainingIds = {
   improveAttribute: individualidadesImproveAttributeTrainingId,
   toughSkin: "88d51171-bfe5-4795-ab50-838c41eaa68c",
+  staminaReserve: "76157bd9-e2f8-55e6-bca4-3cf7a1d8d773",
   exponentialVitality: "291a8d66-c333-4d92-ad90-3b459d32264d",
 } as const;
 
@@ -48,5 +49,15 @@ export function individualidadesTrainingHealthBonus(
   const activeCatalogIds = new Set(officialTrainingIds(trainings, content).values());
 
   return (activeCatalogIds.has(trainingIds.toughSkin) ? constitution * 2 : 0)
-    + (activeCatalogIds.has(trainingIds.exponentialVitality) ? level * 5 : 0);
+    + (activeCatalogIds.has(trainingIds.exponentialVitality) ? level * 3 : 0);
+}
+
+/** Each official Reserve purchase contributes 2 PE, up to four purchases. */
+export function individualidadesTrainingStaminaBonus(
+  trainings: readonly TrainingRecord[],
+  content: readonly ContentBinding[],
+): number {
+  const purchases = [...officialTrainingIds(trainings, content).values()]
+    .filter(id => id === trainingIds.staminaReserve).length;
+  return 2 * Math.min(4, purchases);
 }

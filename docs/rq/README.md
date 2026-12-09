@@ -1,5 +1,7 @@
 # Requisitos de implementação
 
+[RQ-028 — Atualização do livro para V1.0](RQ-028-book-v10-refresh.md) atualiza os valores e textos oficiais e a origem de novas definições.
+
 [RQ-027 ? Atualiza??o do livro Individualidades para V0.9](RQ-027-book-v09-refresh.md): SYSTEM/INDIVIDUALIDADES; cat?logos, habilidades b?sicas/enfoques e Modifica??es atualizados. Migrations aplicadas ao Supabase LOCAL sem reset; produ??o intocada.
 
 [RQ-026 — Identidade do documento do site](RQ-026-site-document-identity.md): CORE; favicon vetorial, identidade neutra e títulos de navegador por rota.

@@ -1,6 +1,6 @@
 import type { CombatFocus } from "./combatChoices";
 
-// Current V0.9 §4.2. `escaramucador` is retained as a storage key for existing sheets; its visible name is Flanqueador.
+// Current V1.0 §4.2. `escaramucador` is retained as a storage key for existing sheets; its visible name is Flanqueador.
 export const focusAbilities = {
   vanguarda: [
     { title: "Inicial", level: 1, description: "Uma vez por turno, repita um dado de dano de um ataque seu e use o melhor resultado. Vale para golpe, arma ou Individualidade." },
