@@ -45,3 +45,26 @@ export async function exchangeSheet(client: SupabaseClient, owner: string, reque
   if (error || data?.revision !== revision) throw new Error("Não foi possível salvar na nuvem. Você pode exportar a ficha em JSON.");
   return { revision };
 }
+
+export async function exchangeNativeSheet(client: SupabaseClient, sheetId: string, request: Request) {
+  if (request.operation === "read") {
+    const { data, error } = await client.rpc("read_individualidades_simplified_sheet", { target_sheet: sheetId });
+    if (error || !data || !Number.isSafeInteger(data.revision)) throw new Error("Não foi possível abrir esta ficha.");
+    if (data.character === null) return { revision: data.revision, data: null };
+    if (!data.character || data.character.id !== sheetId) throw new Error("A ficha tem formato incompatível.");
+    return { revision: data.revision, data: { version: 1, active: sheetId, characters: [data.character] } };
+  }
+  if (request.snapshot.characters.length !== 1) throw new Error("Este modelo salva um personagem por ficha.");
+  const character = request.snapshot.characters[0];
+  if (!character || typeof character !== "object" || !("id" in character) || character.id !== sheetId) {
+    throw new Error("O personagem não corresponde à ficha aberta.");
+  }
+  const { data, error } = await client.rpc("save_individualidades_simplified_sheet", {
+    target_sheet: sheetId,
+    expected_revision: request.revision,
+    character_data: character,
+  });
+  if (!error && data?.conflict === true) return { conflict: true };
+  if (error || data?.revision !== request.revision + 1) throw new Error("Não foi possível salvar esta ficha. Você pode exportá-la em JSON.");
+  return { revision: data.revision };
+}

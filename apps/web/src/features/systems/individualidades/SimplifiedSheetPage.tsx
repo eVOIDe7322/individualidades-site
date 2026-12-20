@@ -1,11 +1,23 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { getSupabaseClient } from "../../authentication";
-import { exchangeSheet, isSheetRequest, sheetChannel } from "./simplified-sheet-bridge";
+import { exchangeNativeSheet, exchangeSheet, isSheetRequest, sheetChannel } from "./simplified-sheet-bridge";
 import documentHtml from "./simplified-sheet.html?raw";
 import styles from "./SimplifiedSheetPage.module.css";
 
-export function SimplifiedSheetPage({ userId }: { userId: string }) {
+export const simplifiedSheetTemplateVersion = "49beeba3-cbe6-426b-9d79-f6bac47f798f";
+
+type SaveStatus = "saved" | "dirty" | "saving" | "error" | "conflict";
+type Props = {
+  userId: string;
+  sheetId?: string;
+  sheetName?: string;
+  canEdit?: boolean;
+  preview?: boolean;
+  onSaveStatus?: (status: SaveStatus) => void;
+};
+
+export function SimplifiedSheetPage({ userId, sheetId, sheetName, canEdit = true, preview = false, onSaveStatus }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
 
   useLayoutEffect(() => {
@@ -18,16 +30,29 @@ export function SimplifiedSheetPage({ userId }: { userId: string }) {
 
       const request = event.data;
       try {
+        if (preview) {
+          if (request.operation !== "read") throw new Error("A prévia é somente para consulta.");
+          source.postMessage({ channel: sheetChannel, id: request.id, revision: 0, data: null }, "*");
+          return;
+        }
         const session = await client?.auth.getSession();
         if (!client || session?.error || session?.data.session?.user.id !== userId) throw new Error("Entre novamente no Fichas.");
         const access = await client.rpc("current_user_access");
         if (access.error || access.data !== true) throw new Error("Sua conta precisa de acesso ao Fichas.");
         if (!active) return;
-        const result = await exchangeSheet(client, userId, request);
-        if (active) source.postMessage({ channel: sheetChannel, id: request.id, ...result }, "*");
+        if (sheetId && request.operation === "write" && !canEdit) throw new Error("Esta ficha está disponível para leitura.");
+        if (request.operation === "write") onSaveStatus?.("saving");
+        const result = sheetId ? await exchangeNativeSheet(client, sheetId, request) : await exchangeSheet(client, userId, request);
+        if (active) {
+          onSaveStatus?.("conflict" in result ? "conflict" : "saved");
+          source.postMessage({ channel: sheetChannel, id: request.id, ...result }, "*");
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : "Não foi possível acessar as fichas na nuvem.";
-        if (active) source.postMessage({ channel: sheetChannel, id: request.id, error: message }, "*");
+        if (active) {
+          onSaveStatus?.("error");
+          source.postMessage({ channel: sheetChannel, id: request.id, error: message }, "*");
+        }
       }
     }
 
@@ -36,15 +61,18 @@ export function SimplifiedSheetPage({ userId }: { userId: string }) {
       active = false;
       window.removeEventListener("message", receive);
     };
-  }, [userId]);
+  }, [userId, sheetId, canEdit, preview, onSaveStatus]);
 
-  const html = documentHtml.replace("__FICHAS_PARENT_ORIGIN__", JSON.stringify(window.location.origin));
+  // Escape markup before inserting a player-provided name in the embedded document.
+  const presentation = JSON.stringify({ id: sheetId ?? null, name: sheetName ?? "", canEdit, preview }).replaceAll("<", "\\u003c");
+  const html = documentHtml.replace("__FICHAS_PRESENTATION__", () => presentation)
+    .replace("__FICHAS_PARENT_ORIGIN__", () => JSON.stringify(window.location.origin));
 
-  return <main className={styles["page"]}>
-    <header className={styles["header"]}>
+  return <div className={styles["page"]}>
+    {!sheetId && !preview && <header className={styles["header"]}>
       <Link to="/templates/">Voltar aos modelos</Link>
       <span>Individualidades · Versão simplificada</span>
-    </header>
+    </header>}
     <iframe
       ref={frame}
       className={styles["frame"]}
@@ -52,5 +80,5 @@ export function SimplifiedSheetPage({ userId }: { userId: string }) {
       title="Ficha simplificada de Individualidades"
       srcDoc={html}
     />
-  </main>;
+  </div>;
 }

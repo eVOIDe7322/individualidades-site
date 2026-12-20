@@ -12,12 +12,15 @@ export interface TemplatePreviewRendererDefinition {
   render: (template: AvailableTemplateVersion, pageId: string, userId: string) => ReactNode;
 }
 
-export function TemplatePreviewPage({ renderers, ...identity }: WorkspaceIdentity & { renderers: Readonly<Record<string, TemplatePreviewRendererDefinition>> }) {
+export function TemplatePreviewPage({ renderers, versionRenderers, ...identity }: WorkspaceIdentity & {
+  renderers: Readonly<Record<string, TemplatePreviewRendererDefinition>>;
+  versionRenderers?: Readonly<Record<string, TemplatePreviewRendererDefinition>>;
+}) {
   const { templateVersionId = "" } = useParams();
   const [params] = useSearchParams();
   const query = useQuery({ queryKey: ["templates", identity.userId], queryFn: listAvailableTemplates, retry: false });
   const template = query.data?.find(item => item.templateVersionId === templateVersionId);
-  const renderer = template ? renderers[template.systemId] : undefined;
+  const renderer = template ? versionRenderers?.[template.templateVersionId] ?? renderers[template.systemId] : undefined;
   const page = renderer?.pages.find(item => item.id === params.get("page")) ?? renderer?.pages[0];
 
   return <DriveShell {...identity} search="" onSearch={() => undefined}>
