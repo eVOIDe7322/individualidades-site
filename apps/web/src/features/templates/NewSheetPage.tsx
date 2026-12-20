@@ -19,7 +19,10 @@ export function NewSheetPage({ versionLabels, ...identity }: WorkspaceIdentity &
   const [search, setSearch] = useState("");
   const query = useQuery({ queryKey: ["templates", identity.userId], queryFn: listAvailableTemplates, retry: false });
   const rows = query.data ?? [];
-  const selected = selectedId ? rows.find(t => t.templateVersionId === selectedId) : rows.find(t => !systemId || t.systemId === systemId);
+  const defaults = rows.filter(t => !systemId || t.systemId === systemId);
+  const selected = selectedId
+    ? rows.find(t => t.templateVersionId === selectedId)
+    : defaults.find(t => t.systemId === defaults[0]?.systemId && t.isCurrent) ?? defaults[0];
   const activeSystem = systemId || selected?.systemId || rows[0]?.systemId || "";
   const systems = [...new Map(rows.map(t => [t.systemId, t.systemName])).entries()];
   const versions = rows.filter(t => t.systemId === activeSystem);
@@ -63,3 +66,4 @@ export function NewSheetPage({ versionLabels, ...identity }: WorkspaceIdentity &
     </form>}
   </DriveShell>;
 }
+
