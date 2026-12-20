@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { getSupabaseClient, useAuthState } from "../features/authentication";
 import { SheetEditor, SheetListPage, clearPendingCreation, type SheetRendererDefinition } from "../features/sheets";
 import { NewSheetPage, TemplateListPage, TemplateManagementPage, TemplatePreviewPage, CreateTemplatePage, type TemplatePreviewRendererDefinition } from "../features/templates";
-import { TemplateAuthoringPage, PublishedTemplatePreview, IndividualidadesSheet, individualidadesSheetPages, OfficialAbilitiesPage } from "../features/systems/individualidades";
+import { SimplifiedSheetPage, TemplateAuthoringPage, PublishedTemplatePreview, IndividualidadesSheet, individualidadesSheetPages, OfficialAbilitiesPage } from "../features/systems/individualidades";
 import { UserInvitationsPage } from "../features/admin";
 
 const renderers: Readonly<Record<string, SheetRendererDefinition>> = {
@@ -55,7 +55,12 @@ export function WorkspaceRoutes() {
     <Route path="/" element={<SheetListPage {...identity} />} />
     <Route path="/sheets" element={<SheetListPage {...identity} />} />
     <Route path="/sheets/shared" element={<SheetListPage {...identity} view="shared" />} />
-    <Route path="/templates" element={<TemplateListPage {...identity} />} />
+    <Route path="/templates" element={<TemplateListPage {...identity} additionalTemplate={{
+      title: "Individualidades · Through It All",
+      description: "Ficha simplificada com salvamento na sua conta do Fichas.",
+      href: "/templates/individualidades-simplificada/",
+    }} />} />
+    <Route path="/templates/individualidades-simplificada" element={<SimplifiedSheetPage userId={userId} />} />
     <Route path="/templates/preview/:templateVersionId" element={<TemplatePreviewPage {...identity} renderers={templatePreviewRenderers} />} />
     <Route path="/templates/:templateId/versions/:versionId/edit" element={<TemplateAuthoringPage {...identity} />} />
     <Route path="/admin/templates/new" element={<CreateTemplatePage {...identity} />} />

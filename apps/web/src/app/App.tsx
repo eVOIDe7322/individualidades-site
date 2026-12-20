@@ -28,6 +28,7 @@ function pageTitle(pathname: string) {
   if (path === "/sheets/new") return "Nova ficha";
   if (/^\/sheets\/[^/]+$/.test(path)) return "Ficha";
   if (path === "/templates") return "Templates";
+  if (path === "/templates/individualidades-simplificada") return "Ficha simplificada de Individualidades";
   if (path === "/templates/manage") return "Gerenciar templates";
   if (/^\/templates\/preview\/[^/]+$/.test(path)) return "Visualizar template";
   if (/^\/templates\/[^/]+\/versions\/[^/]+\/edit$/.test(path)) return "Editar template";
