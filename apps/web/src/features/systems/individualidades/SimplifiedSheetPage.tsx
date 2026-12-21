@@ -26,7 +26,16 @@ export function SimplifiedSheetPage({ userId, sheetId, sheetName, canEdit = true
 
     async function receive(event: MessageEvent<unknown>) {
       const source = frame.current?.contentWindow;
-      if (!source || event.source !== source || event.origin !== "null" || !isSheetRequest(event.data)) return;
+      if (!source || event.source !== source || event.origin !== "null") return;
+      const data = event.data;
+      if (data && typeof data === "object" && "channel" in data && data.channel === sheetChannel
+        && "operation" in data && data.operation === "status" && "status" in data) {
+        const status = data.status;
+        if (!preview && sheetId && (status === "dirty" || status === "saving" || status === "saved"
+          || status === "error" || status === "conflict")) onSaveStatus?.(status);
+        return;
+      }
+      if (!isSheetRequest(event.data)) return;
 
       const request = event.data;
       try {
@@ -41,16 +50,16 @@ export function SimplifiedSheetPage({ userId, sheetId, sheetName, canEdit = true
         if (access.error || access.data !== true) throw new Error("Sua conta precisa de acesso ao Fichas.");
         if (!active) return;
         if (sheetId && request.operation === "write" && !canEdit) throw new Error("Esta ficha está disponível para leitura.");
-        if (request.operation === "write") onSaveStatus?.("saving");
+
         const result = sheetId ? await exchangeNativeSheet(client, sheetId, request) : await exchangeSheet(client, userId, request);
         if (active) {
-          onSaveStatus?.("conflict" in result ? "conflict" : "saved");
+
           source.postMessage({ channel: sheetChannel, id: request.id, ...result }, "*");
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : "Não foi possível acessar as fichas na nuvem.";
         if (active) {
-          onSaveStatus?.("error");
+
           source.postMessage({ channel: sheetChannel, id: request.id, error: message }, "*");
         }
       }

@@ -187,10 +187,27 @@ const Campaign = (() => {
       if(!row||typeof row.id!=="string"||!row.id||ids.has(row.id)||row.catalog!==""&&!publicIds.has(row.catalog))continue;
       ids.add(row.id);s.items.push({id:word(row.id),catalog:row.catalog,name:word(row.name),capacity:nonnegative(row.capacity),quantity:nonnegative(row.quantity),note:word(row.note)});
     }
-    s.resources=(Array.isArray(v.resources)?v.resources:[]).slice(0,200).filter(x=>x&&typeof x==="object").map(x=>({name:word(x.name),type:oneOf(x.type,["count","energy","effort","integrity"],"count"),value:nonnegative(x.value),maximum:nonnegative(x.maximum)}));
+    function identify(rows, prefix) {
+      const used = new Set();
+      for (const row of rows) {
+        if (row.id == null || row.id === '') continue;
+        if (typeof row.id !== 'string' || row.id.length > 200 || used.has(row.id))
+          throw Error('Identificador de contador ou preparo inválido ou repetido.');
+        used.add(row.id);
+      }
+      let index = 0;
+      for (const row of rows) {
+        if (row.id) continue;
+        do { row.id = prefix + (++index); } while (used.has(row.id));
+        used.add(row.id);
+      }
+    }
+    s.resources=(Array.isArray(v.resources)?v.resources:[]).slice(0,200).filter(x=>x&&typeof x==="object").map(x=>({id:x.id,name:word(x.name),type:oneOf(x.type,["count","energy","effort","integrity"],"count"),value:nonnegative(x.value),maximum:nonnegative(x.maximum)}));
     const t=v.turn||{};
     s.turn={actions:nonnegative(t.actions,100),reaction:[true,false].includes(t.reaction)?t.reaction:null,attacks:nonnegative(t.attacks,10000)??0,
-      prepared:(Array.isArray(t.prepared)?t.prepared:[]).slice(0,24).filter(x=>x&&typeof x==="object").map(x=>({label:word(x.label),modifier:int(x.modifier)}))};
+      prepared:(Array.isArray(t.prepared)?t.prepared:[]).slice(0,24).filter(x=>x&&typeof x==="object").map(x=>({id:x.id,label:word(x.label),modifier:int(x.modifier)}))};
+    identify(s.resources, 'legacy-resource-');
+    identify(s.turn.prepared, 'legacy-prepared-');
     return s;
   }
   function cost(kind,from,to){
@@ -306,10 +323,57 @@ function syncCloudControls(){
   $('retryStorage').hidden=!(dirty&&!blocked&&!saving&&ready);
 }
 function updateStorageStatus(msg,error=false,isPending=false){setStatus(msg,error);$('status').dataset.pending=String(isPending);syncCloudControls()}
-function save(){if(readOnlyView)return;recordChanges();dirty=true;pending=snapshot();if(!ready||blocked){updateStorageStatus('Alterações pendentes. Exporte o JSON e reabra a ficha para resolver o conflito ou erro de leitura.',true);return}updateStorageStatus('Salvando na nuvem…',false,true);void drainWrites()}
-async function drainWrites(){if(saving||blocked||!ready||!pending)return;saving=true;syncCloudControls();try{while(pending){const next=pending;pending=null;try{const result=await repository.write(next,revision);revision=result.revision;storageOK=true}catch(e){pending=pending||next;throw e}}dirty=false;updateStorageStatus((repository.kind==='cloud'?'Salvo na nuvem · ':'Salvo neste navegador · ')+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}catch(e){storageOK=false;blocked=e instanceof StorageConflict;updateStorageStatus(blocked?'Uma versão mais recente foi salva em outro lugar. Exporte suas alterações em JSON antes de recarregar.':(e.message||'Falha ao salvar na nuvem. Exporte em JSON ou tente novamente.'),true)}finally{saving=false;syncCloudControls()}}
+function reportSaveStatus(status){
+  if (!platformView.preview && platformView.id) {
+    window.parent.postMessage({channel:sheetChannel,operation:'status',status},platformOrigin);
+  }
+}
+function save(){if(readOnlyView)return;recordChanges();dirty=true;reportSaveStatus(!ready?'error':blocked?'conflict':saving?'saving':'dirty');pending=snapshot();if(!ready||blocked){updateStorageStatus('Alterações pendentes. Exporte o JSON e reabra a ficha para resolver o conflito ou erro de leitura.',true);return}updateStorageStatus('Salvando na nuvem…',false,true);void drainWrites()}
+async function drainWrites(){if(saving||blocked||!ready||!pending)return;saving=true;reportSaveStatus('saving');syncCloudControls();try{while(pending){const next=pending;pending=null;try{const result=await repository.write(next,revision);revision=result.revision;storageOK=true}catch(e){pending=pending||next;throw e}}dirty=false;reportSaveStatus('saved');updateStorageStatus((repository.kind==='cloud'?'Salvo na nuvem · ':'Salvo neste navegador · ')+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}catch(e){storageOK=false;blocked=e instanceof StorageConflict;reportSaveStatus(blocked?'conflict':'error');updateStorageStatus(blocked?'Uma versão mais recente foi salva em outro lugar. Exporte suas alterações em JSON antes de recarregar.':(e.message||'Falha ao salvar na nuvem. Exporte em JSON ou tente novamente.'),true)}finally{saving=false;syncCloudControls()}}
 function current(){return db.characters.find(c=>c.id===db.active)||db.characters[0]}
-async function load(){ready=false;blocked=false;storageOK=true;pending=null;dirty=false;try{const stored=await repository.read();revision=stored.revision;if(stored.data){db={version:1,active:stored.data.active,characters:stored.data.characters.map(normalize)};if(new Set(db.characters.map(c=>c.id)).size!==db.characters.length)throw Error('Identificadores de ficha duplicados.');if(!db.characters.some(c=>c.id===db.active))db.active=db.characters[0].id}else{const c=initialCharacter();db.characters=[c];db.active=c.id}baseline=stateIndex();ready=true;updateStorageStatus(stored.migrated?'Cópia anterior carregada.':stored.data?(repository.kind==='cloud'?'Cópia da nuvem carregada.':'Cópia local carregada.'):'Nova ficha · ainda não salva.');if(stored.migrated)save()}catch(e){storageOK=false;blocked=true;const c=initialCharacter();db.characters=[c];db.active=c.id;baseline=stateIndex();updateStorageStatus((e.message||'Não foi possível abrir as fichas na nuvem.')+' Recarregue para tentar novamente.',true)}}
+async function load(){
+  const wasReady=ready;
+  ready=false;
+  let stored;
+  try {
+    stored=await repository.read();
+    let next;
+    if(stored.data){
+      const characters=stored.data.characters.map(normalize);
+      if(!characters.length || new Set(characters.map(c=>c.id)).size!==characters.length)
+        throw Error('Lista de personagens vazia ou com identificadores duplicados.');
+      const active=characters.some(c=>c.id===stored.data.active)?stored.data.active:characters[0].id;
+      next={version:1,active,characters};
+    } else {
+      const c=initialCharacter();
+      next={version:1,active:c.id,characters:[c]};
+    }
+    const nextBaseline=new Map(next.characters.map(c=>[c.id,editableState(c)]));
+    db=next;
+    baseline=nextBaseline;
+    revision=stored.revision;
+    pending=null;
+    dirty=false;
+    blocked=false;
+    storageOK=true;
+    ready=true;reportSaveStatus(stored.data?'saved':'dirty');
+  } catch(e) {
+    storageOK=false;reportSaveStatus('error');
+    ready=wasReady;
+    if(!wasReady){
+      blocked=true;
+      if(!db.characters.length){
+        const c=initialCharacter();
+        db={version:1,active:c.id,characters:[c]};
+        baseline=stateIndex();
+      }
+    }
+    updateStorageStatus((e.message||'Falha na leitura.')+
+      (dirty?' Rascunho preservado. Exporte o JSON antes de sair.':' Recarregue para tentar novamente.'),true);
+    return;
+  }
+  updateStorageStatus(stored.migrated?'Cópia anterior carregada.':stored.data?(repository.kind==='cloud'?'Cópia da nuvem carregada.':'Cópia local carregada.'):'Nova ficha · ainda não salva.');if(stored.migrated)save();
+}
 $('retryStorage').onclick=()=>{if(dirty&&!blocked){void drainWrites()}};
 window.addEventListener('storage',e=>{if(repository.kind!=='local'||e.key!==KEY||!ready)return;blocked=true;updateStorageStatus('Outra aba alterou as fichas. Exporte alterações locais e recarregue para evitar sobrescrita.',true)});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -328,8 +392,14 @@ const LABELS={name:'Nome',bio:'História e formação',accent:'Cor de destaque',
 const labelFor=k=>LABELS[k]||k;
 function recordLabel(x){return (x?.title||x?.name||x?.region||x?.type||'Registro').slice(0,80)}
 function diffState(before,after,path=[],labels=[]){const changes=[];const emit=(op,p,l)=>changes.push({op,path:p,label:l.join(' / ')});if(before===after)return changes;
- if(Array.isArray(before)&&Array.isArray(after)){const old=new Map(before.map(x=>[x.id,x])),next=new Map(after.map(x=>[x.id,x]));for(const x of before)if(!next.has(x.id))emit('remove',[...path,x.id],[...labels,recordLabel(x)]);for(const x of after){if(!old.has(x.id))emit('add',[...path,x.id],[...labels,recordLabel(x)]);else changes.push(...diffState(old.get(x.id),x,[...path,x.id],[...labels,recordLabel(x)]))}const sharedOld=before.filter(x=>next.has(x.id)).map(x=>x.id),sharedNew=after.filter(x=>old.has(x.id)).map(x=>x.id);if(JSON.stringify(sharedOld)!==JSON.stringify(sharedNew))emit('reorder',path,labels);return changes}
- if(before&&after&&typeof before==='object'&&typeof after==='object'){for(const k of Object.keys(after))if(k!=='id')changes.push(...diffState(before[k],after[k],[...path,k],[...labels,labelFor(k)]));return changes}
+ if(Array.isArray(before)&&Array.isArray(after)){
+   if ([...before,...after].some(x => !x?.id)) {
+     if (JSON.stringify(before) !== JSON.stringify(after))
+       emit(after.length < before.length ? 'remove' : after.length > before.length ? 'add' : 'set', path, labels);
+     return changes;
+   }
+   const old=new Map(before.map(x=>[x.id,x])),next=new Map(after.map(x=>[x.id,x]));for(const x of before)if(!next.has(x.id))emit('remove',[...path,x.id],[...labels,recordLabel(x)]);for(const x of after){if(!old.has(x.id))emit('add',[...path,x.id],[...labels,recordLabel(x)]);else changes.push(...diffState(old.get(x.id),x,[...path,x.id],[...labels,recordLabel(x)]))}const sharedOld=before.filter(x=>next.has(x.id)).map(x=>x.id),sharedNew=after.filter(x=>old.has(x.id)).map(x=>x.id);if(JSON.stringify(sharedOld)!==JSON.stringify(sharedNew))emit('reorder',path,labels);return changes}
+ if(before&&after&&typeof before==='object'&&typeof after==='object'){for(const k of new Set([...Object.keys(before), ...Object.keys(after)]))if(k!=='id')changes.push(...diffState(before[k],after[k],[...path,k],[...labels,labelFor(k)]));return changes}
  if(!Object.is(before,after))emit('set',path,labels);return changes;
 }
 function recordChanges(){for(const c of db.characters){const prev=baseline.get(c.id),next=editableState(c),changes=prev?diffState(prev,next):[{op:'add',path:[],label:'Ficha criada ou importada como nova'}];if(changes.length){c.editRevision+=1;c.history.push({revision:c.editRevision,at:new Date().toISOString(),origin:'local-unverified',changes:changes.slice(0,100)});c.history=c.history.slice(-100)}}baseline=stateIndex()}
@@ -576,9 +646,16 @@ $('backupFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if
 const mesaTabs=["Progresso","HP regional","Combate","Equipamentos"];
 let mesaTab="Combate";
 function mesaView(c){
+  const consult = new Set();
+  const allowConsult = (...fields) => { for (const field of fields) consult.add(field); };
+  function consultButton(...args) {
+    const control = btn(...args);
+    allowConsult(control);
+    return control;
+  }
   const s=c.campaign, K=Campaign, catalog=PUBLIC_CATALOG.registros;
-  const put=(object,key,value)=>{object[key]=value;save();};
-  const update=(fn)=>{try{fn();save();render();}catch(e){setStatus(e.message,true);}};
+  const put=(object,key,value)=>{if(readOnlyView)return;object[key]=value;save();};
+  const update=(fn)=>{if(readOnlyView)return;try{fn();save();render();}catch(e){setStatus(e.message,true);}};
   const getNum=i=>K.int(i.value);
   const number=(label,value,commit,min,max)=>{
     const i=el('input',{type:'number',value:value??'',min,max,step:1,'aria-label':label,onchange:e=>{
@@ -667,6 +744,7 @@ function mesaView(c){
       const q=K.simultaneous({maximum:hp.max,current:hp.now,damage:loss,heal:getNum(heal),eligibleOld:getNum(eligible),eligibleNew:newEligible.checked});
       return {k,row,hp,after:q.current,details:'Dano efetivo '+loss+'; restauração elegível '+q.restored+'.'};
     }
+    allowConsult(region,damage,protection,heal,eligible,newEligible);
     view.append(section('Reservas regionais',
       hint('A ficha preserva o déficit quando o máximo varia. Informe o HP atual ao iniciar. Use máximo particular para ajustes autorizados; estruturas têm integridade em Equipamentos.'),
       table(['Região','Tipo','Ajuste ou máximo particular','Máximo','Atual','Conferência'],rows)),
@@ -674,7 +752,7 @@ function mesaView(c){
         hint('Use a região, a incidência e a proteção efetiva já arbitradas. Para Q5, marque elegibilidade da lesão nova somente quando o mecanismo permitir. Avalie limites vitais e condições funcionais na mesa.'),
         form(wrap('Região',region),wrap('Dano bruto',damage),wrap('Proteção compatível',protection),wrap('Recuperação proposta',heal),wrap('Déficit anterior elegível',eligible),el('label',{},newEligible,' Lesão nova elegível')),
         form(btn('Aplicar perda de HP',()=>update(()=>{const z=result(false);s.hp[z.k]={...z.row,deficit:z.hp.max-z.after};})),
-          btn('Prévia simultânea',()=>{try{const z=result(true);notice.textContent=z.details+' HP resultante '+z.after+'/'+z.hp.max+'.'}catch(e){notice.textContent=e.message}}),
+          consultButton('Prévia simultânea',()=>{try{const z=result(true);notice.textContent=z.details+' HP resultante '+z.after+'/'+z.hp.max+'.'}catch(e){notice.textContent=e.message}}),
           btn('Aplicar saldo simultâneo',()=>update(()=>{const z=result(true);if(confirm(z.details+' HP resultante '+z.after+'/'+z.hp.max+'. Confirmar simultaneidade efetiva?'))s.hp[z.k]={...z.row,deficit:z.hp.max-z.after};}))),notice));
   }
   if(mesaTab==="Combate"){
@@ -696,7 +774,7 @@ function mesaView(c){
       form(wrap('Custo em ações',actionCost),wrap('Gatilho ou nome',name),
         btn('Gastar ações',()=>update(()=>expenditure(getNum(actionCost)))),
         btn('Registrar ataque próprio',()=>update(()=>{expenditure(getNum(actionCost));t.attacks++;})),
-        btn('Preparar ataque',()=>update(()=>{if(!name.value.trim()||t.prepared.length>=24)throw Error('Declare o gatilho e revise os preparos já registrados.');const cost=getNum(actionCost);if(cost===null||cost<1)throw Error('Informe ao menos uma ação comprometida.');expenditure(cost);t.prepared.push({label:name.value.trim(),modifier:K.map(t.attacks)});t.attacks++;})),
+        btn('Preparar ataque',()=>update(()=>{if(!name.value.trim()||t.prepared.length>=24)throw Error('Declare o gatilho e revise os preparos já registrados.');const cost=getNum(actionCost);if(cost===null||cost<1)throw Error('Informe ao menos uma ação comprometida.');expenditure(cost);t.prepared.push({id:uid(),label:name.value.trim(),modifier:K.map(t.attacks)});t.attacks++;})),
         btn('Contra-ataque no próprio turno',()=>update(()=>{if(!t.reaction||t.actions===null)throw Error('Reação indisponível ou turno não iniciado.');t.reaction=false;t.attacks++;}))),
       ...t.prepared.map((p,i)=>el('div',{class:'mesa-preparo'},p.label+' · modificador guardado: '+(p.modifier??'contextual'),
         btn('Acionar preparo',()=>update(()=>{t.prepared.splice(i,1);setStatus('Use o modificador guardado: '+(p.modifier??'contextual')+'.');})))));
@@ -704,12 +782,13 @@ function mesaView(c){
     const kind=el('select',{'aria-label':'Resolução'},...['attack','active','counter','ordinary'].map((x,i)=>el('option',{value:x},['Ataque ordinário','Defesa ativa','Contra-ataque','Teste ordinário'][i])));
     const dice=raw('Dados brutos, separados por espaços'),bonus=raw('Competência ordinária ou perícia de reação','','number'),adjust=raw('Modificadores pertinentes','0','number'),rival=raw('Defesa ou dificuldade, se aplicável','','number');
     const sumout=el('p',{class:'hint','aria-live':'polite'});
+    allowConsult(override,mods,kind,dieMode,dice,bonus,adjust,rival);
     view.append(section('Referências de combate',display,mesaDetails('Ajustes da cena',form(wrap('D particular',override),wrap('Ajuste à Defesa fixa',mods))),
       hint('D = 4 + 0,5 × VEL. Somente movimento convencional contínuo recebe D/3D/5D. A Defesa fixa permanece após gastar a reação.')),
       stackTurn,mesaDetails('Conferir rolagem',
         hint('Defesa ativa e contra-ataque usam somente a perícia pertinente. Declare Desvantagem habitual no contra-ataque, salvo particularidade. Inclua na entrada apenas os ajustes aplicáveis, inclusive o modificador da execução quando houver.'),
         form(wrap('Resolução',kind),wrap('Modalidade',dieMode),wrap('Dados brutos',dice),wrap('Competência/perícia',bonus),wrap('Modificadores',adjust),wrap('Referência para comparar',rival)),
-        btn('Conferir soma',()=>{try{
+        consultButton('Conferir soma',()=>{try{
           const b=getNum(bonus),m=getNum(adjust),r=getNum(rival);
           if(b===null||m===null)throw Error('Informe bônus e modificadores da execução.');
           const rolled=K.dice(dieMode.value,dice.value),n=rolled+b+m;
@@ -724,6 +803,7 @@ function mesaView(c){
       const needle=fold(query.value.trim());
       itemOptions.replaceChildren(...catalog.filter(x=>fold(x.id+' '+x.nome).includes(needle)).map(x=>el('option',{value:x.id},x.id+' · '+x.nome)));
     }
+    allowConsult(query,itemOptions);
     query.oninput=fill;fill();
     const inventory=stack(form(wrap('Buscar',query),wrap('Catálogo v1.0',itemOptions),btn('Registrar item',()=>update(()=>{
       const x=catalog.find(r=>r.id===itemOptions.value);if(!x)throw Error('Selecione um registro do catálogo.');
@@ -759,7 +839,12 @@ function mesaView(c){
           number('Atual',row.value,v=>put(row,'value',v),0,row.type==='effort'?undefined:row.maximum??undefined),
           number('Máximo',row.maximum,v=>update(()=>{if(row.type!=='effort'&&v!==null&&row.value!==null&&v<row.value)throw Error('Máximo menor que o estado atual.');row.maximum=v;}),0),
           btn('Retirar',()=>{if(confirm('Retirar o contador da ficha?'))update(()=>{s.resources.splice(i,1);})}))),
-        btn('Adicionar contador',()=>update(()=>{if(s.resources.length>=200)throw Error('Limite de contadores atingido.');s.resources.push({name:'',type:'count',value:null,maximum:null});}))));
+        btn('Adicionar contador',()=>update(()=>{if(s.resources.length>=200)throw Error('Limite de contadores atingido.');s.resources.push({id:uid(),name:'',type:'count',value:null,maximum:null});}))));
+  }
+  if (readOnlyView) {
+    for (const field of view.querySelectorAll('input,select,textarea,button')) {
+      if (!consult.has(field) && !field.closest('.mesa-tabs')) field.disabled = true;
+    }
   }
   return view;
 }
