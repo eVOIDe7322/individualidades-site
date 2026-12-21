@@ -356,7 +356,8 @@ async function load(){
     dirty=false;
     blocked=false;
     storageOK=true;
-    ready=true;reportSaveStatus(stored.data?'saved':'dirty');
+    ready=true;
+    reportSaveStatus('saved');
   } catch(e) {
     storageOK=false;reportSaveStatus('error');
     ready=wasReady;
@@ -372,7 +373,7 @@ async function load(){
       (dirty?' Rascunho preservado. Exporte o JSON antes de sair.':' Recarregue para tentar novamente.'),true);
     return;
   }
-  updateStorageStatus(stored.migrated?'Cópia anterior carregada.':stored.data?(repository.kind==='cloud'?'Cópia da nuvem carregada.':'Cópia local carregada.'):'Nova ficha · ainda não salva.');if(stored.migrated)save();
+  updateStorageStatus(stored.migrated?'Cópia anterior carregada.':stored.data?(repository.kind==='cloud'?'Cópia da nuvem carregada.':'Cópia local carregada.'):platformView.preview?'Prévia do modelo.':platformView.id?'Ficha sem dados de personagem.':'Nova ficha · ainda não salva.');if(stored.migrated)save();
 }
 $('retryStorage').onclick=()=>{if(dirty&&!blocked){void drainWrites()}};
 window.addEventListener('storage',e=>{if(repository.kind!=='local'||e.key!==KEY||!ready)return;blocked=true;updateStorageStatus('Outra aba alterou as fichas. Exporte alterações locais e recarregue para evitar sobrescrita.',true)});
@@ -654,8 +655,8 @@ function mesaView(c){
     return control;
   }
   const s=c.campaign, K=Campaign, catalog=PUBLIC_CATALOG.registros;
-  const put=(object,key,value)=>{if(readOnlyView)return;object[key]=value;save();};
-  const update=(fn)=>{if(readOnlyView)return;try{fn();save();render();}catch(e){setStatus(e.message,true);}};
+  const put=(object,key,value)=>{if(readOnlyView||!ready)return;object[key]=value;save();};
+  const update=(fn)=>{if(readOnlyView||!ready)return;try{fn();save();render();}catch(e){setStatus(e.message,true);}};
   const getNum=i=>K.int(i.value);
   const number=(label,value,commit,min,max)=>{
     const i=el('input',{type:'number',value:value??'',min,max,step:1,'aria-label':label,onchange:e=>{
@@ -841,7 +842,7 @@ function mesaView(c){
           btn('Retirar',()=>{if(confirm('Retirar o contador da ficha?'))update(()=>{s.resources.splice(i,1);})}))),
         btn('Adicionar contador',()=>update(()=>{if(s.resources.length>=200)throw Error('Limite de contadores atingido.');s.resources.push({id:uid(),name:'',type:'count',value:null,maximum:null});}))));
   }
-  if (readOnlyView) {
+  if (readOnlyView || !ready) {
     for (const field of view.querySelectorAll('input,select,textarea,button')) {
       if (!consult.has(field) && !field.closest('.mesa-tabs')) field.disabled = true;
     }
@@ -903,7 +904,12 @@ async function openCloudSnapshot(){
   document.body.inert=true;
   try{
     await load();
-    render();
+    // A failed first read has no editable character. Keep reload available.
+    document.querySelector('header').inert = !ready;
+    $('deleteCharacter').disabled = !ready;
+    $('stage').inert = !ready;
+    $('stage').style.display = ready ? '' : 'none';
+    if (ready) render();
   }finally{
     document.body.inert=false;
   }
